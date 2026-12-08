@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="vi">
-<head>
+<head><script src="config.js"></script><script src="vault.js"></script>
 <script>
 /* ===== BẢN WEB: thay máy chủ cục bộ bằng Python chạy ngay trong trình duyệt. Hồ sơ chỉ nằm trên máy này (localStorage). ===== */
 (()=>{
 const LS=localStorage,rf=window.fetch.bind(window);
-const jget=(k,d)=>{try{const v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}};
-const jset=(k,v)=>LS.setItem(k,JSON.stringify(v));
+const V=window.VPHC_VAULT||null;   /* có tài khoản (Supabase) → lưu mã hóa trên máy chủ; không có → lưu cục bộ */
+const LSDB={get:k=>{try{const v=JSON.parse(LS.getItem(k));return v==null?undefined:v}catch(e){return undefined}},set:(k,v)=>LS.setItem(k,JSON.stringify(v)),del:k=>LS.removeItem(k),keys:p=>Object.keys(LS).filter(k=>k.startsWith(p))};
+const DB=V?V.DB:LSDB;
+const jget=(k,d)=>{const v=DB.get(k);return v===undefined?d:v};
+const jset=(k,v)=>DB.set(k,v);
 const p2=n=>String(n).padStart(2,"0");
 const dmy=t=>{const d=new Date(t);return p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()};
 const hm=t=>{const d=new Date(t);return p2(d.getHours())+":"+p2(d.getMinutes())};
@@ -14,13 +17,13 @@ const SEED={defaults:{dia_danh:"Thành phố Hồ Chí Minh",cn_quoctich:"Việt
 const getSet=()=>jget("vphc_settings",null)||JSON.parse(JSON.stringify(SEED));
 const safe=s=>(String(s||"").replace(/[\\/:*?"<>|]+/g," ").replace(/^[ .]+|[ .]+$/g,"")).slice(0,80)||"Hồ sơ mới";
 const CK="vphc_case:";
-const caseKeys=()=>Object.keys(LS).filter(k=>k.startsWith(CK));
+const caseKeys=()=>DB.keys(CK);
 function listCases(){
   return caseKeys().map(k=>{const d=jget(k,null);if(!d)return null;const v=(d.state||{}).values||{};const org=v.loai_vp==="Tổ chức"||v.loai_vp==="Hộ kinh doanh";
     const sub=[org?v.tc_ten:v.cn_hoten,org?v.cn_hoten:v.tc_ten].filter(Boolean).join(" · ");
     return {name:k.slice(CK.length),title:d.title||k.slice(CK.length),sub,loai:v.loai_vp||"",nbeh:((d.state||{}).behs||[]).length,when:dmy(d._when||0)+" "+hm(d._when||0),_t:d._when||0}})
     .filter(Boolean).sort((a,b)=>b._t-a._t).map(({_t,...r})=>r)}
-function readDraft(){const d=jget("vphc_draft",null);if(!d)return null;if(Date.now()-d.when>3*864e5){LS.removeItem("vphc_draft");return null}d.when_txt=hm(d.when)+" "+dmy(d.when);return d}
+function readDraft(){const d=jget("vphc_draft",null);if(!d)return null;if(Date.now()-d.when>3*864e5){DB.del("vphc_draft");return null}d.when_txt=hm(d.when)+" "+dmy(d.when);return d}
 const BLOBS=new Map();
 window.__dl=path=>{const b=BLOBS.get(path);if(!b)return alert("Không còn dữ liệu file này. Hãy xuất lại.");const a=document.createElement("a");a.href=URL.createObjectURL(b.blob);a.download=b.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
 /* --- cầu nối tới Python (Web Worker) --- */
@@ -40,7 +43,9 @@ async function resetSession(){if(SESSION)return;SESSION=true;const s=getSet();le
 const nofile={ok:false,error:"Bản web không có chức năng mở bằng Word. Hãy xuất file .docx (nút Xuất file) rồi mở bằng Word."};
 const API={
   hello:async()=>({app:"vphc"}),
-  async meta(){if(!METAC)METAC=JSON.parse(await call("meta",""));await resetSession();const v=document.getElementById("vboot");if(v)v.remove();
+  async meta(){const first=!METAC;const mp=first?call("meta","").then(r=>{METAC=JSON.parse(r)}):null;
+    if(V){await V.gate();if(first)V.bindUI();else await V.refresh()}
+    if(mp)await mp;await resetSession();const v=document.getElementById("vboot");if(v)v.remove();
     return {meta:JSON.parse(JSON.stringify(METAC.meta)),settings:getSet(),cases:listCases(),css:METAC.css,outRoot:"thư mục Tải xuống của trình duyệt",draft:readDraft()}},
   library:async()=>{const l=await lib();return {docs:l.docs}},
   async preview(d){return JSON.parse(await call("preview",JSON.stringify(d)))},
@@ -52,13 +57,13 @@ const API={
       if(m){let c=s.counters[code]||{};const n=parseInt(m[1],10);if(c.year!==year||n>(c.last||0))s.counters[code]={year,last:n}}}
     jset("vphc_settings",s);return {folder:r.folder,report:r.report}},
   async save_case(d){const cur=d.file?safe(d.file):null;let name;
-    if(cur&&LS.getItem(CK+cur)!==null)name=cur;else{const base=safe(d.name);name=base;let n=2;while(LS.getItem(CK+name)!==null)name=base+" ("+(n++)+")"}
+    if(cur&&DB.get(CK+cur)!==undefined)name=cur;else{const base=safe(d.name);name=base;let n=2;while(DB.get(CK+name)!==undefined)name=base+" ("+(n++)+")"}
     d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
   async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
-  async delete_case(d){LS.removeItem(CK+safe(d.name));return {cases:listCases()}},
+  async delete_case(d){DB.del(CK+safe(d.name));return {cases:listCases()}},
   async settings(d){const s=getSet();for(const k of ["defaults","presets","history"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
-  async clear_draft(){LS.removeItem("vphc_draft");return {ok:true}},
+  async clear_draft(){DB.del("vphc_draft");return {ok:true}},
   open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),
   open_word:async()=>nofile,word_poll:async()=>({updates:[],watching:0}),convert:async()=>({results:[]})
 };
