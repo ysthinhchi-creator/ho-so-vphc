@@ -1,0 +1,388 @@
+# -*- coding: utf-8 -*-
+"""Máy chủ cục bộ cho công cụ lập hồ sơ xử phạt VPHC. Chạy: python app.py (hoặc bấm Mo_cong_cu.bat)."""
+import sys, io, os, json, re, time, threading, webbrowser, socket, traceback, zipfile
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs, unquote
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+if sys.stdout and hasattr(sys.stdout, "buffer"):
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+
+import core, render, luat
+
+TEMPLATES = Path(os.environ["VPHC_TEMPLATES"]) if os.environ.get("VPHC_TEMPLATES") else HERE.parent / "biểu mẫu mới chuẩn"
+OUT_ROOT = Path(os.environ["VPHC_OUT"]) if os.environ.get("VPHC_OUT") else HERE.parent / "Hồ sơ đã lập"
+DATA = HERE / "data"
+CASES = DATA / "cases"
+SETTINGS = DATA / "settings.json"
+PORTFILE = DATA / "port.txt"
+DRAFT = DATA / "nhap_tam.json"
+DRAFT_DAYS = 3                      # bản nháp tự hết hạn sau 3 ngày
+CASES.mkdir(parents=True, exist_ok=True)
+OUT_ROOT.mkdir(parents=True, exist_ok=True)
+
+SEED = {
+    "defaults": {"dia_danh": "Thành phố Hồ Chí Minh", "cn_quoctich": "Việt Nam", "qd_hieu_luc": "ngày ký",
+                 "han_nop_phat": "10", "ma_co_quan": "0090000918", "so_tk_nsnn": "7111.0.1053629",
+                 "ma_chuong": "009", "ma_tieu_muc": "4278"},
+    "presets": [],
+    "history": [],
+    "counters": {},
+}
+LOCK = threading.Lock()
+SLOCK = threading.Lock()      # khoá riêng cho file cài đặt
+
+
+def load_settings():
+    if SETTINGS.exists():
+        try:
+            return json.loads(SETTINGS.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return json.loads(json.dumps(SEED))
+
+
+def save_settings(s):
+    SETTINGS.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def safe_name(s):
+    s = re.sub(r'[\\/:*?"<>|]+', " ", s or "").strip(" .")
+    return s[:80] or "Hồ sơ mới"
+
+
+def list_cases():
+    out = []
+    for p in sorted(CASES.glob("*.json"), key=lambda x: x.stat().st_mtime, reverse=True):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            v = (d.get("state") or {}).get("values") or {}
+            org = v.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh")
+            sub = " · ".join(x for x in (v.get("tc_ten") if org else v.get("cn_hoten"), v.get("cn_hoten") if org else v.get("tc_ten")) if x)
+            nb = len((d.get("state") or {}).get("behs") or [])
+            out.append(dict(name=p.stem, title=d.get("title", p.stem), sub=sub, loai=v.get("loai_vp", ""), nbeh=nb,
+                            when=time.strftime("%d/%m/%Y %H:%M", time.localtime(p.stat().st_mtime))))
+        except Exception:
+            pass
+    return out
+
+
+def read_draft():
+    """Bản nháp còn hạn (≤ DRAFT_DAYS ngày) hoặc None; bản quá hạn/hỏng bị xóa."""
+    try:
+        if not DRAFT.exists():
+            return None
+        d = json.loads(DRAFT.read_text(encoding="utf-8"))
+        if time.time() - d.get("when", 0) > DRAFT_DAYS * 86400:
+            DRAFT.unlink(missing_ok=True)
+            return None
+        d["when_txt"] = time.strftime("%H:%M %d/%m/%Y", time.localtime(d["when"]))
+        return d
+    except Exception:
+        DRAFT.unlink(missing_ok=True)
+        return None
+
+
+WORD = {}          # file Word đang mở có đồng bộ: đường dẫn -> {init, mtime, code}
+
+
+def open_path(p):
+    p = Path(p)
+    if OUT_ROOT.resolve() not in p.resolve().parents and p.resolve() != OUT_ROOT.resolve():
+        raise ValueError("Đường dẫn không hợp lệ")
+    os.startfile(str(p))
+
+
+import gzip as _gzip
+_LIB = {}
+
+
+def _gz(b):
+    return _gzip.compress(b, 5)
+
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, body, ctype="application/json; charset=utf-8", extra=None):
+        if isinstance(body, (dict, list)):
+            body = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        elif isinstance(body, str):
+            body = body.encode("utf-8")
+        if len(body) > 4096 and "gzip" in (self.headers.get("Accept-Encoding") or "") and not (extra or {}).get("Content-Encoding"):
+            body = _gz(body)
+            extra = dict(extra or {}, **{"Content-Encoding": "gzip"})
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        try:
+            if u.path == "/":
+                self._send(200, (HERE / "web" / "index.html").read_text(encoding="utf-8"), "text/html; charset=utf-8")
+            elif u.path == "/api/hello":
+                self._send(200, {"app": "vphc"})
+            elif u.path == "/api/meta":
+                m = core.meta()
+                tpl = core.scan_templates(TEMPLATES)
+                for f in m["forms"]:
+                    f["status"] = tpl[f["code"]]["status"]
+                    f["file"] = tpl[f["code"]]["file"]
+                self._send(200, dict(meta=m, settings=load_settings(), cases=list_cases(), css=render.PAGE_CSS,
+                                     outRoot=str(OUT_ROOT), draft=read_draft()))
+            elif u.path == "/api/library":
+                sig = tuple((p.name, p.stat().st_mtime_ns) for p in sorted(luat.DIR.glob("*.json")))
+                if _LIB.get("sig") != sig:
+                    _LIB["sig"] = sig
+                    _LIB["gz"] = _gz(json.dumps(dict(docs=luat.load_all()), ensure_ascii=False).encode("utf-8"))
+                self._send(200, _LIB["gz"], extra={"Content-Encoding": "gzip"})
+            elif u.path == "/download":
+                p = Path(unquote(parse_qs(u.query)["path"][0]))
+                if OUT_ROOT.resolve() not in p.resolve().parents:
+                    return self._send(403, {"error": "forbidden"})
+                ct = "application/pdf" if p.suffix == ".pdf" else "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                self._send(200, p.read_bytes(), ct, {"Content-Disposition": "attachment; filename*=UTF-8''" + __import__("urllib.parse").parse.quote(p.name)})
+            else:
+                self._send(404, {"error": "not found"})
+        except Exception as e:
+            traceback.print_exc()
+            self._send(500, {"error": str(e)})
+
+    def do_POST(self):
+        u = urlparse(self.path)
+        n = int(self.headers.get("Content-Length") or 0)
+        d = json.loads(self.rfile.read(n) or b"{}")
+        try:
+            r = getattr(self, "api_" + u.path.strip("/").split("/")[-1])(d)
+            self._send(200, r)
+        except Exception as e:
+            traceback.print_exc()
+            self._send(500, {"error": str(e)})
+
+    # ---- API
+    def api_quit(self, d):
+        threading.Timer(0.3, lambda: os._exit(0)).start()
+        return {"ok": True}
+
+    def api_preview(self, d):
+        with LOCK:
+            return core.preview(d["values"], d["codes"], TEMPLATES, d.get("edits"), d.get("strip", True))
+
+    def api_export(self, d):
+        title = safe_name(d.get("case"))
+        folder = OUT_ROOT / title
+        with LOCK:
+            rep = core.generate(d["values"], d["codes"], TEMPLATES, folder, d.get("edits"), d.get("strip", True))
+        if d.get("pdf"):
+            for it in rep:
+                if it.get("ok"):
+                    try:
+                        pdf = Path(it["path"]).with_suffix(".pdf")
+                        core.to_pdf(it["path"], pdf)
+                        it["pdf"] = str(pdf)
+                    except Exception as e:
+                        it["pdf_error"] = str(e)
+        if d.get("zip"):
+            z = folder / (title + ".zip")
+            with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+                for it in rep:
+                    for k in ("path", "pdf"):
+                        if it.get(k):
+                            zf.write(it[k], Path(it[k]).name)
+            rep.append(dict(ok=True, code="zip", name="Gói nén (.zip)", file=z.name, path=str(z)))
+        # ghi nhớ số văn bản để gợi ý số kế tiếp
+        with SLOCK:
+            s = load_settings()
+            year = str(time.localtime().tm_year)
+            for key, code in (("vphc_so", "vphc"), ("xm_so", "xm"), ("lv_so", "lv"), ("qd_so", "qd")):
+                m = re.match(r"^\s*(\d+)", str(d["values"].get(key, "")))
+                if m:
+                    c = s.setdefault("counters", {}).setdefault(code, {})
+                    if c.get("year") != year or int(m.group(1)) > c.get("last", 0):
+                        c["year"], c["last"] = year, int(m.group(1))
+            save_settings(s)
+        return dict(folder=str(folder), report=rep)
+
+    # ---- Mở bằng Word có đồng bộ: các chỗ điền là ô nhập Word (có thẻ); người dùng sửa rồi lưu trong Word → công cụ đọc lại, đẩy sang các mẫu khác
+    def api_open_word(self, d):
+        code = d["codes"][0]
+        folder = OUT_ROOT / "_xem tạm bằng Word"
+        with LOCK:
+            it = core.generate(d["values"], [code], TEMPLATES, folder, d.get("edits"), d.get("strip", True), sdt=True)[0]
+        if not it.get("ok"):
+            return dict(ok=False, error=it.get("error", "Không tạo được file"))
+        p = Path(it["path"])
+        WORD[str(p)] = dict(init=it["sdt"], mtime=p.stat().st_mtime, code=code)
+        os.startfile(str(p))
+        return dict(ok=True, path=str(p), code=code, n=len(it["sdt"]))
+
+    def api_word_poll(self, d):
+        """Kiểm tra file Word đang mở: nếu đã lưu lại thì trả về các thông tin người dùng đã sửa/điền."""
+        out = []
+        for path, s in list(WORD.items()):
+            try:
+                mt = Path(path).stat().st_mtime
+            except OSError:
+                WORD.pop(path, None)
+                continue
+            if mt == s["mtime"]:
+                continue
+            time.sleep(0.4)                      # Word vừa lưu: chờ ghi xong
+            try:
+                ch = core.word_changes(path, s["init"])
+            except Exception:
+                continue                         # file đang bị khóa/ghi dở: thử lại lần sau
+            s["mtime"] = mt
+            if ch:
+                for tag, i in s["init"].items():     # coi giá trị mới là mốc so sánh cho lần lưu kế tiếp
+                    if i["key"] in ch:
+                        i["text"], i["ph"] = ch[i["key"]], not ch[i["key"]]
+                out.append(dict(code=s["code"], changes=ch))
+        return dict(updates=out, watching=len(WORD))
+
+    def api_convert(self, d):
+        """Tự chuyển các mẫu .doc cũ sang .docx (cùng tên) bằng Word."""
+        import convert
+        out = []
+        tpl = core.scan_templates(TEMPLATES)
+        for code, t in tpl.items():
+            if t["status"] != "doc":
+                continue
+            src = Path(t["path"])
+            dst = src.with_suffix(".docx")
+            try:
+                convert.doc_to_docx(src, dst)
+                out.append(dict(code=code, ok=True, file=dst.name))
+            except Exception as e:
+                out.append(dict(code=code, ok=False, file=src.name, error=str(e)))
+        return dict(results=out)
+
+    def api_open(self, d):
+        open_path(d["path"])
+        return {"ok": True}
+
+    def api_open_root(self, d):
+        """Mở thư mục tổng chứa mọi hồ sơ đã xuất."""
+        OUT_ROOT.mkdir(parents=True, exist_ok=True)
+        os.startfile(str(OUT_ROOT))
+        return {"ok": True, "path": str(OUT_ROOT)}
+
+    def api_save_case(self, d):
+        CASES.mkdir(parents=True, exist_ok=True)
+        cur = safe_name(d["file"]) if d.get("file") else None
+        if cur and (CASES / (cur + ".json")).exists():       # hồ sơ đã lưu/đã mở: lưu đè đúng hồ sơ đó
+            name = cur
+        else:                                                # hồ sơ mới: không bao giờ ghi đè hồ sơ khác trùng tên
+            base = safe_name(d.get("name"))
+            name, n = base, 2
+            while (CASES / (name + ".json")).exists():
+                name = f"{base} ({n})"
+                n += 1
+        d["data"]["title"] = d.get("name") or name
+        tmp = CASES / (name + ".tmp")
+        tmp.write_text(json.dumps(d["data"], ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, CASES / (name + ".json"))
+        return dict(name=name, file=name, cases=list_cases())
+
+    # ---- bản nháp tự động: giữ hồ sơ đang làm dở để không mất khi tắt máy/mất điện. Xóa sau khi xuất file hoặc khi bỏ nháp.
+    def api_save_draft(self, d):
+        tmp = DRAFT.with_suffix(".tmp")
+        tmp.write_text(json.dumps(dict(when=time.time(), title=d.get("title", ""), state=d["state"]), ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, DRAFT)                      # ghi nguyên tử: mất điện giữa chừng cũng không làm hỏng bản nháp cũ
+        return {"ok": True}
+
+    def api_clear_draft(self, d):
+        DRAFT.unlink(missing_ok=True)
+        DRAFT.with_suffix(".tmp").unlink(missing_ok=True)
+        return {"ok": True}
+
+    def api_load_case(self, d):
+        return json.loads((CASES / (safe_name(d["name"]) + ".json")).read_text(encoding="utf-8"))
+
+    def api_delete_case(self, d):
+        (CASES / (safe_name(d["name"]) + ".json")).unlink(missing_ok=True)
+        return dict(cases=list_cases())
+
+    def api_settings(self, d):
+        with SLOCK:
+            s = load_settings()
+            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history")})
+            save_settings(s)
+        return s
+
+
+def free_port(start=8765):
+    for p in range(start, start + 30):
+        with socket.socket() as s:          # thử bind (tức thì); connect_ex trên Windows mất ~2 giây mỗi cổng đóng
+            try:
+                s.bind(("127.0.0.1", p))
+                return p
+            except OSError:
+                pass
+    raise RuntimeError("Không tìm được cổng trống")
+
+
+def find_running():
+    """Nếu công cụ đang chạy sẵn (lần mở trước) thì dùng lại, không mở bản thứ hai."""
+    import urllib.request
+    try:                                   # chỉ hỏi đúng cổng đã ghi lần trước (trước đây dò 30 cổng nên khởi động chậm)
+        p = int(PORTFILE.read_text().strip())
+        with urllib.request.urlopen(f"http://127.0.0.1:{p}/api/hello", timeout=0.5) as r:
+            if json.loads(r.read()).get("app") == "vphc":
+                return p
+    except Exception:
+        pass
+    return None
+
+
+def reset_session():
+    """Phiên làm việc mới: xoá bộ đếm số văn bản của phiên trước (hồ sơ đã lưu & mặc định ★ vẫn giữ)."""
+    s = load_settings()
+    if s.get("counters") or s.get("defaults"):
+        s["counters"] = {}
+        s["defaults"] = {}          # giá trị mặc định ★ cũng xoá: chỉ giữ lại các hành vi đã dùng (history)
+        save_settings(s)
+    old = [h for h in s.get("history", []) if any(k in (h.get("quy_dinh") or "") for k in luat.SUPERSEDED)]
+    if old:                       # bỏ hành vi dẫn chiếu nghị định đã hết hiệu lực/được thay thế: chỉ giữ căn cứ pháp lý hiện hành
+        s["history"] = [h for h in s["history"] if h not in old]
+        save_settings(s)
+    if "history" not in s:        # chuyển "bộ hành vi" cũ sang danh sách hành vi đã dùng (dạng trích dẫn)
+        s["history"] = [dict(hanh_vi=p["values"].get("hanh_vi", ""), quy_dinh=p["values"].get("quy_dinh", ""),
+                             hinh_thuc_chinh=p["values"].get("hinh_thuc_chinh", ""), muc_phat=p["values"].get("muc_phat", ""),
+                             muc_phat_chu=p["values"].get("muc_phat_chu", ""), count=0, last=0)
+                        for p in s.get("presets", [])
+                        if p.get("values", {}).get("hanh_vi") and p["values"].get("quy_dinh")
+                        and not p["values"]["quy_dinh"].startswith("Khoản")]   # mẫu cũ ghi sai thể thức: bỏ, dùng thư viện
+        s["presets"] = []
+        save_settings(s)
+
+
+def main():
+    running = find_running()
+    if running and not os.environ.get("VPHC_FORCE_NEW"):
+        print("Công cụ đang chạy sẵn - mở lại trang.")
+        webbrowser.open(f"http://127.0.0.1:{running}/")
+        return
+    reset_session()
+    port = free_port()
+    srv = ThreadingHTTPServer(("127.0.0.1", port), H)
+    url = f"http://127.0.0.1:{port}/"
+    PORTFILE.write_text(str(port))
+    print("Công cụ lập hồ sơ xử phạt VPHC đang chạy tại", url)
+    print("KHÔNG đóng cửa sổ đen này khi đang làm việc. Muốn tắt: bấm nút ⏻ trong công cụ.")
+    if not os.environ.get("VPHC_NO_BROWSER"):
+        threading.Timer(0.2, lambda: webbrowser.open(url)).start()
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

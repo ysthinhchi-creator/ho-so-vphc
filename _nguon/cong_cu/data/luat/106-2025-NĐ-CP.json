@@ -1,0 +1,2616 @@
+{
+"van_ban": {
+"so": "106/2025/NĐ-CP",
+"loai": "Nghị định",
+"ngay": "15/05/2025",
+"co_quan": "Chính phủ",
+"hieu_luc": "Hết hiệu lực một phần",
+"ten": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+"pham_vi": "Hành vi thuộc thẩm quyền xử phạt của Công an nhân dân",
+"sua_doi": [
+"69/2026/NĐ-CP ngày 06/3/2026 (hiệu lực 20/4/2026)",
+"347/2026/NĐ-CP ngày 08/9/2026 (hiệu lực 15/9/2026)"
+],
+"cap_nhat": "05/12/2026",
+"linh_vuc": "Phòng cháy, chữa cháy và cứu nạn, cứu hộ"
+},
+"entries": [
+{
+"dieu": 6,
+"dieu_ten": "Vi phạm quy định về tuyên truyền, phổ biến kiến thức, pháp luật, huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "300.000",
+"max": "500.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc tổ chức bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ đối với hành vi vi phạm quy định tại khoản 3 Điều này; Buộc tổ chức huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt cảnh cáo hoặc phạt tiền từ 300.000 đồng đến 500.000 đồng đối với hành vi làm hỏng băng rôn, khẩu hiệu, pa nô, áp phích, tranh ảnh tuyên truyền về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "làm hỏng băng rôn, khẩu hiệu, pa nô, áp phích, tranh ảnh tuyên truyền về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 1 Điều 6 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 6,
+"dieu_ten": "Vi phạm quy định về tuyên truyền, phổ biến kiến thức, pháp luật, huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc tổ chức bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ đối với hành vi vi phạm quy định tại khoản 3 Điều này; Buộc tổ chức huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với hành vi không tổ chức tuyên truyền, phổ biến, giáo dục kiến thức, pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ đối với các đối tượng quy định tại Điều 8 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "không tổ chức tuyên truyền, phổ biến, giáo dục kiến thức, pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ đối với các đối tượng quy định tại Điều 8 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 2 Điều 6 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 6,
+"dieu_ten": "Vi phạm quy định về tuyên truyền, phổ biến kiến thức, pháp luật, huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "4.000.000",
+"max": "6.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc tổ chức bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ đối với hành vi vi phạm quy định tại khoản 3 Điều này; Buộc tổ chức huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với hành vi không tổ chức bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ hằng năm cho đối tượng quy định tại các điểm c, d, đ, e và điểm g khoản 1 Điều 45 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ đã được huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "không tổ chức bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ hằng năm cho đối tượng quy định tại các điểm c, d, đ, e và điểm g khoản 1 Điều 45 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ đã được huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 3 Điều 6 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 6,
+"dieu_ten": "Vi phạm quy định về tuyên truyền, phổ biến kiến thức, pháp luật, huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "6.000.000",
+"max": "8.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc tổ chức bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ đối với hành vi vi phạm quy định tại khoản 3 Điều này; Buộc tổ chức huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi tổ chức, cá nhân sử dụng đối tượng quy định tại các điểm c, d, đ, e và điểm g khoản 1 Điều 45 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ nhưng chưa có văn bản thông báo kết quả huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "tổ chức, cá nhân sử dụng đối tượng quy định tại các điểm c, d, đ, e và điểm g khoản 1 Điều 45 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ nhưng chưa có văn bản thông báo kết quả huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 4 Điều 6 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 7,
+"dieu_ten": "Vi phạm quy định về ban hành, niêm yết nội quy, biển cấm, biển báo, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "ban hành nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ không đủ nội dung theo quy định hoặc không phù hợp với đặc điểm, tính chất hoạt động của cơ sở, phương tiện giao thông.",
+"quy_dinh": "điểm a khoản 1 Điều 7 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 7,
+"dieu_ten": "Vi phạm quy định về ban hành, niêm yết nội quy, biển cấm, biển báo, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "niêm yết nội quy, biển báo, biển cấm, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ không đúng vị trí quy định.",
+"quy_dinh": "điểm b khoản 1 Điều 7 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 7,
+"dieu_ten": "Vi phạm quy định về ban hành, niêm yết nội quy, biển cấm, biển báo, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "4.000.000",
+"max": "6.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với hành vi không duy trì nội quy, biển báo, biển cấm, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ đã được niêm yết.",
+"diem": "",
+"hanh_vi": "không duy trì nội quy, biển báo, biển cấm, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ đã được niêm yết.",
+"quy_dinh": "khoản 2 Điều 7 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 7,
+"dieu_ten": "Vi phạm quy định về ban hành, niêm yết nội quy, biển cấm, biển báo, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "6.000.000",
+"max": "8.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi không ban hành hoặc không niêm yết nội quy, biển báo, biển cấm, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "không ban hành hoặc không niêm yết nội quy, biển báo, biển cấm, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 3 Điều 7 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 8,
+"dieu_ten": "Vi phạm quy định về thành lập quản lý Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành; phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "thành lập Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành không bảo đảm số người theo quy định.",
+"quy_dinh": "điểm a khoản 1 Điều 8 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 8,
+"dieu_ten": "Vi phạm quy định về thành lập quản lý Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành; phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "cơ quan, tổ chức hoạt động trong cơ sở không cử người tham gia Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở.",
+"quy_dinh": "điểm b khoản 1 Điều 8 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 8,
+"dieu_ten": "Vi phạm quy định về thành lập quản lý Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành; phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "6.000.000",
+"max": "8.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ tại cơ sở thuộc diện quản lý về phòng cháy, chữa cháy có dưới 20 người thường xuyên làm việc.",
+"quy_dinh": "điểm a khoản 2 Điều 8 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 8,
+"dieu_ten": "Vi phạm quy định về thành lập quản lý Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành; phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "6.000.000",
+"max": "8.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không bố trí địa điểm trực chữa cháy, cứu nạn, cứu hộ của Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành.",
+"quy_dinh": "điểm b khoản 2 Điều 8 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 8,
+"dieu_ten": "Vi phạm quy định về thành lập quản lý Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành; phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "8.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với hành vi không bố trí lực lượng, phương tiện của Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành trực chữa cháy, cứu nạn, cứu hộ hằng ngày.",
+"diem": "",
+"hanh_vi": "không bố trí lực lượng, phương tiện của Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành trực chữa cháy, cứu nạn, cứu hộ hằng ngày.",
+"quy_dinh": "khoản 3 Điều 8 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 8,
+"dieu_ten": "Vi phạm quy định về thành lập quản lý Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành; phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với hành vi không thành lập Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở.",
+"diem": "",
+"hanh_vi": "không thành lập Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở.",
+"quy_dinh": "khoản 4 Điều 8 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 8,
+"dieu_ten": "Vi phạm quy định về thành lập quản lý Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành; phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "5",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với hành vi không thành lập Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành.",
+"diem": "",
+"hanh_vi": "không thành lập Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành.",
+"quy_dinh": "khoản 5 Điều 8 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 9,
+"dieu_ten": "Vi phạm quy định hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với hành vi không đủ tài liệu trong hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "không đủ tài liệu trong hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 1 Điều 9 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 9,
+"dieu_ten": "Vi phạm quy định hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "7.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 7.000.000 đồng đối với hành vi không lập hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "không lập hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 2 Điều 9 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định kiểm tra về phòng cháy, chữa cháy",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không xuất trình hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ phục vụ kiểm tra, thanh tra về phòng cháy, chữa cháy.",
+"quy_dinh": "điểm a khoản 1 Điều 10 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định kiểm tra về phòng cháy, chữa cháy",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "gửi báo cáo kết quả thực hiện công tác phòng cháy, chữa cháy, cứu nạn, cứu hộ của cơ sở không đúng thời hạn.",
+"quy_dinh": "điểm b khoản 1 Điều 10 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định kiểm tra về phòng cháy, chữa cháy",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "không thực hiện yêu cầu về phòng cháy, chữa cháy, cứu nạn, cứu hộ tại văn bản kiến nghị để cơ sở khắc phục những tồn tại, hạn chế.",
+"quy_dinh": "điểm c khoản 1 Điều 10 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định kiểm tra về phòng cháy, chữa cháy",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không bố trí người có thẩm quyền làm việc với người có thẩm quyền kiểm tra, thanh tra sau khi đã nhận được thông báo kiểm tra, quyết định thanh tra về phòng cháy, chữa cháy.",
+"quy_dinh": "điểm a khoản 2 Điều 10 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định kiểm tra về phòng cháy, chữa cháy",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không gửi báo cáo kết quả thực hiện công tác phòng cháy, chữa cháy, cứu nạn, cứu hộ của cơ sở.",
+"quy_dinh": "điểm b khoản 2 Điều 10 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định kiểm tra về phòng cháy, chữa cháy",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đổi với hành vi không thực hiện tự kiểm tra về phòng cháy, chữa cháy định kỳ.",
+"diem": "",
+"hanh_vi": "phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đổi với hành vi không thực hiện tự kiểm tra về phòng cháy, chữa cháy định kỳ.",
+"quy_dinh": "khoản 3 Điều 10 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định kiểm tra về phòng cháy, chữa cháy",
+"khoan": "4",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không chấp hành việc đình chỉ hoạt động có thời hạn tại quyết định xử phạt vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ của người có thẩm quyền.",
+"quy_dinh": "điểm a khoản 4 Điều 10 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định kiểm tra về phòng cháy, chữa cháy",
+"khoan": "4",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không chấp hành quyết định tạm đình chỉ, quyết định đình chỉ hoạt động theo quy định của pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ.",
+"quy_dinh": "điểm b khoản 4 Điều 10 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 11,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt mà không bảo đảm khoảng cách phòng cháy, chữa cháy theo quy định.",
+"diem": "",
+"hanh_vi": "sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt mà không bảo đảm khoảng cách phòng cháy, chữa cháy theo quy định.",
+"quy_dinh": "khoản 1 Điều 11 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 11,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt",
+"khoan": "2",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt ở những khu vực có quy định cấm.",
+"quy_dinh": "điểm a khoản 2 Điều 11 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 11,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt",
+"khoan": "2",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "hàn, cắt kim loại mà không có biện pháp phòng cháy, chữa cháy theo quy định.",
+"quy_dinh": "điểm b khoản 2 Điều 11 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 11,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại khoản 1 và khoản 2 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại khoản 1 và khoản 2 Điều 11 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 3 Điều 11 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại khoản 1 và khoản 2 Điều 11"
+},
+{
+"dieu": 12,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong lắp đặt, sử dụng điện",
+"khoan": "1",
+"fine": {
+"min": "6.000.000",
+"max": "8.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện giải pháp ngăn cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi lắp đặt, sử dụng dây dẫn điện, thiết bị điện, thiết bị đóng ngắt, bảo vệ không bảo đảm an toàn phòng cháy.",
+"diem": "",
+"hanh_vi": "lắp đặt, sử dụng dây dẫn điện, thiết bị điện, thiết bị đóng ngắt, bảo vệ không bảo đảm an toàn phòng cháy.",
+"quy_dinh": "khoản 1 Điều 12 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 12,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong lắp đặt, sử dụng điện",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện giải pháp ngăn cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi không duy trì thiết bị điện phòng nổ đã được trang bị, lắp đặt.",
+"diem": "",
+"hanh_vi": "không duy trì thiết bị điện phòng nổ đã được trang bị, lắp đặt.",
+"quy_dinh": "khoản 2 Điều 12 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 12,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong lắp đặt, sử dụng điện",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện giải pháp ngăn cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi không trang bị, lắp đặt, sử dụng thiết bị điện phòng nổ.",
+"diem": "",
+"hanh_vi": "không trang bị, lắp đặt, sử dụng thiết bị điện phòng nổ.",
+"quy_dinh": "khoản 3 Điều 12 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 12,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong lắp đặt, sử dụng điện",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện giải pháp ngăn cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không có giải pháp ngăn cháy đối với khu vực sạc điện cho xe động cơ điện tập trung trong nhà.",
+"quy_dinh": "điểm a khoản 4 Điều 12 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 12,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong lắp đặt, sử dụng điện",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện giải pháp ngăn cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không có hệ thống điện phục vụ phòng cháy và chữa cháy.",
+"quy_dinh": "điểm b khoản 4 Điều 12 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 12,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong lắp đặt, sử dụng điện",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện giải pháp ngăn cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "không duy trì nguồn điện phục vụ phòng cháy và chữa cháy.",
+"quy_dinh": "điểm c khoản 4 Điều 12 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 12,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong lắp đặt, sử dụng điện",
+"khoan": "5",
+"fine": {
+"min": "12.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện giải pháp ngăn cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền gấp hai làn mức tiền phạt đối với các hành vi quy định tại các khoản 1, 2 và khoản 3 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 1, 2 và khoản 3 Điều 12 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 5 Điều 12 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 1, 2 và khoản 3 Điều 12"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về an toàn phòng cháy và chữa cháy trong lắp đặt, kiểm tra, bảo trì hệ thống tiếp địa, chống sét",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với hành vi không kiểm tra, bảo trì định kỳ hệ thống tiếp địa, chống sét.",
+"diem": "",
+"hanh_vi": "không kiểm tra, bảo trì định kỳ hệ thống tiếp địa, chống sét.",
+"quy_dinh": "khoản 1 Điều 13 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về an toàn phòng cháy và chữa cháy trong lắp đặt, kiểm tra, bảo trì hệ thống tiếp địa, chống sét",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "lắp đặt hệ thống tiếp địa, chống sét không bảo đảm theo quy định.",
+"quy_dinh": "điểm a khoản 2 Điều 13 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về an toàn phòng cháy và chữa cháy trong lắp đặt, kiểm tra, bảo trì hệ thống tiếp địa, chống sét",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không duy trì hệ thống tiếp địa, chống sét đã được lắp đặt.",
+"quy_dinh": "điểm b khoản 2 Điều 13 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về an toàn phòng cháy và chữa cháy trong lắp đặt, kiểm tra, bảo trì hệ thống tiếp địa, chống sét",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi không lắp đặt hệ thống tiếp địa, chống sét cho nhà, công trình.",
+"diem": "",
+"hanh_vi": "không lắp đặt hệ thống tiếp địa, chống sét cho nhà, công trình.",
+"quy_dinh": "khoản 3 Điều 13 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về an toàn phòng cháy và chữa cháy trong lắp đặt, kiểm tra, bảo trì hệ thống tiếp địa, chống sét",
+"khoan": "4",
+"fine": {
+"min": "2.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 1, 2 và khoản 3 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 1, 2 và khoản 3 Điều 13 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 4 Điều 13 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 1, 2 và khoản 3 Điều 13"
+},
+{
+"dieu": 14,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong quản lý, bảo quản, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc giảm số lượng, khối lượng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển chất, hàng hóa nguy hiểm về cháy, nổ đúng nơi quy định đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại các khoản 4 và khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "sắp xếp hoặc bố trí chất, hàng hóa nguy hiểm về cháy, nổ không bảo đảm theo quy định.",
+"quy_dinh": "điểm a khoản 1 Điều 14 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 14,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong quản lý, bảo quản, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc giảm số lượng, khối lượng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển chất, hàng hóa nguy hiểm về cháy, nổ đúng nơi quy định đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại các khoản 4 và khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "bảo quản chất, hàng hóa nguy hiểm về cháy, nổ vượt quá số lượng, khối lượng theo quy định.",
+"quy_dinh": "điểm b khoản 1 Điều 14 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 14,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong quản lý, bảo quản, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc giảm số lượng, khối lượng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển chất, hàng hóa nguy hiểm về cháy, nổ đúng nơi quy định đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại các khoản 4 và khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi bảo quản hoặc sử dụng chất, hàng hóa nguy hiểm về cháy, nổ không đúng nơi quy định.",
+"diem": "",
+"hanh_vi": "bảo quản hoặc sử dụng chất, hàng hóa nguy hiểm về cháy, nổ không đúng nơi quy định.",
+"quy_dinh": "khoản 2 Điều 14 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 14,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong quản lý, bảo quản, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc giảm số lượng, khối lượng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển chất, hàng hóa nguy hiểm về cháy, nổ đúng nơi quy định đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại các khoản 4 và khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi để hình thành môi trường nguy hiểm cháy, nổ có chỉ số nguy hiểm cháy, nổ vượt quá giới hạn dưới của giới hạn nồng độ bắt cháy.",
+"diem": "",
+"hanh_vi": "để hình thành môi trường nguy hiểm cháy, nổ có chỉ số nguy hiểm cháy, nổ vượt quá giới hạn dưới của giới hạn nồng độ bắt cháy.",
+"quy_dinh": "khoản 3 Điều 14 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 14,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong quản lý, bảo quản, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "4",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc giảm số lượng, khối lượng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển chất, hàng hóa nguy hiểm về cháy, nổ đúng nơi quy định đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại các khoản 4 và khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi tàng trữ trái phép chất, hàng hóa nguy hiểm về cháy, nổ nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "tàng trữ trái phép chất, hàng hóa nguy hiểm về cháy, nổ nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 4 Điều 14 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 14,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong quản lý, bảo quản, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "5",
+"fine": {
+"min": "45.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc giảm số lượng, khối lượng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển chất, hàng hóa nguy hiểm về cháy, nổ đúng nơi quy định đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại các khoản 4 và khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 45.000.000 đồng đến 50.000.000 đồng đối với hành vi sử dụng trái phép chất, hàng hóa nguy hiểm về cháy, nổ nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "sử dụng trái phép chất, hàng hóa nguy hiểm về cháy, nổ nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 5 Điều 14 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 14,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong quản lý, bảo quản, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "6",
+"fine": {
+"min": "6.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc giảm số lượng, khối lượng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển chất, hàng hóa nguy hiểm về cháy, nổ đúng nơi quy định đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại các khoản 4 và khoản 5 Điều này.",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 1, 2, 3 và khoản 4 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 1, 2, 3 và khoản 4 Điều 14 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 6 Điều 14 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 1, 2, 3 và khoản 4 Điều 14"
+},
+{
+"dieu": 15,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sản xuất, kinh doanh chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại điểm b khoản 3 và khoản 4 Điều này; Tước quyền sử dụng giấy phép là văn bản thẩm định thiết kế về phòng cháy và chữa cháy, văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy từ 06 tháng đến 12 tháng đối với hành vi vi phạm tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì thiết bị phát hiện rò rỉ chất, hàng hóa nguy hiểm về cháy, nổ đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm a khoản 1 Điều 15 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 15,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sản xuất, kinh doanh chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại điểm b khoản 3 và khoản 4 Điều này; Tước quyền sử dụng giấy phép là văn bản thẩm định thiết kế về phòng cháy và chữa cháy, văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy từ 06 tháng đến 12 tháng đối với hành vi vi phạm tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không duy trì thiết bị, hệ thống chống tĩnh điện đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm b khoản 1 Điều 15 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 15,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sản xuất, kinh doanh chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại điểm b khoản 3 và khoản 4 Điều này; Tước quyền sử dụng giấy phép là văn bản thẩm định thiết kế về phòng cháy và chữa cháy, văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy từ 06 tháng đến 12 tháng đối với hành vi vi phạm tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không trang bị, lắp đặt thiết bị phát hiện rò rỉ chất, hàng hóa nguy hiểm về cháy, nổ.",
+"quy_dinh": "điểm a khoản 2 Điều 15 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 15,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sản xuất, kinh doanh chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại điểm b khoản 3 và khoản 4 Điều này; Tước quyền sử dụng giấy phép là văn bản thẩm định thiết kế về phòng cháy và chữa cháy, văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy từ 06 tháng đến 12 tháng đối với hành vi vi phạm tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không trang bị, lắp đặt thiết bị, hệ thống chống tĩnh điện.",
+"quy_dinh": "điểm b khoản 2 Điều 15 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 15,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sản xuất, kinh doanh chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại điểm b khoản 3 và khoản 4 Điều này; Tước quyền sử dụng giấy phép là văn bản thẩm định thiết kế về phòng cháy và chữa cháy, văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy từ 06 tháng đến 12 tháng đối với hành vi vi phạm tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "san, chiết, nạp chất, hàng hóa nguy hiểm về cháy, nổ không đúng nơi quy định.",
+"quy_dinh": "điểm a khoản 3 Điều 15 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 15,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sản xuất, kinh doanh chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại điểm b khoản 3 và khoản 4 Điều này; Tước quyền sử dụng giấy phép là văn bản thẩm định thiết kế về phòng cháy và chữa cháy, văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy từ 06 tháng đến 12 tháng đối với hành vi vi phạm tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "san, chiết, nạp chất, hàng hóa nguy hiểm về cháy, nổ sang thiết bị chứa không đúng chủng loại hoặc không phù hợp với loại chất, hàng hóa nguy hiểm về cháy, nổ.",
+"quy_dinh": "điểm b khoản 3 Điều 15 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 15,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sản xuất, kinh doanh chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại điểm b khoản 3 và khoản 4 Điều này; Tước quyền sử dụng giấy phép là văn bản thẩm định thiết kế về phòng cháy và chữa cháy, văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy từ 06 tháng đến 12 tháng đối với hành vi vi phạm tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với hành vi sản xuất hoặc kinh doanh trái phép chất, hàng hóa nguy hiểm về cháy, nổ nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "sản xuất hoặc kinh doanh trái phép chất, hàng hóa nguy hiểm về cháy, nổ nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 4 Điều 15 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 15,
+"dieu_ten": "Vi phạm quy định về phòng cháy, chữa cháy trong sản xuất, kinh doanh chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "5",
+"fine": {
+"min": "6.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm hành chính đối với hành vi vi phạm quy định tại điểm b khoản 3 và khoản 4 Điều này; Tước quyền sử dụng giấy phép là văn bản thẩm định thiết kế về phòng cháy và chữa cháy, văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy từ 06 tháng đến 12 tháng đối với hành vi vi phạm tại khoản 4 Điều này.",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 1, 2 và khoản 3 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 1, 2 và khoản 3 Điều 15 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 5 Điều 15 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 1, 2 và khoản 3 Điều 15"
+},
+{
+"dieu": 16,
+"dieu_ten": "Vi phạm quy định trong vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm bảo đảm an toàn phòng cháy đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi sắp xếp, bố trí chất, hàng hóa nguy hiểm về cháy, nổ trên phương tiện vận chuyển không bảo đảm an toàn phòng cháy.",
+"diem": "",
+"hanh_vi": "sắp xếp, bố trí chất, hàng hóa nguy hiểm về cháy, nổ trên phương tiện vận chuyển không bảo đảm an toàn phòng cháy.",
+"quy_dinh": "khoản 1 Điều 16 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 16,
+"dieu_ten": "Vi phạm quy định trong vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "7.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm bảo đảm an toàn phòng cháy đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 7.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ.",
+"quy_dinh": "điểm a khoản 2 Điều 16 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 16,
+"dieu_ten": "Vi phạm quy định trong vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "7.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm bảo đảm an toàn phòng cháy đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 7.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "vận chuyển hàng hóa khác cùng với chất, hàng hóa nguy hiểm về cháy, nổ mà không được phép trên cùng một phương tiện giao thông.",
+"quy_dinh": "điểm b khoản 2 Điều 16 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 16,
+"dieu_ten": "Vi phạm quy định trong vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "7.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm bảo đảm an toàn phòng cháy đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 7.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "chở người không có nhiệm vụ trên phương tiện giao thông vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ.",
+"quy_dinh": "điểm c khoản 2 Điều 16 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 16,
+"dieu_ten": "Vi phạm quy định trong vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm bảo đảm an toàn phòng cháy đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong những hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không thực hiện các điều kiện bảo đảm an toàn về phòng cháy, chữa cháy khi bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ ra khỏi phương tiện giao thông.",
+"quy_dinh": "điểm a khoản 3 Điều 16 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 16,
+"dieu_ten": "Vi phạm quy định trong vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm bảo đảm an toàn phòng cháy đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong những hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ.",
+"quy_dinh": "điểm b khoản 3 Điều 16 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 16,
+"dieu_ten": "Vi phạm quy định trong vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm bảo đảm an toàn phòng cháy đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong những hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm không bảo đảm an toàn phòng cháy.",
+"quy_dinh": "điểm c khoản 3 Điều 16 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 16,
+"dieu_ten": "Vi phạm quy định trong vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ",
+"khoan": "4",
+"fine": {
+"min": "6.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì các điều kiện an toàn về phòng cháy của phương tiện giao thông khi vận chuyển chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì các biện pháp an toàn phòng cháy cho thiết bị, đường ống chuyển chất khí, chất lỏng dễ cháy, nổ đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc bốc, dỡ, bơm, chuyển chất, hàng hóa nguy hiểm về cháy, nổ tại địa điểm bảo đảm an toàn phòng cháy đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại khoản 1, điểm a và điểm b khoản 2 và khoản 3 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại khoản 1, điểm a và điểm b khoản 2 và khoản 3 Điều 16 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 4 Điều 16 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại khoản 1, điểm a và điểm b khoản 2 và khoản 3 Điều 16"
+},
+{
+"dieu": 17,
+"dieu_ten": "Vi phạm quy định về bảo hiểm cháy, nổ bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc mua bảo hiểm cháy, nổ bắt buộc theo quy định đối với hành vi vi phạm tại điểm a khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "mua bảo hiểm cháy, nổ bắt buộc không đủ đối tượng bảo hiểm cháy, nổ bắt buộc hoặc không đúng mức phí bảo hiểm cháy, nổ bắt buộc theo quy định đối với cơ sở phải mua bảo hiểm cháy, nổ bắt buộc.",
+"quy_dinh": "điểm a khoản 1 Điều 17 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 17,
+"dieu_ten": "Vi phạm quy định về bảo hiểm cháy, nổ bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc mua bảo hiểm cháy, nổ bắt buộc theo quy định đối với hành vi vi phạm tại điểm a khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "nộp từ 50% đến dưới 100% tổng số tiền được trích cho hoạt động phòng cháy, chữa cháy, cứu nạn, cứu hộ từ bảo hiểm cháy, nổ bắt buộc theo quy định.",
+"quy_dinh": "điểm b khoản 1 Điều 17 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 17,
+"dieu_ten": "Vi phạm quy định về bảo hiểm cháy, nổ bắt buộc",
+"khoan": "2",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc mua bảo hiểm cháy, nổ bắt buộc theo quy định đối với hành vi vi phạm tại điểm a khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với hành vi nộp dưới 50% tổng số tiền được trích cho hoạt động phòng cháy, chữa cháy, cứu nạn, cứu hộ từ bảo hiểm cháy, nổ bắt buộc theo quy định.",
+"diem": "",
+"hanh_vi": "nộp dưới 50% tổng số tiền được trích cho hoạt động phòng cháy, chữa cháy, cứu nạn, cứu hộ từ bảo hiểm cháy, nổ bắt buộc theo quy định.",
+"quy_dinh": "khoản 2 Điều 17 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 17,
+"dieu_ten": "Vi phạm quy định về bảo hiểm cháy, nổ bắt buộc",
+"khoan": "3",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc mua bảo hiểm cháy, nổ bắt buộc theo quy định đối với hành vi vi phạm tại điểm a khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không mua bảo hiểm cháy, nổ bắt buộc đối với cơ sở có nguy hiểm về cháy, nổ thuộc nhóm 2 theo quy định của pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "không mua bảo hiểm cháy, nổ bắt buộc đối với cơ sở có nguy hiểm về cháy, nổ thuộc nhóm 2 theo quy định của pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 3 Điều 17 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 17,
+"dieu_ten": "Vi phạm quy định về bảo hiểm cháy, nổ bắt buộc",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc mua bảo hiểm cháy, nổ bắt buộc theo quy định đối với hành vi vi phạm tại điểm a khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không mua bảo hiểm cháy, nổ bắt buộc đối với cơ sở có nguy hiểm về cháy, nổ thuộc nhóm 1 theo quy định của pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ.",
+"quy_dinh": "điểm a khoản 4 Điều 17 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 17,
+"dieu_ten": "Vi phạm quy định về bảo hiểm cháy, nổ bắt buộc",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc mua bảo hiểm cháy, nổ bắt buộc theo quy định đối với hành vi vi phạm tại điểm a khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không nộp tiền được trích cho hoạt động phòng cháy, chữa cháy, cứu nạn, cứu hộ từ bảo hiểm cháy, nổ bắt buộc theo quy định.",
+"quy_dinh": "điểm b khoản 4 Điều 17 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thẩm định thiết kế, nghiệm thu về phòng cháy và chữa cháy",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 06 tháng đối với hành vi vi phạm quy định tại khoản 3 Điều này; Đình chỉ hoạt động từ 03 tháng đến 12 tháng đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 20.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "chuyển đổi, bổ sung công năng hoặc cải tạo công trình, hạng mục công trình trong quá trình sử dụng thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành.",
+"quy_dinh": "điểm a khoản 1 Điều 18 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thẩm định thiết kế, nghiệm thu về phòng cháy và chữa cháy",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 06 tháng đối với hành vi vi phạm quy định tại khoản 3 Điều này; Đình chỉ hoạt động từ 03 tháng đến 12 tháng đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 20.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "hoán cải phương tiện giao thông trong quá trình sử dụng thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành.",
+"quy_dinh": "điểm b khoản 1 Điều 18 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thẩm định thiết kế, nghiệm thu về phòng cháy và chữa cháy",
+"khoan": "2",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 06 tháng đối với hành vi vi phạm quy định tại khoản 3 Điều này; Đình chỉ hoạt động từ 03 tháng đến 12 tháng đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi thi công xây dựng công trình, hạng mục công trình hoặc sản xuất lắp ráp, đóng mới phương tiện giao thông thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành.",
+"diem": "",
+"hanh_vi": "thi công xây dựng công trình, hạng mục công trình hoặc sản xuất lắp ráp, đóng mới phương tiện giao thông thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành.",
+"quy_dinh": "khoản 2 Điều 18 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thẩm định thiết kế, nghiệm thu về phòng cháy và chữa cháy",
+"khoan": "3",
+"fine": {
+"min": "30.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 06 tháng đối với hành vi vi phạm quy định tại khoản 3 Điều này; Đình chỉ hoạt động từ 03 tháng đến 12 tháng đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 50.000.000 đồng đối với hành vi đưa công trình, hạng mục công trình, phương tiện giao thông đã được thẩm duyệt thiết kế hoặc thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chủ đầu tư, chủ sở hữu công trình, chủ phương tiện giao thông chưa hoàn thành việc tổ chức nghiệm thu về phòng cháy và chữa cháy theo quy định.",
+"diem": "",
+"hanh_vi": "đưa công trình, hạng mục công trình, phương tiện giao thông đã được thẩm duyệt thiết kế hoặc thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chủ đầu tư, chủ sở hữu công trình, chủ phương tiện giao thông chưa hoàn thành việc tổ chức nghiệm thu về phòng cháy và chữa cháy theo quy định.",
+"quy_dinh": "khoản 3 Điều 18 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 347/2026/NĐ-CP ngày 08 tháng 9 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thẩm định thiết kế, nghiệm thu về phòng cháy và chữa cháy",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 06 tháng đối với hành vi vi phạm quy định tại khoản 3 Điều này; Đình chỉ hoạt động từ 03 tháng đến 12 tháng đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với hành vi đưa công trình, hạng mục công trình, phương tiện giao thông thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành.",
+"diem": "",
+"hanh_vi": "đưa công trình, hạng mục công trình, phương tiện giao thông thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành.",
+"quy_dinh": "khoản 4 Điều 18 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 347/2026/NĐ-CP ngày 08 tháng 9 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thẩm định thiết kế, nghiệm thu về phòng cháy và chữa cháy",
+"khoan": "5",
+"fine": {
+"min": "30.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 06 tháng đối với hành vi vi phạm quy định tại khoản 3 Điều này; Đình chỉ hoạt động từ 03 tháng đến 12 tháng đối với hành vi vi phạm quy định tại khoản 4 Điều này.",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 1 và khoản 2 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 1 và khoản 2 Điều 18 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 5 Điều 18 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 1 và khoản 2 Điều 18"
+},
+{
+"dieu": 19,
+"dieu_ten": "Hành vi vi phạm về lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ và vật liệu, cấu kiện ngăn cháy, chống cháy",
+"khoan": "1",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc nộp lại giấy phép lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy cho cơ quan, người có thẩm quyền đã cấp giấy phép đối với hành vi vi phạm quy định tại khoản 1 và điểm b khoản 2 Điều này; Buộc thu hồi phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với hành vi tẩy xóa, sửa chữa làm sai lệch nội dung giấy phép lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy.",
+"diem": "",
+"hanh_vi": "tẩy xóa, sửa chữa làm sai lệch nội dung giấy phép lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy.",
+"quy_dinh": "khoản 1 Điều 19 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 19,
+"dieu_ten": "Hành vi vi phạm về lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ và vật liệu, cấu kiện ngăn cháy, chống cháy",
+"khoan": "2",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc nộp lại giấy phép lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy cho cơ quan, người có thẩm quyền đã cấp giấy phép đối với hành vi vi phạm quy định tại khoản 1 và điểm b khoản 2 Điều này; Buộc thu hồi phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "kinh doanh, đưa phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy vào lưu thông khi chưa được cấp phép.",
+"quy_dinh": "điểm a khoản 2 Điều 19 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 19,
+"dieu_ten": "Hành vi vi phạm về lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ và vật liệu, cấu kiện ngăn cháy, chống cháy",
+"khoan": "2",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc nộp lại giấy phép lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy cho cơ quan, người có thẩm quyền đã cấp giấy phép đối với hành vi vi phạm quy định tại khoản 1 và điểm b khoản 2 Điều này; Buộc thu hồi phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "sử dụng hồ sơ, tài liệu sai sự thật để đề nghị cấp giấy phép lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy.",
+"quy_dinh": "điểm b khoản 2 Điều 19 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "2.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với hành vi trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ không bảo đảm theo quy định.",
+"diem": "",
+"hanh_vi": "trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ không bảo đảm theo quy định.",
+"quy_dinh": "khoản 1 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi không trang bị, lắp đặt phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ.",
+"diem": "",
+"hanh_vi": "không trang bị, lắp đặt phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ.",
+"quy_dinh": "khoản 2 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "5.000.000",
+"max": "7.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 7.000.000 đồng đối với hành vi trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn không bảo đảm theo quy định.",
+"diem": "",
+"hanh_vi": "trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn không bảo đảm theo quy định.",
+"quy_dinh": "khoản 3 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "8.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với hành vi trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành không bảo đảm theo quy định.",
+"diem": "",
+"hanh_vi": "trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành không bảo đảm theo quy định.",
+"quy_dinh": "khoản 4 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "5",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi không trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn.",
+"diem": "",
+"hanh_vi": "không trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn.",
+"quy_dinh": "khoản 5 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "6",
+"fine": {
+"min": "15.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 20.000.000 đồng đối với hành vi không trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở.",
+"diem": "",
+"hanh_vi": "không trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở.",
+"quy_dinh": "khoản 6 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "7",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi không trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành.",
+"diem": "",
+"hanh_vi": "không trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành.",
+"quy_dinh": "khoản 7 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "8",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy không bảo đảm theo quy định.",
+"quy_dinh": "điểm a khoản 8 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "8",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy không bảo đảm theo quy định.",
+"quy_dinh": "điểm b khoản 8 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "8",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới không bảo đảm số lượng hoặc không bảo đảm yêu cầu kĩ thuật theo quy định.",
+"quy_dinh": "điểm c khoản 8 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "9",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không trang bị, lắp đặt hệ thống báo cháy.",
+"quy_dinh": "điểm a khoản 9 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "9",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không trang bị, lắp đặt hệ thống chữa cháy.",
+"quy_dinh": "điểm b khoản 9 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "9",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "không trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới.",
+"quy_dinh": "điểm c khoản 9 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 20,
+"dieu_ten": "Vi phạm quy định về trang bị, lắp đặt phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "10",
+"fine": {
+"min": "6.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này; Buộc trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn bảo đảm theo quy định đối với hành vi vi phạm tại khoản 3 và khoản 5 Điều này; Buộc trang bị phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ bảo đảm theo quy định cho Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở, Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ chuyên ngành đối với hành vi vi phạm tại khoản 4, khoản 6 và khoản 7 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm a khoản 8 và điểm a khoản 9 Điều này; Buộc trang bị, lắp đặt thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm b khoản 8 và điểm b khoản 9 Điều này; Buộc trang bị phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới bảo đảm theo quy định đối với hành vi vi phạm quy định tại điểm c khoản 8 và điểm c khoản 9 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm a và điểm b khoản 9 Điều này.",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 2, 5, 6 và khoản 7 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 2, 5, 6 và khoản 7 Điều 20 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 10 Điều 20 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 2, 5, 6 và khoản 7 Điều 20"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với hành vi tự ý di chuyển, che khuất phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ đã được trang bị, lắp đặt.",
+"diem": "",
+"hanh_vi": "tự ý di chuyển, che khuất phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ đã được trang bị, lắp đặt.",
+"quy_dinh": "khoản 1 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì đủ số lượng hoặc không bảo đảm yêu cầu kĩ thuật theo quy định của phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm a khoản 2 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không duy trì trữ lượng nước chữa cháy theo quy định.",
+"quy_dinh": "điểm b khoản 2 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì hoạt động của đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm a khoản 3 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không duy trì hoạt động của thiết bị báo cháy độc lập đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm b khoản 3 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì hoạt động của thiết bị thuộc hệ thống báo cháy đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm a khoản 4 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không duy trì hoạt động của thiết bị thuộc hệ thống chữa cháy đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm b khoản 4 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "5",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi không đưa phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới vào trực chữa cháy, cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "không đưa phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới vào trực chữa cháy, cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 5 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "6",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì hoạt động của hệ thống báo cháy đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm a khoản 6 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "6",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không duy trì hoạt động của hệ thống chữa cháy đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm b khoản 6 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 21,
+"dieu_ten": "Vi phạm quy định về sử dụng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "7",
+"fine": {
+"min": "6.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc khôi phục lại tình trạng ban đầu đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì đủ số lượng, bảo đảm yêu cầu kĩ thuật phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ, trữ lượng nước chữa cháy đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc duy trì thiết bị báo cháy độc lập đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc duy trì thiết bị thuộc hệ thống báo cháy, hệ thống báo cháy đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 6 Điều này; Buộc duy trì thiết bị thuộc hệ thống chữa cháy, hệ thống chữa cháy đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền gấp hai làn mức tiền phạt đối với các hành vi quy định tại các khoản 2, 3, 4 và khoản 5 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 2, 3, 4 và khoản 5 Điều 21 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 7 Điều 21 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 2, 3, 4 và khoản 5 Điều 21"
+},
+{
+"dieu": 22,
+"dieu_ten": "Vi phạm quy định về bảo quản, bảo dưỡng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không bảo quản, bảo dưỡng phương tiện chữa cháy thông dụng hoặc thiết bị báo cháy độc lập.",
+"quy_dinh": "điểm a khoản 1 Điều 22 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 22,
+"dieu_ten": "Vi phạm quy định về bảo quản, bảo dưỡng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "bảo quản, bảo dưỡng hệ thống báo cháy không bảo đảm nội dung theo quy định.",
+"quy_dinh": "điểm b khoản 1 Điều 22 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 22,
+"dieu_ten": "Vi phạm quy định về bảo quản, bảo dưỡng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "bảo quản, bảo dưỡng hệ thống chữa cháy không bảo đảm nội dung theo quy định.",
+"quy_dinh": "điểm c khoản 1 Điều 22 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 22,
+"dieu_ten": "Vi phạm quy định về bảo quản, bảo dưỡng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "d",
+"hanh_vi": "bảo quản, bảo dưỡng phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới không bảo đảm nội dung theo quy định.",
+"quy_dinh": "điểm d khoản 1 Điều 22 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 22,
+"dieu_ten": "Vi phạm quy định về bảo quản, bảo dưỡng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi không bảo quản, bảo dưỡng phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới.",
+"diem": "",
+"hanh_vi": "không bảo quản, bảo dưỡng phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới.",
+"quy_dinh": "khoản 2 Điều 22 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 22,
+"dieu_ten": "Vi phạm quy định về bảo quản, bảo dưỡng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không bảo dưỡng hệ thống báo cháy.",
+"quy_dinh": "điểm a khoản 3 Điều 22 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 22,
+"dieu_ten": "Vi phạm quy định về bảo quản, bảo dưỡng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không bảo dưỡng hệ thống chữa cháy.",
+"quy_dinh": "điểm b khoản 3 Điều 22 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 23,
+"dieu_ten": "Vi phạm quy định về thông gió, chống khói",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị, lắp đặt hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc trang bị, lắp đặt hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc duy trì giải pháp thông gió, hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "trang bị, lắp đặt thiết bị thuộc hệ thống thông gió thoát khói không bảo đảm theo quy định.",
+"quy_dinh": "điểm a khoản 1 Điều 23 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 23,
+"dieu_ten": "Vi phạm quy định về thông gió, chống khói",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị, lắp đặt hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc trang bị, lắp đặt hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc duy trì giải pháp thông gió, hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "trang bị, lắp đặt thiết bị thuộc hệ thống tạo áp suất dư cho khu vực cần chống nhiễm khói không bảo đảm theo quy định.",
+"quy_dinh": "điểm b khoản 1 Điều 23 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 23,
+"dieu_ten": "Vi phạm quy định về thông gió, chống khói",
+"khoan": "2",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị, lắp đặt hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc trang bị, lắp đặt hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc duy trì giải pháp thông gió, hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì thông gió tự nhiên hoặc không duy trì hệ thống thông gió thoát khói đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm a khoản 2 Điều 23 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 23,
+"dieu_ten": "Vi phạm quy định về thông gió, chống khói",
+"khoan": "2",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị, lắp đặt hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc trang bị, lắp đặt hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc duy trì giải pháp thông gió, hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không duy trì hệ thống tạo áp suất dư cho khu vực cần chống nhiễm khói đã được trang bị, lắp đặt.",
+"quy_dinh": "điểm b khoản 2 Điều 23 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 23,
+"dieu_ten": "Vi phạm quy định về thông gió, chống khói",
+"khoan": "3",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị, lắp đặt hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc trang bị, lắp đặt hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc duy trì giải pháp thông gió, hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đã được trang bị, lắp đặt.",
+"diem": "",
+"hanh_vi": "không duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đã được trang bị, lắp đặt.",
+"quy_dinh": "khoản 3 Điều 23 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 23,
+"dieu_ten": "Vi phạm quy định về thông gió, chống khói",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị, lắp đặt hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc trang bị, lắp đặt hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc duy trì giải pháp thông gió, hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không có giải pháp thông gió tự nhiên hoặc không có giải pháp thông gió thoát khói.",
+"quy_dinh": "điểm a khoản 4 Điều 23 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 23,
+"dieu_ten": "Vi phạm quy định về thông gió, chống khói",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị, lắp đặt hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc trang bị, lắp đặt hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc duy trì giải pháp thông gió, hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không trang bị, lắp đặt hệ thống tạo áp suất dư cho khu vực phải trang bị, lắp đặt.",
+"quy_dinh": "điểm b khoản 4 Điều 23 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 23,
+"dieu_ten": "Vi phạm quy định về thông gió, chống khói",
+"khoan": "5",
+"fine": {
+"min": "20.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc trang bị, lắp đặt hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc trang bị, lắp đặt hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc duy trì giải pháp thông gió, hệ thống thông gió thoát khói đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc duy trì hệ thống tạo áp suất dư đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc duy trì giải pháp thông gió cho khu vực sản xuất, bảo quản, kinh doanh, sử dụng chất, hàng hóa nguy hiểm về cháy, nổ đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 1 và khoản 2 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 1 và khoản 2 Điều 23 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 5 Điều 23 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 1 và khoản 2 Điều 23"
+},
+{
+"dieu": 24,
+"dieu_ten": "Vi phạm quy định về thoát nạn trong phòng cháy và chữa cháy",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tháo gương trên đường thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc mở cửa theo chiều thoát nạn đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này; Buộc bảo đảm đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 5 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "lắp gương trên đường thoát nạn.",
+"quy_dinh": "điểm a khoản 1 Điều 24 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 24,
+"dieu_ten": "Vi phạm quy định về thoát nạn trong phòng cháy và chữa cháy",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tháo gương trên đường thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc mở cửa theo chiều thoát nạn đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này; Buộc bảo đảm đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 5 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "cửa đi trên lối ra thoát nạn không mở theo chiều thoát nạn.",
+"quy_dinh": "điểm b khoản 1 Điều 24 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 24,
+"dieu_ten": "Vi phạm quy định về thoát nạn trong phòng cháy và chữa cháy",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tháo gương trên đường thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc mở cửa theo chiều thoát nạn đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này; Buộc bảo đảm đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 5 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi để vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác cản trở lối thoát nạn hoặc đường thoát nạn.",
+"diem": "",
+"hanh_vi": "để vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác cản trở lối thoát nạn hoặc đường thoát nạn.",
+"quy_dinh": "khoản 2 Điều 24 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 24,
+"dieu_ten": "Vi phạm quy định về thoát nạn trong phòng cháy và chữa cháy",
+"khoan": "4",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tháo gương trên đường thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc mở cửa theo chiều thoát nạn đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này; Buộc bảo đảm đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 5 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực.",
+"quy_dinh": "điểm a khoản 4 Điều 24 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 24,
+"dieu_ten": "Vi phạm quy định về thoát nạn trong phòng cháy và chữa cháy",
+"khoan": "4",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tháo gương trên đường thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc mở cửa theo chiều thoát nạn đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này; Buộc bảo đảm đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 5 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không có đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực.",
+"quy_dinh": "điểm b khoản 4 Điều 24 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 24,
+"dieu_ten": "Vi phạm quy định về thoát nạn trong phòng cháy và chữa cháy",
+"khoan": "5",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tháo gương trên đường thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc mở cửa theo chiều thoát nạn đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này; Buộc bảo đảm đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 5 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không duy trì lối thoát nạn hoặc đường thoát nạn của nhà, công trình.",
+"quy_dinh": "điểm a khoản 5 Điều 24 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 24,
+"dieu_ten": "Vi phạm quy định về thoát nạn trong phòng cháy và chữa cháy",
+"khoan": "5",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tháo gương trên đường thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc mở cửa theo chiều thoát nạn đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này; Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này; Buộc bảo đảm đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 5 Điều này.",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không có đủ lối thoát nạn hoặc đường thoát nạn của nhà, công trình.",
+"quy_dinh": "điểm b khoản 5 Điều 24 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về ngăn cháy",
+"khoan": "1",
+"fine": {
+"min": "2.000.000",
+"max": "4.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác bảo đảm khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đối với hành vi vi phạm quy định tại khoản 2 và khoản 5 Điều này; Buộc duy trì khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 4 Điều này;",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 4.000.000 đồng đối với hành vi để vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác không bảo đảm khoảng cách phòng cháy, chữa cháy.",
+"diem": "",
+"hanh_vi": "để vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác không bảo đảm khoảng cách phòng cháy, chữa cháy.",
+"quy_dinh": "khoản 1 Điều 25 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về ngăn cháy",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "7.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác bảo đảm khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đối với hành vi vi phạm quy định tại khoản 2 và khoản 5 Điều này; Buộc duy trì khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 4 Điều này;",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 7.000.000 đồng đối với hành vi không duy trì vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đã được trang bị, lắp đặt.",
+"diem": "",
+"hanh_vi": "không duy trì vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đã được trang bị, lắp đặt.",
+"quy_dinh": "khoản 2 Điều 25 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về ngăn cháy",
+"khoan": "3",
+"fine": {
+"min": "8.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác bảo đảm khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đối với hành vi vi phạm quy định tại khoản 2 và khoản 5 Điều này; Buộc duy trì khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 4 Điều này;",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"kcap": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không dọn sạch chất dễ cháy nằm trong hành lang an toàn tuyến ống dẫn dầu mỏ, khí đốt và sản phẩm dầu mỏ.",
+"quy_dinh": "điểm a khoản 3 Điều 25 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về ngăn cháy",
+"khoan": "3",
+"fine": {
+"min": "8.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác bảo đảm khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đối với hành vi vi phạm quy định tại khoản 2 và khoản 5 Điều này; Buộc duy trì khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 4 Điều này;",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"kcap": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "lắp đặt ống dẫn khí cháy, chất lỏng cháy tại khu vực không được phép hoặc không bảo đảm an toàn phòng cháy.",
+"quy_dinh": "điểm b khoản 3 Điều 25 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về ngăn cháy",
+"khoan": "4",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác bảo đảm khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đối với hành vi vi phạm quy định tại khoản 2 và khoản 5 Điều này; Buộc duy trì khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 4 Điều này;",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi không duy trì khoảng cách phòng cháy, chữa cháy giữa nhà, công trình.",
+"diem": "",
+"hanh_vi": "không duy trì khoảng cách phòng cháy, chữa cháy giữa nhà, công trình.",
+"quy_dinh": "khoản 4 Điều 25 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về ngăn cháy",
+"khoan": "5",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác bảo đảm khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đối với hành vi vi phạm quy định tại khoản 2 và khoản 5 Điều này; Buộc duy trì khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 4 Điều này;",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không trang bị, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy.",
+"diem": "",
+"hanh_vi": "không trang bị, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy.",
+"quy_dinh": "khoản 5 Điều 25 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ, được sửa đổi, bổ sung bởi Nghị định số 69/2026/NĐ-CP ngày 06 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về ngăn cháy",
+"khoan": "6",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác bảo đảm khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đối với hành vi vi phạm quy định tại khoản 2 và khoản 5 Điều này; Buộc duy trì khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 4 Điều này;",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với hành vi xây dựng nhà, công trình không bảo đảm khoảng cách phòng cháy, chữa cháy.",
+"diem": "",
+"hanh_vi": "xây dựng nhà, công trình không bảo đảm khoảng cách phòng cháy, chữa cháy.",
+"quy_dinh": "khoản 6 Điều 25 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về ngăn cháy",
+"khoan": "7",
+"fine": {
+"min": "10.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác bảo đảm khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc duy trì, lắp đặt vật liệu ngăn cháy hoặc cửa ngăn cháy hoặc vách ngăn cháy hoặc màn ngăn cháy hoặc rèm ngăn cháy hoặc vật liệu chống cháy đối với hành vi vi phạm quy định tại khoản 2 và khoản 5 Điều này; Buộc duy trì khoảng cách phòng cháy, chữa cháy đối với hành vi vi phạm quy định tại khoản 4 Điều này;",
+"bo_sung": "Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"kcap": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 2, 3 và khoản 4 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "các hành vi quy định tại các khoản 2, 3 và khoản 4 Điều 25 khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 7 Điều 25 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Gấp 02 lần mức tiền phạt quy định tại các khoản 2, 3 và khoản 4 Điều 25"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": null,
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "xây dựng phương án chữa cháy, cứu nạn, cứu hộ của cơ sở, phương tiện giao thông không bảo đảm nội dung theo quy định.",
+"quy_dinh": "điểm a khoản 1 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Phạt tiền 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": null,
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không cập nhật, bổ sung hoặc không chỉnh lý phương án chữa cháy, cứu nạn, cứu hộ của cơ sở, phương tiện giao thông.",
+"quy_dinh": "điểm b khoản 1 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Phạt tiền 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": null,
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "không phê duyệt hoặc phê duyệt phương án chữa cháy, cứu nạn, cứu hộ của cơ sở, phương tiện giao thông không đúng thẩm quyền.",
+"quy_dinh": "điểm c khoản 1 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ",
+"fine_note": "Phạt tiền 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không thực tập hết các tình huống trong phương án chữa cháy, cứu nạn, cứu hộ của cơ sở, phương tiện giao thông.",
+"quy_dinh": "điểm a khoản 2 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không bố trí đủ lực lượng hoặc phương tiện thuộc phạm vi quản lý tham gia thực tập phương án chữa cháy, cứu nạn, cứu hộ của cơ quan Công an khi được người có thẩm quyền huy động.",
+"quy_dinh": "điểm b khoản 2 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không phối hợp xây dựng phương án chữa cháy, cứu nạn, cứu hộ của cơ quan Công an theo yêu cầu của cơ quan Công an có thẩm quyền.",
+"quy_dinh": "điểm a khoản 3 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không phối hợp tham gia thực tập phương án chữa cháy, cứu nạn, cứu hộ của cơ quan Công an theo yêu cầu của cơ quan Công an có thẩm quyền.",
+"quy_dinh": "điểm b khoản 3 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "15.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 20.000.000 đồng đối với hành vi không tổ chức thực tập phương án chữa cháy, cứu nạn, cứu hộ của cơ sở, phương tiện giao thông.",
+"diem": "",
+"hanh_vi": "không tổ chức thực tập phương án chữa cháy, cứu nạn, cứu hộ của cơ sở, phương tiện giao thông.",
+"quy_dinh": "khoản 4 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 26,
+"dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
+"khoan": "5",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi không xây dựng phương án chữa cháy, cứu nạn, cứu hộ của cơ sở, phương tiện giao thông.",
+"diem": "",
+"hanh_vi": "không xây dựng phương án chữa cháy, cứu nạn, cứu hộ của cơ sở, phương tiện giao thông.",
+"quy_dinh": "khoản 5 Điều 26 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "1",
+"fine": {
+"min": "500.000",
+"max": "1.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt cảnh cáo hoặc phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với hành vi tự ý vào khu vực chữa cháy, cứu nạn, cứu hộ khi không được phép của người có thẩm quyền.",
+"diem": "",
+"hanh_vi": "tự ý vào khu vực chữa cháy, cứu nạn, cứu hộ khi không được phép của người có thẩm quyền.",
+"quy_dinh": "khoản 1 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không chấp hành mệnh lệnh hoặc quyết định huy động tham gia chữa cháy, cứu nạn, cứu hộ của người có thẩm quyền.",
+"quy_dinh": "điểm a khoản 2 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không tổ chức thực hiện khắc phục hậu quả vụ cháy trong điều kiện, khả năng cho phép.",
+"quy_dinh": "điểm b khoản 2 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "3",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi ngăn cản hoặc cản trở việc thông tin báo cháy, báo tình huống cứu nạn, cứu hộ.",
+"diem": "",
+"hanh_vi": "ngăn cản hoặc cản trở việc thông tin báo cháy, báo tình huống cứu nạn, cứu hộ.",
+"quy_dinh": "khoản 3 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "lấn chiếm hoặc bố trí vật cản gây cản trở hoạt động của phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới.",
+"quy_dinh": "điểm a khoản 4 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "cố ý báo cháy giả hoặc cố ý báo tình huống cứu nạn, cứu hộ giả.",
+"quy_dinh": "điểm b khoản 4 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "4",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "không báo cháy hoặc không báo tình huống cứu nạn, cứu hộ.",
+"quy_dinh": "điểm c khoản 4 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "5",
+"fine": {
+"min": "15.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "cản trở lực lượng và phương tiện chữa cháy, cứu nạn, cứu hộ thực hiện chữa cháy, cứu nạn, cứu hộ.",
+"quy_dinh": "điểm a khoản 5 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "5",
+"fine": {
+"min": "15.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "lợi dụng việc tham gia chữa cháy, cứu nạn, cứu hộ để xâm phạm đến lợi ích của Nhà nước hoặc quyền, lợi ích hợp pháp của cơ quan, tổ chức, cá nhân.",
+"quy_dinh": "điểm b khoản 5 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 27,
+"dieu_ten": "Vi phạm quy định về chữa cháy, cứu nạn, cứu hộ",
+"khoan": "6",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động đối với hành vi vi phạm quy định tại khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động.",
+"diem": "",
+"hanh_vi": "không duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động.",
+"quy_dinh": "khoản 6 Điều 27 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "1",
+"fine": {
+"min": "500.000",
+"max": "1.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt cảnh cáo hoặc phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "khai báo không đầy đủ thông tin của cơ sở vào hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy theo quy định.",
+"quy_dinh": "điểm a khoản 1 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "1",
+"fine": {
+"min": "500.000",
+"max": "1.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt cảnh cáo hoặc phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "khai báo không đầy đủ thông tin của phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy vào cơ sở dữ liệu của cơ quan quản lý chuyên ngành khi lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy theo quy định.",
+"quy_dinh": "điểm b khoản 1 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "2",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không cập nhật thông tin khi cơ sở có thay đổi so với thông tin đã khai báo trước đó vào hệ thống Cơ sở dữ liệu về phòng cháy, cháy, cứu nạn, cứu hộ và truyền tin báo cháy.",
+"quy_dinh": "điểm a khoản 2 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "2",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không chi trả chi phí duy trì hoạt động của thiết bị truyền tin báo cháy để kết nối với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy.",
+"quy_dinh": "điểm b khoản 2 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "3",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi không khai báo thông tin của phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy vào cơ sở dữ liệu của cơ quan quản lý chuyên ngành khi lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy theo quy định.",
+"diem": "",
+"hanh_vi": "không khai báo thông tin của phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy vào cơ sở dữ liệu của cơ quan quản lý chuyên ngành khi lưu thông phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ, vật liệu, cấu kiện ngăn cháy, chống cháy theo quy định.",
+"quy_dinh": "khoản 3 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "4",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi không khai báo thông tin của cơ sở vào hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy.",
+"diem": "",
+"hanh_vi": "không khai báo thông tin của cơ sở vào hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy.",
+"quy_dinh": "khoản 4 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "5",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi cố ý ngắt kết nối hoặc không khắc phục các hư hỏng dẫn đến làm mất khả năng kết nối của thiết bị truyền tin báo cháy với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy.",
+"diem": "",
+"hanh_vi": "cố ý ngắt kết nối hoặc không khắc phục các hư hỏng dẫn đến làm mất khả năng kết nối của thiết bị truyền tin báo cháy với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy.",
+"quy_dinh": "khoản 5 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "6",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không trang bị, lắp đặt thiết bị truyền tin báo cháy.",
+"quy_dinh": "điểm a khoản 6 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy",
+"khoan": "6",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "không kết nối thiết bị truyền tin báo cháy với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy theo quy định. Chương III THẨM QUYỀN LẬP BIÊN BẢN VÀ XỬ PHẠT VI PHẠM HÀNH CHÍNH.",
+"quy_dinh": "điểm b khoản 6 Điều 28 Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ"
+}
+]
+}

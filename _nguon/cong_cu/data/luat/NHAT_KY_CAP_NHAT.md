@@ -1,0 +1,120 @@
+# Nhật ký cập nhật thư viện hành vi vi phạm
+
+## 2026-12-08 — Chạy tự động hằng ngày (không có thay đổi dữ liệu)
+
+### Tình trạng từng nghị định (nguồn tra cứu: Lawgical)
+| Nghị định | Tình trạng | Số hành vi |
+|---|---|---|
+| 282/2025/NĐ-CP | Hết hiệu lực một phần (đã vá NĐ 347/2026) | 529 |
+| 87/2026/NĐ-CP | Còn hiệu lực | 528 |
+| 283/2026/NĐ-CP | Còn hiệu lực | 80 |
+| 106/2025/NĐ-CP | Hết hiệu lực một phần (đã vá NĐ 69/2026, 347/2026) | 162 |
+| 90/2026/NĐ-CP | Còn hiệu lực | 352 |
+| 330/2026/NĐ-CP | Còn hiệu lực | 561 |
+| 174/2026/NĐ-CP | Còn hiệu lực | 941 |
+| 341/2025/NĐ-CP | Còn hiệu lực | 193 |
+
+Tra cứu "sửa đổi, bổ sung" cho 282/2025, 330/2026, 174/2026, 87/2026, 90/2026: không thấy nghị định sửa đổi mới ngoài những văn bản đã ghi nhận (347/2026, 69/2026, 17/2026, 348/2025). Chưa tra riêng lại 283/2026 và 341/2025 trong lần này (lần trước không có sửa đổi).
+
+### Thay đổi đã áp dụng
+Không có. Không sao lưu, không dựng lại.
+
+### Kiểm tra chất lượng
+- `luat.load_all()` nạp đủ 8 văn bản; không entry `hanh_vi` rỗng; số hành vi khớp lần trước.
+- Khóa (điều, khoản, điểm) trùng: 174/2026 có 12, 87/2026 có 1 (các ý nhỏ cùng điểm, tồn tại từ trước, không sửa).
+
+### Sắp có hiệu lực
+- NĐ 401/2026/NĐ-CP (công nghiệp công nghệ số): 22/12/2026.
+
+### Cần người duyệt
+- NĐ 311/2026/NĐ-CP (sửa NĐ 189/2025 về thẩm quyền), NĐ 17/2026, NĐ 348/2025: như các ngày trước, chỉ liên quan thẩm quyền/dẫn chiếu.
+
+### Đề xuất nạp thêm (CHƯA nạp)
+Giữ nguyên danh sách ngày 06–07/12 (391/2026 đặt cược; 401/2026; 363/2026; 412/2026; 238/2026 + 168/2024 giao thông đường bộ; 285/2026 thể thao; 76/2026 bình đẳng giới; 146/2026; 246/2026; 204/2026; 98/2026; 336/2025). Phát hiện mới trong lần tra này (chưa xác minh thẩm quyền CAND): 362/2026 (thống kê), 288/2026 (kế hoạch đầu tư), 281/2026 (đất đai), 291/2026 (thuế, hóa đơn), 228/2026 (đo đạc bản đồ), 183/2026 (thiên tai, thủy lợi, đê điều), 78/2026 (bảo hiểm).
+
+## 2026-12-07 — Chạy tự động hằng ngày (không có thay đổi dữ liệu)
+
+### Tình trạng từng nghị định (nguồn tra cứu: Lawgical)
+| Nghị định | Tình trạng | Số hành vi | Ghi chú |
+|---|---|---|---|
+| 282/2025/NĐ-CP | Hết hiệu lực một phần | 529 | Đã vá NĐ 347/2026 từ trước; không thấy nghị định sửa đổi mới |
+| 87/2026/NĐ-CP | Còn hiệu lực | 528 | Không thấy nghị định sửa đổi |
+| 283/2026/NĐ-CP | Còn hiệu lực | 80 | Không thấy NĐ sửa đổi nội dung. NĐ 311/2026/NĐ-CP (sửa NĐ 189/2025 về thẩm quyền xử phạt) có thể là văn bản kích hoạt Điều 66 k2 về thẩm quyền Cục trưởng Cục Tiền lương và BHXH — không thuộc Công an, không ảnh hưởng dữ liệu |
+| 106/2025/NĐ-CP | Hết hiệu lực một phần | 162 | Đã vá NĐ 69/2026 và NĐ 347/2026; không có thay đổi mới |
+| 90/2026/NĐ-CP | Còn hiệu lực | 352 | Không thấy nghị định sửa đổi |
+| 330/2026/NĐ-CP | Còn hiệu lực | 561 | Không thấy nghị định sửa đổi |
+| 174/2026/NĐ-CP | Còn hiệu lực | 941 | Không thấy nghị định sửa đổi |
+| 341/2025/NĐ-CP | Còn hiệu lực | 193 | Không thấy nghị định sửa đổi |
+
+### Thay đổi đã áp dụng
+Không có. Không sao lưu, không dựng lại.
+
+### Kiểm tra chất lượng
+- `luat.load_all()` nạp đủ 8 văn bản, không có dòng "BỎ QUA".
+- Không entry có `hanh_vi` rỗng; số hành vi khớp lần chạy trước.
+
+### Sắp có hiệu lực
+- NĐ 401/2026/NĐ-CP (công nghiệp công nghệ số): hiệu lực 22/12/2026.
+
+### Cần người duyệt
+- NĐ 311/2026/NĐ-CP (sửa NĐ 189/2025 về thẩm quyền xử phạt): chưa đọc kỹ phần liên quan Công an; nếu cần thì kiểm tra thẩm quyền CAND trong các nghị định đã nạp.
+- NĐ 17/2026 và NĐ 348/2025: chỉ dẫn chiếu/thẩm quyền, như đã ghi nhận trước đó.
+
+### Đề xuất nạp thêm (CHƯA nạp, chờ người dùng quyết định)
+Giữ nguyên danh sách ngày 06/12 (391/2026, 363/2026, 412/2026, 401/2026, 238/2026 + 168/2024, 285/2026, 146/2026, 246/2026, 204/2026, 98/2026, 336/2025). Bổ sung phát hiện mới:
+| Số ký hiệu | Lĩnh vực | Thẩm quyền CAND |
+|---|---|---|
+| 76/2026/NĐ-CP | Sửa NĐ 125/2021 bình đẳng giới | Có (Điều 17) |
+| 285/2026/NĐ-CP | Thể thao | Có (Điều 27 k1) |
+| 363/2026/NĐ-CP | Dữ liệu | Chưa xác minh |
+| 246/2026/NĐ-CP | Thủy sản | Chưa thấy CAND trong đoạn tra cứu |
+| 133/2026, 02/2026, 265/2026, 132/2026 | Điện lực; phí - lệ phí; tiết kiệm chống lãng phí; kế toán kiểm toán | Chưa xác minh (thường chỉ lập biên bản) |
+
+Ghi chú: không có thay đổi dữ liệu nên không cần tắt/mở lại công cụ.
+
+## 2026-12-06 — Chạy tự động hằng ngày (không có thay đổi dữ liệu)
+
+### Tình trạng từng nghị định (nguồn tra cứu: Lawgical)
+| Nghị định | Tình trạng | Số hành vi | Ghi chú |
+|---|---|---|---|
+| 282/2025/NĐ-CP | Hết hiệu lực một phần | 529 | Đã vá NĐ 347/2026 (hiệu lực 15/9/2026) từ trước; đối chiếu Điều 3 k6, Điều 8 k2 đ, Điều 10, Điều 15, Điều 16 đúng |
+| 87/2026/NĐ-CP | Còn hiệu lực (từ 15/5/2026) | 528 | Không thấy nghị định sửa đổi |
+| 283/2026/NĐ-CP | Còn hiệu lực (từ 10/9/2026) | 80 | Không thấy nghị định sửa đổi. Lưu ý Điều 66: thẩm quyền Cục trưởng Cục Tiền lương và BHXH (Điều 61 k2, Điều 63 k11) chỉ hiệu lực khi có NĐ sửa đổi NĐ 189/2025 — không ảnh hưởng thẩm quyền Công an |
+| 106/2025/NĐ-CP | Hết hiệu lực một phần | 162 | Đã vá NĐ 69/2026 và NĐ 347/2026 |
+| 90/2026/NĐ-CP | Còn hiệu lực | 352 | Không thấy nghị định sửa đổi |
+| 330/2026/NĐ-CP | Còn hiệu lực | 561 | Không thấy nghị định sửa đổi |
+| 174/2026/NĐ-CP | Còn hiệu lực | 941 | Không thấy nghị định sửa đổi |
+| 341/2025/NĐ-CP | Còn hiệu lực | 193 | Không thấy nghị định sửa đổi |
+
+### Thay đổi đã áp dụng
+Không có. Không sao lưu, không dựng lại.
+
+### Kiểm tra chất lượng
+- `luat.load_all()` nạp đủ 8 văn bản, không có dòng "BỎ QUA".
+- Không entry rỗng, `fine` hợp lệ, `hieu_luc` đúng.
+- Khóa (điều, khoản, điểm) trùng: 174/2026 có 12, 87/2026 có 1. Đã kiểm tra: nội dung khác nhau (các tiết/ý nhỏ của cùng điểm, ví dụ Điều 46 k1 điểm a, b, c của 174/2026; Điều 67 k2 điểm d của 87/2026), không phải bản trùng. Tồn tại từ trước, không sửa.
+
+### Sắp có hiệu lực
+- NĐ 401/2026/NĐ-CP (công nghiệp công nghệ số) có hiệu lực 22/12/2026 (xem mục đề xuất).
+
+### Cần người duyệt
+- NĐ 17/2026/NĐ-CP (sửa NĐ 162/2018 về hàng không dân dụng, có nhắc NĐ 282/2025 ở phần thẩm quyền) và NĐ 348/2025/NĐ-CP (du lịch; Điều 7 khoản 13a dẫn chiếu điểm d khoản 9 Điều 21 NĐ 282/2025): chỉ dẫn chiếu/thẩm quyền, chưa thấy sửa nội dung hành vi, mức phạt của NĐ 282/2025. Nên xác nhận thủ công nếu cần.
+- Chưa tìm thấy VBHN hợp nhất cho các nghị định đang dùng.
+
+### Đề xuất nạp thêm (CHƯA nạp, chờ người dùng quyết định)
+| Số ký hiệu | Lĩnh vực | Hiệu lực | Thẩm quyền CAND |
+|---|---|---|---|
+| 391/2026/NĐ-CP (ban hành 20/10/2026) | Kinh doanh đặt cược, trò chơi có thưởng | 05/12/2026 (đã hiệu lực) | Có (Điều 59) |
+| 363/2026/NĐ-CP (19/09/2026) | Dữ liệu | 11/11/2026 | Chưa xác minh |
+| 412/2026/NĐ-CP (14/11/2026) | Bảo vệ môi trường | 14/11/2026 | Chưa xác minh (thường có) |
+| 401/2026/NĐ-CP (04/11/2026) | Công nghiệp công nghệ số | 22/12/2026 (sắp hiệu lực) | Có (Điều 20) |
+| 238/2026/NĐ-CP | Sửa NĐ 168/2024 giao thông đường bộ | chưa xác minh | Có (Điều 43); nạp cùng 168/2024/NĐ-CP |
+| 168/2024/NĐ-CP | Giao thông đường bộ, trừ điểm GPLX | đang hiệu lực | Có |
+| 285/2026/NĐ-CP | Sửa NĐ 46/2019 thể thao | chưa xác minh | Có (Điều 24) |
+| 146/2026/NĐ-CP | Lâm nghiệp | chưa xác minh | Chưa xác minh |
+| 246/2026/NĐ-CP | Thủy sản | chưa xác minh | Chưa xác minh |
+| 204/2026/NĐ-CP | Thú y | chưa tìm thấy trong lần tra này | Chưa xác minh |
+| 98/2026/NĐ-CP | Bảo trợ xã hội, trẻ em | chưa xác minh | Chưa xác minh |
+| 336/2025/NĐ-CP | Hoạt động đường bộ | chưa xác minh | Chưa xác minh |
+
+Ghi chú: dữ liệu chỉ hiện trong công cụ sau khi người dùng tắt và mở lại công cụ (lần này không có thay đổi dữ liệu).

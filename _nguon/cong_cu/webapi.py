@@ -1,0 +1,50 @@
+# -*- coding: utf-8 -*-
+"""Lớp Python cho BẢN WEB (chạy trong trình duyệt bằng Pyodide, xem build_web.py).
+Chỉ gồm các việc cần Python: dựng meta, xem trước, xuất file. Việc lưu hồ sơ/cài đặt/nháp do trình duyệt tự làm."""
+import json, re, shutil, base64, zipfile
+from pathlib import Path
+
+import core, render
+
+TPL = Path("/mau")
+OUT = Path("/out")
+
+
+def safe_name(s):
+    s = re.sub(r'[\\/:*?"<>|]+', " ", s or "").strip(" .")
+    return s[:80] or "Hồ sơ mới"
+
+
+def meta(_=""):
+    m = core.meta()
+    tpl = core.scan_templates(TPL)
+    for f in m["forms"]:
+        f["status"] = tpl[f["code"]]["status"]
+        f["file"] = tpl[f["code"]]["file"]
+    return json.dumps(dict(meta=m, css=render.PAGE_CSS), ensure_ascii=False)
+
+
+def preview(s):
+    d = json.loads(s)
+    return json.dumps(core.preview(d["values"], d["codes"], TPL, d.get("edits"), d.get("strip", True)), ensure_ascii=False)
+
+
+def export(s):
+    d = json.loads(s)
+    title = safe_name(d.get("case"))
+    folder = OUT / title
+    shutil.rmtree(folder, ignore_errors=True)
+    rep = core.generate(d["values"], d["codes"], TPL, folder, d.get("edits"), d.get("strip", True))
+    files = {}
+    for it in rep:
+        if it.get("ok"):
+            files[it["path"]] = base64.b64encode(Path(it["path"]).read_bytes()).decode("ascii")
+    if d.get("zip") and files:
+        z = folder / (title + ".zip")
+        with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+            for it in rep:
+                if it.get("ok"):
+                    zf.write(it["path"], Path(it["path"]).name)
+        rep.append(dict(ok=True, code="zip", name="Gói nén (.zip)", file=z.name, path=str(z)))
+        files[str(z)] = base64.b64encode(z.read_bytes()).decode("ascii")
+    return json.dumps(dict(folder=title, report=rep, files=files), ensure_ascii=False)

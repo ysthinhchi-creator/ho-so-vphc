@@ -1,0 +1,586 @@
+# -*- coding: utf-8 -*-
+"""Lõi: chuẩn hoá dữ liệu, siêu dữ liệu cho giao diện, và tạo biểu mẫu."""
+import re, os, datetime
+from pathlib import Path
+from docx import Document
+import mapping
+from engine import apply_rule, choose_placeholders
+
+FORM_LABELS = {
+    "vphc": ("Biên bản vi phạm hành chính", "Mẫu BB01"),
+    "xm": ("Biên bản xác minh tình tiết", "Mẫu BB05"),
+    "lv": ("Biên bản làm việc", "Mẫu BB02"),
+    "qd2": ("Quyết định xử phạt VPHC", "Mẫu QĐ02 (có lập biên bản)"),
+    "tb1": ("Thông báo kết quả xử lý VPHC", "TB-PC06 · gửi Sở, Công an phường"),
+    "tb2": ("Thông báo kết quả kiểm tra cơ sở", "TB-PC06-Đ3 · theo TT 187/2026"),
+    "tb3": ("Thông báo chấn chỉnh cơ sở vi phạm", "TB-PC06 · gửi cơ sở"),
+}
+FORM_ORDER = ["vphc", "xm", "lv", "qd2", "tb1", "tb2", "tb3"]
+LONG = {"hanh_vi", "quy_dinh", "can_cu_lap_bb", "can_cu_xm", "qd_can_cu_nghidinh", "qd_can_cu_khac",
+        "khac_phuc_cu_the", "phat_bo_sung_cu_the", "tam_giu", "thiet_hai_muc_do", "bien_phap_ngan_chan",
+        "qd_thamquyen", "co_quan_xu_phat", "nguoi_thiet_hai", "tc_giayphep", "cn_noio", "tc_diachi",
+        "kt_ketqua", "kt_xuly", "kt_tailieu"}
+DERIVED = {"nguoi_vp_ten", "ten_nguoi_bi_phat", "hanh_vi_nt", "quy_dinh_nt", "dia_chi_co_so", "muc_phat_so"}
+# thông tin dẫn xuất -> các ô nhập thật mà nó dựa vào (để biết ô nhập nào dùng cho biểu mẫu nào)
+MAXB = 6      # số hành vi tối đa trong một biên bản/quyết định
+ALIAS = {"hanh_vi_nt": ["hanh_vi"], "quy_dinh_nt": ["quy_dinh"], "ten_nguoi_bi_phat": ["cn_hoten", "tc_ten"],
+         "nguoi_vp_ten": ["cn_hoten", "tc_daidien"], "kho_bac_full": ["kho_bac"],
+         "dia_chi_co_so": ["cn_noio", "tc_diachi"], "muc_phat_so": ["muc_phat"]}
+for _k in range(1, MAXB + 1):
+    ALIAS["hanh_vi_%d_p" % _k] = ["hanh_vi_%d" % _k]
+    ALIAS["quy_dinh_%d_p" % _k] = ["quy_dinh_%d" % _k]
+_PH = re.compile(r"\{(\w+)(?:\.\w)?\}")
+
+
+def field_forms():
+    """khoá -> tập mã biểu mẫu có dùng (suy ra từ các quy tắc điền)."""
+    used = {}
+    for r in mapping.RULES:
+        for k in _PH.findall(r["fmt"]):
+            for f in r["forms"]:
+                used.setdefault(k, set()).add(f)
+    # số hành vi quyết định cách dàn trang của biên bản/quyết định
+    for k in ("hanh_vi", "quy_dinh"):
+        used.setdefault(k, set()).update(("vphc", "xm", "qd2"))
+    for k in range(1, MAXB + 1):
+        used["gt_%d" % k] = {"vphc"}
+    used["loai_vp"] = set(mapping.ALL)
+    used["co_bo_sung"] = used["co_khac_phuc"] = {"qd2"}
+    for alias, reals in ALIAS.items():
+        for r in reals:
+            used.setdefault(r, set()).update(used.get(alias, ()))
+    return used
+
+
+def meta():
+    used = field_forms()
+    fields = []
+    for key, group, label, typ, note in mapping.FIELDS:
+        forms = sorted(used.get(key, []), key=FORM_ORDER.index)
+        if not forms:
+            continue
+        fields.append(dict(key=key, group=group, label=label, type=typ, note=note, forms=forms, long=key in LONG))
+    return dict(fields=fields,
+                forms=[dict(code=c, name=FORM_LABELS[c][0], sub=FORM_LABELS[c][1]) for c in FORM_ORDER])
+
+
+# ---------------------------------------------------------------- chuẩn hoá giá trị
+def parse_date(v):
+    m = re.match(r"^\s*(\d{1,2})\s*[/\-.]\s*(\d{1,2})\s*[/\-.]\s*(\d{4})\s*$", str(v))
+    if not m:
+        return None
+    d, mo, y = map(int, m.groups())
+    try:
+        datetime.date(y, mo, d)
+    except ValueError:
+        return None
+    return {"full": f"{d:02d}/{mo:02d}/{y}", "d": f"{d:02d}", "m": f"{mo:02d}", "y": str(y)}
+
+
+def parse_time(v):
+    m = re.match(r"^\s*(\d{1,2})\s*[:hH.]\s*(\d{1,2})?\s*$", str(v))
+    if not m:
+        return None
+    h, mi = int(m.group(1)), int(m.group(2) or 0)
+    if h > 23 or mi > 59:
+        return None
+    return {"full": f"{h:02d}:{mi:02d}", "h": f"{h:02d}", "p": f"{mi:02d}"}
+
+
+def normalize(raw):
+    types = {k: t for k, _g, _l, t, _n in mapping.FIELDS}
+    out, bad = {}, []
+    for k, v in raw.items():
+        if v is None or str(v).strip() == "":
+            continue
+        t = types.get(k, "text")
+        if t == "date":
+            p = parse_date(v)
+        elif t == "time":
+            p = parse_time(v)
+        else:
+            p = str(v).strip()
+        if p is None:
+            bad.append(k)
+        else:
+            out[k] = p
+    if out.get("loai_vp") == "Hộ kinh doanh":        # hộ kinh doanh: điền như tổ chức (khối thông tin tổ chức); mức phạt như cá nhân do giao diện tính
+        out["loai_vp"] = "Tổ chức"
+    tc = out.get("loai_vp") == "Tổ chức"
+    if tc:       # tổ chức: người đứng tên là tổ chức/người đại diện; cá nhân: là cá nhân vi phạm
+        out["nguoi_vp_ten"] = out.get("tc_daidien") or out.get("cn_hoten")
+        out["ten_nguoi_bi_phat"] = out.get("tc_ten") or out.get("cn_hoten")
+    else:
+        out["nguoi_vp_ten"] = out.get("cn_hoten") or out.get("tc_daidien")
+        out["ten_nguoi_bi_phat"] = out.get("cn_hoten") or out.get("tc_ten")
+    # nhiều hành vi: hanh_vi_1..n, quy_dinh_1..n, muc_phat_1..n (từ danh sách hành vi đã chọn); nếu chỉ nhập tay thì coi là 1 hành vi
+    n = 0
+    for k in range(1, MAXB + 1):
+        if out.get("hanh_vi_%d" % k) or out.get("quy_dinh_%d" % k):
+            n = k
+    if n == 0 and (out.get("hanh_vi") or out.get("quy_dinh")):
+        for a in ("hanh_vi", "quy_dinh"):
+            if out.get(a):
+                out[a + "_1"] = out[a]
+        n = 1
+    out["n_beh"] = n
+    for k in range(1, n + 1):
+        hv = out.get("hanh_vi_%d" % k)
+        if hv:
+            s = str(hv).strip().rstrip(" .;,")
+            out["hanh_vi_%d_p" % k] = s[:1].upper() + s[1:] + (";" if k < n else ".")
+        qd = out.get("quy_dinh_%d" % k)
+        if qd:
+            s = str(qd).strip().rstrip(" .;,")
+            out["quy_dinh_%d" % k] = s
+            out["quy_dinh_%d_p" % k] = s + (";" if k < n else ".")
+        mp = out.get("muc_phat_%d" % k)
+        if mp:
+            out["muc_phat_%d" % k] = re.sub(r"\s*đồng\.?\s*$", "", str(mp), flags=re.I)
+    # quyền giải trình (Điều 61 Luật XLVPHC): phân từng hành vi vào nhóm "được" / "không được" giải trình
+    co, kh = [], []
+    for k in range(1, n + 1):
+        g, qd = out.get("gt_%d" % k), out.get("quy_dinh_%d" % k)
+        if g in ("co", "khong") and qd:
+            (co if g == "co" else kh).append(qd)
+    if n and len(co) + len(kh) == n:
+        out["gt_co_list"] = "; ".join(co) + "." if co else None
+        out["gt_khong_list"] = "; ".join(kh) + "." if kh else None
+        out["gt_co_none"] = None if co else "(không có)"
+        out["gt_khong_none"] = None if kh else "(không có)"
+        out["gt_none"] = "1" if not co else None
+    kb = str(out.get("kho_bac") or "").strip()      # "khu vực 2" -> "Kho bạc Nhà nước khu vực 2"
+    if kb:
+        out["kho_bac_full"] = kb if re.match(r"(?i)kho bạc", kb) else "Kho bạc Nhà nước " + kb
+    out["dia_chi_co_so"] = (out.get("tc_diachi") or out.get("cn_noio")) if tc else (out.get("cn_noio") or out.get("tc_diachi"))
+    # GCN đăng ký có thay đổi: giữ nguyên cấu trúc mẫu, chỉ nối thêm "; đăng ký thay đổi lần thứ N ngày … (nơi cấp: …)" khi có nhập
+    if out.get("tc_gcn_thaydoi"):
+        out["tc_gcn_thaydoi"] = "; " + str(out["tc_gcn_thaydoi"]).strip().lstrip(";, ")
+    out = {k: v for k, v in out.items() if v not in (None, "")}
+    if out.get("muc_phat"):        # "1.000.000 đồng" -> "1.000.000" khi mẫu đã có sẵn chữ "đồng"
+        out["muc_phat_so"] = re.sub(r"\s*đồng\.?\s*$", "", str(out["muc_phat"]), flags=re.I)
+    # bản không có dấu chấm/chấm phẩy cuối, để chèn giữa câu
+    for src, dst in (("hanh_vi", "hanh_vi_nt"), ("quy_dinh", "quy_dinh_nt")):
+        if out.get(src):
+            out[dst] = str(out[src]).rstrip(" .;,")
+    for k in ("kt_ketqua", "kt_xuly", "kt_tailieu"):
+        if out.get(k):
+            out[k] = str(out[k]).rstrip(" .;")
+    return out, bad
+
+
+def detect_form(name):
+    low = name.lower()
+    for kw, code in mapping.FORM_BY_FILENAME:
+        if kw in low:
+            return code
+    return None
+
+
+def scan_templates(tdir):
+    """Trả về {mã: dict(path, status)} với status: ok | doc | missing."""
+    res = {c: dict(path=None, status="missing", file=None) for c in FORM_ORDER}
+    for p in sorted(Path(tdir).iterdir()):
+        if not p.is_file() or p.name.startswith("~$"):
+            continue
+        code = detect_form(p.stem)
+        if not code:
+            continue
+        if p.suffix.lower() == ".docx":
+            res[code] = dict(path=str(p), status="ok", file=p.name)
+        elif p.suffix.lower() == ".doc" and res[code]["status"] != "ok":
+            res[code] = dict(path=str(p), status="doc", file=p.name)
+    return res
+
+
+def strip_notes(doc):
+    """Xoá phần chú thích hướng dẫn cuối mẫu (các đoạn sau dòng gạch ____ ở cuối)."""
+    body = doc.element.body
+    paras = [c for c in body.iterchildren() if c.tag == "{%s}p" % mapping_ns()]
+    sep = None
+    for c in paras:
+        t = "".join(x.text or "" for x in c.iter("{%s}t" % mapping_ns())).strip()
+        if re.fullmatch(r"_{5,}", t):
+            sep = c
+    if sep is None:
+        return
+    after = False
+    for c in list(body.iterchildren()):
+        if c is sep:
+            after = True
+        if after and c.tag == "{%s}p" % mapping_ns():
+            body.remove(c)
+
+
+def mapping_ns():
+    return "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+
+
+def set_para_text(p, new):
+    from engine import para_text, replace_span
+    old = para_text(p)
+    new = new.replace("\xa0", " ")
+    if old == new:
+        return
+    a = 0
+    while a < min(len(old), len(new)) and old[a] == new[a]:
+        a += 1
+    b = 0
+    while b < min(len(old), len(new)) - a and old[-1 - b] == new[-1 - b]:
+        b += 1
+    s, e = a, len(old) - b
+    mid = new[a:len(new) - b]
+    if e > s:
+        replace_span(p, s, e, mid)
+    elif s > 0:
+        replace_span(p, s - 1, s, old[s - 1] + mid)
+    elif e < len(old):
+        replace_span(p, s, s + 1, mid + old[s])
+    else:
+        p.add_run(mid)
+        from engine import _TXT
+        _TXT.pop(p._p, None)
+
+
+def apply_edits(doc, edits):
+    from engine import paragraphs, para_text
+    if not edits:
+        return 0
+    paras = paragraphs(doc)
+    n = 0
+    for ed in edits:
+        i = ed.get("i")
+        if isinstance(i, int) and 0 <= i < len(paras) and para_text(paras[i]) == ed.get("base"):
+            set_para_text(paras[i], ed.get("text", ""))
+            n += 1
+    return n
+
+
+def layout_behaviours(doc, n):
+    """Mẫu có sẵn 2 dòng 'Hành vi 1/2': với 1 hành vi thì bỏ dòng thừa và nhãn 'Hành vi 1:', với 3+ hành vi thì nhân thêm dòng."""
+    import copy
+    from docx.text.paragraph import Paragraph
+    from engine import paragraphs, para_text
+    if n <= 0:
+        return
+    kmax = min(n, MAXB)
+    for p in list(paragraphs(doc)):
+        t = para_text(p)
+        if re.match(r"^(?:2\. Đã (?:có|thực hiện)[^:]*hành vi vi phạm hành chính:|3\. Quy định tại:|Cụ thể:)\s*\(\d+\)\s*$", t):
+            set_para_text(p, re.sub(r"\s*\(\d+\)\s*$", "", t))        # bỏ số chú thích (8), (9), (11)
+    if n == 1:
+        for p in list(paragraphs(doc)):
+            t = para_text(p)
+            if re.match(r"^Hành vi 2\b", t) or re.match(r"^Hành vi 1 \(", t):
+                p._p.getparent().remove(p._p)
+            elif t.startswith("Hành vi 1: "):
+                set_para_text(p, t[len("Hành vi 1: "):])
+            elif "; [điều khoản vi phạm 2]" in t:
+                set_para_text(p, t.replace("; [điều khoản vi phạm 2]", ""))
+    elif n >= 3:
+        for pat in (r"^Hành vi 2: \[hành vi vi phạm 2\]", r"^Hành vi 2: \[điều khoản vi phạm 2\]", r"^Hành vi 2 \("):
+            src = next((p for p in paragraphs(doc) if re.match(pat, para_text(p))), None)
+            if src is None:
+                continue
+            base_t, prev = para_text(src), src._p
+            for k in range(3, kmax + 1):
+                el = copy.deepcopy(src._p)
+                prev.addnext(el)
+                prev = el
+                set_para_text(Paragraph(el, src._parent), base_t.replace("Hành vi 2", "Hành vi %d" % k).replace(" 2]", " %d]" % k))
+        doc._pcache = None
+        for p in list(paragraphs(doc)):
+            t = para_text(p)
+            if "; [điều khoản vi phạm 2]" in t:
+                set_para_text(p, t.replace("; [điều khoản vi phạm 2]", "".join("; [điều khoản vi phạm %d]" % k for k in range(2, kmax + 1))))
+    doc._pcache = None
+
+
+def _load(path, strip, nb, ng=False):
+    import engine
+    from engine import paragraphs, para_text
+    d = engine.load_doc(path)
+    if strip:
+        strip_notes(d)
+    layout_behaviours(d, nb)
+    if ng:      # không hành vi nào được giải trình: bỏ 2 đoạn hướng dẫn thủ tục giải trình
+        for p in list(paragraphs(d)):
+            if re.match(r"^Trong thời hạn 0[25] ngày làm việc, kể từ ngày lập biên bản này", para_text(p)):
+                p._p.getparent().remove(p._p)
+        d._pcache = None
+    return d
+
+
+_CN_START = re.compile(r"^<?(?:1\.\s*)?Họ và tên(?:>\(\*+\))?:\s*\[họ tên cá nhân\]")
+_CN_REST = re.compile(r"^(?:Ngày, tháng, năm sinh|Nghề nghiệp|Nơi ở hiện tại|Số định danh|ngày cấp)")
+_TC_START = re.compile(r"^<?(?:1\.\s*)?Tên của tổ chức(?:>\(\*+\))?:\s*\[tên cơ sở\]")
+_TC_REST = re.compile(r"^(?:Địa chỉ trụ sở chính|Mã số doanh nghiệp|Số GCN|Người đại diện theo|Chức danh)")
+
+
+def prune_subject(doc, loai):
+    """Mẫu gốc in cả khối thông tin CÁ NHÂN và khối TỔ CHỨC (để người lập tự xóa khối không dùng).
+    Khi đã chọn loại đối tượng: bỏ hẳn khối không dùng (chạy trước khi điền dữ liệu)."""
+    from engine import paragraphs, para_text
+    if loai not in ("Cá nhân", "Tổ chức"):
+        return 0
+    start, rest = (_TC_START, _TC_REST) if loai == "Cá nhân" else (_CN_START, _CN_REST)
+    ps = list(paragraphs(doc))
+    kill, i = [], 0
+    while i < len(ps):
+        if start.match(para_text(ps[i]).strip()):
+            kill.append(ps[i])
+            j = i + 1
+            while j < len(ps) and rest.match(para_text(ps[j]).strip()):
+                kill.append(ps[j])
+                j += 1
+            i = j
+        else:
+            i += 1
+    n = 0
+    for p in kill:
+        par = p._p.getparent()
+        if par is not None and par.tag.endswith("}tc") and len(par.findall(p._p.tag)) <= 1:
+            continue                      # không bỏ đoạn duy nhất của một ô bảng
+        par.remove(p._p)
+        n += 1
+    doc._pcache = None
+    return n
+
+
+def prune_optional(doc, values):
+    """Quyết định xử phạt: chỉ giữ mục 'hình thức xử phạt bổ sung' / 'biện pháp khắc phục hậu quả' khi hành vi có áp dụng (chọn 'Không' → bỏ mục)."""
+    from engine import paragraphs, para_text, replace_span
+    no_bs, no_kp = values.get("co_bo_sung") == "Không", values.get("co_khac_phuc") == "Không"
+    if not (no_bs or no_kp):
+        return 0
+    ps = list(paragraphs(doc))
+    txt = [para_text(p).strip() for p in ps]
+    idx = lambda pat, a=0: next((i for i in range(a, len(txt)) if re.match(pat, txt[i])), None)
+    kill = []
+    b = idx(r"b\) Hình thức xử phạt bổ sung")
+    c = idx(r"c\) Biện pháp khắc phục hậu quả")
+    if b is not None and c is not None:
+        if no_bs:
+            kill += range(b, c)
+        if no_kp:
+            end = idx(r"cho: \(16\)", c)
+            end = end if end is not None else idx(r"Điều 2\.", c) - 1
+            kill += range(c, end + 1)
+        elif no_bs:
+            replace_span(ps[c], 0, 2, "b)")
+    n = 0
+    for i in sorted(set(kill), reverse=True):
+        par = ps[i]._p.getparent()
+        if par is not None and not (par.tag.endswith("}tc") and len(par.findall(ps[i]._p.tag)) <= 1):
+            par.remove(ps[i]._p)
+            n += 1
+    doc._pcache = None
+    return n
+
+
+_BASE = {}
+
+
+def build(code, raw, tdir, edits=None, strip=True, sdt=False):
+    """Trả về (doc_đã_điền, doc_mẫu_gốc, thông_tin) hoặc (None, None, lỗi)."""
+    import engine
+    engine.reset_cache()
+    values, bad = normalize(raw)
+    t = scan_templates(tdir).get(code)
+    if not t or t["status"] != "ok":
+        return None, None, ("Chưa có file .docx của mẫu này (hãy lưu bản .doc thành .docx)" if t and t["status"] == "doc"
+                            else "Không tìm thấy file mẫu")
+    nb = int(values.get("n_beh") or 0)
+    ng = bool(values.get("gt_none"))
+    doc = _load(t["path"], strip, nb, ng)
+    opt = (code == "qd2", values.get("co_bo_sung"), values.get("co_khac_phuc"))
+    key = (t["path"], os.path.getmtime(t["path"]), bool(strip), nb, ng, values.get("loai_vp"), opt)      # bản gốc chỉ đọc: nạp một lần, dùng lại
+    base = _BASE.get(key)
+    if base is None:
+        base = _load(t["path"], strip, nb, ng)
+        prune_subject(base, values.get("loai_vp"))        # giữ bản gốc cùng cấu trúc đoạn với bản đang điền (để so sánh khi xem trước)
+        if code == "qd2":
+            prune_optional(base, values)
+        _BASE.clear() if len(_BASE) > 20 else None
+        _BASE[key] = base
+    filled = 0
+    doc._sdt = bool(sdt)                              # chế độ "mở bằng Word": bọc chỗ điền thành ô nhập có thẻ để đồng bộ ngược
+    prune_subject(doc, values.get("loai_vp"))        # bỏ khối cá nhân/tổ chức không dùng (chỉ trên bản đang điền, bản gốc `base` giữ nguyên)
+    if code == "qd2":
+        prune_optional(doc, values)
+    for rule in mapping.RULES:
+        if code in rule["forms"] and apply_rule(doc, rule, values) == "ok":
+            filled += 1
+    if values.get("loai_vp") in ("Cá nhân", "Tổ chức"):
+        choose_placeholders(doc, values["loai_vp"])
+    from engine import paragraphs, para_text
+    gen = [para_text(p) for p in paragraphs(doc)]
+    applied = apply_edits(doc, edits)
+    info = dict(file=t["file"], filled=filled, edits=applied, gen=gen)
+    if sdt:
+        from engine import finalize_sdt
+        info["sdt"] = finalize_sdt(doc, {f[0]: f[2] for f in mapping.FIELDS})
+    return doc, base, info
+
+
+def preview(raw, codes, tdir, edits=None, strip=True):
+    from render import render_doc
+    import json
+    res = {}
+    global _USED
+    if _USED is None:
+        _USED = field_forms()
+    for code in codes:
+        # bộ nhớ đệm: chỉ dựng lại khi dữ liệu mà biểu mẫu này thực sự dùng thay đổi
+        rel = {k: v for k, v in raw.items() if (code in _USED.get(k, ()) or k == "loai_vp") and str(v or "").strip()}
+        t = scan_templates(tdir).get(code)
+        mt = os.path.getmtime(t["path"]) if t and t.get("path") else 0
+        key = (code, json.dumps(rel, sort_keys=True, ensure_ascii=False),
+               json.dumps((edits or {}).get(code) or [], sort_keys=True, ensure_ascii=False), bool(strip), mt)
+        hit = _PV.get(key)
+        if hit is not None:
+            res[code] = hit
+            continue
+        doc, base, info = build(code, raw, tdir, (edits or {}).get(code), strip)
+        if doc is None:
+            res[code] = dict(error=info)
+            continue
+        h, todo, fill = render_doc(doc, base, gen=info["gen"])
+        res[code] = dict(html=h, todo=todo, fill=fill, file=info["file"], edits=info["edits"])
+        if len(_PV) > 60:
+            _PV.clear()
+        _PV[key] = res[code]
+    return res
+
+
+_PV, _USED = {}, None
+
+
+def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False):
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    report = []
+    _PV.clear()      # không giữ lại nội dung xem trước trong bộ nhớ sau khi xuất
+    for code in codes:
+        item = dict(code=code, name=FORM_LABELS[code][0])
+        doc, _b, info = build(code, raw, tdir, (edits or {}).get(code), strip, sdt)
+        if doc is None:
+            item.update(ok=False, error=info)
+        else:
+            if not sdt:
+                blank_to_dots(doc)
+            out = outdir / info["file"]
+            try:
+                doc.save(str(out))
+                item.update(ok=True, file=info["file"], path=str(out), filled=info["filled"], edits=info["edits"])
+                if sdt:
+                    item["sdt"] = info.get("sdt", {})
+            except PermissionError:
+                item.update(ok=False, error="File đang mở trong Word - hãy đóng rồi xuất lại")
+        report.append(item)
+    return report
+
+
+def word_changes(path, init):
+    """So file Word đã lưu với lúc mở: trả về {khoá thông tin: giá trị mới} cho các ô nhập mà người dùng đã sửa."""
+    from engine import read_sdt
+    cur = read_sdt(path)
+    ch = {}
+    for tag, i in init.items():
+        c = cur.get(tag)
+        if c is None:
+            continue
+        new = "" if c["ph"] else c["text"].strip()
+        old = "" if i["ph"] else i["text"].strip()
+        if new != old and i["key"] not in ch:
+            ch[i["key"]] = new
+    return ch
+
+
+_BLANK = re.compile(r"\[[^\[\]\n]{0,80}\]")
+
+
+def blank_to_dots(doc):
+    """Khi xuất file: chỗ chưa điền còn dạng [.....] / [nội dung gợi ý] → chuyển thành dấu chấm ........ để viết tay."""
+    from engine import paragraphs, para_text, replace_span
+    from docx.shared import Pt
+    from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    sec = doc.sections[0]
+    page_w = (sec.page_width - sec.left_margin - sec.right_margin) / 12700.0          # pt
+
+    def line_width(p):
+        tc = p._p.getparent()
+        if tc is not None and tc.tag == W + "tc":                       # đoạn trong ô bảng: lấy bề rộng của ô
+            w = tc.find(W + "tcPr/" + W + "tcW")
+            try:
+                if w is not None and w.get(W + "type") in (None, "dxa") and int(w.get(W + "w")) > 0:
+                    return int(w.get(W + "w")) / 20.0 - 11
+            except ValueError:
+                pass
+            return None
+        return page_w
+
+    n = 0
+    for p in paragraphs(doc):
+        for _ in range(60):
+            t = para_text(p)
+            m = _BLANK.search(t)
+            if not m:
+                break
+            tail = t[m.end():]
+            lw = line_width(p)
+            # chỗ trống ở cuối dòng → kéo dấu chấm đến hết dòng (tab có đường dẫn chấm, canh lề phải)
+            if lw and re.fullmatch(r"\s*[.;,]*\s*", tail) and "\t" not in t[:m.start()] and not t[:m.start()].endswith("\t"):
+                try:
+                    pf = p.paragraph_format
+                    ri = pf.right_indent.pt if pf.right_indent else 0
+                    pos = lw - ri - 2
+                    if pos > 60:
+                        pf.tab_stops.clear_all()
+                        pf.tab_stops.add_tab_stop(Pt(pos), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+                        replace_span(p, m.start(), m.end(), "\t")
+                        n += 1
+                        continue
+                except Exception:
+                    pass
+            inner = m.group(0)[1:-1]
+            k = len(inner.strip()) if re.fullmatch(r"[\s.…·_\-]*", inner) else len(inner)
+            replace_span(p, m.start(), m.end(), "." * max(12, min(k * 2 if k else 12, 50)))
+            n += 1
+    return n
+
+
+def find_edge():
+    import os
+    for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+              r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+              r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+              r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"):
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def to_pdf(docx_path, pdf_path):
+    """Xuất PDF từ bản xem trước (dùng Edge/Chrome không giao diện)."""
+    import subprocess, tempfile, os
+    from render import render_doc, PAGE_CSS
+    exe = find_edge()
+    if not exe:
+        raise RuntimeError("Không tìm thấy Edge/Chrome để xuất PDF")
+    doc = Document(str(docx_path))
+    h, _t, _f = render_doc(doc, None, with_edit=False)
+    sec = doc.sections[0]
+    css = PAGE_CSS.replace(".fill{", ".xfill{").replace(".todo{", ".xtodo{") + (
+        "@page{size:%.0fpt %.0fpt;margin:0}body{margin:0}.page{box-shadow:none!important}"
+        % (sec.page_width.pt, sec.page_height.pt))
+    h = re.sub(r'class="([^"]*)\b(fill|todo)\b', lambda m: 'class="' + m.group(1), h)
+    page = f"<!doctype html><meta charset=utf-8><style>{css}</style>{h}"
+    tmp = Path(tempfile.mkdtemp()) / "p.html"
+    tmp.write_text(page, encoding="utf-8")
+    prof = tempfile.mkdtemp()
+    subprocess.run([exe, "--headless=new", "--disable-gpu", f"--user-data-dir={prof}", "--no-pdf-header-footer",
+                    f"--print-to-pdf={pdf_path}", tmp.as_uri()], timeout=90, capture_output=True)
+    if not Path(pdf_path).exists():
+        raise RuntimeError("Xuất PDF không thành công")

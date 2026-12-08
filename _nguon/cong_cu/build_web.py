@@ -1,0 +1,287 @@
+﻿# -*- coding: utf-8 -*-
+"""Dựng BẢN WEB (chạy hoàn toàn trong trình duyệt, cài như app, tự cập nhật) vào thư mục "Bản web".
+Chạy:  python -X utf8 build_web.py ["ghi chú phiên bản"]
+Kết quả là một thư mục tĩnh: đưa lên bất kỳ nơi lưu trữ web nào (Cloudflare Pages, Netlify, GitHub Pages…) là có link."""
+import sys, re, json, zipfile, subprocess, datetime
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import os
+# Mặc định: dựng vào "Bản web" cạnh thư mục này. Trên đám mây (GitHub Actions) đặt VPHC_OUT / VPHC_TPL.
+OUT = Path(os.environ["VPHC_OUT"]) if os.environ.get("VPHC_OUT") else HERE.parent / "Bản web"
+TPL = Path(os.environ["VPHC_TPL"]) if os.environ.get("VPHC_TPL") else HERE.parent / "biểu mẫu mới chuẩn"
+NOTE = sys.argv[1] if len(sys.argv) > 1 else "Cập nhật công cụ"
+VER = datetime.datetime.now().strftime("%Y.%m.%d.%H%M")
+
+if not (OUT / "pyodide.asm.wasm").exists():
+    sys.exit("Thiếu các file pyodide trong Bản web (lõi Python chạy trong trình duyệt).")
+
+
+def w(rel, text):
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8", newline="\n")
+
+
+# ---------------------------------------------------------------- 1. gói mã + mẫu biểu
+with zipfile.ZipFile(OUT / "pack.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    for f in ("core", "engine", "mapping", "render", "webapi"):
+        z.write(HERE / (f + ".py"), "app/" + f + ".py")
+    n = 0
+    for p in sorted(TPL.glob("*.docx")):
+        if not p.name.startswith("~$"):
+            z.write(p, "mau/" + p.name)
+            n += 1
+print("pack.zip:", n, "mẫu")
+
+# ---------------------------------------------------------------- 2. thư viện luật (tĩnh)
+import luat
+docs = luat.load_all()
+(OUT / "library.json").write_text(json.dumps(dict(docs=docs, superseded=list(luat.SUPERSEDED)), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+luat_date = {d["van_ban"]["so"]: d["van_ban"].get("cap_nhat", "") for d in docs}
+print("library.json:", sum(len(d["entries"]) for d in docs), "hành vi")
+
+# ---------------------------------------------------------------- 3. giao diện
+html = (HERE / "web" / "index.html").read_text(encoding="utf-8")
+
+
+def rep(old, new, count=1):
+    global html
+    if html.count(old) != count:
+        sys.exit(f"Không tìm thấy đúng {count} chỗ cần sửa: {old[:70]!r} (thấy {html.count(old)})")
+    html = html.replace(old, new)
+
+
+rep('it.ok&&it.path?h("button",{class:"btn sm",onclick:()=>api("/api/open",{path:it.path})},"Mở"):null,', "null,")
+rep('it.ok&&it.pdf?h("button",{class:"btn sm",onclick:()=>api("/api/open",{path:it.pdf})},"PDF"):null,', "null,")
+rep('h("a",{class:"btn sm",style:"text-decoration:none",href:"/download?path="+encodeURIComponent(it.path),download:true},"Tải")',
+    'h("button",{class:"btn sm",onclick:()=>window.__dl(it.path)},"Tải")')
+rep('h("button",{class:"btn",onclick:openRoot},ic("folder")," Thư mục tổng"),h("button",{class:"btn pri",onclick:()=>openDir(r.folder)},ic("folder-open")," Mở thư mục hồ sơ này")',
+    'h("button",{class:"btn pri",onclick:()=>{const z=r.report.find(x=>x.code==="zip");if(z&&z.path)window.__dl(z.path)}},ic("folder-open")," Tải tất cả (.zip)")')
+rep("if(o.open)openDir(r.folder);", 'if(o.open){const z=r.report.find(x=>x.code==="zip");if(z&&z.path)window.__dl(z.path)}')
+rep('opt("open","Mở thư mục sau khi xuất","")', 'opt("open","Tự tải gói .zip về máy ngay","Các file cũng có nút Tải riêng trong bảng kết quả")')
+rep('opt("pdf","PDF","Bản để gửi/xem nhanh (dựng từ bản xem trước)"),', "")
+rep('opt("zip","Nén tất cả thành 1 file .zip","Tiện gửi cả bộ hồ sơ"),', "")
+rep("lưu vào thư mục “Hồ sơ đã lập / ${caseName()}”", "tải về máy với tên “${caseName()}”")
+# --- hồ sơ: tải từng hồ sơ / sao lưu tất cả / mở từ file (chỉ bản web)
+rep('d.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."));d.classList.add("show");return}',
+    'd.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."));if(window.__caseFoot)d.append(window.__caseFoot(d));d.classList.add("show");return}')
+rep('const box=h("div",{});d.append(q,box);', 'const box=h("div",{});d.append(q,box);if(window.__caseFoot)d.append(window.__caseFoot(d));')
+rep('h("button",{title:"Xoá",onclick:async ev=>',
+    'window.__caseDl?h("button",{title:"Tải hồ sơ này về máy (file .vphc.json)",style:"color:#1f5fbf",onclick:ev=>{ev.stopPropagation();window.__caseDl(c.name)}},ic("download")):null,h("button",{title:"Xoá",onclick:async ev=>')
+rep("</head>", '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a">'
+    '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hồ sơ VPHC">'
+    '<link rel="apple-touch-icon" href="icon-192.png">'
+    '<style>#bWord,#bQuit,#bRoot{display:none!important}#vboot{position:fixed;inset:0;background:#0f2a4af2;color:#fff;display:flex;flex-direction:column;'
+    'align-items:center;justify-content:center;gap:10px;z-index:9999;font:15px Segoe UI,system-ui,sans-serif;text-align:center;padding:20px}'
+    '#vboot small{opacity:.75;max-width:420px}#vupd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0f2a4a;color:#fff;'
+    'padding:10px 14px;border-radius:10px;box-shadow:0 8px 26px #0006;display:none;gap:12px;align-items:center;z-index:9998;font:14px Segoe UI,system-ui,sans-serif}'
+    '#vupd button{background:#f2c94c;color:#0f2a4a;border:0;border-radius:7px;padding:6px 12px;font-weight:700;cursor:pointer}</style></head>')
+
+SHIM = r"""
+<script>
+/* ===== BẢN WEB: thay máy chủ cục bộ bằng Python chạy ngay trong trình duyệt. Hồ sơ chỉ nằm trên máy này (localStorage). ===== */
+(()=>{
+const LS=localStorage,rf=window.fetch.bind(window);
+const V=window.VPHC_VAULT||null;   /* có tài khoản (Supabase) → lưu mã hóa trên máy chủ; không có → lưu cục bộ */
+const LSDB={get:k=>{try{const v=JSON.parse(LS.getItem(k));return v==null?undefined:v}catch(e){return undefined}},set:(k,v)=>LS.setItem(k,JSON.stringify(v)),del:k=>LS.removeItem(k),keys:p=>Object.keys(LS).filter(k=>k.startsWith(p))};
+const DB=V?V.DB:LSDB;
+const jget=(k,d)=>{const v=DB.get(k);return v===undefined?d:v};
+const jset=(k,v)=>DB.set(k,v);
+const p2=n=>String(n).padStart(2,"0");
+const dmy=t=>{const d=new Date(t);return p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()};
+const hm=t=>{const d=new Date(t);return p2(d.getHours())+":"+p2(d.getMinutes())};
+const SEED={defaults:{dia_danh:"Thành phố Hồ Chí Minh",cn_quoctich:"Việt Nam",qd_hieu_luc:"ngày ký",han_nop_phat:"10",ma_co_quan:"0090000918",so_tk_nsnn:"7111.0.1053629",ma_chuong:"009",ma_tieu_muc:"4278"},presets:[],history:[],counters:{}};
+const getSet=()=>jget("vphc_settings",null)||JSON.parse(JSON.stringify(SEED));
+const safe=s=>(String(s||"").replace(/[\\/:*?"<>|]+/g," ").replace(/^[ .]+|[ .]+$/g,"")).slice(0,80)||"Hồ sơ mới";
+const CK="vphc_case:";
+const caseKeys=()=>DB.keys(CK);
+function listCases(){
+  return caseKeys().map(k=>{const d=jget(k,null);if(!d)return null;const v=(d.state||{}).values||{};const org=v.loai_vp==="Tổ chức"||v.loai_vp==="Hộ kinh doanh";
+    const sub=[org?v.tc_ten:v.cn_hoten,org?v.cn_hoten:v.tc_ten].filter(Boolean).join(" · ");
+    return {name:k.slice(CK.length),title:d.title||k.slice(CK.length),sub,loai:v.loai_vp||"",nbeh:((d.state||{}).behs||[]).length,when:dmy(d._when||0)+" "+hm(d._when||0),_t:d._when||0}})
+    .filter(Boolean).sort((a,b)=>b._t-a._t).map(({_t,...r})=>r)}
+function readDraft(){const d=jget("vphc_draft",null);if(!d)return null;if(Date.now()-d.when>3*864e5){DB.del("vphc_draft");return null}d.when_txt=hm(d.when)+" "+dmy(d.when);return d}
+const BLOBS=new Map();
+window.__dl=path=>{const b=BLOBS.get(path);if(!b)return alert("Không còn dữ liệu file này. Hãy xuất lại.");const a=document.createElement("a");a.href=URL.createObjectURL(b.blob);a.download=b.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+/* --- hồ sơ ⇄ file (.vphc.json): tải về, sao lưu tất cả, mở lại --- */
+const dlBlob=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+const say=(t,ms)=>{try{toast(t,ms)}catch(e){alert(t)}};
+const stamp=()=>{const d=new Date();return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"_"+p2(d.getHours())+p2(d.getMinutes())};
+window.__caseDl=name=>{const d=jget(CK+safe(name),null);if(!d)return say("Không tìm thấy hồ sơ");
+  dlBlob(new Blob([JSON.stringify({app:"vphc",v:1,cases:[{name:safe(name),data:d}]})],{type:"application/json"}),safe(d.title||name)+".vphc.json");say("Đã tải hồ sơ: "+(d.title||name))};
+window.__backupAll=()=>{const cs=caseKeys().map(k=>({name:k.slice(CK.length),data:jget(k,null)})).filter(c=>c.data);if(!cs.length)return say("Chưa có hồ sơ nào để sao lưu");
+  dlBlob(new Blob([JSON.stringify({app:"vphc",v:1,cases:cs})],{type:"application/json"}),"Sao_luu_VPHC_"+stamp()+".vphc.json");say("Đã tải bản sao lưu "+cs.length+" hồ sơ")};
+function putCase(name,data){const base=safe(name);let n=base,i=2;while(DB.get(CK+n)!==undefined)n=base+" ("+(i++)+")";data._when=data._when||Date.now();jset(CK+n,data);return n}
+window.__importFiles=async files=>{let ok=0,bad=0,last=null;
+  for(const f of files){try{const j=JSON.parse(await f.text());const list=j&&j.app==="vphc"&&Array.isArray(j.cases)?j.cases:(j&&j.state?[{name:j.title||f.name,data:j}]:null);
+    if(!list)throw 0;for(const c of list){if(!c||!c.data||!c.data.state)throw 0;last=putCase(c.data.title||c.name,c.data);ok++}}catch(e){bad++}}
+  if(ok&&window.__reloadCases)window.__reloadCases();
+  say(ok?("Đã mở "+ok+" hồ sơ từ file"+(bad?" ("+bad+" file không hợp lệ)":"")+" — xem ở nút Mở hồ sơ"):"File không phải hồ sơ của công cụ này",3500);return {ok,bad,last}};
+window.__caseFoot=drop=>{const inp=document.createElement("input");inp.type="file";inp.accept=".json,.vphc,application/json";inp.multiple=true;inp.style.display="none";
+  inp.onchange=async()=>{await window.__importFiles([...inp.files]);inp.value="";drop.classList.remove("show")};
+  const mk=(t,fn)=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="flex:1;padding:9px 6px;border:1px solid #cfd8e4;background:#f4f8fd;border-radius:8px;font:inherit;font-size:13px;cursor:pointer";b.onclick=e=>{e.stopPropagation();fn()};return b};
+  const r=document.createElement("div");r.style.cssText="display:flex;gap:8px;padding:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e9f1";
+  r.append(mk("Mở từ file…",()=>inp.click()),mk("Sao lưu tất cả",window.__backupAll),inp);r.addEventListener("click",e=>e.stopPropagation());return r};
+addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
+addEventListener("drop",e=>{const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])].filter(f=>/\.(vphc\.)?json$|\.vphc$/i.test(f.name));if(fs.length){e.preventDefault();window.__importFiles(fs)}});
+/* --- cầu nối tới Python (Web Worker) --- */
+const worker=new Worker("worker.js");let seq=0;const pend=new Map();
+const boot=()=>{const d=document.createElement("div");d.id="vboot";d.innerHTML='<b style="font-size:18px">Đang chuẩn bị công cụ…</b><span id="vbs">Khởi động</span><small>Lần đầu cần khoảng 10–20 giây để nạp bộ xử lý. Các lần sau mở rất nhanh và dùng được cả khi không có mạng.</small>';document.body.append(d)};
+if(document.body)boot();else document.addEventListener("DOMContentLoaded",boot);
+worker.onmessage=e=>{const m=e.data;
+  if(m.status){const s=document.getElementById("vbs");if(s)s.textContent=m.status;return}
+  const p=pend.get(m.id);if(!p)return;pend.delete(m.id);m.ok?p.res(m.res):p.rej(new Error(m.error))};
+const call=(fn,arg)=>new Promise((res,rej)=>{const id=++seq;pend.set(id,{res,rej});worker.postMessage({id,fn,arg})});
+let LIBP=null;const lib=()=>LIBP||(LIBP=rf("library.json").then(r=>r.json()));
+let METAC=null,SESSION=false;
+async function resetSession(){if(SESSION)return;SESSION=true;const s=getSet();let ch=false;
+  if((s.counters&&Object.keys(s.counters).length)||(s.defaults&&Object.keys(s.defaults).length)){s.counters={};s.defaults={};ch=true}
+  try{const sup=(await lib()).superseded||[];const old=(s.history||[]).filter(h=>sup.some(k=>(h.quy_dinh||"").includes(k)));if(old.length){s.history=s.history.filter(h=>!old.includes(h));ch=true}}catch(e){}
+  if(ch)jset("vphc_settings",s)}
+const nofile={ok:false,error:"Bản web không có chức năng mở bằng Word. Hãy xuất file .docx (nút Xuất file) rồi mở bằng Word."};
+const API={
+  hello:async()=>({app:"vphc"}),
+  async meta(){const first=!METAC;const mp=first?call("meta","").then(r=>{METAC=JSON.parse(r)}):null;
+    if(V){await V.gate();if(first)V.bindUI();else await V.refresh()}
+    if(mp)await mp;await resetSession();const v=document.getElementById("vboot");if(v)v.remove();
+    return {meta:JSON.parse(JSON.stringify(METAC.meta)),settings:getSet(),cases:listCases(),css:METAC.css,outRoot:"thư mục Tải xuống của trình duyệt",draft:readDraft()}},
+  library:async()=>{const l=await lib();return {docs:l.docs}},
+  async preview(d){return JSON.parse(await call("preview",JSON.stringify(d)))},
+  async export(d){d.zip=true;d.pdf=false;const r=JSON.parse(await call("export",JSON.stringify(d)));
+    for(const [path,b64] of Object.entries(r.files||{})){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      BLOBS.set(path,{name:path.split("/").pop(),blob:new Blob([u],{type:path.endsWith(".zip")?"application/zip":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})})}
+    const s=getSet(),year=String(new Date().getFullYear());s.counters=s.counters||{};
+    for(const [key,code] of [["vphc_so","vphc"],["xm_so","xm"],["lv_so","lv"],["qd_so","qd"]]){const m=/^\s*(\d+)/.exec(String((d.values||{})[key]||""));
+      if(m){let c=s.counters[code]||{};const n=parseInt(m[1],10);if(c.year!==year||n>(c.last||0))s.counters[code]={year,last:n}}}
+    jset("vphc_settings",s);return {folder:r.folder,report:r.report}},
+  async save_case(d){const cur=d.file?safe(d.file):null;let name;
+    if(cur&&DB.get(CK+cur)!==undefined)name=cur;else{const base=safe(d.name);name=base;let n=2;while(DB.get(CK+name)!==undefined)name=base+" ("+(n++)+")"}
+    d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
+  async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
+  async delete_case(d){DB.del(CK+safe(d.name));return {cases:listCases()}},
+  async settings(d){const s=getSet();for(const k of ["defaults","presets","history"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
+  async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
+  async clear_draft(){DB.del("vphc_draft");return {ok:true}},
+  open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),
+  open_word:async()=>nofile,word_poll:async()=>({updates:[],watching:0}),convert:async()=>({results:[]})
+};
+window.fetch=(u,o)=>{
+  if(typeof u==="string"&&u.startsWith("/api/")){
+    const name=u.slice(5).split("?")[0],body=o&&o.body?JSON.parse(o.body):{};
+    return (API[name]?API[name](body):Promise.reject(new Error("Không có chức năng: "+name)))
+      .then(r=>new Response(JSON.stringify(r),{headers:{"Content-Type":"application/json"}}))
+      .catch(e=>new Response(JSON.stringify({error:e.message}),{headers:{"Content-Type":"application/json"}}))}
+  return rf(u,o)};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+})();
+</script>
+"""
+CFG = {}
+cfgp = HERE / "web_config.json"
+if cfgp.exists():
+    CFG = json.loads(cfgp.read_text(encoding="utf-8-sig"))
+ACCOUNTS = bool(CFG.get("url") and CFG.get("anon"))
+w("config.js", "window.VPHC_CONFIG=" + json.dumps(dict(url=CFG.get("url", ""), anon=CFG.get("anon", "")), ensure_ascii=False) + ";\n")
+(OUT / "vault.js").write_text((HERE / "web_vault.js").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+print("Tài khoản (Supabase):", "BẬT" if ACCOUNTS else "tắt (lưu cục bộ trong trình duyệt)")
+if ACCOUNTS:
+    rep("#bWord,#bQuit,#bRoot{display:none!important}", "#bWord,#bRoot{display:none!important}")
+    rep("#bRoot,#bQuit{display:none!important}", "#bRoot{display:none!important}")
+    rep("Bản nháp chỉ nằm trên máy này và tự xóa sau 3 ngày hoặc khi xuất file.", "Bản nháp được mã hóa và lưu trong tài khoản của bạn, tự xóa sau 3 ngày hoặc khi xuất file.")
+rep("<head>", '<head><script src="config.js"></script><script src="vault.js"></script>' + SHIM)
+
+UPD = r"""
+<div id="vupd"><span id="vupt">Có bản mới của công cụ.</span><button id="vupb">Cập nhật ngay</button></div>
+<script>
+/* Tự cập nhật: mỗi lần mở (và mỗi 30 phút) hỏi máy chủ có bản mới không. Bản nháp luôn được lưu tự động nên cập nhật không mất dữ liệu. */
+(()=>{
+if(!("serviceWorker" in navigator))return;
+const bar=document.getElementById("vupd");let waiting=null;
+const show=(w,note)=>{waiting=w;document.getElementById("vupt").textContent="Có bản mới"+(note?": "+note:"")+".";bar.style.display="flex"};
+document.getElementById("vupb").onclick=()=>{if(waiting)waiting.postMessage("skip");else location.reload()};
+navigator.serviceWorker.register("sw.js").then(reg=>{
+  const watch=r=>{const w=r.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)verNote().then(n=>show(w,n))})};
+  if(reg.waiting&&navigator.serviceWorker.controller)verNote().then(n=>show(reg.waiting,n));
+  reg.addEventListener("updatefound",()=>watch(reg));
+  const chk=()=>reg.update().catch(()=>{});chk();setInterval(chk,30*60*1000);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()})}).catch(()=>{});
+const verNote=()=>fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>v.ghi_chu||"").catch(()=>"");
+let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;location.reload()});
+})();
+</script>
+"""
+rep("</body>", UPD + "</body>")
+(OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
+
+# ---------------------------------------------------------------- 4. worker, manifest, phiên bản
+w("worker.js", r"""/* Chạy Python (Pyodide) ngoài luồng giao diện để thao tác không bị đơ. Mọi file lấy từ chính trang này, không gọi dịch vụ ngoài. */
+importScripts("pyodide.js");
+let py=null;
+const ready=(async()=>{
+  const say=s=>postMessage({status:s});
+  say("Nạp bộ xử lý Python…");
+  py=await loadPyodide({indexURL:"./"});
+  say("Nạp thư viện xử lý Word…");
+  await py.loadPackage(["lxml","typing-extensions"]);
+  const whl=await (await fetch("python_docx-1.2.0-py3-none-any.whl")).arrayBuffer();
+  py.unpackArchive(whl,"wheel");
+  say("Nạp biểu mẫu…");
+  const pack=await (await fetch("pack.zip")).arrayBuffer();
+  py.unpackArchive(pack,"zip",{extractDir:"/"});
+  py.runPython("import sys\nsys.path.insert(0,'/app')\nimport webapi");
+  say("Sẵn sàng");
+})();
+onmessage=async e=>{
+  const {id,fn,arg}=e.data;
+  try{await ready;const r=py.pyimport("webapi")[fn](arg);postMessage({id,ok:true,res:r})}
+  catch(err){postMessage({id,ok:false,error:String(err&&err.message||err).split("\n").slice(-3).join(" ")})}
+};
+""")
+
+w("manifest.webmanifest", json.dumps(dict(
+    name="Lập hồ sơ xử phạt VPHC", short_name="Hồ sơ VPHC", description="Lập hồ sơ xử phạt vi phạm hành chính — dữ liệu chỉ nằm trên máy của bạn",
+    start_url="./", scope="./", display="standalone", background_color="#0f2a4a", theme_color="#0f2a4a", lang="vi",
+    icons=[dict(src="icon-192.png", sizes="192x192", type="image/png", purpose="any"),
+           dict(src="icon-512.png", sizes="512x512", type="image/png", purpose="any"),
+           dict(src="icon-maskable-512.png", sizes="512x512", type="image/png", purpose="maskable")]), ensure_ascii=False, indent=1))
+w("version.json", json.dumps(dict(phien_ban=VER, ghi_chu=NOTE, luat=luat_date), ensure_ascii=False, indent=1))
+
+# ---------------------------------------------------------------- 5. icon
+logo = re.search(r'<div class="logo">\s*(<svg.*?</svg>)', (HERE / "web" / "index.html").read_text(encoding="utf-8"), re.S).group(1)
+try:
+    if os.environ.get("VPHC_SKIP_ICONS"):   # đám mây không có Edge: giữ icon đã có trong kho
+        raise RuntimeError("bỏ qua dựng icon (VPHC_SKIP_ICONS) — dùng icon sẵn có")
+    import core
+    edge = core.find_edge()
+    for name, size, pad in (("icon-192.png", 192, 0.06), ("icon-512.png", 512, 0.06), ("icon-maskable-512.png", 512, 0.2)):
+        bg = "#0f2a4a" if "maskable" in name else "transparent"
+        page = OUT / "_icon.html"
+        page.write_text(f'<!doctype html><meta charset=utf-8><body style="margin:0;background:{bg}"><div style="width:{size}px;height:{size}px;padding:{int(size*pad)}px;box-sizing:border-box">'
+                        f'<div style="width:100%;height:100%">{logo.replace("<svg", "<svg style=width:100%;height:100%", 1)}</div></div>', encoding="utf-8")
+        subprocess.run([edge, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000" if bg == "transparent" else "--default-background-color=ff0f2a4a",
+                        f"--screenshot={OUT / name}", f"--window-size={size},{size}", page.as_uri()], timeout=90, capture_output=True)
+        page.unlink(missing_ok=True)
+except Exception as ex:
+    print("Không tạo được icon:", ex)
+
+# ---------------------------------------------------------------- 6. service worker (bộ nhớ đệm + cập nhật)
+SKIP_TOP = {".git", "_nguon", ".github", "node_modules"}   # không phục vụ trên web → không đưa vào danh sách tải sẵn
+assets = sorted(str(p.relative_to(OUT)).replace("\\", "/") for p in OUT.rglob("*")
+                if p.is_file() and p.name not in ("sw.js",) and p.relative_to(OUT).parts[0] not in SKIP_TOP)
+assets = ["./"] + assets
+w("sw.js", f"""/* Tự sinh bởi build_web.py — phiên bản {VER} */
+const VER="{VER}",CACHE="vphc-"+VER,ASSETS={json.dumps(assets, ensure_ascii=False)};
+self.addEventListener("install",e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))}});
+self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("vphc-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
+self.addEventListener("message",e=>{{if(e.data==="skip")self.skipWaiting()}});
+self.addEventListener("fetch",e=>{{
+  if(e.request.method!=="GET")return;
+  const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+  if(u.pathname.endsWith("/version.json")){{e.respondWith(fetch(e.request,{{cache:"no-store"}}).catch(()=>caches.match(e.request)));return}}
+  e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request)))}});
+""")
+print("Xong. Phiên bản", VER, "→", OUT)
+

@@ -1,0 +1,1291 @@
+{
+"van_ban": {
+"so": "283/2026/NĐ-CP",
+"loai": "Nghị định",
+"ngay": "15/07/2026",
+"co_quan": "Chính phủ",
+"hieu_luc": "Còn hiệu lực",
+"ten": "Quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+"pham_vi": "Hành vi thuộc thẩm quyền xử phạt của Công an nhân dân",
+"cap_nhat": "05/12/2026",
+"linh_vuc": "Lao động, bảo hiểm xã hội, người lao động đi làm việc ở nước ngoài"
+},
+"entries": [
+{
+"dieu": 8,
+"dieu_ten": "Vi phạm quy định về dịch vụ việc làm đối với tổ chức dịch vụ việc làm công",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho người lao động khoản tiền đã thu trái pháp luật và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại điểm a khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với tổ chức dịch vụ việc làm công có một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "không bảo đảm an toàn, bảo mật dữ liệu cá nhân, dữ liệu lao động, dữ liệu giao dịch việc làm theo quy định của pháp luật.",
+"quy_dinh": "điểm c khoản 2 Điều 8 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 9,
+"dieu_ten": "Vi phạm quy định về dịch vụ việc làm đối với doanh nghiệp hoạt động dịch vụ việc làm",
+"khoan": "3",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với doanh nghiệp hoạt động dịch vụ việc làm có một trong các hành vi sau đây:",
+"diem": "đ",
+"hanh_vi": "doanh nghiệp hoạt động kinh doanh dịch vụ việc làm theo phương thức thương mại điện tử không thực hiện kết nối, chia sẻ, đồng bộ thông tin, dữ liệu trên Sàn giao dịch việc làm quốc gia khi bảo đảm các điều kiện theo quy định của pháp luật về thương mại điện tử.",
+"quy_dinh": "điểm đ khoản 3 Điều 9 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định về việc làm",
+"khoan": "4",
+"fine": {
+"min": "50.000.000",
+"max": "70.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho cá nhân, tổ chức sử dụng dịch vụ việc làm khoản tiền đã thu của cá nhân, tổ chức sử dụng dịch vụ việc làm và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Tịch thu tang vật vi phạm hành chính là hồ sơ giả mạo đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "gian lận, giả mạo hồ sơ trong việc thực hiện chính sách về việc làm, đánh giá, cấp chứng chỉ kỹ năng nghề quốc gia mà không bị truy cứu trách nhiệm hình sự hoặc chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm a khoản 4 Điều 10 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định về việc làm",
+"khoan": "4",
+"fine": {
+"min": "50.000.000",
+"max": "70.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho cá nhân, tổ chức sử dụng dịch vụ việc làm khoản tiền đã thu của cá nhân, tổ chức sử dụng dịch vụ việc làm và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Tịch thu tang vật vi phạm hành chính là hồ sơ giả mạo đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "lợi dụng hoạt động dịch vụ việc làm xâm phạm đến chủ quyền quốc gia, quốc phòng, an ninh, lợi ích quốc gia, dân tộc, trật tự, an toàn xã hội, lợi ích công cộng, quyền và lợi ích hợp pháp của cơ quan, tổ chức, cá nhân mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm b khoản 4 Điều 10 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 10,
+"dieu_ten": "Vi phạm quy định về việc làm",
+"khoan": "4",
+"fine": {
+"min": "50.000.000",
+"max": "70.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho cá nhân, tổ chức sử dụng dịch vụ việc làm khoản tiền đã thu của cá nhân, tổ chức sử dụng dịch vụ việc làm và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại khoản 3 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Tịch thu tang vật vi phạm hành chính là hồ sơ giả mạo đối với hành vi vi phạm quy định tại điểm a khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "mua bán, trao đổi, chiếm đoạt trái phép thông tin, dữ liệu trong cơ sở dữ liệu về người lao động và thông tin về thị trường lao động chưa được cơ quan quản lý nhà nước có thẩm quyền công bố, phổ biến mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm c khoản 4 Điều 10 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 11,
+"dieu_ten": "Vi phạm quy định về tuyển dụng, quản lý lao động",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động trả lại cho người lao động khoản tiền đã thu đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:",
+"diem": "d",
+"hanh_vi": "không xuất trình sổ quản lý lao động khi cơ quan quản lý nhà nước có thẩm quyền yêu cầu.",
+"quy_dinh": "điểm d khoản 1 Điều 11 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 11,
+"dieu_ten": "Vi phạm quy định về tuyển dụng, quản lý lao động",
+"khoan": "3",
+"fine": {
+"min": "50.000.000",
+"max": "75.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động trả lại cho người lao động khoản tiền đã thu đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 50.000.000 đồng đến 75.000.000 đồng đối với một trong các hành vi: lôi kéo; dụ dỗ; hứa hẹn; quảng cáo gian dối hoặc thủ đoạn khác để lừa gạt người lao động hoặc để tuyển dụng người lao động với mục đích bóc lột, cưỡng bức lao động nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "một trong các hành vi: lôi kéo; dụ dỗ; hứa hẹn; quảng cáo gian dối hoặc thủ đoạn khác để lừa gạt người lao động hoặc để tuyển dụng người lao động với mục đích bóc lột, cưỡng bức lao động nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 3 Điều 11 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về người lao động nước ngoài làm việc tại Việt Nam",
+"khoan": "3",
+"fine": {
+"min": "15.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện việc thông báo theo quy định đối với hành vi vi phạm tại điểm a, b và điểm c khoản 1 Điều này; Buộc nộp lại giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đã được cấp cho cơ quan có thẩm quyền đã cấp giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đó đối với hành vi vi phạm quy định tại các điểm b, c, d, đ khoản 2, điểm b khoản 3 và khoản 4 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Tịch thu tang vật là giấy tờ, văn bản bị sửa chữa, làm sai lệch hoặc giấy tờ, tài liệu giả mạo đối với hành vi vi phạm tại khoản 4 Điều này; Trục xuất người lao động nước ngoài làm việc tại Việt Nam khi vi phạm quy định tại khoản 3 và khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 25.000.000 đồng đối với người lao động nước ngoài làm việc tại Việt Nam có một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "làm việc nhưng không có giấy phép lao động hoặc không có giấy xác nhận không thuộc diện cấp giấy phép lao động theo quy định của pháp luật.",
+"quy_dinh": "điểm a khoản 3 Điều 13 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về người lao động nước ngoài làm việc tại Việt Nam",
+"khoan": "3",
+"fine": {
+"min": "15.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện việc thông báo theo quy định đối với hành vi vi phạm tại điểm a, b và điểm c khoản 1 Điều này; Buộc nộp lại giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đã được cấp cho cơ quan có thẩm quyền đã cấp giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đó đối với hành vi vi phạm quy định tại các điểm b, c, d, đ khoản 2, điểm b khoản 3 và khoản 4 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Tịch thu tang vật là giấy tờ, văn bản bị sửa chữa, làm sai lệch hoặc giấy tờ, tài liệu giả mạo đối với hành vi vi phạm tại khoản 4 Điều này; Trục xuất người lao động nước ngoài làm việc tại Việt Nam khi vi phạm quy định tại khoản 3 và khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 25.000.000 đồng đối với người lao động nước ngoài làm việc tại Việt Nam có một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "sử dụng giấy phép lao động hoặc giấy xác nhận không thuộc diện cấp giấy phép lao động đã hết hiệu lực.",
+"quy_dinh": "điểm b khoản 3 Điều 13 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về người lao động nước ngoài làm việc tại Việt Nam",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "60.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện việc thông báo theo quy định đối với hành vi vi phạm tại điểm a, b và điểm c khoản 1 Điều này; Buộc nộp lại giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đã được cấp cho cơ quan có thẩm quyền đã cấp giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đó đối với hành vi vi phạm quy định tại các điểm b, c, d, đ khoản 2, điểm b khoản 3 và khoản 4 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Tịch thu tang vật là giấy tờ, văn bản bị sửa chữa, làm sai lệch hoặc giấy tờ, tài liệu giả mạo đối với hành vi vi phạm tại khoản 4 Điều này; Trục xuất người lao động nước ngoài làm việc tại Việt Nam khi vi phạm quy định tại khoản 3 và khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 60.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "sửa chữa, làm sai lệch văn bản, tài liệu trong hồ sơ đề nghị cấp, cấp lại, gia hạn giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đối với người lao động nước ngoài nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm a khoản 4 Điều 13 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 13,
+"dieu_ten": "Vi phạm quy định về người lao động nước ngoài làm việc tại Việt Nam",
+"khoan": "4",
+"fine": {
+"min": "40.000.000",
+"max": "60.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thực hiện việc thông báo theo quy định đối với hành vi vi phạm tại điểm a, b và điểm c khoản 1 Điều này; Buộc nộp lại giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đã được cấp cho cơ quan có thẩm quyền đã cấp giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động đó đối với hành vi vi phạm quy định tại các điểm b, c, d, đ khoản 2, điểm b khoản 3 và khoản 4 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Tịch thu tang vật là giấy tờ, văn bản bị sửa chữa, làm sai lệch hoặc giấy tờ, tài liệu giả mạo đối với hành vi vi phạm tại khoản 4 Điều này; Trục xuất người lao động nước ngoài làm việc tại Việt Nam khi vi phạm quy định tại khoản 3 và khoản 4 Điều này.",
+"kcap": "Phạt tiền từ 40.000.000 đồng đến 60.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "sử dụng giấy tờ, tài liệu giả mạo trong hồ sơ đề nghị cấp, cấp lại, gia hạn giấy phép lao động, giấy xác nhận không thuộc diện cấp giấy phép lao động mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm b khoản 4 Điều 13 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 17,
+"dieu_ten": "Vi phạm quy định về thực hiện hợp đồng lao động",
+"khoan": "3",
+"fine": {
+"min": "15.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động bố trí người lao động làm việc ở địa điểm đã thỏa thuận trong hợp đồng lao động khi có hành vi vi phạm quy định tại điểm a khoản 2 Điều này; Buộc người sử dụng lao động nhận lại người lao động trở lại làm việc sau khi hết thời hạn tạm hoãn thực hiện hợp đồng lao động trừ trường hợp hai bên có thỏa thuận khác hoặc pháp luật có quy định khác và buộc trả lương cho người lao động trong những ngày không nhận người lao động trở lại làm việc sau khi hết thời hạn tạm hoãn thực hiện hợp đồng lao động đối với hành vi vi phạm quy định tại điểm b khoản 2 Điều này; Buộc người sử dụng lao động bố trí người lao động làm công việc đúng với hợp đồng lao động đã giao kết khi có hành vi vi phạm quy định tại điểm c khoản 2 Điều này; Buộc xin lỗi công khai tại nơi cư trú, nơi làm việc, địa điểm khác hoặc trên phương tiện thông tin đại chúng, trừ trường hợp nạn nhân có đơn không yêu cầu.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 30.000.000 đồng đối với hành vi quấy rối tình dục tại nơi làm việc nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "quấy rối tình dục tại nơi làm việc nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 3 Điều 17 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về kỷ luật lao động, trách nhiệm vật chất",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động nhận người lao động trở lại làm việc và trả đủ tiền lương theo hợp đồng lao động cho người lao động tương ứng với những ngày nghỉ việc khi người sử dụng lao động áp dụng hình thức xử lý kỷ luật sa thải thuộc hành vi vi phạm quy định tại điểm đ khoản 2, điểm d khoản 3 Điều này; Buộc người sử dụng lao động trả đủ tiền lương những ngày tạm đình chỉ công việc đối với người lao động khi có hành vi quy định tại điểm e, g khoản 2 Điều này; Buộc người sử dụng lao động xin lỗi công khai đối với người lao động và trả toàn bộ chi phí điều trị, tiền lương cho người lao động trong thời gian điều trị nếu việc xâm phạm gây tổn thương về thân thể người lao động đến mức phải điều trị tại cơ sở y tế khi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc người sử dụng lao động trả lại khoản tiền đã thu hoặc trả đủ tiền lương cho người lao động đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 40.000.000 đồng đối với người sử dụng lao động khi có một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "xâm phạm sức khỏe, tính mạng của người lao động khi xử lý kỷ luật lao động nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm a khoản 3 Điều 25 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 25,
+"dieu_ten": "Vi phạm quy định về kỷ luật lao động, trách nhiệm vật chất",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động nhận người lao động trở lại làm việc và trả đủ tiền lương theo hợp đồng lao động cho người lao động tương ứng với những ngày nghỉ việc khi người sử dụng lao động áp dụng hình thức xử lý kỷ luật sa thải thuộc hành vi vi phạm quy định tại điểm đ khoản 2, điểm d khoản 3 Điều này; Buộc người sử dụng lao động trả đủ tiền lương những ngày tạm đình chỉ công việc đối với người lao động khi có hành vi quy định tại điểm e, g khoản 2 Điều này; Buộc người sử dụng lao động xin lỗi công khai đối với người lao động và trả toàn bộ chi phí điều trị, tiền lương cho người lao động trong thời gian điều trị nếu việc xâm phạm gây tổn thương về thân thể người lao động đến mức phải điều trị tại cơ sở y tế khi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc người sử dụng lao động trả lại khoản tiền đã thu hoặc trả đủ tiền lương cho người lao động đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 40.000.000 đồng đối với người sử dụng lao động khi có một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "xâm phạm danh dự, uy tín hoặc nhân phẩm của người lao động khi xử lý kỷ luật lao động mà không truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm b khoản 3 Điều 25 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 28,
+"dieu_ten": "Vi phạm quy định về lao động là người giúp việc gia đình",
+"khoan": "4",
+"fine": {
+"min": "50.000.000",
+"max": "75.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động phải giao kết hợp đồng lao động bằng văn bản với lao động là người giúp việc gia đình khi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc người sử dụng lao động trả đủ tiền tàu xe đi đường cho lao động là người giúp việc gia đình đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này; Buộc người sử dụng lao động trả lại giấy tờ tùy thân cho lao động là người giúp việc gia đình đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này; Buộc người sử dụng lao động trả đủ tiền bảo hiểm xã hội, bảo hiểm y tế cho lao động là người giúp việc gia đình khi vi phạm quy định tại điểm b khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 50.000.000 đồng đến 75.000.000 đồng đối với người sử dụng lao động có hành vi ngược đãi, quấy rối tình dục, cưỡng bức lao động, hoặc dùng vũ lực đối với người lao động là người giúp việc gia đình nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "người sử dụng lao động có hành vi ngược đãi, quấy rối tình dục, cưỡng bức lao động, hoặc dùng vũ lực đối với người lao động là người giúp việc gia đình nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 4 Điều 28 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 29,
+"dieu_ten": "Vi phạm quy định về người lao động cao tuổi, người khuyết tật",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng khi vi phạm với mỗi người lao động đối với người sử dụng lao động có một trong các hành vi:",
+"diem": "a",
+"hanh_vi": "không tham khảo ý kiến của người lao động là người khuyết tật khi quyết định những vấn đề liên quan đến quyền và lợi ích của họ.",
+"quy_dinh": "điểm a khoản 1 Điều 29 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 29,
+"dieu_ten": "Vi phạm quy định về người lao động cao tuổi, người khuyết tật",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng khi vi phạm với mỗi người lao động đối với người sử dụng lao động có một trong các hành vi:",
+"diem": "b",
+"hanh_vi": "sử dụng người lao động là người khuyết tật nhẹ suy giảm khả năng lao động từ 51% trở lên hoặc khuyết tật nặng hoặc khuyết tật đặc biệt nặng làm thêm giờ, làm việc vào ban đêm, trừ trường hợp người lao động là người khuyết tật đồng ý.",
+"quy_dinh": "điểm b khoản 1 Điều 29 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 29,
+"dieu_ten": "Vi phạm quy định về người lao động cao tuổi, người khuyết tật",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với người sử dụng lao động có hành vi sử dụng người lao động cao tuổi làm nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm có ảnh hưởng xấu tới sức khỏe người lao động cao tuổi, trừ trường hợp bảo đảm các điều kiện làm việc an toàn.",
+"diem": "",
+"hanh_vi": "người sử dụng lao động có hành vi sử dụng người lao động cao tuổi làm nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm có ảnh hưởng xấu tới sức khỏe người lao động cao tuổi, trừ trường hợp bảo đảm các điều kiện làm việc an toàn.",
+"quy_dinh": "khoản 2 Điều 29 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 32,
+"dieu_ten": "Vi phạm quy định về các biện pháp đảm bảo an toàn, vệ sinh lao động",
+"khoan": "3",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động bảo đảm đầy đủ các chế độ bảo hộ lao động; chăm sóc sức khỏe đối với người lao động theo quy định của pháp luật đối với hành vi vi phạm tại khoản 4 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:",
+"diem": "đ",
+"hanh_vi": "không điều tra tai nạn lao động thuộc trách nhiệm theo quy định của pháp luật; không khai báo hoặc khai báo không kịp thời hoặc khai báo sai sự thật về tai nạn lao động; không khai báo hoặc khai báo không kịp thời hoặc khai báo sai sự thật sự cố kỹ thuật gây mất an toàn, vệ sinh lao động nghiêm trọng.",
+"quy_dinh": "điểm đ khoản 3 Điều 32 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 37,
+"dieu_ten": "Vi phạm quy định về hoạt động kiểm định kỹ thuật an toàn lao động",
+"khoan": "1",
+"fine": {
+"min": "120.000.000",
+"max": "140.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc dán tem kiểm định hoặc thể hiện thông tin kiểm định lên đối tượng kiểm định và cấp cho tổ chức, cá nhân sử dụng đối tượng kiểm định Giấy chứng nhận kết quả kiểm định đối với hành vi không dán tem kiểm định tại điểm b khoản 1 Điều này; Buộc hủy kết quả kiểm định và hoàn trả chi phí kiểm định cộng với khoản tiền lãi của số tiền đó tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại các điểm c, d, đ khoản 1 Điều này, trừ hành vi sửa chữa nội dung Giấy chứng nhận đủ điều kiện hoạt động kiểm định đã được cấp nhưng chưa đến mức truy cứu trách nhiệm hình sự; Buộc nộp lại Giấy chứng nhận đủ điều kiện hoạt động kiểm định cho cơ quan có thẩm quyền cấp Giấy chứng nhận đó khi có hành vi sửa chữa, làm sai lệch nội dung Giấy chứng nhận đủ điều kiện hoạt động kiểm định quy định tại điểm đ khoản 1 Điều này; Buộc nộp lại chứng chỉ kiểm định viên cho cơ quan có thẩm quyền cấp chứng chỉ đối với hành vi sửa chữa, làm sai lệch nội dung chứng chỉ kiểm định viên quy định tại khoản 6 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động kiểm định kỹ thuật an toàn lao động từ 01 tháng đến 03 tháng đối với tổ chức hoạt động kiểm định kỹ thuật an toàn lao động có hành vi vi phạm quy định tại điểm d khoản 1 Điều này; Tịch thu tang vật vi phạm hành chính là Giấy chứng nhận đủ điều kiện hoạt động kiểm định giả mạo đối với hành vi giả mạo Giấy chứng nhận đủ điều kiện hoạt động kiểm định quy định tại điểm đ khoản 1 Điều này; Tước quyền sử dụng chứng chỉ kiểm định viên trong thời hạn từ 01 đến 03 tháng đối với hành vi kiểm định ngoài phạm vi ghi trong chứng chỉ kiểm định viên quy định tại khoản 3 Điều này; Tịch thu tang vật vi phạm hành chính là chứng chỉ kiểm định viên giả mạo đối với hành vi giả mạo chứng chỉ kiểm định viên quy định tại khoản 5 Điều này.",
+"kcap": "Phạt tiền đối với tổ chức hoạt động kiểm định kỹ thuật an toàn lao động có hành vi vi phạm quy định về hoạt động kiểm định kỹ thuật an toàn lao động như sau:",
+"diem": "đ",
+"hanh_vi": "một trong các hành vi: thực hiện hoạt động kiểm định khi Giấy chứng nhận đủ điều kiện hoạt động kiểm định đã hết hiệu lực hoặc đang trong thời gian bị đình chỉ hoạt động kiểm định hoặc đang bị thu hồi; sửa chữa, làm sai lệch nội dung Giấy chứng nhận đủ điều kiện hoạt động kiểm định đã được cấp nhưng chưa đến mức truy cứu trách nhiệm hình sự; sửa chữa, làm sai lệch văn bản, tài liệu trong hồ sơ đề nghị cấp Giấy chứng nhận đủ điều kiện hoạt động kiểm định nhưng chưa đến mức truy cứu trách nhiệm hình sự; giả mạo văn bản, tài liệu trong hồ sơ đề nghị cấp Giấy chứng nhận đủ điều kiện hoạt động kiểm định mà không bị truy cứu trách nhiệm hình sự; giả mạo Giấy chứng nhận đủ điều kiện hoạt động kiểm định mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm đ khoản 1 Điều 37 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 37,
+"dieu_ten": "Vi phạm quy định về hoạt động kiểm định kỹ thuật an toàn lao động",
+"khoan": "5",
+"fine": {
+"min": "60.000.000",
+"max": "70.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc dán tem kiểm định hoặc thể hiện thông tin kiểm định lên đối tượng kiểm định và cấp cho tổ chức, cá nhân sử dụng đối tượng kiểm định Giấy chứng nhận kết quả kiểm định đối với hành vi không dán tem kiểm định tại điểm b khoản 1 Điều này; Buộc hủy kết quả kiểm định và hoàn trả chi phí kiểm định cộng với khoản tiền lãi của số tiền đó tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại các điểm c, d, đ khoản 1 Điều này, trừ hành vi sửa chữa nội dung Giấy chứng nhận đủ điều kiện hoạt động kiểm định đã được cấp nhưng chưa đến mức truy cứu trách nhiệm hình sự; Buộc nộp lại Giấy chứng nhận đủ điều kiện hoạt động kiểm định cho cơ quan có thẩm quyền cấp Giấy chứng nhận đó khi có hành vi sửa chữa, làm sai lệch nội dung Giấy chứng nhận đủ điều kiện hoạt động kiểm định quy định tại điểm đ khoản 1 Điều này; Buộc nộp lại chứng chỉ kiểm định viên cho cơ quan có thẩm quyền cấp chứng chỉ đối với hành vi sửa chữa, làm sai lệch nội dung chứng chỉ kiểm định viên quy định tại khoản 6 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động kiểm định kỹ thuật an toàn lao động từ 01 tháng đến 03 tháng đối với tổ chức hoạt động kiểm định kỹ thuật an toàn lao động có hành vi vi phạm quy định tại điểm d khoản 1 Điều này; Tịch thu tang vật vi phạm hành chính là Giấy chứng nhận đủ điều kiện hoạt động kiểm định giả mạo đối với hành vi giả mạo Giấy chứng nhận đủ điều kiện hoạt động kiểm định quy định tại điểm đ khoản 1 Điều này; Tước quyền sử dụng chứng chỉ kiểm định viên trong thời hạn từ 01 đến 03 tháng đối với hành vi kiểm định ngoài phạm vi ghi trong chứng chỉ kiểm định viên quy định tại khoản 3 Điều này; Tịch thu tang vật vi phạm hành chính là chứng chỉ kiểm định viên giả mạo đối với hành vi giả mạo chứng chỉ kiểm định viên quy định tại khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 60.000.000 đồng đến 70.000.000 đồng đối với một trong các hành vi: thực hiện hoạt động kiểm định khi không có Giấy chứng nhận đủ điều kiện hoạt động kiểm định; giả mạo chứng chỉ kiểm định viên mà không bị truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "một trong các hành vi: thực hiện hoạt động kiểm định khi không có Giấy chứng nhận đủ điều kiện hoạt động kiểm định; giả mạo chứng chỉ kiểm định viên mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 5 Điều 37 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 37,
+"dieu_ten": "Vi phạm quy định về hoạt động kiểm định kỹ thuật an toàn lao động",
+"khoan": "6",
+"fine": {
+"min": "60.000.000",
+"max": "70.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc dán tem kiểm định hoặc thể hiện thông tin kiểm định lên đối tượng kiểm định và cấp cho tổ chức, cá nhân sử dụng đối tượng kiểm định Giấy chứng nhận kết quả kiểm định đối với hành vi không dán tem kiểm định tại điểm b khoản 1 Điều này; Buộc hủy kết quả kiểm định và hoàn trả chi phí kiểm định cộng với khoản tiền lãi của số tiền đó tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại các điểm c, d, đ khoản 1 Điều này, trừ hành vi sửa chữa nội dung Giấy chứng nhận đủ điều kiện hoạt động kiểm định đã được cấp nhưng chưa đến mức truy cứu trách nhiệm hình sự; Buộc nộp lại Giấy chứng nhận đủ điều kiện hoạt động kiểm định cho cơ quan có thẩm quyền cấp Giấy chứng nhận đó khi có hành vi sửa chữa, làm sai lệch nội dung Giấy chứng nhận đủ điều kiện hoạt động kiểm định quy định tại điểm đ khoản 1 Điều này; Buộc nộp lại chứng chỉ kiểm định viên cho cơ quan có thẩm quyền cấp chứng chỉ đối với hành vi sửa chữa, làm sai lệch nội dung chứng chỉ kiểm định viên quy định tại khoản 6 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động kiểm định kỹ thuật an toàn lao động từ 01 tháng đến 03 tháng đối với tổ chức hoạt động kiểm định kỹ thuật an toàn lao động có hành vi vi phạm quy định tại điểm d khoản 1 Điều này; Tịch thu tang vật vi phạm hành chính là Giấy chứng nhận đủ điều kiện hoạt động kiểm định giả mạo đối với hành vi giả mạo Giấy chứng nhận đủ điều kiện hoạt động kiểm định quy định tại điểm đ khoản 1 Điều này; Tước quyền sử dụng chứng chỉ kiểm định viên trong thời hạn từ 01 đến 03 tháng đối với hành vi kiểm định ngoài phạm vi ghi trong chứng chỉ kiểm định viên quy định tại khoản 3 Điều này; Tịch thu tang vật vi phạm hành chính là chứng chỉ kiểm định viên giả mạo đối với hành vi giả mạo chứng chỉ kiểm định viên quy định tại khoản 5 Điều này.",
+"kcap": "Phạt tiền từ 60.000.000 đồng đến 70.000.000 đồng đối với kiểm định viên có hành vi sửa chữa, làm sai lệch nội dung chứng chỉ kiểm định viên đã được cấp nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "kiểm định viên có hành vi sửa chữa, làm sai lệch nội dung chứng chỉ kiểm định viên đã được cấp nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 6 Điều 37 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 38,
+"dieu_ten": "Vi phạm quy định về quan trắc môi trường lao động",
+"khoan": "2",
+"fine": {
+"min": "2.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc hủy kết quả quan trắc môi trường lao động đối với hành vi vi phạm tại các khoản 4, 5, 6, 7, 8 Điều này; Buộc tổ chức hoạt động quan trắc môi trường lao động hoàn trả cho người sử dụng lao động sử dụng dịch vụ quan trắc môi trường lao động chi phí quan trắc môi trường lao động cộng với khoản tiền lãi của số tiền đó tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với các hành vi vi phạm quy định tại các khoản 5, 6, 7, 8 Điều này trừ hành vi phối hợp với người sử dụng lao động gian lận trong hoạt động quan trắc môi trường lao động nhưng chưa đến mức truy cứu trách nhiệm hình sự quy định tại khoản 5 Điều này. Mục 4. HÀNH VI VI PHẠM VỀ TỔ CHỨC ĐẠI DIỆN NGƯỜI LAO ĐỘNG TẠI CƠ SỞ",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động quan trắc môi trường lao động của tổ chức hoạt động quan trắc môi trường lao động từ 03 tháng đến 06 tháng khi vi phạm quy định tại các khoản 5, 6, 7, 8 Điều này.",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng đối với người sử dụng lao động khi không công bố công khai cho người lao động tại nơi quan trắc môi trường lao động và nơi được kiểm tra, đánh giá, quản lý yếu tố nguy hiểm biết ngay sau khi có kết quả quan trắc môi trường lao động và kết quả kiểm tra, đánh giá, quản lý yếu tố nguy hiểm tại nơi làm việc.",
+"diem": "",
+"hanh_vi": "người sử dụng lao động khi không công bố công khai cho người lao động tại nơi quan trắc môi trường lao động và nơi được kiểm tra, đánh giá, quản lý yếu tố nguy hiểm biết ngay sau khi có kết quả quan trắc môi trường lao động và kết quả kiểm tra, đánh giá, quản lý yếu tố nguy hiểm tại nơi làm việc.",
+"quy_dinh": "khoản 2 Điều 38 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 39,
+"dieu_ten": "Vi phạm quy định về bảo đảm thực hiện quyền của tổ chức đại diện người lao động tại cơ sở và hoạt động công đoàn",
+"khoan": "3",
+"fine": {
+"min": "50.000.000",
+"max": "75.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động nhận người lao động trở lại làm việc và trả đủ tiền lương, bảo hiểm xã hội, bảo hiểm thất nghiệp, bảo hiểm y tế trong những ngày người lao động không được làm việc đối với hành vi vi phạm quy định tại điểm a, b, c khoản 2 Điều này; Buộc người sử dụng lao động gia hạn hợp đồng lao động, hợp đồng làm việc đã giao kết đến hết nhiệm kỳ cho người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở, cán bộ công đoàn không chuyên trách đang trong nhiệm kỳ mà hết hạn hợp đồng lao động, hợp đồng làm việc đối với vi phạm quy định tại điểm d khoản 2 Điều này; Buộc nộp vào ngân sách nhà nước số lợi bất hợp pháp có được đối với hành vi vi phạm quy định tại điểm b khoản 3 Điều này; Buộc cải chính thông tin không đúng sự thật và xin lỗi công khai đối với tổ chức công đoàn đối với hành vi vi phạm quy định tại điểm c khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 50.000.000 đồng đến 75.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "lợi dụng việc thành lập, gia nhập hoặc hoạt động của tổ chức đại diện người lao động tại cơ sở để vi phạm pháp luật, xâm phạm lợi ích của Nhà nước, quyền, lợi ích hợp pháp của cơ quan, tổ chức, doanh nghiệp, cá nhân.",
+"quy_dinh": "điểm a khoản 3 Điều 39 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "6.000.000",
+"max": "12.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội theo một trong các mức sau đây:",
+"diem": "a",
+"hanh_vi": "người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội (vi phạm dưới 10 người lao động).",
+"quy_dinh": "điểm a khoản 1 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "12.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội theo một trong các mức sau đây:",
+"diem": "b",
+"hanh_vi": "người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội (vi phạm từ 10 người đến dưới 50 người lao động).",
+"quy_dinh": "điểm b khoản 1 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội theo một trong các mức sau đây:",
+"diem": "c",
+"hanh_vi": "người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội (vi phạm từ 50 người đến dưới 100 người lao động).",
+"quy_dinh": "điểm c khoản 1 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội theo một trong các mức sau đây:",
+"diem": "d",
+"hanh_vi": "người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội (vi phạm từ 100 người đến dưới 300 người lao động).",
+"quy_dinh": "điểm d khoản 1 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "40.000.000",
+"max": "50.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội theo một trong các mức sau đây:",
+"diem": "đ",
+"hanh_vi": "người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội (vi phạm từ 300 người đến dưới 500 người lao động).",
+"quy_dinh": "điểm đ khoản 1 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "50.000.000",
+"max": "60.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội theo một trong các mức sau đây:",
+"diem": "e",
+"hanh_vi": "người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội (vi phạm từ 500 người đến dưới 700 người lao động).",
+"quy_dinh": "điểm e khoản 1 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "60.000.000",
+"max": "70.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội theo một trong các mức sau đây:",
+"diem": "g",
+"hanh_vi": "người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội (vi phạm từ 700 người đến dưới 1.000 người lao động).",
+"quy_dinh": "điểm g khoản 1 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "1",
+"fine": {
+"min": "70.000.000",
+"max": "75.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội theo một trong các mức sau đây:",
+"diem": "h",
+"hanh_vi": "người sử dụng lao động có hành vi không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm xã hội bắt buộc sau thời hạn 60 ngày kể từ ngày hết thời hạn quy định tại khoản 1 Điều 28 của Luật Bảo hiểm xã hội (vi phạm từ 1.000 người lao động trở lên).",
+"quy_dinh": "điểm h khoản 1 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "2",
+"fine": null,
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 18% đến 20% tổng số tiền trốn đóng bảo hiểm xã hội bắt buộc nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi trốn đóng bảo hiểm xã hội sau đây:",
+"diem": "a",
+"hanh_vi": "đăng ký tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc thấp hơn quy định tại khoản 1 Điều 31 của Luật Bảo hiểm xã hội.",
+"quy_dinh": "điểm a khoản 2 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ",
+"fine_note": "Phạt tiền từ 18% đến 20% tổng số tiền trốn đóng bảo hiểm xã hội bắt buộc nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi trốn đóng bảo hiểm xã hội sau đây:",
+"gt_force": true
+},
+{
+"dieu": 44,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm xã hội bắt buộc",
+"khoan": "2",
+"fine": null,
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký hoặc lập hồ sơ đăng ký đầy đủ số người tham gia bảo hiểm xã hội bắt buộc cho người lao động; đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền bảo hiểm xã hội bắt buộc trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội đối với hành vi vi phạm quy định tại khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 18% đến 20% tổng số tiền trốn đóng bảo hiểm xã hội bắt buộc nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi trốn đóng bảo hiểm xã hội sau đây:",
+"diem": "b",
+"hanh_vi": "không đóng hoặc đóng không đầy đủ số tiền đã đăng ký bảo hiểm xã hội bắt buộc sau 60 ngày kể từ ngày đóng bảo hiểm xã hội bắt buộc chậm nhất quy định tại khoản 4 Điều 34 của Luật Bảo hiểm xã hội và đã được cơ quan có thẩm quyền đôn đốc theo quy định tại Điều 35 của Luật Bảo hiểm xã hội nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm b khoản 2 Điều 44 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ",
+"fine_note": "Phạt tiền từ 18% đến 20% tổng số tiền trốn đóng bảo hiểm xã hội bắt buộc nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi trốn đóng bảo hiểm xã hội sau đây:",
+"gt_force": true
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp theo một trong các mức sau đây:",
+"diem": "a",
+"hanh_vi": "người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp (vi phạm dưới 10 người lao động).",
+"quy_dinh": "điểm a khoản 1 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp theo một trong các mức sau đây:",
+"diem": "b",
+"hanh_vi": "người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp (vi phạm từ 10 người đến dưới 50 người lao động).",
+"quy_dinh": "điểm b khoản 1 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp theo một trong các mức sau đây:",
+"diem": "c",
+"hanh_vi": "người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp (vi phạm từ 50 người đến dưới 100 người lao động).",
+"quy_dinh": "điểm c khoản 1 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp theo một trong các mức sau đây:",
+"diem": "d",
+"hanh_vi": "người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp (vi phạm từ 100 người đến dưới 300 người lao động).",
+"quy_dinh": "điểm d khoản 1 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp theo một trong các mức sau đây:",
+"diem": "đ",
+"hanh_vi": "người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp (vi phạm từ 300 người đến dưới 500 người lao động).",
+"quy_dinh": "điểm đ khoản 1 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "25.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp theo một trong các mức sau đây:",
+"diem": "e",
+"hanh_vi": "người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp (vi phạm từ 500 người đến dưới 700 người lao động).",
+"quy_dinh": "điểm e khoản 1 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "30.000.000",
+"max": "35.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp theo một trong các mức sau đây:",
+"diem": "g",
+"hanh_vi": "người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp (vi phạm từ 700 người đến dưới 1.000 người lao động).",
+"quy_dinh": "điểm g khoản 1 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "35.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền đối với người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp theo một trong các mức sau đây:",
+"diem": "h",
+"hanh_vi": "người sử dụng lao động không đăng ký hoặc đăng ký không đầy đủ số người phải tham gia bảo hiểm thất nghiệp sau thời hạn 60 ngày kể từ ngày hết thời hạn phải tham gia theo quy định của pháp luật về bảo hiểm thất nghiệp (vi phạm từ 1.000 người lao động trở lên).",
+"quy_dinh": "điểm h khoản 1 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "2",
+"fine": null,
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 18% đến 20% tổng số tiền trốn đóng bảo hiểm thất nghiệp nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi trốn đóng bảo hiểm thất nghiệp sau đây:",
+"diem": "a",
+"hanh_vi": "đăng ký tiền lương làm căn cứ đóng bảo hiểm thất nghiệp thấp hơn quy định của pháp luật về bảo hiểm thất nghiệp.",
+"quy_dinh": "điểm a khoản 2 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ",
+"fine_note": "Phạt tiền từ 18% đến 20% tổng số tiền trốn đóng bảo hiểm thất nghiệp nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi trốn đóng bảo hiểm thất nghiệp sau đây:",
+"gt_force": true
+},
+{
+"dieu": 46,
+"dieu_ten": "Vi phạm về trốn đóng bảo hiểm thất nghiệp",
+"khoan": "2",
+"fine": null,
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm thất nghiệp cho người lao động; đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 1 Điều này; Buộc người sử dụng lao động đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm thất nghiệp đối với hành vi vi phạm quy định tại khoản 2 Điều này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về người thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm a khoản này; Đối với hành vi vi phạm quy định tại khoản 3 Điều này về tiền thì áp dụng biện pháp khắc phục hậu quả theo quy định tại điểm b khoản này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 18% đến 20% tổng số tiền trốn đóng bảo hiểm thất nghiệp nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi trốn đóng bảo hiểm thất nghiệp sau đây:",
+"diem": "b",
+"hanh_vi": "không đóng hoặc đóng không đầy đủ số tiền đã đăng ký bảo hiểm thất nghiệp sau 60 ngày kể từ ngày đóng bảo hiểm thất nghiệp chậm nhất theo quy định của pháp luật về bảo hiểm thất nghiệp và đã được cơ quan có thẩm quyền đôn đốc theo quy định tại Điều 35 của Luật Bảo hiểm xã hội nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm b khoản 2 Điều 46 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ",
+"fine_note": "Phạt tiền từ 18% đến 20% tổng số tiền trốn đóng bảo hiểm thất nghiệp nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi trốn đóng bảo hiểm thất nghiệp sau đây:",
+"gt_force": true
+},
+{
+"dieu": 47,
+"dieu_ten": "Vi phạm quy định về lập hồ sơ, hưởng chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "2.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc nộp lại cho cơ quan bảo hiểm xã hội số tiền bảo hiểm xã hội, số tiền trợ cấp thất nghiệp, số tiền hỗ trợ người lao động tham gia đào tạo, nâng cao trình độ kỹ năng nghề, số tiền hỗ trợ người sử dụng lao động đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề để duy trì việc làm cho người lao động đã nhận do thực hiện hành vi vi phạm quy định tại khoản 1, 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với người lao động có một trong các hành vi vi phạm sau đây:",
+"diem": "a",
+"hanh_vi": "kê khai không đúng sự thật hoặc sửa chữa, tẩy xóa làm sai sự thật những nội dung có liên quan đến việc đóng, hưởng bảo hiểm xã hội, bảo hiểm thất nghiệp nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm a khoản 1 Điều 47 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 47,
+"dieu_ten": "Vi phạm quy định về lập hồ sơ, hưởng chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc nộp lại cho cơ quan bảo hiểm xã hội số tiền bảo hiểm xã hội, số tiền trợ cấp thất nghiệp, số tiền hỗ trợ người lao động tham gia đào tạo, nâng cao trình độ kỹ năng nghề, số tiền hỗ trợ người sử dụng lao động đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề để duy trì việc làm cho người lao động đã nhận do thực hiện hành vi vi phạm quy định tại khoản 1, 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với mỗi hồ sơ hưởng bảo hiểm xã hội, bảo hiểm thất nghiệp gian lận, giả mạo nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi: làm giả hồ sơ hưởng bảo hiểm xã hội, bảo hiểm thất nghiệp mà không bị truy cứu trách nhiệm hình sự; cố ý làm sai lệch thông tin, tài liệu trong hồ sơ hưởng bảo hiểm xã hội, bả",
+"diem": "",
+"hanh_vi": "mỗi hồ sơ hưởng bảo hiểm xã hội, bảo hiểm thất nghiệp gian lận, giả mạo nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi: làm giả hồ sơ hưởng bảo hiểm xã hội, bảo hiểm thất nghiệp mà không bị truy cứu trách nhiệm hình sự; cố ý làm sai lệch thông tin, tài liệu trong hồ sơ hưởng bảo hiểm xã hội, bảo hiểm thất nghiệp nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 2 Điều 47 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 48,
+"dieu_ten": "Vi phạm các quy định khác về bảo hiểm xã hội, bảo hiểm thất nghiệp",
+"khoan": "1",
+"fine": {
+"min": "300.000",
+"max": "500.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm tai nạn lao động, bệnh nghề nghiệp, đóng đủ số tiền bảo hiểm tai nạn lao động, bệnh nghề nghiệp phải đóng đối với hành vi vi phạm tại điểm a khoản 1 Điều này; Buộc người lao động lập hồ sơ đăng ký tham gia bảo hiểm xã hội bắt buộc, đóng đủ số tiền bảo hiểm xã hội bắt buộc phải đóng và số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc phải đóng và số ngày đóng sau thời hạn đóng bảo hiểm xã hội bắt buộc chậm nhất đối với hành vi vi phạm tại điểm b khoản 2 Điều này; Buộc người sử dụng lao động trả chế độ trợ cấp dưỡng sức, phục hồi sức khỏe sau tai nạn lao động, bệnh nghề nghiệp cho người lao động theo quy định khi có hành vi vi phạm quy định tại điểm d khoản 3 Điều này; Buộc cơ sở giáo dục nghề nghiệp thực hiện dạy nghề đủ thời gian khóa học mà người lao động tham gia bảo hiểm thất nghiệp được hỗ trợ đào tạo, nâng cao trình độ kỹ năng nghề đối với hành vi vi phạm quy định tại điểm a khoản 6 Điều này nếu người lao động có yêu cầu; Buộc cơ sở giáo dục nghề nghiệp nộp lại số tiền đã trục lợi cho cơ quan bảo hiểm xã hội đối với hành vi vi phạm quy định tại điểm b khoản 6 Điều này; Buộc cá nhân, tổ chức nhận cầm cố, thế chấp trả lại sổ bảo hiểm xã hội cho người lao động và buộc nộp vào ngân sách nhà nước số lợi bất hợp pháp có được do thực hiện hành vi vi phạm tại khoản 7 Điều này; Buộc người sử dụng lao động triển khai đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động theo phương án đã được cơ quan có thẩm quyền phê duyệt, trừ trường hợp đã hoàn thành việc tổ chức, đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động khi có hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động nộp cho cơ quan bảo hiểm xã hội số tiền hỗ trợ kinh phí đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề không sử dụng hết so với phương án được cơ quan có thẩm quyền phê duyệt đối với hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động hoàn trả cho người lao động số tiền hưởng bảo hiểm xã hội bắt buộc đã chiếm dụng của người lao động và khoản tiền lãi của số tiền này tính theo lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với vi phạm quy định tại khoản 10 Điều này. Chương IV HÀNH VI VI PHẠM, HÌNH THỨC XỬ PHẠT, MỨC XỬ PHẠT VÀ BIỆN PHÁP KHẮC PHỤC HẬU QUẢ ĐỐI VỚI HÀNH VI VI PHẠM TRONG LĨNH VỰC NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 300.000 đồng đến 500.000 đồng khi vi phạm với mỗi người lao động nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "sửa chữa, làm sai lệch văn bản, tài liệu trong hồ sơ đề xuất được áp dụng mức đóng thấp hơn mức đóng bình thường vào Quỹ Bảo hiểm tai nạn lao động, bệnh nghề nghiệp nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm b khoản 1 Điều 48 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 48,
+"dieu_ten": "Vi phạm các quy định khác về bảo hiểm xã hội, bảo hiểm thất nghiệp",
+"khoan": "4",
+"fine": {
+"min": "2.000.000",
+"max": "4.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm tai nạn lao động, bệnh nghề nghiệp, đóng đủ số tiền bảo hiểm tai nạn lao động, bệnh nghề nghiệp phải đóng đối với hành vi vi phạm tại điểm a khoản 1 Điều này; Buộc người lao động lập hồ sơ đăng ký tham gia bảo hiểm xã hội bắt buộc, đóng đủ số tiền bảo hiểm xã hội bắt buộc phải đóng và số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc phải đóng và số ngày đóng sau thời hạn đóng bảo hiểm xã hội bắt buộc chậm nhất đối với hành vi vi phạm tại điểm b khoản 2 Điều này; Buộc người sử dụng lao động trả chế độ trợ cấp dưỡng sức, phục hồi sức khỏe sau tai nạn lao động, bệnh nghề nghiệp cho người lao động theo quy định khi có hành vi vi phạm quy định tại điểm d khoản 3 Điều này; Buộc cơ sở giáo dục nghề nghiệp thực hiện dạy nghề đủ thời gian khóa học mà người lao động tham gia bảo hiểm thất nghiệp được hỗ trợ đào tạo, nâng cao trình độ kỹ năng nghề đối với hành vi vi phạm quy định tại điểm a khoản 6 Điều này nếu người lao động có yêu cầu; Buộc cơ sở giáo dục nghề nghiệp nộp lại số tiền đã trục lợi cho cơ quan bảo hiểm xã hội đối với hành vi vi phạm quy định tại điểm b khoản 6 Điều này; Buộc cá nhân, tổ chức nhận cầm cố, thế chấp trả lại sổ bảo hiểm xã hội cho người lao động và buộc nộp vào ngân sách nhà nước số lợi bất hợp pháp có được do thực hiện hành vi vi phạm tại khoản 7 Điều này; Buộc người sử dụng lao động triển khai đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động theo phương án đã được cơ quan có thẩm quyền phê duyệt, trừ trường hợp đã hoàn thành việc tổ chức, đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động khi có hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động nộp cho cơ quan bảo hiểm xã hội số tiền hỗ trợ kinh phí đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề không sử dụng hết so với phương án được cơ quan có thẩm quyền phê duyệt đối với hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động hoàn trả cho người lao động số tiền hưởng bảo hiểm xã hội bắt buộc đã chiếm dụng của người lao động và khoản tiền lãi của số tiền này tính theo lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với vi phạm quy định tại khoản 10 Điều này. Chương IV HÀNH VI VI PHẠM, HÌNH THỨC XỬ PHẠT, MỨC XỬ PHẠT VÀ BIỆN PHÁP KHẮC PHỤC HẬU QUẢ ĐỐI VỚI HÀNH VI VI PHẠM TRONG LĨNH VỰC NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 4.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "truy cập, khai thác hoặc cung cấp cơ sở dữ liệu về bảo hiểm xã hội, bảo hiểm thất nghiệp trái pháp luật.",
+"quy_dinh": "điểm a khoản 4 Điều 48 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 48,
+"dieu_ten": "Vi phạm các quy định khác về bảo hiểm xã hội, bảo hiểm thất nghiệp",
+"khoan": "4",
+"fine": {
+"min": "2.000.000",
+"max": "4.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm tai nạn lao động, bệnh nghề nghiệp, đóng đủ số tiền bảo hiểm tai nạn lao động, bệnh nghề nghiệp phải đóng đối với hành vi vi phạm tại điểm a khoản 1 Điều này; Buộc người lao động lập hồ sơ đăng ký tham gia bảo hiểm xã hội bắt buộc, đóng đủ số tiền bảo hiểm xã hội bắt buộc phải đóng và số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc phải đóng và số ngày đóng sau thời hạn đóng bảo hiểm xã hội bắt buộc chậm nhất đối với hành vi vi phạm tại điểm b khoản 2 Điều này; Buộc người sử dụng lao động trả chế độ trợ cấp dưỡng sức, phục hồi sức khỏe sau tai nạn lao động, bệnh nghề nghiệp cho người lao động theo quy định khi có hành vi vi phạm quy định tại điểm d khoản 3 Điều này; Buộc cơ sở giáo dục nghề nghiệp thực hiện dạy nghề đủ thời gian khóa học mà người lao động tham gia bảo hiểm thất nghiệp được hỗ trợ đào tạo, nâng cao trình độ kỹ năng nghề đối với hành vi vi phạm quy định tại điểm a khoản 6 Điều này nếu người lao động có yêu cầu; Buộc cơ sở giáo dục nghề nghiệp nộp lại số tiền đã trục lợi cho cơ quan bảo hiểm xã hội đối với hành vi vi phạm quy định tại điểm b khoản 6 Điều này; Buộc cá nhân, tổ chức nhận cầm cố, thế chấp trả lại sổ bảo hiểm xã hội cho người lao động và buộc nộp vào ngân sách nhà nước số lợi bất hợp pháp có được do thực hiện hành vi vi phạm tại khoản 7 Điều này; Buộc người sử dụng lao động triển khai đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động theo phương án đã được cơ quan có thẩm quyền phê duyệt, trừ trường hợp đã hoàn thành việc tổ chức, đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động khi có hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động nộp cho cơ quan bảo hiểm xã hội số tiền hỗ trợ kinh phí đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề không sử dụng hết so với phương án được cơ quan có thẩm quyền phê duyệt đối với hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động hoàn trả cho người lao động số tiền hưởng bảo hiểm xã hội bắt buộc đã chiếm dụng của người lao động và khoản tiền lãi của số tiền này tính theo lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với vi phạm quy định tại khoản 10 Điều này. Chương IV HÀNH VI VI PHẠM, HÌNH THỨC XỬ PHẠT, MỨC XỬ PHẠT VÀ BIỆN PHÁP KHẮC PHỤC HẬU QUẢ ĐỐI VỚI HÀNH VI VI PHẠM TRONG LĨNH VỰC NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 4.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "thông đồng, móc nối với cơ quan, tổ chức, cá nhân thực hiện hành vi vi phạm pháp luật về bảo hiểm xã hội, bảo hiểm thất nghiệp.",
+"quy_dinh": "điểm c khoản 4 Điều 48 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 48,
+"dieu_ten": "Vi phạm các quy định khác về bảo hiểm xã hội, bảo hiểm thất nghiệp",
+"khoan": "4",
+"fine": {
+"min": "2.000.000",
+"max": "4.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm tai nạn lao động, bệnh nghề nghiệp, đóng đủ số tiền bảo hiểm tai nạn lao động, bệnh nghề nghiệp phải đóng đối với hành vi vi phạm tại điểm a khoản 1 Điều này; Buộc người lao động lập hồ sơ đăng ký tham gia bảo hiểm xã hội bắt buộc, đóng đủ số tiền bảo hiểm xã hội bắt buộc phải đóng và số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc phải đóng và số ngày đóng sau thời hạn đóng bảo hiểm xã hội bắt buộc chậm nhất đối với hành vi vi phạm tại điểm b khoản 2 Điều này; Buộc người sử dụng lao động trả chế độ trợ cấp dưỡng sức, phục hồi sức khỏe sau tai nạn lao động, bệnh nghề nghiệp cho người lao động theo quy định khi có hành vi vi phạm quy định tại điểm d khoản 3 Điều này; Buộc cơ sở giáo dục nghề nghiệp thực hiện dạy nghề đủ thời gian khóa học mà người lao động tham gia bảo hiểm thất nghiệp được hỗ trợ đào tạo, nâng cao trình độ kỹ năng nghề đối với hành vi vi phạm quy định tại điểm a khoản 6 Điều này nếu người lao động có yêu cầu; Buộc cơ sở giáo dục nghề nghiệp nộp lại số tiền đã trục lợi cho cơ quan bảo hiểm xã hội đối với hành vi vi phạm quy định tại điểm b khoản 6 Điều này; Buộc cá nhân, tổ chức nhận cầm cố, thế chấp trả lại sổ bảo hiểm xã hội cho người lao động và buộc nộp vào ngân sách nhà nước số lợi bất hợp pháp có được do thực hiện hành vi vi phạm tại khoản 7 Điều này; Buộc người sử dụng lao động triển khai đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động theo phương án đã được cơ quan có thẩm quyền phê duyệt, trừ trường hợp đã hoàn thành việc tổ chức, đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động khi có hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động nộp cho cơ quan bảo hiểm xã hội số tiền hỗ trợ kinh phí đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề không sử dụng hết so với phương án được cơ quan có thẩm quyền phê duyệt đối với hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động hoàn trả cho người lao động số tiền hưởng bảo hiểm xã hội bắt buộc đã chiếm dụng của người lao động và khoản tiền lãi của số tiền này tính theo lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với vi phạm quy định tại khoản 10 Điều này. Chương IV HÀNH VI VI PHẠM, HÌNH THỨC XỬ PHẠT, MỨC XỬ PHẠT VÀ BIỆN PHÁP KHẮC PHỤC HẬU QUẢ ĐỐI VỚI HÀNH VI VI PHẠM TRONG LĨNH VỰC NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 4.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi sau đây:",
+"diem": "d",
+"hanh_vi": "bao che hoặc giúp sức cơ quan, tổ chức, cá nhân thực hiện hành vi vi phạm pháp luật về bảo hiểm xã hội, bảo hiểm thất nghiệp.",
+"quy_dinh": "điểm d khoản 4 Điều 48 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 48,
+"dieu_ten": "Vi phạm các quy định khác về bảo hiểm xã hội, bảo hiểm thất nghiệp",
+"khoan": "6",
+"fine": {
+"min": "2.000.000",
+"max": "4.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc người sử dụng lao động lập hồ sơ đăng ký tham gia bảo hiểm tai nạn lao động, bệnh nghề nghiệp, đóng đủ số tiền bảo hiểm tai nạn lao động, bệnh nghề nghiệp phải đóng đối với hành vi vi phạm tại điểm a khoản 1 Điều này; Buộc người lao động lập hồ sơ đăng ký tham gia bảo hiểm xã hội bắt buộc, đóng đủ số tiền bảo hiểm xã hội bắt buộc phải đóng và số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội bắt buộc phải đóng và số ngày đóng sau thời hạn đóng bảo hiểm xã hội bắt buộc chậm nhất đối với hành vi vi phạm tại điểm b khoản 2 Điều này; Buộc người sử dụng lao động trả chế độ trợ cấp dưỡng sức, phục hồi sức khỏe sau tai nạn lao động, bệnh nghề nghiệp cho người lao động theo quy định khi có hành vi vi phạm quy định tại điểm d khoản 3 Điều này; Buộc cơ sở giáo dục nghề nghiệp thực hiện dạy nghề đủ thời gian khóa học mà người lao động tham gia bảo hiểm thất nghiệp được hỗ trợ đào tạo, nâng cao trình độ kỹ năng nghề đối với hành vi vi phạm quy định tại điểm a khoản 6 Điều này nếu người lao động có yêu cầu; Buộc cơ sở giáo dục nghề nghiệp nộp lại số tiền đã trục lợi cho cơ quan bảo hiểm xã hội đối với hành vi vi phạm quy định tại điểm b khoản 6 Điều này; Buộc cá nhân, tổ chức nhận cầm cố, thế chấp trả lại sổ bảo hiểm xã hội cho người lao động và buộc nộp vào ngân sách nhà nước số lợi bất hợp pháp có được do thực hiện hành vi vi phạm tại khoản 7 Điều này; Buộc người sử dụng lao động triển khai đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động theo phương án đã được cơ quan có thẩm quyền phê duyệt, trừ trường hợp đã hoàn thành việc tổ chức, đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề cho người lao động khi có hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động nộp cho cơ quan bảo hiểm xã hội số tiền hỗ trợ kinh phí đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề không sử dụng hết so với phương án được cơ quan có thẩm quyền phê duyệt đối với hành vi vi phạm quy định tại khoản 9 Điều này; Buộc người sử dụng lao động hoàn trả cho người lao động số tiền hưởng bảo hiểm xã hội bắt buộc đã chiếm dụng của người lao động và khoản tiền lãi của số tiền này tính theo lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với vi phạm quy định tại khoản 10 Điều này. Chương IV HÀNH VI VI PHẠM, HÌNH THỨC XỬ PHẠT, MỨC XỬ PHẠT VÀ BIỆN PHÁP KHẮC PHỤC HẬU QUẢ ĐỐI VỚI HÀNH VI VI PHẠM TRONG LĨNH VỰC NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 4.000.000 đồng khi vi phạm với mỗi người lao động tham gia bảo hiểm thất nghiệp được hỗ trợ đào tạo, nâng cao trình độ kỹ năng nghề nhưng tối đa không quá 150.000.000 đồng đối với cơ sở giáo dục nghề nghiệp có một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "lập hồ sơ khống để trục lợi số tiền hỗ trợ đào tạo, nâng cao trình độ kỹ năng nghề nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm b khoản 6 Điều 48 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không niêm yết công khai bản sao Giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng của doanh nghiệp dịch vụ tại trụ sở chính hoặc không đăng tải trên trang thông tin điện tử của doanh nghiệp trong thời hạn 30 ngày kể từ ngày Giấy phép được cấp, cấp lại hoặc điều chỉnh thông tin.",
+"quy_dinh": "điểm a khoản 1 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "chi nhánh của doanh nghiệp dịch vụ được giao nhiệm vụ hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng không niêm yết công khai quyết định của doanh nghiệp dịch vụ giao nhiệm vụ cho chi nhánh hoặc bản sao Giấy phép của doanh nghiệp dịch vụ tại trụ sở của chi nhánh.",
+"quy_dinh": "điểm b khoản 1 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "e",
+"hanh_vi": "không báo cáo hoặc báo cáo không đầy đủ, không chính xác hoặc báo cáo không đúng thời hạn về tình hình hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật.",
+"quy_dinh": "điểm e khoản 1 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "6",
+"fine": {
+"min": "50.000.000",
+"max": "70.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng khi vi phạm đối với mỗi người lao động nhưng không quá 200.000.000 đồng đối với một trong các hành vi sau:",
+"diem": "a",
+"hanh_vi": "lợi dụng hoạt động tuyển chọn người lao động Việt Nam đi làm việc ở nước ngoài hoặc hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài để thu tiền của người lao động trái pháp luật.",
+"quy_dinh": "điểm a khoản 6 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "8",
+"fine": {
+"min": "80.000.000",
+"max": "100.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 80.000.000 đồng đến 100.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "thu tiền dịch vụ của người lao động không đúng quy định của pháp luật.",
+"quy_dinh": "điểm a khoản 8 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "9",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "lợi dụng hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài để tổ chức xuất cảnh trái phép, bóc lột hoặc cưỡng bức lao động mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm a khoản 9 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "9",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "đưa người lao động Việt Nam đi làm việc ở nước ngoài theo một trong các trường hợp sau: ở khu vực bị cấm; công việc bị cấm; vi phạm đạo đức xã hội; vi phạm sức khỏe của người lao động hoặc cộng đồng nhưng chưa đến mức truy cứu trách nhiệm hình sự; không được nước tiếp nhận lao động cho phép.",
+"quy_dinh": "điểm b khoản 9 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "9",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "cưỡng ép, lôi kéo, dụ dỗ hoặc lừa gạt người lao động Việt Nam ở lại nước ngoài trái phép mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm c khoản 9 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "9",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "d",
+"hanh_vi": "phân biệt đối xử đối với người lao động hoặc xúc phạm danh dự, nhân phẩm của người lao động trong hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài.",
+"quy_dinh": "điểm d khoản 9 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "9",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "e",
+"hanh_vi": "sửa chữa, làm sai lệch văn bản, tài liệu trong hồ sơ đề nghị cấp hoặc cấp lại Giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm e khoản 9 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "9",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "g",
+"hanh_vi": "sửa chữa, làm sai lệch nội dung Giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng đã được cấp nhưng chưa đến mức truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm g khoản 9 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 49,
+"dieu_ten": "Vi phạm của doanh nghiệp hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (sau đây viết tắt là doanh nghiệp dịch vụ)",
+"khoan": "9",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp dịch vụ cập nhật thông tin về người lao động do doanh nghiệp đưa đi trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm g khoản 1 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền phải đóng và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 3 Điều này; Buộc doanh nghiệp dịch vụ đóng đủ số tiền người lao động đóng vào Quỹ hỗ trợ việc làm ngoài nước thông qua doanh nghiệp dịch vụ và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt vào Quỹ hỗ trợ việc làm ngoài nước khi có hành vi vi phạm quy định tại khoản 4 Điều này; Buộc doanh nghiệp dịch vụ bồi thường cho người lao động về những thiệt hại do doanh nghiệp, chi nhánh doanh nghiệp gây ra theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm d khoản 5 Điều này; Buộc doanh nghiệp dịch vụ trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6, điểm a khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả đầy đủ cho người lao động phần tiền dịch vụ và tiền lãi theo quy định của pháp luật khi có hành vi vi phạm quy định tại điểm b khoản 8 Điều này; Buộc doanh nghiệp dịch vụ hoàn trả số tiền đã thu của người lao động đi làm việc ở nước ngoài và khoản lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đồng thời thực hiện chi trả chi phí đưa người lao động về nước khi có hành vi vi phạm tại điểm b khoản 9 Điều này; Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 9 Điều này; Buộc nộp lại giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng cho cơ quan có thẩm quyền đã cấp giấy phép đó khi có hành vi vi phạm quy định tại điểm g khoản 9 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ các hoạt động quy định tại khoản 1 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 03 tháng đến 06 tháng đối với hành vi vi phạm quy định tại điểm e khoản 2 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng tại thị trường có vi phạm từ 12 tháng đến 18 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2 và khoản 3 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm a khoản 8 Điều này; Đình chỉ các hoạt động quy định tại khoản 1, 2, 3 và khoản 4 Điều 9 của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại điểm đ khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng khi có một trong các hành vi sau đây:",
+"diem": "h",
+"hanh_vi": "giả mạo văn bản, tài liệu trong hồ sơ đề nghị cấp hoặc cấp lại Giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm h khoản 9 Điều 49 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 50,
+"dieu_ten": "Vi phạm quy định về đưa người lao động Việt Nam đi làm việc ở nước ngoài của doanh nghiệp trúng thầu, nhận thầu công trình, dự án ở nước ngoài",
+"khoan": "8",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài đưa người lao động về nước hoặc trả chi phí cho người lao động về nước khi có hành vi vi phạm quy định tại điểm a khoản 4 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài trả chi phí liên quan đến việc tổ chức đưa di hài hoặc thi hài người lao động chết trong thời gian làm việc ở nước ngoài về nước khi có hành vi không trả chi phí liên quan đến việc tổ chức đưa di hài hoặc thi hài người lao động chết trong thời gian làm việc ở nước ngoài về nước quy định tại điểm b khoản 4 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 7 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 8 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài của doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại khoản 6, khoản 7, khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "lợi dụng hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài để tổ chức xuất cảnh trái phép, bóc lột hoặc cưỡng bức lao động mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm a khoản 8 Điều 50 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 50,
+"dieu_ten": "Vi phạm quy định về đưa người lao động Việt Nam đi làm việc ở nước ngoài của doanh nghiệp trúng thầu, nhận thầu công trình, dự án ở nước ngoài",
+"khoan": "8",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài đưa người lao động về nước hoặc trả chi phí cho người lao động về nước khi có hành vi vi phạm quy định tại điểm a khoản 4 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài trả chi phí liên quan đến việc tổ chức đưa di hài hoặc thi hài người lao động chết trong thời gian làm việc ở nước ngoài về nước khi có hành vi không trả chi phí liên quan đến việc tổ chức đưa di hài hoặc thi hài người lao động chết trong thời gian làm việc ở nước ngoài về nước quy định tại điểm b khoản 4 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 7 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 8 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài của doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại khoản 6, khoản 7, khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "đưa người lao động Việt Nam đi làm việc ở nước ngoài theo một trong các trường hợp: ở khu vực bị cấm; công việc bị cấm; vi phạm đạo đức xã hội; vi phạm sức khỏe của người lao động hoặc cộng đồng nhưng chưa đến mức truy cứu trách nhiệm hình sự; không được nước tiếp nhận lao động cho phép.",
+"quy_dinh": "điểm b khoản 8 Điều 50 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 50,
+"dieu_ten": "Vi phạm quy định về đưa người lao động Việt Nam đi làm việc ở nước ngoài của doanh nghiệp trúng thầu, nhận thầu công trình, dự án ở nước ngoài",
+"khoan": "8",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài đưa người lao động về nước hoặc trả chi phí cho người lao động về nước khi có hành vi vi phạm quy định tại điểm a khoản 4 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài trả chi phí liên quan đến việc tổ chức đưa di hài hoặc thi hài người lao động chết trong thời gian làm việc ở nước ngoài về nước khi có hành vi không trả chi phí liên quan đến việc tổ chức đưa di hài hoặc thi hài người lao động chết trong thời gian làm việc ở nước ngoài về nước quy định tại điểm b khoản 4 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 7 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 8 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài của doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại khoản 6, khoản 7, khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "cưỡng ép, lôi kéo, dụ dỗ hoặc lừa gạt người lao động Việt Nam ở lại nước ngoài trái phép mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm c khoản 8 Điều 50 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 50,
+"dieu_ten": "Vi phạm quy định về đưa người lao động Việt Nam đi làm việc ở nước ngoài của doanh nghiệp trúng thầu, nhận thầu công trình, dự án ở nước ngoài",
+"khoan": "8",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại điểm a khoản 1 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài đưa người lao động về nước hoặc trả chi phí cho người lao động về nước khi có hành vi vi phạm quy định tại điểm a khoản 4 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài trả chi phí liên quan đến việc tổ chức đưa di hài hoặc thi hài người lao động chết trong thời gian làm việc ở nước ngoài về nước khi có hành vi không trả chi phí liên quan đến việc tổ chức đưa di hài hoặc thi hài người lao động chết trong thời gian làm việc ở nước ngoài về nước quy định tại điểm b khoản 4 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 7 Điều này; Buộc doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 8 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài của doanh nghiệp Việt Nam trúng thầu, nhận thầu công trình, dự án ở nước ngoài từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại khoản 6, khoản 7, khoản 8 Điều này.",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "d",
+"hanh_vi": "đưa người lao động Việt Nam đi làm việc ở nước ngoài mà không thông báo tới Ủy ban nhân dân cấp tỉnh nơi doanh nghiệp đặt trụ sở chính phương án đưa người lao động Việt Nam đi làm việc ở nước ngoài.",
+"quy_dinh": "điểm d khoản 8 Điều 50 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 51,
+"dieu_ten": "Vi phạm quy định về đưa người lao động Việt Nam đi làm việc ở nước ngoài của tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài",
+"khoan": "1",
+"fine": {
+"min": "500.000",
+"max": "1.500.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại khoản 2 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài bảo đảm đầy đủ quyền, lợi ích hợp pháp đối với người lao động đã được đưa đi làm việc ở nước ngoài khi có hành vi vi phạm quy định tại điểm a khoản 4 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm a khoản 4, điểm c khoản 7 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài của tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại khoản 5, khoản 6, khoản 7 Điều này.",
+"kcap": "Phạt tiền từ 500.000 đồng đến 1.500.000 đồng khi có hành vi không báo cáo định kỳ hằng năm theo quy định hoặc không báo cáo đột xuất về tình hình thực hiện đưa người lao động Việt Nam đi làm việc ở nước ngoài theo quy định của pháp luật.",
+"diem": "",
+"hanh_vi": "phạt tiền từ 500.000 đồng đến 1.500.000 đồng khi có hành vi không báo cáo định kỳ hằng năm theo quy định hoặc không báo cáo đột xuất về tình hình thực hiện đưa người lao động Việt Nam đi làm việc ở nước ngoài theo quy định của pháp luật.",
+"quy_dinh": "khoản 1 Điều 51 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 51,
+"dieu_ten": "Vi phạm quy định về đưa người lao động Việt Nam đi làm việc ở nước ngoài của tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài",
+"khoan": "7",
+"fine": {
+"min": "75.000.000",
+"max": "90.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại khoản 2 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài bảo đảm đầy đủ quyền, lợi ích hợp pháp đối với người lao động đã được đưa đi làm việc ở nước ngoài khi có hành vi vi phạm quy định tại điểm a khoản 4 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm a khoản 4, điểm c khoản 7 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài của tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại khoản 5, khoản 6, khoản 7 Điều này.",
+"kcap": "Phạt tiền từ 75.000.000 đồng đến 90.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "lợi dụng hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài để tổ chức xuất cảnh trái phép hoặc bóc lột hoặc cưỡng bức lao động mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm a khoản 7 Điều 51 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 51,
+"dieu_ten": "Vi phạm quy định về đưa người lao động Việt Nam đi làm việc ở nước ngoài của tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài",
+"khoan": "7",
+"fine": {
+"min": "75.000.000",
+"max": "90.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại khoản 2 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài bảo đảm đầy đủ quyền, lợi ích hợp pháp đối với người lao động đã được đưa đi làm việc ở nước ngoài khi có hành vi vi phạm quy định tại điểm a khoản 4 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm a khoản 4, điểm c khoản 7 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài của tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại khoản 5, khoản 6, khoản 7 Điều này.",
+"kcap": "Phạt tiền từ 75.000.000 đồng đến 90.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "đưa người lao động Việt Nam đi làm việc ở nước ngoài theo một trong các trường hợp: khu vực bị cấm; công việc bị cấm; vi phạm đạo đức xã hội; vi phạm sức khỏe của người lao động hoặc cộng đồng nhưng chưa đến mức truy cứu trách nhiệm hình sự; không được nước tiếp nhận lao động cho phép.",
+"quy_dinh": "điểm b khoản 7 Điều 51 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 51,
+"dieu_ten": "Vi phạm quy định về đưa người lao động Việt Nam đi làm việc ở nước ngoài của tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài",
+"khoan": "7",
+"fine": {
+"min": "75.000.000",
+"max": "90.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại khoản 2 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài bảo đảm đầy đủ quyền, lợi ích hợp pháp đối với người lao động đã được đưa đi làm việc ở nước ngoài khi có hành vi vi phạm quy định tại điểm a khoản 4 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài trả lại cho người lao động khoản tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 6 Điều này; Buộc tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm a khoản 4, điểm c khoản 7 Điều này.",
+"bo_sung": "Hình thức xử phạt bổ sung Đình chỉ hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài của tổ chức, cá nhân Việt Nam đầu tư ra nước ngoài từ 06 tháng đến 12 tháng khi có hành vi vi phạm quy định tại khoản 5, khoản 6, khoản 7 Điều này.",
+"kcap": "Phạt tiền từ 75.000.000 đồng đến 90.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "cưỡng ép, lôi kéo, dụ dỗ hoặc lừa gạt người lao động Việt Nam ở lại nước ngoài trái phép mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm c khoản 7 Điều 51 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 52,
+"dieu_ten": "Vi phạm của doanh nghiệp Việt Nam đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài",
+"khoan": "6",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp Việt Nam đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại khoản 2 Điều này; Buộc doanh nghiệp Việt Nam đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài thực hiện đầy đủ các nghĩa vụ, trách nhiệm đối với người lao động theo quy định của pháp luật đối với hành vi vi phạm tại điểm c khoản 5 Điều này; Buộc doanh nghiệp Việt Nam đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "lợi dụng hoạt động đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài để tổ chức xuất cảnh trái phép hoặc bóc lột hoặc cưỡng bức lao động mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm a khoản 6 Điều 52 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 52,
+"dieu_ten": "Vi phạm của doanh nghiệp Việt Nam đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài",
+"khoan": "6",
+"fine": {
+"min": "150.000.000",
+"max": "180.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc doanh nghiệp Việt Nam đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài cập nhật thông tin về người lao động trên Hệ thống cơ sở dữ liệu về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng khi có hành vi vi phạm quy định tại khoản 2 Điều này; Buộc doanh nghiệp Việt Nam đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài thực hiện đầy đủ các nghĩa vụ, trách nhiệm đối với người lao động theo quy định của pháp luật đối với hành vi vi phạm tại điểm c khoản 5 Điều này; Buộc doanh nghiệp Việt Nam đưa người lao động Việt Nam đi đào tạo, nâng cao trình độ, kỹ năng nghề ở nước ngoài nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c khoản 6 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 150.000.000 đồng đến 180.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "c",
+"hanh_vi": "cưỡng ép, lôi kéo, dụ dỗ hoặc lừa gạt người lao động Việt Nam ở lại nước ngoài trái phép mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm c khoản 6 Điều 52 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 53,
+"dieu_ten": "Vi phạm của người lao động Việt Nam đi làm việc ở nước ngoài và tổ chức, cá nhân liên quan khác",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho người lao động số tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 4 Điều này. Chương V THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH; THỦ TỤC XỬ PHẠT VI PHẠM HÀNH CHÍNH; THI HÀNH CÁC HÌNH THỨC XỬ PHẠT VI PHẠM HÀNH CHÍNH, CÁC BIỆN PHÁP KHẮC PHỤC HẬU QUẢ TRONG LĨNH VỰC LAOĐỘNG, BẢO HIỂM XÃ HỘI, NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG Mục 1 THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với người lao động đi làm việc ở nước ngoài theo hợp đồng lao động trực tiếp giao kết khi chưa có văn bản xác nhận việc đăng ký hợp đồng lao động của Ủy ban nhân dân cấp xã nơi thường trú của người lao động.",
+"diem": "",
+"hanh_vi": "người lao động đi làm việc ở nước ngoài theo hợp đồng lao động trực tiếp giao kết khi chưa có văn bản xác nhận việc đăng ký hợp đồng lao động của Ủy ban nhân dân cấp xã nơi thường trú của người lao động.",
+"quy_dinh": "khoản 1 Điều 53 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 53,
+"dieu_ten": "Vi phạm của người lao động Việt Nam đi làm việc ở nước ngoài và tổ chức, cá nhân liên quan khác",
+"khoan": "2",
+"fine": {
+"min": "80.000.000",
+"max": "100.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho người lao động số tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 4 Điều này. Chương V THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH; THỦ TỤC XỬ PHẠT VI PHẠM HÀNH CHÍNH; THI HÀNH CÁC HÌNH THỨC XỬ PHẠT VI PHẠM HÀNH CHÍNH, CÁC BIỆN PHÁP KHẮC PHỤC HẬU QUẢ TRONG LĨNH VỰC LAOĐỘNG, BẢO HIỂM XÃ HỘI, NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG Mục 1 THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 80.000.000 đồng đến 100.000.000 đồng đối với người lao động có hành vi tự ý ở lại nước ngoài trái pháp luật sau khi chấm dứt hợp đồng lao động hoặc hợp đồng đào tạo nghề mà không phải do bị đe dọa, ép buộc dưới bất kỳ hình thức nào và không thuộc trường hợp bị truy cứu trách nhiệm hình sự.",
+"diem": "",
+"hanh_vi": "người lao động có hành vi tự ý ở lại nước ngoài trái pháp luật sau khi chấm dứt hợp đồng lao động hoặc hợp đồng đào tạo nghề mà không phải do bị đe dọa, ép buộc dưới bất kỳ hình thức nào và không thuộc trường hợp bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "khoản 2 Điều 53 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 53,
+"dieu_ten": "Vi phạm của người lao động Việt Nam đi làm việc ở nước ngoài và tổ chức, cá nhân liên quan khác",
+"khoan": "3",
+"fine": {
+"min": "80.000.000",
+"max": "100.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho người lao động số tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 4 Điều này. Chương V THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH; THỦ TỤC XỬ PHẠT VI PHẠM HÀNH CHÍNH; THI HÀNH CÁC HÌNH THỨC XỬ PHẠT VI PHẠM HÀNH CHÍNH, CÁC BIỆN PHÁP KHẮC PHỤC HẬU QUẢ TRONG LĨNH VỰC LAOĐỘNG, BẢO HIỂM XÃ HỘI, NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG Mục 1 THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 80.000.000 đồng đến 100.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi:",
+"diem": "a",
+"hanh_vi": "thực hiện việc thông tin, quảng cáo, tư vấn cho người lao động đi làm việc ở nước ngoài khi không có chức năng.",
+"quy_dinh": "điểm a khoản 3 Điều 53 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 53,
+"dieu_ten": "Vi phạm của người lao động Việt Nam đi làm việc ở nước ngoài và tổ chức, cá nhân liên quan khác",
+"khoan": "3",
+"fine": {
+"min": "80.000.000",
+"max": "100.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho người lao động số tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 4 Điều này. Chương V THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH; THỦ TỤC XỬ PHẠT VI PHẠM HÀNH CHÍNH; THI HÀNH CÁC HÌNH THỨC XỬ PHẠT VI PHẠM HÀNH CHÍNH, CÁC BIỆN PHÁP KHẮC PHỤC HẬU QUẢ TRONG LĨNH VỰC LAOĐỘNG, BẢO HIỂM XÃ HỘI, NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG Mục 1 THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 80.000.000 đồng đến 100.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi:",
+"diem": "b",
+"hanh_vi": "tổ chức tuyển chọn hoặc thu tiền của người lao động Việt Nam đi làm việc ở nước ngoài khi không có chức năng.",
+"quy_dinh": "điểm b khoản 3 Điều 53 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 53,
+"dieu_ten": "Vi phạm của người lao động Việt Nam đi làm việc ở nước ngoài và tổ chức, cá nhân liên quan khác",
+"khoan": "3",
+"fine": {
+"min": "80.000.000",
+"max": "100.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho người lao động số tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 4 Điều này. Chương V THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH; THỦ TỤC XỬ PHẠT VI PHẠM HÀNH CHÍNH; THI HÀNH CÁC HÌNH THỨC XỬ PHẠT VI PHẠM HÀNH CHÍNH, CÁC BIỆN PHÁP KHẮC PHỤC HẬU QUẢ TRONG LĨNH VỰC LAOĐỘNG, BẢO HIỂM XÃ HỘI, NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG Mục 1 THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 80.000.000 đồng đến 100.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi:",
+"diem": "c",
+"hanh_vi": "cưỡng ép, lôi kéo, dụ dỗ hoặc lừa gạt người lao động Việt Nam ở lại nước ngoài trái phép mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm c khoản 3 Điều 53 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 53,
+"dieu_ten": "Vi phạm của người lao động Việt Nam đi làm việc ở nước ngoài và tổ chức, cá nhân liên quan khác",
+"khoan": "3",
+"fine": {
+"min": "80.000.000",
+"max": "100.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho người lao động số tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 4 Điều này. Chương V THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH; THỦ TỤC XỬ PHẠT VI PHẠM HÀNH CHÍNH; THI HÀNH CÁC HÌNH THỨC XỬ PHẠT VI PHẠM HÀNH CHÍNH, CÁC BIỆN PHÁP KHẮC PHỤC HẬU QUẢ TRONG LĨNH VỰC LAOĐỘNG, BẢO HIỂM XÃ HỘI, NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG Mục 1 THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 80.000.000 đồng đến 100.000.000 đồng đối với tổ chức, cá nhân có một trong các hành vi:",
+"diem": "d",
+"hanh_vi": "giả mạo Giấy phép hoạt động dịch vụ đưa người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng mà không bị truy cứu trách nhiệm hình sự.",
+"quy_dinh": "điểm d khoản 3 Điều 53 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+},
+{
+"dieu": 53,
+"dieu_ten": "Vi phạm của người lao động Việt Nam đi làm việc ở nước ngoài và tổ chức, cá nhân liên quan khác",
+"khoan": "4",
+"fine": {
+"min": "180.000.000",
+"max": "200.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Biện pháp khắc phục hậu quả Buộc trả lại cho người lao động số tiền đã thu trái pháp luật của người lao động và khoản tiền lãi của số tiền này tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt khi có hành vi vi phạm quy định tại khoản 4 Điều này. Chương V THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH; THỦ TỤC XỬ PHẠT VI PHẠM HÀNH CHÍNH; THI HÀNH CÁC HÌNH THỨC XỬ PHẠT VI PHẠM HÀNH CHÍNH, CÁC BIỆN PHÁP KHẮC PHỤC HẬU QUẢ TRONG LĨNH VỰC LAOĐỘNG, BẢO HIỂM XÃ HỘI, NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG Mục 1 THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH VÀ LẬP BIÊN BẢN VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 180.000.000 đồng đến 200.000.000 đồng đối với chi nhánh doanh nghiệp dịch vụ khi có hành vi thực hiện hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài không thuộc phạm vi nhiệm vụ được doanh nghiệp dịch vụ giao hoặc không trong thời gian được doanh nghiệp dịch vụ giao.",
+"diem": "",
+"hanh_vi": "chi nhánh doanh nghiệp dịch vụ khi có hành vi thực hiện hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài không thuộc phạm vi nhiệm vụ được doanh nghiệp dịch vụ giao hoặc không trong thời gian được doanh nghiệp dịch vụ giao.",
+"quy_dinh": "khoản 4 Điều 53 Nghị định số 283/2026/NĐ-CP ngày 15 tháng 7 năm 2026 của Chính phủ"
+}
+]
+}
