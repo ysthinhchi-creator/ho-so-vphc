@@ -1,13 +1,13 @@
 /* Chạy Python (Pyodide) ngoài luồng giao diện để thao tác không bị đơ. Mọi file lấy từ chính trang này, không gọi dịch vụ ngoài. */
-importScripts("pyodide/pyodide.js");
+importScripts("pyodide.js");
 let py=null;
 const ready=(async()=>{
   const say=s=>postMessage({status:s});
   say("Nạp bộ xử lý Python…");
-  py=await loadPyodide({indexURL:"pyodide/"});
+  py=await loadPyodide({indexURL:"./"});
   say("Nạp thư viện xử lý Word…");
   await py.loadPackage(["lxml","typing-extensions"]);
-  const whl=await (await fetch("pyodide/python_docx-1.2.0-py3-none-any.whl")).arrayBuffer();
+  const whl=await (await fetch("python_docx-1.2.0-py3-none-any.whl")).arrayBuffer();
   py.unpackArchive(whl,"wheel");
   say("Nạp biểu mẫu…");
   const pack=await (await fetch("pack.zip")).arrayBuffer();
