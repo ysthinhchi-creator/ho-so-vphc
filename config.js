@@ -1,1 +1,1 @@
-window.VPHC_CONFIG={"url": "", "anon": ""};
+window.VPHC_CONFIG={"url": "https://ianeiifvgteedmvhgqtb.supabase.co", "anon": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlhbmVpaWZ2Z3RlZWRtdmhncXRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDIxMTQsImV4cCI6MjExMjMxODExNH0.qwMLSS2rAVG8SEFY2bsB2A5_7Vzvd1X5sfR8xyDqPQU"};
