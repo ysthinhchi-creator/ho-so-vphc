@@ -26,6 +26,27 @@ function listCases(){
 function readDraft(){const d=jget("vphc_draft",null);if(!d)return null;if(Date.now()-d.when>3*864e5){DB.del("vphc_draft");return null}d.when_txt=hm(d.when)+" "+dmy(d.when);return d}
 const BLOBS=new Map();
 window.__dl=path=>{const b=BLOBS.get(path);if(!b)return alert("Không còn dữ liệu file này. Hãy xuất lại.");const a=document.createElement("a");a.href=URL.createObjectURL(b.blob);a.download=b.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+/* --- hồ sơ ⇄ file (.vphc.json): tải về, sao lưu tất cả, mở lại --- */
+const dlBlob=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+const say=(t,ms)=>{try{toast(t,ms)}catch(e){alert(t)}};
+const stamp=()=>{const d=new Date();return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"_"+p2(d.getHours())+p2(d.getMinutes())};
+window.__caseDl=name=>{const d=jget(CK+safe(name),null);if(!d)return say("Không tìm thấy hồ sơ");
+  dlBlob(new Blob([JSON.stringify({app:"vphc",v:1,cases:[{name:safe(name),data:d}]})],{type:"application/json"}),safe(d.title||name)+".vphc.json");say("Đã tải hồ sơ: "+(d.title||name))};
+window.__backupAll=()=>{const cs=caseKeys().map(k=>({name:k.slice(CK.length),data:jget(k,null)})).filter(c=>c.data);if(!cs.length)return say("Chưa có hồ sơ nào để sao lưu");
+  dlBlob(new Blob([JSON.stringify({app:"vphc",v:1,cases:cs})],{type:"application/json"}),"Sao_luu_VPHC_"+stamp()+".vphc.json");say("Đã tải bản sao lưu "+cs.length+" hồ sơ")};
+function putCase(name,data){const base=safe(name);let n=base,i=2;while(DB.get(CK+n)!==undefined)n=base+" ("+(i++)+")";data._when=data._when||Date.now();jset(CK+n,data);return n}
+window.__importFiles=async files=>{let ok=0,bad=0,last=null;
+  for(const f of files){try{const j=JSON.parse(await f.text());const list=j&&j.app==="vphc"&&Array.isArray(j.cases)?j.cases:(j&&j.state?[{name:j.title||f.name,data:j}]:null);
+    if(!list)throw 0;for(const c of list){if(!c||!c.data||!c.data.state)throw 0;last=putCase(c.data.title||c.name,c.data);ok++}}catch(e){bad++}}
+  if(ok&&window.__reloadCases)window.__reloadCases();
+  say(ok?("Đã mở "+ok+" hồ sơ từ file"+(bad?" ("+bad+" file không hợp lệ)":"")+" — xem ở nút Mở hồ sơ"):"File không phải hồ sơ của công cụ này",3500);return {ok,bad,last}};
+window.__caseFoot=drop=>{const inp=document.createElement("input");inp.type="file";inp.accept=".json,.vphc,application/json";inp.multiple=true;inp.style.display="none";
+  inp.onchange=async()=>{await window.__importFiles([...inp.files]);inp.value="";drop.classList.remove("show")};
+  const mk=(t,fn)=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="flex:1;padding:9px 6px;border:1px solid #cfd8e4;background:#f4f8fd;border-radius:8px;font:inherit;font-size:13px;cursor:pointer";b.onclick=e=>{e.stopPropagation();fn()};return b};
+  const r=document.createElement("div");r.style.cssText="display:flex;gap:8px;padding:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e9f1";
+  r.append(mk("Mở từ file…",()=>inp.click()),mk("Sao lưu tất cả",window.__backupAll),inp);r.addEventListener("click",e=>e.stopPropagation());return r};
+addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
+addEventListener("drop",e=>{const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])].filter(f=>/\.(vphc\.)?json$|\.vphc$/i.test(f.name));if(fs.length){e.preventDefault();window.__importFiles(fs)}});
 /* --- cầu nối tới Python (Web Worker) --- */
 const worker=new Worker("worker.js");let seq=0;const pend=new Map();
 const boot=()=>{const d=document.createElement("div");d.id="vboot";d.innerHTML='<b style="font-size:18px">Đang chuẩn bị công cụ…</b><span id="vbs">Khởi động</span><small>Lần đầu cần khoảng 10–20 giây để nạp bộ xử lý. Các lần sau mở rất nhanh và dùng được cả khi không có mạng.</small>';document.body.append(d)};
@@ -958,15 +979,15 @@ async function openCase(c,d){
 $("#bOpen").onclick=async e=>{
   e.stopPropagation();const d=$("#caseDrop");if(d.classList.contains("show")){d.classList.remove("show");return}
   const m=await api("/api/meta");d.innerHTML="";
-  if(!m.cases.length){d.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."));d.classList.add("show");return}
+  if(!m.cases.length){d.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."));if(window.__caseFoot)d.append(window.__caseFoot(d));d.classList.add("show");return}
   const q=h("input",{type:"search",placeholder:"Tìm theo tên người/tổ chức, tên hồ sơ…",style:"width:calc(100% - 20px);margin:10px;padding:8px 10px;border:1px solid #cfd8e4;border-radius:8px;font:inherit"});
-  const box=h("div",{});d.append(q,box);
+  const box=h("div",{});d.append(q,box);if(window.__caseFoot)d.append(window.__caseFoot(d));
   const draw=()=>{const k=fold(q.value);box.innerHTML="";
     const list=m.cases.filter(c=>!k||fold(c.title+" "+(c.sub||"")+" "+c.when).includes(k));
     if(!list.length)box.append(h("div",{style:"padding:14px;color:#6b7785"},"Không có hồ sơ khớp."));
     list.forEach(c=>box.append(h("div",{class:"it"+(S.caseFile===c.name?" cur":""),onclick:()=>openCase(c,d)},
       h("div",{},h("b",{},c.title),c.sub&&c.sub!==c.title?h("small",{},c.sub):null,h("small",{},c.when+(c.loai?" · "+c.loai:"")+(c.nbeh?" · "+c.nbeh+" hành vi":""))),
-      h("button",{title:"Xoá",onclick:async ev=>{ev.stopPropagation();if(confirm("Xoá hồ sơ '"+c.title+"'?")){await api("/api/delete_case",{name:c.name});if(S.caseFile===c.name)S.caseFile=null;$("#bOpen").click();$("#bOpen").click()}}},ic("trash")))))};
+      window.__caseDl?h("button",{title:"Tải hồ sơ này về máy (file .vphc.json)",style:"color:#1f5fbf",onclick:ev=>{ev.stopPropagation();window.__caseDl(c.name)}},ic("download")):null,h("button",{title:"Xoá",onclick:async ev=>{ev.stopPropagation();if(confirm("Xoá hồ sơ '"+c.title+"'?")){await api("/api/delete_case",{name:c.name});if(S.caseFile===c.name)S.caseFile=null;$("#bOpen").click();$("#bOpen").click()}}},ic("trash")))))};
   q.addEventListener("input",draw);q.addEventListener("click",ev=>ev.stopPropagation());draw();
   d.classList.add("show");q.focus()};
 document.addEventListener("click",e=>{if(!e.target.closest("#caseDrop"))$("#caseDrop").classList.remove("show")});
