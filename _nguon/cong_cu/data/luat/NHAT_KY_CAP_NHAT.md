@@ -118,3 +118,9 @@ Không có. Không sao lưu, không dựng lại.
 | 336/2025/NĐ-CP | Hoạt động đường bộ | chưa xác minh | Chưa xác minh |
 
 Ghi chú: dữ liệu chỉ hiện trong công cụ sau khi người dùng tắt và mở lại công cụ (lần này không có thay đổi dữ liệu).
+
+## 09/12/2026 - Ngày lẻ, không tra cứu
+- Mục đã tra: ngày lẻ, không tra (không gọi Lawgical, tiết kiệm hạn mức).
+- Kiểm tra chất lượng: luat.load_all() nạp 8 nghị định, không có dòng "BỎ QUA". Số hành vi: 162 / 941 / 529 / 80 / 561 / 193 / 528 / 352 (tổng 3.346) theo thứ tự nạp.
+- Thay đổi dữ liệu: không có.
+- Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục đã ghi trước đó).
