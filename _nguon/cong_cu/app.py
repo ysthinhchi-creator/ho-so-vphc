@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Máy chủ cục bộ cho công cụ lập hồ sơ xử phạt VPHC. Chạy: python app.py (hoặc bấm Mo_cong_cu.bat)."""
-import sys, io, os, json, re, time, threading, webbrowser, socket, traceback, zipfile
+import sys, io, os, json, re, time, threading, webbrowser, socket, traceback, zipfile, shutil
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
@@ -187,10 +187,19 @@ class H(BaseHTTPRequestHandler):
             return core.preview(d["values"], d["codes"], TEMPLATES, d.get("edits"), d.get("strip", True))
 
     def api_export(self, d):
-        title = safe_name(d.get("case"))
+        title = core.case_folder(d["values"], d["codes"]) or safe_name(d.get("case"))
         folder = OUT_ROOT / title
         with LOCK:
             rep = core.generate(d["values"], d["codes"], TEMPLATES, folder, d.get("edits"), d.get("strip", True), naming=d.get("naming") or None, hide_heads=bool(d.get("hide_heads")))
+        try:                                    # tự lưu bản vừa xuất vào Thư viện để công cụ học thêm câu từ
+            lib = THUVIEN / title
+            lib.mkdir(parents=True, exist_ok=True)
+            for it in rep:
+                if it.get("ok") and it.get("path"):
+                    shutil.copy2(it["path"], lib / Path(it["path"]).name)
+            (lib / "dữ liệu.json").write_text(json.dumps({"state": {"values": d["values"]}}, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            traceback.print_exc()
         if d.get("zip"):
             z = folder / (title + ".zip")
             with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -322,7 +331,7 @@ class H(BaseHTTPRequestHandler):
                 cache = {}
             if d.get("reset"):
                 cache = {}
-            lib, cache = thuvien.scan([THUVIEN, OUT_ROOT, CASES], cache)
+            lib, cache = thuvien.scan([THUVIEN, CASES], cache)
             TVCACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
         return dict(lib=lib, files=len(cache), phrases=sum(len(v) for v in lib.values()), folder=str(THUVIEN))
 

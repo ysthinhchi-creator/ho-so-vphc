@@ -96,6 +96,7 @@ const API={
     for(const [path,b64] of Object.entries(r.files||{})){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
       BLOBS.set(path,{name:path.split("/").pop(),blob:new Blob([u],{type:path.endsWith(".zip")?"application/zip":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})})}
     const s=getSet(),year=String(new Date().getFullYear());s.counters=s.counters||{};
+    {const lb=s.lib=s.lib||{};for(const [c,t] of (r.learned||[])){const a=lb[c]=lb[c]||[];const i=a.indexOf(t);if(i>=0)a.splice(i,1);a.unshift(t);if(a.length>14)a.length=14}s.libn=(s.libn||0)+1}
     for(const [key,code] of [["vphc_so","vphc"],["xm_so","xm"],["lv_so","lv"],["qd_so","qd"]]){const m=/^\s*(\d+)/.exec(String((d.values||{})[key]||""));
       if(m){let c=s.counters[code]||{};const n=parseInt(m[1],10);if(c.year!==year||n>(c.last||0))s.counters[code]={year,last:n}}}
     jset("vphc_settings",s);return {folder:r.folder,report:r.report}},

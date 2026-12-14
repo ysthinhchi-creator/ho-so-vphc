@@ -42,7 +42,7 @@ def preview(s):
 
 def export(s):
     d = json.loads(s)
-    title = safe_name(d.get("case"))
+    title = core.case_folder(d["values"], d["codes"]) or safe_name(d.get("case"))
     folder = OUT / title
     shutil.rmtree(folder, ignore_errors=True)
     rep = core.generate(d["values"], d["codes"], TPL, folder, d.get("edits"), d.get("strip", True), naming=d.get("naming") or None, hide_heads=bool(d.get("hide_heads")))
@@ -58,4 +58,12 @@ def export(s):
                     zf.write(it["path"], Path(it["path"]).name)
         rep.append(dict(ok=True, code="zip", name="Gói nén (.zip)", file=z.name, path=str(z)))
         files[str(z)] = base64.b64encode(z.read_bytes()).decode("ascii")
-    return json.dumps(dict(folder=title, report=rep, files=files), ensure_ascii=False)
+    learned = []
+    try:                                    # học câu từ từ chính hồ sơ vừa xuất (client gộp vào thư viện)
+        learned = thuvien.learn_case({"values": d["values"]})
+        for it in rep:
+            if it.get("ok") and it.get("path", "").endswith(".docx"):
+                learned += thuvien.learn_docx(Path(it["path"]).read_bytes())
+    except Exception:
+        pass
+    return json.dumps(dict(folder=title, report=rep, files=files, learned=learned), ensure_ascii=False)

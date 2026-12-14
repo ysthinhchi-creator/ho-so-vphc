@@ -635,6 +635,24 @@ def _file_date(code, raw):
     return ""
 
 
+def case_folder(raw, codes):
+    """Tên thư mục hồ sơ: "Hồ sơ XPHC - tên tổ chức/cá nhân/hộ kinh doanh - ngày kiểm tra". Rỗng nếu chưa có tên."""
+    org = raw.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh")
+    ten = str((raw.get("tc_ten") or raw.get("cn_hoten")) if org else (raw.get("cn_hoten") or raw.get("tc_ten")) or "").strip()
+    ten = re.sub(r"\s+", " ", ten)
+    if not ten:
+        return ""
+    if len(ten) > 50:
+        ten = ten[:50].rsplit(" ", 1)[0]
+    ngay = ""
+    for c in sorted(codes, key=lambda x: not x.startswith("x_")):
+        ngay = _file_date(c, raw)
+        if ngay:
+            break
+    s = "Hồ sơ XPHC - " + ten + (" - " + ngay.replace("/", "-") if ngay else "")
+    return re.sub(r'[\\/:*?"<>|]+', " ", s).strip(" .")[:110]
+
+
 def custom_filename(pattern, code, stem, raw):
     """Đặt tên tệp theo mẫu của đơn vị. Thẻ: {mau} tên mẫu (đã rút gọn), {ten} tên công ty/đối tượng, {so} số văn bản, {ngay} ngày kiểm tra/lập (dd-mm-yyyy)."""
     org = raw.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh")
