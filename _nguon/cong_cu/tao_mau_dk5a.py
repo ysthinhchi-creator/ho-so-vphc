@@ -66,6 +66,11 @@ def bold(t):
 # ------------------------------------------------------------------------------------------ nội dung
 P = []
 P.append('<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="9271"/><w:tblInd w:type="dxa" w:w="-100"/>' + TB + '<w:tblLayout w:type="fixed"/></w:tblPr>'
+         '<w:tblGrid><w:gridCol w:w="4300"/><w:gridCol w:w="4971"/></w:tblGrid><w:tr>'
+         + cell(4300, cp([], keep=False))
+         + cell(4971, cp([run("Mẫu ĐK5a ban hành kèm theo", sz=22, i=True)]) + cp([run("Thông tư số 187/2026/TT-BCA ngày 13/11/2026", sz=22, i=True)], keep=False))
+         + '</w:tr></w:tbl>')
+P.append('<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="9271"/><w:tblInd w:type="dxa" w:w="-100"/>' + TB + '<w:tblLayout w:type="fixed"/></w:tblPr>'
          '<w:tblGrid><w:gridCol w:w="3550"/><w:gridCol w:w="5721"/></w:tblGrid><w:tr>'
          + cell(3550, cp([run("CÔNG AN TP. HỒ CHÍ MINH")]) + cp([run("PHÒNG CSQLHC VỀ TTXH", b=True, u=True)], keep=False))
          + cell(5721, cp([run("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", b=True)]) + cp([run("Độc lập - Tự do - Hạnh phúc", sz=28, b=True, u=True)], keep=False))

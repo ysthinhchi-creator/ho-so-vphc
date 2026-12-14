@@ -83,7 +83,8 @@ def parse_date(v):
 
 
 def parse_time(v):
-    m = re.match(r"^\s*(\d{1,2})\s*[:hH.]\s*(\d{1,2})?\s*$", str(v))
+    v = str(v).strip().lower()
+    m = re.match(r"^(\d{1,2})\s*(?:[:hg.]|giờ)\s*(\d{1,2})?\s*(?:p|phút)?$", v) or re.match(r"^(\d{1,2})(\d{2})$", v)
     if not m:
         return None
     h, mi = int(m.group(1)), int(m.group(2) or 0)
