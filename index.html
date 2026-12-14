@@ -799,7 +799,7 @@ function libCard(){
 /* ---------- cột trái: nhập liệu ---------- */
 function visibleFields(){
   const on=Object.keys(S.forms).filter(c=>S.forms[c]),loai=S.values.loai_vp||"Cá nhân";
-  return META.fields.filter(f=>f.key!=="loai_vp"&&f.forms.length>=2&&f.forms.some(c=>on.includes(c))&&!(f.group.startsWith("1.")&&loai!=="Cá nhân")&&!(f.group.startsWith("2.")&&loai==="Cá nhân"))}
+  return META.fields.filter(f=>f.key!=="loai_vp"&&(f.forms.length>=2||f.group.startsWith("9."))&&f.forms.some(c=>on.includes(c))&&!(f.group.startsWith("1.")&&loai!=="Cá nhân")&&!(f.group.startsWith("2.")&&loai==="Cá nhân"))}
 function renderLeft(){
   const L=$("#left"),scroll=L.scrollTop;L.innerHTML="";for(const k in els)delete els[k];
   const bad=META.forms.filter(f=>f.status!=="ok"&&S.forms[f.code]);
@@ -823,7 +823,7 @@ function renderLeft(){
     const filled=fs.filter(f=>S.values[f.key]).length;
     L.append(h("details",{class:"card",open:true},h("summary",{},GROUPS_ICON[g[0]]?ic(GROUPS_ICON[g[0]]):"•",g.replace(/^\d+\.\s*/,""),h("span",{class:"cnt"},`${filled}/${fs.length}`)),body));
   }
-  L.append(h("div",{style:"margin:6px 2px;color:#6b7785;font-size:12px"},"Ở đây chỉ có các thông tin dùng chung cho nhiều biểu mẫu. Thông tin riêng của từng biểu mẫu (số văn bản, ngày lập, nơi gửi…): bấm thẳng vào dòng đó trên bản xem trước để điền."));
+  L.append(h("div",{style:"margin:6px 2px;color:#6b7785;font-size:12px"},"Ở đây là các thông tin dùng chung cho nhiều biểu mẫu (và toàn bộ mục của biểu mẫu kiểm tra ĐK5a). Thông tin riêng của từng biểu mẫu (số văn bản, ngày lập, nơi gửi…): bấm thẳng vào dòng đó trên bản xem trước để điền."));
   L.append(h("div",{style:"margin:6px 2px;color:#6b7785;font-size:12px",class:"tip"},ic("star"),"Bấm ngôi sao cạnh ô để nhớ giá trị làm mặc định cho các hồ sơ sau (VD: người lập biên bản, kho bạc, mã chương…)."));
   L.scrollTop=scroll;
 }
@@ -1216,7 +1216,7 @@ function checkIssues(cs){
   const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";
   (org?["tc_ten","tc_diachi","tc_daidien"]:["cn_hoten","cn_ngaysinh","cn_cccd","cn_noio"]).forEach(k=>need(k));
   const vb=cs.some(c=>["vphc","xm","lv","qd2"].includes(c));   /* biên bản kiểm tra ĐK5a/thông báo đứng riêng: không đòi hành vi, địa điểm vụ việc */
-  (vb?["hanh_vi","quy_dinh","dia_diem_vp","thoi_gian_vp","nlap_hoten","nlap_chucvu"]:cs.includes("dk5a")?["nlap_hoten"]:[]).forEach(k=>need(k));
+  (vb?["hanh_vi","quy_dinh","dia_diem_vp","thoi_gian_vp","nlap_hoten","nlap_chucvu"]:[]).forEach(k=>need(k));
   const per={vphc:["vphc_so","vphc_ngay","vphc_gio"],xm:["xm_so","xm_ngay"],lv:["lv_so","lv_ngay"],qd2:["qd_so","qd_ngay","qd_thamquyen","hinh_thuc_chinh"],dk5a:["kt_gio","kt_ngay","kt_tv1_hoten"]};
   cs.forEach(c=>(per[c]||[]).forEach(k=>need(k,c.toUpperCase().replace("QD2","QĐ").replace("DK5A","ĐK5a"))));
   (S.behs||[]).forEach((b,i)=>{const ac=authCheck(b);if(ac&&ac.level!=="ok")out.push({k:null,t:`Hành vi ${i+1}: `+ac.text});

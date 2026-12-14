@@ -199,7 +199,7 @@ FIELDS = [
     # --- biên bản kiểm tra cơ sở kinh doanh có điều kiện về ANTT (ĐK5a)
     # (giờ/ngày kiểm tra, GCN ANTT, thông tin cơ sở, số bản dùng chung với các mẫu khác; bỏ trống người đại diện/hành vi thì tự lấy từ phần đã nhập)
     ("kt_gio_xong", G9, "Biên bản kiểm tra: giờ lập xong", "time", "hh:mm (ngày lập xong lấy theo ngày kiểm tra)"),
-    ("kt_can_cu", G9, "Căn cứ khác (nếu có)", "text", "Dòng 'Căn cứ ….' sau các nghị định"),
+    ("kt_can_cu", G9, "Căn cứ khác (nếu có)", "text", "Dòng 'Căn cứ ….' sau các nghị định. VD: Kế hoạch số … của …"),
     ("kt_tv1_hoten", G9, "Đoàn kiểm tra - người 1: họ tên", "text", "Người 1 cũng là người ký 'Đại diện đoàn/tổ kiểm tra'"),
     ("kt_tv1_capbac", G9, "Đoàn kiểm tra - người 1: cấp bậc", "text", ""),
     ("kt_tv1_chucvu", G9, "Đoàn kiểm tra - người 1: chức vụ", "text", ""),
@@ -217,16 +217,17 @@ FIELDS = [
     ("kt_daidien_chucvu", G9, "Đại diện cơ sở làm việc với đoàn: chức vụ", "text", "Bỏ trống = lấy chức danh người đại diện"),
     ("kt_ban_dkkd", G9, "Giấy chứng nhận đăng ký doanh nghiệp: bản", "text", "VD: bản chính, bản sao (có chữ \"bản\" ở đầu)"),
     ("kt_ban_gcn", G9, "Giấy chứng nhận đủ điều kiện ANTT: bản", "text", "VD: bản chính, bản sao (có chữ \"bản\" ở đầu)"),
-    ("kt_giay_to_khac", G9, "Các giấy tờ khác", "text", ""),
+    ("kt_giay_to_khac", G9, "Các giấy tờ khác", "text", "Bỏ trống thì mẫu tự bỏ dòng 'Các giấy tờ khác'"),
+    ("kt_ghi_chu_hoso", G9, "Ghi chú sau phần hồ sơ pháp lý", "text", "Bỏ trống = 'Do ông/bà … là người đại diện theo pháp luật và chịu trách nhiệm về ANTT.' (theo người đại diện đã nhập)"),
     ("kt_dichvu", G9, "Loại hình dịch vụ cơ sở đang kinh doanh", "text", ""),
-    ("kt_quymo", G9, "Quy mô (số phòng)", "text", "VD: 20"),
-    ("kt_phong_khach", G9, "Số phòng có khách", "text", ""),
-    ("kt_so_khach", G9, "Số khách", "text", ""),
-    ("kt_so_nhanvien", G9, "Số nhân viên", "text", ""),
-    ("kt_noidung_khac", G9, "Các nội dung kiểm tra khác", "text", ""),
-    ("kt_vipham", G9, "Phát hiện vi phạm, tồn tại", "text", "Bỏ trống = tự viết theo hành vi vi phạm đã chọn"),
+    ("kt_quymo", G9, "Quy mô (số phòng)", "text", "VD: 09"),
+    ("kt_phong_khach", G9, "Số phòng có khách", "text", "VD: 04"),
+    ("kt_so_khach", G9, "Số khách sử dụng dịch vụ", "text", "VD: 04"),
+    ("kt_noidung_khac", G9, "Các nội dung kiểm tra khác (kiểm tra thực tế)", "text", "Nhiều ý: bấm Enter để xuống dòng, đầu mỗi ý gõ \"- \"."),
+    ("kt_vipham", G9, "Phát hiện vi phạm, tồn tại", "text", "Bỏ trống = tự viết theo hành vi vi phạm đã chọn. Nhiều ý: bấm Enter để xuống dòng, đầu mỗi ý gõ \"- \"."),
     ("kt_y_kien_cs", G9, "Ý kiến của cơ sở kinh doanh", "text", "Bỏ trống = 'Đã đọc và thừa nhận nội dung ghi trong biên bản là đúng.'"),
-    ("kt_ket_luan", G9, "Kết luận và kiến nghị của cơ quan Công an", "text", ""),
+    ("kt_ket_luan", G9, "Kết luận và kiến nghị của cơ quan Công an", "text", "Nhiều ý: bấm Enter để xuống dòng, đầu mỗi ý gõ \"- \"."),
+    ("kt_ghi_bb", G9, "Cán bộ ghi biên bản (cấp bậc, họ tên) - dòng ký", "text", "Bỏ trống = lấy người 1 của đoàn kiểm tra"),
 ]
 
 
@@ -460,8 +461,8 @@ R("tb2", r"^Tài liệu gửi kèm:", r"\[biên bản kiểm tra[^\]]*\]", "{kt_
 
 # ---- Biên bản kiểm tra cơ sở kinh doanh có điều kiện về ANTT (ĐK5a) -------------------------------------------------
 K = "dk5a"
-R(K, r"^Vào hồi", r"hồi\s*[.…]+\s*giờ\s*[.…]+\s*phút,\s*ngày\s*" + DATE_BLANK, "hồi {kt_gio.h} giờ {kt_gio.p} phút, ngày {kt_ngay}")
-R(K, r"^Biên bản lập xong hồi", r"hồi\s*[.…]+\s*giờ\s*[.…]+\s*phút,\s*ngày\s*" + DATE_BLANK, "hồi {kt_gio_xong.h} giờ {kt_gio_xong.p} phút, ngày {kt_ngay}")
+R(K, r"^Vào hồi", r"hồi\s*[.…]+\s*giờ\s*[.…]+\s*phút,\s*ngày\s*[.…]+\s*tháng\s*[.…]+\s*năm\s*[.…]+", "hồi {kt_gio.h} giờ {kt_gio.p} phút, ngày {kt_ngay.d} tháng {kt_ngay.m} năm {kt_ngay.y}")
+R(K, r"^Biên bản lập xong hồi", r"hồi\s*[.…]+\s*giờ\s*[.…]+\s*phút", "hồi {kt_gio_xong.h} giờ {kt_gio_xong.p} phút")
 R(K, r"^Biên bản lập thành", r"lập thành\s*[.…]+\s*bản", "lập thành {bb_so_ban} bản")
 S(K, "căn cứ khác", "{kt_can_cu}")
 for _n in (1, 2, 3, 4):
@@ -481,11 +482,9 @@ S(K, "loại hình dịch vụ", "{kt_dichvu}")
 S(K, "số phòng", "{kt_quymo}")
 S(K, "số phòng có khách", "{kt_phong_khach}")
 S(K, "số khách", "{kt_so_khach}")
-S(K, "số nhân viên", "{kt_so_nhanvien}")
+S(K, "ghi chú hồ sơ pháp lý", "{kt_ghi_chu_hoso}")
 S(K, "nội dung kiểm tra khác", "{kt_noidung_khac}")
 S(K, "phát hiện vi phạm, tồn tại", "{kt_vipham}")
 S(K, "ý kiến của cơ sở kinh doanh", "{kt_y_kien_cs}")
 S(K, "kết luận, kiến nghị", "{kt_ket_luan}")
-SG(K, r"^ĐẠI DIỆN CƠ SỞ KINH DOANH", "kt_daidien")
-SG(K, r"^ĐẠI DIỆN ĐOÀN/TỔ KIỂM TRA", "kt_tv1_hoten")
-SG(K, r"^CÁN BỘ GHI BIÊN BẢN", "nlap_hoten")
+SG(K, r"^CÁN BỘ GHI BIÊN BẢN", "kt_ghi_bb")
