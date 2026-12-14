@@ -1042,11 +1042,11 @@ function fieldEl(f,pop){
 }
 
 /* ---- soạn nhanh Kết luận và kiến nghị: hiện sẵn các mẫu câu đầy đủ; chạm vào mẫu để nhập chỗ còn thiếu rồi ghép thành câu hoàn chỉnh */
-const KL_ADDR="Đội 3 - Phòng CSQLHC về TTXH, địa chỉ: 93-95 Phạm Văn Chí, phường Bình Tiên, TP. Hồ Chí Minh";
-const klA=(g,n)=>"Yêu cầu đại diện cơ sở có mặt tại trụ sở "+KL_ADDR+((g||n)?" vào"+(g?" hồi "+g:"")+(n?" ngày "+n:""):"")+" để tiếp tục xuất trình nội dung còn thiếu và làm rõ vi phạm (nếu có). Khi đi mang theo bản chính các loại giấy tờ, hồ sơ pháp lý có liên quan.";
+const KL_ADDR="Đội 3 – Phòng CSQLHC về TTXH, địa chỉ 93-95 Phạm Văn Chí, phường Bình Tiên, TP. Hồ Chí Minh";
+const klA=(g,n)=>"Yêu cầu đại diện cơ sở có mặt tại trụ sở "+KL_ADDR+((g||n)?", vào"+(g?" hồi "+g:"")+(n?" ngày "+n:"")+",":"")+" để xuất trình các nội dung còn thiếu và làm rõ hành vi vi phạm (nếu có). Khi đến, mang theo bản chính các giấy tờ, hồ sơ pháp lý liên quan.";
 const klB=(ph,ds,cb,cv)=>{const p="Công an phường"+(ph?" "+ph:" […]");const who="đại diện cơ sở kinh doanh"+(ds.length?" và "+ds.join(", "):" và […]");
-  const tq="thông qua Đ/c "+[cb,cv].filter(Boolean).join(" ")+(cb||cv?" ":"[cấp bậc] [chức vụ] ")+"– Cán bộ địa bàn";
-  return "Bàn giao "+p+" biên bản kiểm tra bản chính và toàn bộ hồ sơ, tài liệu kèm theo. Yêu cầu "+p+" mời "+who+" đến trụ sở "+p+" để tiếp tục xác minh, làm rõ và xử lý theo quy định. Yêu cầu Công an phường báo cáo kết quả về Phòng CSQLHC về TTXH ("+tq.replace(" –"," –").replace(/\s+–/," –")+") để tập hợp báo cáo."};
+  const tq="qua Đ/c "+((cb||cv)?[cb,cv].filter(Boolean).join(" "):"[cấp bậc] [chức vụ]")+" – Cán bộ địa bàn";
+  return "Bàn giao "+p+" biên bản kiểm tra (bản chính) cùng toàn bộ hồ sơ, tài liệu kèm theo. Yêu cầu "+p+" mời "+who+" đến trụ sở để tiếp tục xác minh, làm rõ và xử lý theo quy định; báo cáo kết quả về Phòng CSQLHC về TTXH ("+tq+") để tổng hợp."};
 const KL_C="Cơ sở chấp hành đúng các quy định của pháp luật, tại thời điểm kiểm tra chưa phát hiện vi phạm. Đoàn kiểm tra không có kiến nghị.";
 function klRow(){
   const c=(t,txt,fn)=>h("button",{class:"klc",type:"button",onclick:fn},h("b",{},t),h("span",{},txt));
