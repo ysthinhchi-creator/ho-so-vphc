@@ -180,7 +180,7 @@ const API={
     d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
   async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
   async delete_case(d){const k=CK+safe(d.name),r=jget(k,null);if(r){r._del=Date.now();jset(k,r)}return {cases:listCases()}},
-  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
+  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
   async clear_draft(){DB.del("vphc_draft");return {ok:true}},
   open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),
