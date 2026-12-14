@@ -26,7 +26,7 @@ def w(rel, text):
 
 # ---------------------------------------------------------------- 1. gói mã + mẫu biểu
 with zipfile.ZipFile(OUT / "pack.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    for f in ("core", "engine", "mapping", "render", "webapi"):
+    for f in ("core", "engine", "mapping", "render", "webapi", "mau_them"):
         z.write(HERE / (f + ".py"), "app/" + f + ".py")
     n = 0
     for p in sorted(TPL.glob("*.docx")):

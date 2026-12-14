@@ -67,7 +67,7 @@ def meta():
             continue
         fields.append(dict(key=key, group=group, label=label, type=typ, note=note, forms=forms, long=key in LONG))
     return dict(fields=fields,
-                forms=[dict(code=c, name=FORM_LABELS[c][0], sub=FORM_LABELS[c][1]) for c in FORM_ORDER])
+                forms=[dict(code=c, name=FORM_LABELS[c][0], sub=FORM_LABELS[c][1], dyn=c.startswith("x_")) for c in FORM_ORDER])
 
 
 # ---------------------------------------------------------------- chuẩn hoá giá trị
@@ -221,11 +221,13 @@ def detect_form(name):
 
 def scan_templates(tdir):
     """Trả về {mã: dict(path, status)} với status: ok | doc | missing."""
+    import mau_them
+    mau_them.register(tdir)          # biểu mẫu thêm: file không thuộc mẫu có sẵn được nhận tự động
     res = {c: dict(path=None, status="missing", file=None) for c in FORM_ORDER}
     for p in sorted(Path(tdir).iterdir()):
         if not p.is_file() or p.name.startswith("~$"):
             continue
-        code = detect_form(p.stem)
+        code = detect_form(p.stem) or mau_them._ST["pcode"].get(str(p))
         if not code:
             continue
         if p.suffix.lower() == ".docx":
@@ -341,9 +343,12 @@ def layout_behaviours(doc, n):
 def _load(path, strip, nb, ng=False):
     import engine
     from engine import paragraphs, para_text
+    import mau_them
     d = engine.load_doc(path)
     if strip:
         strip_notes(d)
+    if mau_them.is_dynamic(path):
+        mau_them.prepare(d)
     layout_behaviours(d, nb)
     if ng:      # không hành vi nào được giải trình: bỏ 2 đoạn hướng dẫn thủ tục giải trình
         for p in list(paragraphs(d)):

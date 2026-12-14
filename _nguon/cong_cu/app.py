@@ -136,8 +136,8 @@ class H(BaseHTTPRequestHandler):
             elif u.path == "/api/hello":
                 self._send(200, {"app": "vphc"})
             elif u.path == "/api/meta":
+                tpl = core.scan_templates(TEMPLATES)      # quét trước: nhận biểu mẫu thêm rồi mới dựng meta
                 m = core.meta()
-                tpl = core.scan_templates(TEMPLATES)
                 for f in m["forms"]:
                     f["status"] = tpl[f["code"]]["status"]
                     f["file"] = tpl[f["code"]]["file"]

@@ -16,8 +16,8 @@ def safe_name(s):
 
 
 def meta(_=""):
+    tpl = core.scan_templates(TPL)      # phải quét trước: nhận biểu mẫu thêm rồi mới dựng meta
     m = core.meta()
-    tpl = core.scan_templates(TPL)
     for f in m["forms"]:
         f["status"] = tpl[f["code"]]["status"]
         f["file"] = tpl[f["code"]]["file"]
