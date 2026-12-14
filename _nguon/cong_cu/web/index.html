@@ -791,10 +791,10 @@ function fieldEl(f,pop){
   if(t.startsWith("choice:")){
     const opts=t.slice(7).split("|");
     inp=h("div",{class:"pill"},opts.map(o=>h("button",{class:val===o?"on":"",onclick:e=>{setVal(k,val===o?"":o,true);renderLeft();if(POP)renderPop();if(WIZ&&val!==o)setTimeout(()=>wizGo(1),160)}},o)));
-  }else if(f.long){inp=h("textarea",{rows:2,"data-fk":k,enterkeyhint:"enter",onkeydown:e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();nextField(e.target)}},oninput:e=>{setVal(k,e.target.value,true);autoh(e.target)}},);inp.value=val;setTimeout(()=>autoh(inp),0)}
+  }else if(f.long){inp=h("textarea",{rows:2,"data-fk":k,placeholder:f.hint||"",enterkeyhint:"enter",onkeydown:e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();nextField(e.target)}},oninput:e=>{setVal(k,e.target.value,true);autoh(e.target)}},);inp.value=val;setTimeout(()=>autoh(inp),0)}
   else{
     const isTxt=t==="text";      /* ô văn bản: khung nhiều dòng, tự giãn theo nội dung để dễ dán/chỉnh sửa */
-    inp=h(isTxt?"textarea":"input",isTxt?{rows:1,"data-fk":k,placeholder:f.note&&f.note.length<40?f.note:""}:{type:"text","data-fk":k,inputmode:"numeric",enterkeyhint:"next",placeholder:t==="date"?"dd/mm/yyyy (gõ 10122026 → tự định dạng)":"hh:mm (gõ 1430 → 14:30)"});
+    inp=h(isTxt?"textarea":"input",isTxt?{rows:1,"data-fk":k,placeholder:f.hint||(f.note&&f.note.length<40?f.note:"")}:{type:"text","data-fk":k,inputmode:"numeric",enterkeyhint:"next",placeholder:t==="date"?"dd/mm/yyyy (gõ 10122026 → tự định dạng)":"hh:mm (gõ 1430 → 14:30)"});
     inp.value=val;
     if(isTxt){inp.classList.add("tx");setTimeout(()=>autoh(inp),0);inp.addEventListener("input",()=>autoh(inp));inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();nextField(inp)}});
       inp.addEventListener("paste",e=>{const tx=(e.clipboardData||window.clipboardData).getData("text");if(/[\r\n]/.test(tx)){e.preventDefault();document.execCommand("insertText",false,tx.replace(/\s*[\r\n]+\s*/g," ").trim())}})}
@@ -838,8 +838,47 @@ function fieldEl(f,pop){
     inp.addEventListener("blur",()=>{rc.innerHTML="";if(recNote(k,inp.value))recSave()})}
   const el=h("div",{class:"f","data-key":pop?null:k},h("label",{},f.label,pop?null:use,pop?null:star),inp,qc,chip,rc,f.note&&(f.note.length>=40)?h("div",{class:"hint"},f.note):null);
   if(chip)setTimeout(refreshChips,0);
+  if(k==="kt_ket_luan"&&!pop)el.append(klRow());
   return el;
 }
+
+/* ---- soạn nhanh Kết luận và kiến nghị: 3 mẫu câu, nhập vài thông tin rồi ghép thành câu hoàn chỉnh */
+const KL_ADDR="Đội 3 - Phòng CSQLHC về TTXH, địa chỉ: 93-95 Phạm Văn Chí, phường Bình Tiên, TP. Hồ Chí Minh";
+function klRow(){
+  const b=(t,sub,fn)=>h("button",{class:"btn sm",title:sub,style:"margin:4px 6px 0 0",onclick:fn},t);
+  return h("div",{class:"klRow",style:"margin-top:6px"},h("div",{style:"font-size:11.5px;color:#6b7785;margin-bottom:2px"},"Soạn nhanh câu kết luận (sau đó vẫn sửa tự do được):"),
+    b("A · Mời lên Đội 3","Yêu cầu đại diện cơ sở đến trụ sở Đội 3",()=>klForm("A")),
+    b("B · Bàn giao Công an phường","Bàn giao hồ sơ cho Công an phường",()=>klForm("B")),
+    b("C · Không kiến nghị","Chấp hành đúng, chưa phát hiện vi phạm",()=>klForm("C")))}
+function klApply(txt,extra){
+  Object.entries(extra||{}).forEach(([k,v])=>{if(v)setVal(k,v,true)});
+  setVal("kt_ket_luan",txt,true);closeModal();renderLeft();toast("Đã soạn câu kết luận — bấm Ctrl+Z để hoàn tác")}
+function klForm(kind){
+  const V=S.values,inp=(ph,v)=>{const i=h("input",{type:"text",placeholder:ph,style:"width:100%;padding:9px 11px;border:1px solid #cfd8e4;border-radius:8px;font:inherit;margin:4px 0 8px;box-sizing:border-box"});i.value=v||"";return i};
+  const lab=t=>h("div",{style:"font-size:12.5px;color:#44505e;font-weight:600"},t);
+  if(kind==="C"){klApply("Cơ sở chấp hành đúng các quy định của pháp luật, tại thời điểm kiểm tra chưa phát hiện vi phạm. Đoàn kiểm tra không có kiến nghị.");return}
+  if(kind==="A"){
+    const g=inp("hh:mm (có thể để trống)",V.kt_hen_gio),n=inp("dd/mm/yyyy (có thể để trống)",V.kt_hen_ngay);
+    modal(h("h2",{},"Mẫu A · Mời đại diện cơ sở lên Đội 3"),
+      h("p",{class:"s"},"Địa điểm cố định: "+KL_ADDR+". Chỉ cần nhập thời gian hẹn (không nhập thì không ghi giờ/ngày)."),
+      lab("Giờ hẹn"),g,lab("Ngày hẹn"),n,
+      h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},"Huỷ"),h("button",{class:"btn pri",onclick:()=>{
+        const gv=fmtTime(g.value.trim()),nv=fmtDate(n.value.trim());
+        if(nv&&!dateOk(nv)){toast("Ngày hẹn chưa đúng");return}
+        if(gv&&!timeOk(gv)){toast("Giờ hẹn chưa đúng");return}
+        const when=(gv||nv)?" vào"+(gv?" hồi "+gv:"")+(nv?" ngày "+nv:""):"";
+        klApply("Yêu cầu đại diện cơ sở có mặt tại trụ sở "+KL_ADDR+when+" để tiếp tục xuất trình nội dung còn thiếu và làm rõ vi phạm (nếu có). Khi đi mang theo bản chính các loại giấy tờ, hồ sơ pháp lý có liên quan.",{kt_hen_gio:gv,kt_hen_ngay:nv})}},"Soạn câu")));
+    setTimeout(()=>g.focus(),50);return}
+  const ph=inp("VD: Bình Tiên"),dt=inp("VD: Nguyễn Văn A, Trần Thị B (cách nhau dấu phẩy; có thể để trống)"),cb=inp("VD: Thiếu tá Nguyễn Văn C – Trưởng Công an phường (có thể để trống)");
+  modal(h("h2",{},"Mẫu B · Bàn giao Công an phường"),
+    lab("Tên phường"),ph,lab("Người cần mời thêm ngoài đại diện cơ sở"),dt,lab("Cán bộ địa bàn (cấp bậc, chức vụ, họ tên)"),cb,
+    h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},"Huỷ"),h("button",{class:"btn pri",onclick:()=>{
+      const p="Công an phường"+(ph.value.trim()?" "+ph.value.trim().replace(/^phường\s+/i,""):"");
+      const ds=dt.value.split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+      const list=["đại diện cơ sở kinh doanh"].concat(ds).join(", ").replace(/, ([^,]*)$/,ds.length?" và $1":", $1");
+      const through=cb.value.trim()?"thông qua Đ/c "+cb.value.trim()+", cán bộ địa bàn":"thông qua cán bộ địa bàn";
+      klApply("Bàn giao "+p+" biên bản kiểm tra (bản chính) cùng toàn bộ hồ sơ, tài liệu kèm theo. Yêu cầu "+p+" mời "+list+" đến trụ sở "+p+" để tiếp tục xác minh, làm rõ và xử lý theo quy định. Báo cáo kết quả về Phòng CSQLHC về TTXH ("+through+") để tổng hợp báo cáo.")}},"Soạn câu")));
+  setTimeout(()=>ph.focus(),50)}
 /* gợi ý điền nhanh: lấy lại thông tin đã nhập ở chỗ khác (chỉ hiện khi ô còn trống) */
 const diaChi=()=>(S.values.loai_vp||"Cá nhân")!=="Cá nhân"?(S.values.tc_diachi||S.values.cn_noio):(S.values.cn_noio||S.values.tc_diachi);
 const SUGG={

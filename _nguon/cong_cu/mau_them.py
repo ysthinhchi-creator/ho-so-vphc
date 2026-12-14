@@ -33,6 +33,10 @@ BRK = re.compile(r"\[[.…\s]{2,}\]?")
 FMT = {"text": "{%s}", "date": "{%s}", "time": "{%s}", "dmy": "{%s.d} tháng {%s.m} năm {%s.y}", "hm": "{%s.h} giờ {%s.p} phút", "h": "{%s.h}", "hm2": "{%s.h} giờ {%s.p}"}
 TYPE = {"text": "text", "date": "date", "dmy": "date", "hm": "time", "h": "time", "hm2": "time", "time": "time"}
 GENERIC = {"gioi tinh", "ho va ten", "ho ten", "chuc vu", "chuc danh", "dia chi", "ngay", "nghe nghiep", "quoc tich", "ghi chu", "noi dung"}
+HINTS = {   # tên ô (không dấu, chữ thường) -> ví dụ hiện mờ trong ô nhập
+    "ho so phap ly 1": "VD: Giấy chứng nhận đăng ký doanh nghiệp số 0317043651 do Sở Kế hoạch và Đầu tư TP. Hồ Chí Minh (nay là Sở Tài chính) cấp lần đầu ngày 23/11/2021 (bản phô tô);",
+    "ho so phap ly 2": "VD: Giấy chứng nhận đủ điều kiện về ANTT số 66/GCN do Công an Quận 5 (đơn vị hành chính trước khi sáp nhập) cấp ngày 23/02/2022 (bản phô tô).",
+}
 LONGHINT = ("noi dung", "y kien", "dien bien", "mo ta", "ghi chu", "ly do", "ket luan", "kien nghi", "hanh vi", "tinh tiet", "nhan xet", "dia chi", "ho so phap ly", "thuc te", "phat hien", "can cu", "kiem tra")
 
 
@@ -179,6 +183,7 @@ def _unregister():
     mapping.RULES[:] = [r for r in mapping.RULES if not r.get("dyn")]
     mapping.FIELDS[:] = [f for f in mapping.FIELDS if f[0] not in _ST["keys"]]
     core.LONG.difference_update(_ST["keys"])
+    core.HINTS.clear()
     _ST.update(codes=[], keys=set(), paths=set(), info={}, pcode={})
 
 
@@ -254,6 +259,8 @@ def register(tdir):
                 elif typ == "text" and fa.startswith("gio ") and len(fa.split()) <= 3:
                     typ = "time"
                 mapping.FIELDS.append((key, group, alias[:1].upper() + alias[1:], typ, ""))
+                if fold(alias) in HINTS:
+                    core.HINTS[key] = HINTS[fold(alias)]
                 keys_have.add(key)
                 _ST["keys"].add(key)
                 if typ == "text" and any(h in fa for h in LONGHINT):

@@ -58,6 +58,9 @@ def field_forms():
     return used
 
 
+HINTS = {}          # khoá thông tin -> chữ gợi ý mờ trong ô nhập (do mau_them đặt)
+
+
 def meta():
     used = field_forms()
     fields = []
@@ -65,7 +68,7 @@ def meta():
         forms = sorted(used.get(key, []), key=FORM_ORDER.index)
         if not forms:
             continue
-        fields.append(dict(key=key, group=group, label=label, type=typ, note=note, forms=forms, long=key in LONG))
+        fields.append(dict(key=key, group=group, label=label, type=typ, note=note, forms=forms, long=key in LONG, hint=HINTS.get(key, "")))
     return dict(fields=fields,
                 forms=[dict(code=c, name=FORM_LABELS[c][0], sub=FORM_LABELS[c][1], dyn=c.startswith("x_")) for c in FORM_ORDER])
 
