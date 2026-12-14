@@ -14,13 +14,17 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _ST = {"sig": None, "codes": [], "keys": set(), "paths": set(), "info": {}, "pcode": {}}
 UNITS = ("giờ", "phút", "ngày", "tháng", "năm", "tờ", "bản", "trang", "người", "lần", "đồng", "tuổi", "giây")
 STOPW = {"và", "của", "là", "với", "tại", "do", "cho", "có", "đã", "đang", "về", "bằng", "theo", "hồi", "lúc", "vào"}
+BL = r"(?:\[[.…\s]{2,}\]?|[.…]{2,})"          # chỗ trống: ...... hoặc [..] [....] [...
 COMP = [
-    ("dmy", re.compile(r"ngày\s*([.…]{2,}\s*tháng\s*[.…]{2,}\s*năm\s*[.…]+)", re.I)),
-    ("hm", re.compile(r"([.…]{2,}\s*giờ\s*[.…]{2,}\s*phút)", re.I)),
-    ("date", re.compile(r"([.…]+\s*/\s*[.…]+\s*/\s*[.…]{2,})")),
+    ("dmy", re.compile(r"ngày\s*(" + BL + r"\s*tháng\s*" + BL + r"\s*năm\s*(?:" + BL + r"|20[.…]*))", re.I)),
+    ("hm", re.compile(r"(" + BL + r"\s*giờ\s*" + BL + r"\s*phút)", re.I)),
+    ("hm2", re.compile(r"(" + BL + r"\s*giờ\s*" + BL + r")(?=\s*ngày)", re.I)),
+    ("date", re.compile(r"(" + BL + r"\s*/\s*" + BL + r"\s*/\s*" + BL + ")")),
 ]
-FMT = {"text": "{%s}", "date": "{%s}", "time": "{%s}", "dmy": "{%s.d} tháng {%s.m} năm {%s.y}", "hm": "{%s.h} giờ {%s.p} phút"}
-TYPE = {"text": "text", "date": "date", "dmy": "date", "hm": "time", "time": "time"}
+BRK = re.compile(r"\[[.…\s]{2,}\]?")
+FMT = {"text": "{%s}", "date": "{%s}", "time": "{%s}", "dmy": "{%s.d} tháng {%s.m} năm {%s.y}", "hm": "{%s.h} giờ {%s.p} phút", "h": "{%s.h}", "hm2": "{%s.h} giờ {%s.p}"}
+TYPE = {"text": "text", "date": "date", "dmy": "date", "hm": "time", "h": "time", "hm2": "time", "time": "time"}
+GENERIC = {"gioi tinh", "ho va ten", "ho ten", "chuc vu", "chuc danh", "dia chi", "ngay", "nghe nghiep", "quoc tich", "ghi chu", "noi dung"}
 LONGHINT = ("noi dung", "y kien", "dien bien", "mo ta", "ghi chu", "ly do", "ket luan", "kien nghi", "hanh vi", "tinh tiet", "nhan xet", "dia chi")
 
 
@@ -60,76 +64,87 @@ def _body_paragraphs(doc):
 
 
 def _label(seg, prev_para):
-    seg = re.sub(r"\(\s*\d+\s*\)", " ", seg or "")
-    parts = [x.strip() for x in re.split(r"[;:,.\n\t/]|\s-\s", seg) if x.strip(" ()*–-…")]
+    seg = re.sub(r"\(\s*\d+\s*\)|\[[^\[\]]*\]", " ", seg or "")
+    parts = [x.strip() for x in re.split(r"[;:,.\n\t]|\s-\s", seg) if x.strip(" ()*–-…")]
     lab = parts[-1] if parts else ""
     words = lab.split()
     orig = lab.lower()
     while words and fold(words[0]) in {fold(x) for x in STOPW}:
         words.pop(0)
-    lab = " ".join(words[-6:])
+    lab = re.sub(r"^[^\w\[]+", "", " ".join(words[-6:]))
     if not lab and orig == "tại":
         lab = "Địa điểm"
     if not lab and prev_para:
         pp = [x.strip() for x in re.split(r"[:;]", prev_para) if x.strip()]
-        w = (pp[0] if pp else "").split()
-        lab = " ".join(w[:8]) if 0 < len(w) <= 8 else "nội dung"
+        head = re.sub(r"^(?:[IVXLC]+|\d+)[.)]\s*", "", (pp[0] if pp else "").strip())
+        w = head.split()
+        lab = " ".join(w[:10]) if 0 < len(w) <= 10 else "nội dung"
     return lab
 
 
 def prepare(doc):
-    """Phân tích (và với mẫu thô: chuyển chỗ chấm thành [tên ô] trong bản đang xử lý). Trả về [(alias, kind)]."""
+    """Phân tích (và với chỗ trống: chuyển thành [tên ô] trong bản đang xử lý). Trả về [(alias, kind)]."""
     import engine
     ps = _body_paragraphs(doc)
-    found = []
+    named = []
     for p in ps:
         for m in re.finditer(r"\[([^\[\]\n]{2,80})\]", engine.para_text(p)):
             a = m.group(1).strip()
-            if not re.fullmatch(r"[\d\s.,]+", a) and (a, "text") not in found:
-                found.append((a, "text"))
-    if found:
-        return found
-    used = {}
-    prev = ""
-    out = []
+            if not re.fullmatch(r"[\d\s.,…]+", a) and (a, "text") not in named:
+                named.append((a, "text"))
+    dots_ok = True               # dòng chấm ≥4 ký tự và [..] đều là chỗ trống, kể cả khi mẫu đã có [tên ô]
+    single = re.compile(BRK.pattern + (r"|[.…]{4,}" if dots_ok else ""))
+    plans, prev = [], ""
     for p in ps:
         t = engine.para_text(p)
         spans = []
         for kind, rx in COMP:
             for m in rx.finditer(t):
                 s, e = m.span(1)
-                if all(e <= a or s >= b for a, b, _k in spans):
+                if (dots_ok or "[" in m.group(1)) and all(e <= a or s >= b for a, b, _k in spans):
                     spans.append((s, e, kind))
-        for m in re.finditer(r"[.…]{4,}", t):
+        for m in single.finditer(t):
             s, e = m.span()
             if all(e <= a or s >= b for a, b, _k in spans):
-                spans.append((s, e, "text"))
+                spans.append((s, e, "h" if re.match(r"\s*giờ\s*ngày", t[e:], re.I) else "text"))
         spans.sort()
         if not spans:
             if t.strip():
                 prev = t.strip()
             continue
-        whole = not re.sub(r"[.…\s\t]", "", t)
-        plan, last = [], 0
+        whole = not re.sub(r"[.…\s\t\[\]]", "", t)
+        items, last = [], 0
         for s, e, kind in spans:
-            lab = _label(t[last:s], prev if (whole or not t[:s].strip(" .…\t")) else "")
+            lab = _label(t[last:s], prev if (whole or not t[:s].strip(" .…\t[]")) else "")
             if not lab:
                 nx = re.match(r"\s*(" + "|".join(UNITS) + r")\b", t[e:e + 14], re.I)
                 lab = nx.group(1).lower() if nx else "mục"
-            dflt = {"hm": "Giờ, phút", "dmy": "Ngày, tháng, năm", "date": "Ngày"}
+            dflt = {"hm2": "Giờ, phút", "h": "Giờ", "hm": "Giờ, phút", "dmy": "Ngày, tháng, năm", "date": "Ngày"}
             if kind in dflt and (not lab or lab in ("mục", "ngày", "giờ")):
                 lab = dflt[kind]
             lab = lab[:1].upper() + lab[1:] if lab else lab
-            base = lab[:60]
-            used[base] = used.get(base, 0) + 1
-            alias = base if used[base] == 1 else "%s %d" % (base, used[base])
-            plan.append((s, e, alias, kind))
-            out.append((alias, kind))
+            items.append((s, e, lab[:60], kind))
             last = e
-        for s, e, alias, kind in reversed(plan):
-            engine.replace_span(p, s, e, "[" + alias + "]")
+        plans.append((p, items))
         if t.strip():
             prev = t.strip()
+    cnt = {}
+    for _p, items in plans:
+        for _s, _e, base, _k in items:
+            cnt[base] = cnt.get(base, 0) + 1
+    seen, out = {}, list(named)
+    for p, items in plans:
+        done = []
+        for s, e, base, kind in items:
+            if cnt[base] > 1:
+                seen[base] = seen.get(base, 0) + 1
+                alias = "%s %d" % (base, seen[base])
+            else:
+                alias = base
+            done.append((s, e, alias, kind))
+            out.append((alias, kind))
+        for s, e, alias, kind in reversed(done):
+            engine.replace_span(p, s, e, "[" + alias + "]")
     engine._TXT.clear()
     doc._pcache = None
     return out
@@ -209,8 +224,11 @@ def register(tdir):
         for alias, kind in aliases:
             key = shared.get(alias) if kind == "text" else None
             if key is None and kind == "text":
-                cand = by_label.get(fold(alias), [])
-                key = cand[0] if len(cand) == 1 else None
+                fa = fold(alias)
+                cand = by_label.get(fa, [])
+                if not cand and len(fa.split()) >= 3:
+                    cand = [k for lb, ks in by_label.items() if lb.startswith(fa + " ") for k in ks]
+                key = cand[0] if len(cand) == 1 and fa not in GENERIC else None
             new = key is None or key not in keys_have
             if key is None:
                 key = code + "_" + slug(alias)
