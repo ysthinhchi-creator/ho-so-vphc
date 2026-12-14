@@ -291,6 +291,7 @@ DERIVE = [
     (r"_cap_bac_ben_nhan$", ["kt_nhan_capbac"]),
     (r"_chuc_vu_ben_nhan$", ["kt_nhan_chucvu"]),
     (r"_don_vi_ben_nhan$", ["kt_nhan_donvi"]),
+    (r"ban_giao_bien_ban_ket_thuc_luc$", ["kt_gio_xong", "vphc_gio_xong"]),
     (r"ban_giao_gio_phut$", ["kt_gio_xong"]),
     (r"ban_giao_ngay_thang_nam$", ["kt_ngay", "vphc_ngay"]),
     (r"_gio_phut$", ["kt_gio", "vphc_gio"]),
