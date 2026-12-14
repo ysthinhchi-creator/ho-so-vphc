@@ -506,8 +506,6 @@ body.wizon .mask{z-index:80!important}
       <div class="sp"></div>
       <button class="btn sm pri" id="bMode" title="Bấm vào dòng trên bản xem trước để nhập thẳng"><span class="ic"><svg aria-hidden="true"><use href="#i-pointer"/></svg></span> <span class="t">Nhập theo ô: BẬT</span></button>
       <button class="btn sm" id="bWide"><span class="ic"><svg aria-hidden="true"><use href="#i-expand"/></svg></span> <span class="t">Xem rộng</span></button>
-      <button class="btn sm pri" id="bWiz" title="Hỏi lần lượt từng chỗ trống, Enter để sang ô kế tiếp"><span class="ic"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></span> Điền lần lượt</button>
-      <button class="btn sm" id="bNext"><span class="ic"><svg aria-hidden="true"><use href="#i-chev-down"/></svg></span> Chỗ trống kế tiếp</button>
       <button class="btn sm" id="bUndo"><span class="ic"><svg aria-hidden="true"><use href="#i-undo"/></svg></span> Bỏ sửa tay (<span id="nEd">0</span>)</button>
       <button class="btn sm" id="bWord" title="Mở mẫu này bằng Word. Điền vào các ô nhập rồi lưu (Ctrl+S): thông tin tự đồng bộ sang các biểu mẫu khác"><span class="ic"><svg aria-hidden="true"><use href="#i-file-word"/></svg></span> Mở bằng Word</button>
       <button class="btn sm" id="bZm">－</button><button class="btn sm" id="bZp">＋</button>
@@ -958,8 +956,7 @@ function renderLeft(){
     const filled=fs.filter(f=>S.values[f.key]).length;
     L.append(h("details",{class:"card",open:true},h("summary",{},GROUPS_ICON[g[0]]?ic(GROUPS_ICON[g[0]]):"•",g.replace(/^\d+\.\s*/,""),h("span",{class:"cnt"},`${filled}/${fs.length}`)),body));
   }
-  L.append(h("div",{style:"margin:6px 2px;color:#6b7785;font-size:12px"},"Ở đây là các thông tin dùng chung cho nhiều biểu mẫu (và toàn bộ mục của biểu mẫu kiểm tra ĐK5a). Thông tin riêng của từng biểu mẫu (số văn bản, ngày lập, nơi gửi…): bấm thẳng vào dòng đó trên bản xem trước để điền."));
-  L.append(h("div",{style:"margin:6px 2px;color:#6b7785;font-size:12px",class:"tip"},ic("star"),"Bấm ngôi sao cạnh ô để nhớ giá trị làm mặc định cho các hồ sơ sau (VD: người lập biên bản, kho bạc, mã chương…)."));
+  L.append(h("div",{style:"margin:6px 2px;color:#6b7785;font-size:12px",class:"tip"},ic("star"),"Bấm ngôi sao cạnh ô để nhớ làm mặc định. Thông tin riêng của từng mẫu: bấm thẳng vào dòng trên bản xem trước."));
   L.append(phCard());
   L.scrollTop=scroll;
 }
@@ -1333,7 +1330,7 @@ function drawTabs(){
       h("input",{type:"checkbox",checked:on,onchange:e=>{S.forms[f.code]=e.target.checked;if(e.target.checked)ACTIVE=f.code;save_draft();renderLeft();refreshPreview()}}),
       h("span",{},f.name),bg))});
   fpRefresh();
-  const n=Object.values(S.edits[ACTIVE]||{}).length;$("#nEd").textContent=n;
+  const n=Object.values(S.edits[ACTIVE]||{}).length;$("#nEd").textContent=n;$("#bUndo").style.display=n?"":"none";
   const st=document.querySelector("#qbar .st");if(st)st.innerHTML=qStatus();barState()}
 function drawPreview(){
   const pv=$("#pv"),sc=pv.scrollTop;
@@ -1389,14 +1386,13 @@ pvEl.addEventListener("input",e=>{
   const el=e.target.closest(".p[data-i]");if(!el)return;
   const txt=extract(el),base=el.dataset.t,i=+el.dataset.i,ed=S.edits[ACTIVE]=S.edits[ACTIVE]||{};
   if(txt===base){delete ed[i];el.classList.remove("edited")}else{ed[i]={i,base,text:txt};el.classList.add("edited")}
-  $("#nEd").textContent=Object.keys(ed).length;save_draft()});
+  $("#nEd").textContent=Object.keys(ed).length;$("#bUndo").style.display=Object.keys(ed).length?"":"none";save_draft()});
 pvEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault()}});
 pvEl.addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text").replace(/\r?\n/g," ");e.preventDefault();document.execCommand("insertText",false,t)});
 $("#bUndo").onclick=()=>{if(!Object.keys(S.edits[ACTIVE]||{}).length)return toast("Chưa có chỗ nào sửa tay");S.edits[ACTIVE]={};save_draft();refreshPreview();toast("Đã bỏ các chỗ sửa tay của mẫu này")};
 $("#bZp").onclick=()=>zoom(1.1);$("#bZm").onclick=()=>zoom(1/1.1);
 function zoom(f){const pg=pvEl.querySelector(".page");if(!pg)return;const z=(parseFloat(pg.style.zoom)||1)*f;pg.style.zoom=z;pvEl._z=z}
 let nextIdx=0;
-$("#bNext").onclick=()=>{const t=[...pvEl.querySelectorAll(".todo")];if(!t.length)return toast("Không còn chỗ trống");nextIdx=(nextIdx+1)%t.length;const e=t[nextIdx];e.scrollIntoView({block:"center",behavior:"smooth"});e.style.outline="2px solid #e08a00";setTimeout(()=>e.style.outline="",1200)};
 
 /* ---------- hồ sơ, xuất ---------- */
 const caseName=()=>{const org=(S.values.loai_vp||"Cá nhân")!=="Cá nhân";return $("#caseTitle").value.trim()||(org?(S.values.tc_ten||S.values.cn_hoten):(S.values.cn_hoten||S.values.tc_ten))||"Hồ sơ mới"};
@@ -1709,7 +1705,6 @@ function wizDraw(){
 function wizGo(d){if(!WIZ)return;const n=WIZ.i+d;if(n<0)return;if(n>=WIZ.keys.length){wizClose();toast("Đã điền xong các chỗ trống ✓");return}WIZ.i=n;wizDraw()}
 function wizClose(){WIZ=null;document.body.classList.remove("wizon");const w=$("#wiz");if(w)w.style.display="none";schedulePreview();renderLeft()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WIZ)wizClose()});
-$("#bWiz").onclick=()=>wizOpen(false);
 
 /* ---------- điện thoại: mỗi lần chỉ hiện một khung (Nhập liệu / Xem trước), thanh chuyển ở đáy màn hình ---------- */
 (function(){
