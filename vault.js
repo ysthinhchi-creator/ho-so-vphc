@@ -150,11 +150,12 @@ const setErr=(m,okk)=>{const e=$("#va-m");if(e){e.className=okk?"ok":"err";e.tex
 function onEnter(sel,fn){ov.querySelectorAll(sel).forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")fn()}))}
 
 function showLogin(){return new Promise(res=>{
-  pane('<h2>Đăng nhập</h2><p>Dùng tài khoản do người quản trị cấp.</p><label>Email</label><input id="va-em" type="email" autocomplete="username" inputmode="email"><label>Mật khẩu</label><input id="va-pw" type="password" autocomplete="current-password"><label class="chk"><input id="va-rem" type="checkbox"> Ghi nhớ đăng nhập trên thiết bị này (không dùng cho máy chung)</label><button class="go" id="va-go">Đăng nhập</button><div id="va-m" class="err"></div><div class="lk"><a id="va-fg">Quên mật khẩu?</a></div>');
-  const go=async()=>{const em=$("#va-em").value.trim(),pw=$("#va-pw").value;if(!em||!pw)return setErr("Nhập email và mật khẩu.");
+  pane('<h2>Đăng nhập</h2><p>Dùng tài khoản do người quản trị cấp.</p><label>Email</label><input id="va-em" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false"><label>Mật khẩu</label><input id="va-pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="chk"><input id="va-sh" type="checkbox"> Hiện mật khẩu để kiểm tra</label><label class="chk"><input id="va-rem" type="checkbox"> Ghi nhớ đăng nhập trên thiết bị này (không dùng cho máy chung)</label><button class="go" id="va-go">Đăng nhập</button><div id="va-m" class="err"></div><div class="lk"><a id="va-fg">Quên mật khẩu?</a></div>');
+  const go=async()=>{const em=$("#va-em").value.trim().toLowerCase(),pw=$("#va-pw").value;if(!em||!pw)return setErr("Nhập email và mật khẩu.");
     busy($("#va-go"),true,"Đang đăng nhập…");setErr("");
     try{const j=await authReq("/auth/v1/token?grant_type=password",{email:em,password:pw});saveSess(mkSess(j),$("#va-rem").checked?LS:SS);res()}
     catch(e){setErr(e.message);busy($("#va-go"),false)}};
+  $("#va-sh").onchange=e=>{$("#va-pw").type=e.target.checked?"text":"password"};
   $("#va-go").onclick=go;onEnter("#va-em,#va-pw",go);$("#va-fg").onclick=()=>showForgot().then(()=>res(showLogin()));$("#va-em").focus()})}
 function showForgot(){return new Promise(res=>{
   pane('<h2>Quên mật khẩu</h2><p>Nhập email của tài khoản. Hệ thống sẽ gửi thư kèm liên kết đặt lại mật khẩu.</p><label>Email</label><input id="va-em" type="email" inputmode="email"><button class="go" id="va-go">Gửi thư đặt lại</button><div id="va-m"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div>');

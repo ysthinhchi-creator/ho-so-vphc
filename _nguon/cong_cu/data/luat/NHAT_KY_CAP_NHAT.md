@@ -124,3 +124,21 @@ Ghi chú: dữ liệu chỉ hiện trong công cụ sau khi người dùng tắt
 - Kiểm tra chất lượng: luat.load_all() nạp 8 nghị định, không có dòng "BỎ QUA". Số hành vi: 162 / 941 / 529 / 80 / 561 / 193 / 528 / 352 (tổng 3.346) theo thứ tự nạp.
 - Thay đổi dữ liệu: không có.
 - Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục đã ghi trước đó).
+## 12/12/2026 15:45 - Ngày chẵn, tra 283/2026 (k=2)
+- Mục đã tra: 1 lượt Lawgical search_legal_docs "sửa đổi, bổ sung Nghị định số 283/2026/NĐ-CP".
+- Kết quả: NĐ 283/2026/NĐ-CP (lao động, BHXH) có hiệu lực từ 10/09/2026; không thấy nghị định/VBHN nào sửa đổi, bổ sung hay thay thế. Điều 66 có các mốc hiệu lực riêng: khoản 2 (thẩm quyền Cục trưởng Cục Tiền lương và BHXH, k2 Điều 61 và k11 Điều 63) chỉ hiệu lực khi NĐ sửa đổi NĐ 189/2025 có hiệu lực; khoản 3 (điểm e, g, h k2 Điều 7 và Điều 14) có mốc hiệu lực riêng, kết quả tra bị cắt nên chưa đọc được ngày.
+- Số hành vi: 162 / 941 / 529 / 80 / 561 / 193 / 528 / 352 (tổng 3.346). luat.load_all() nạp đủ 8 văn bản, không có dòng "BỎ QUA".
+- Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
+- Cần người duyệt: kiểm tra ngày hiệu lực khoản 3 Điều 66 NĐ 283/2026 (điểm e, g, h k2 Điều 7 và Điều 14) xem đã đến hạn chưa, và việc thư viện có đang nạp các điều đó sớm hơn hiệu lực không.
+- Sắp có hiệu lực / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục trước).
+
+## 13/12/2026 13:11 - Ngày lẻ, không tra cứu
+- Mục đã tra: ngày lẻ, không tra (không gọi Lawgical, tiết kiệm hạn mức).
+- Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
+- Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục đã ghi trước đó).
+
+## 14/12/2026 17:05 - Ngày chẵn, k=3 (NĐ 106/2025), Lawgical hết hạn mức
+- Mục đã tra: 1 lượt search_legal_docs "sửa đổi, bổ sung Nghị định số 106/2025/NĐ-CP" bị từ chối: đã dùng hết 8/8 lượt miễn phí hôm nay. Không thử lại. Chưa xác minh được tình trạng 106/2025.
+- Kiểm tra chất lượng: luat.load_all() nạp 8 văn bản, không có dòng "BỎ QUA".
+- Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
+- Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục trước). Lưu ý: hạn mức Lawgical đang cạn, cân nhắc gói trả phí hoặc chuyển nguồn khác.
