@@ -1023,6 +1023,7 @@ function fieldEl(f,pop){
     await api("/api/settings",{defaults:SET.defaults});toast(isDef?"Đã bỏ mặc định":"Đã nhớ làm mặc định");renderLeft()}},ic("star"));
   const use=h("span",{class:"use"},f.forms.length<META.forms.length?f.forms.map(c=>h("b",{},fshort(c))):[]);
   if(f.src&&f.src.length&&!SUGG[k])SUGG[k]=["phần nhập nhanh",()=>srcVal(f.src)];
+  if(f.sug&&f.sug.length&&!SUGG[k])SUGG[k]=["từ biên bản khác",()=>srcVal(f.sug)];
   const chip=SUGG[k]?h("button",{class:"chip","data-sg":k,style:"display:none",onclick:e=>{const v=sugg(k);if(v){setVal(k,v,true);renderLeft();if(POP)renderPop()}}}):null;
   let qc=null;
   if((t==="date"||t==="time")&&!val){
@@ -1264,7 +1265,8 @@ function phFor(k){const out=[],add=a=>(a||[]).forEach(x=>{if(!out.includes(x))ou
   if(f){const c=catOf(f.label);if(c.length>=5){add(PHX[c]);for(const z in PHX)if(z!==c&&z.length>=8&&(z.startsWith(c)||c.startsWith(z)))add(PHX[z])}}
   return out}
 async function phLoad(){try{const r=await api("/api/phrases",{});PHX=r.lib||{};PHINFO=r}catch(e){}}
-const srcVal=src=>{const V=S.values;for(const s of src||[]){const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";const v=s==="@ten"?(org?(V.tc_ten||V.cn_hoten):(V.cn_hoten||V.tc_ten)):V[s];if(v&&String(v).trim())return String(v).trim()}return ""};
+const dienBien=V=>{const p=[];if(V.kt_dichvu)p.push("cơ sở kinh doanh "+V.kt_dichvu);if(V.kt_quymo)p.push("quy mô "+V.kt_quymo);const k=[];if(V.kt_phong_khach)k.push(V.kt_phong_khach+" phòng có khách");if(V.kt_so_khach)k.push(V.kt_so_khach+" khách sử dụng dịch vụ");if(k.length)p.push("tại thời điểm kiểm tra có "+k.join(", "));let t=p.length?"Qua kiểm tra, "+p.join(", ")+".":"";if(V.kt_noidung_khac)t+=(t?" ":"")+V.kt_noidung_khac;return t};
+const srcVal=src=>{const V=S.values;for(const s of src||[]){const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";const v=s==="@ten"?(org?(V.tc_ten||V.cn_hoten):(V.cn_hoten||V.tc_ten)):s==="@dienbien"?dienBien(V):V[s];if(v&&String(v).trim())return String(v).trim()}return ""};
 const hintOf=k=>{const f=META&&META.fields.find(x=>x.key===k);return f&&f.hint?[f.hint.replace(/^VD:\s*/,"")]:[]};
 const isRec=k=>REC_RE.test(k)||phFor(k).length>0||!!(META&&META.fields.some(f=>f.key===k&&(f.long||(/^x_/.test(k)&&f.type==='text'&&!/hoten|cccd|so_|_so$|sdt|ten_/.test(k)))));
 function recNote(k,v){v=(v||"").trim();if(!isRec(k)||v.length<2||v.length>1500)return false;k=recK(k);

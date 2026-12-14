@@ -69,7 +69,7 @@ def meta():
         forms = sorted(used.get(key, []), key=FORM_ORDER.index)
         if not forms:
             continue
-        fields.append(dict(key=key, group=group, label=label, type=typ, note=note, forms=forms, long=key in LONG, hint=HINTS.get(key, ""), src=(mau_them.sources(key) if key.startswith("x_") else [])))
+        fields.append(dict(key=key, group=group, label=label, type=typ, note=note, forms=forms, long=key in LONG, hint=HINTS.get(key, ""), src=(mau_them.sources(key) if key.startswith("x_") else []), sug=(mau_them.suggest(key) if key.startswith("x_") else [])))
     return dict(fields=fields,
                 forms=[dict(code=c, name=FORM_LABELS[c][0], sub=FORM_LABELS[c][1], dyn=c.startswith("x_")) for c in FORM_ORDER])
 

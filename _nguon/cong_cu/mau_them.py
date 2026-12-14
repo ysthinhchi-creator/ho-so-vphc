@@ -294,15 +294,52 @@ DERIVE = [
     (r"ban_giao_bien_ban_ket_thuc_luc$", ["kt_gio_xong", "vphc_gio_xong"]),
     (r"ban_giao_gio_phut$", ["kt_gio_xong"]),
     (r"ban_giao_ngay_thang_nam$", ["kt_ngay", "vphc_ngay"]),
+    # --- Biên bản kiểm tra thường: dùng chung với ĐK5a và phần nhập nhanh
+    (r"^x_bien_ban_kiem_tra_thuong\w*_ho_ten_([1-4])$", ["kt_tv\\1_hoten"]),
+    (r"^x_bien_ban_kiem_tra_thuong\w*_cap_bac_([1-4])$", ["kt_tv\\1_capbac"]),
+    (r"^x_bien_ban_kiem_tra_thuong\w*_chuc_vu_([1-4])$", ["kt_tv\\1_chucvu"]),
+    (r"kiem_tra_thuong\w*_nguoi_dai_dien_co_so_tiep_doan$", ["kt_daidien", "tc_daidien"]),
+    (r"kiem_tra_thuong\w*_chuc_vu_nguoi_dai_dien_tiep_doan$", ["kt_daidien_chucvu", "tc_chucdanh"]),
+    (r"kiem_tra_thuong\w*_so_gcn_dang_ky_doanh_nghiep$", ["tc_giayphep"]),
+    (r"kiem_tra_thuong\w*_gioi_tinh$", ["tc_daidien_gt"]),
+    (r"kiem_tra_thuong\w*_chuc_danh$", ["tc_chucdanh"]),
+    (r"kiem_tra_thuong\w*_dia_diem_kiem_tra$", ["tc_diachi", "dia_diem_lap"]),
+    (r"kiem_tra_thuong\w*_can_cu_kiem_tra$", ["kt_can_cu"]),
+    # --- Báo cáo đề xuất xử phạt
+    (r"bao_cao_de_xuat\w*_so_cccd_nguoi_dai_dien$", ["cn_cccd"]),
     (r"_gio_phut$", ["kt_gio", "vphc_gio"]),
     (r"_ngay_thang_nam$", ["kt_ngay", "vphc_ngay"]),
 ]
 
 
+# Ô cần xét theo ngữ cảnh: CHỈ hiện chip gợi ý, người dùng bấm mới chèn; KHÔNG tự điền khi xuất file.
+# "@dienbien" = ghép từ phần nhập ĐK5a (xử lý ở giao diện).
+SUGGEST = [
+    (r"bao_cao_de_xuat\w*_ngay_lap_bao_cao$", ["vphc_ngay", "qd_ngay"]),
+    (r"bao_cao_de_xuat\w*_can_cu_ke_hoach_kiem_tra$", ["kt_can_cu"]),
+    (r"bao_cao_de_xuat\w*_dien_bien_kiem_tra$", ["lv_dien_bien", "@dienbien"]),
+    (r"bao_cao_de_xuat\w*_noi_dung_lam_viec_voi_dai_dien_co_so$", ["kt_y_kien_cs"]),
+    (r"bao_cao_de_xuat\w*_ho_ten_doi_tuong_lien_quan_1$", ["ck_hoten", "kt_daidien"]),
+    (r"bao_cao_de_xuat\w*_ho_ten_doi_tuong_lien_quan_2$", ["cc_hoten", "tc_uyquyen"]),
+    (r"bao_cao_de_xuat\w*_noi_dung_lam_viec_doi_tuong_lien_quan_1$", ["lv_loi_khai"]),
+    (r"bao_cao_de_xuat\w*_ket_qua_xac_minh_vi_pham$", ["kt_vipham", "xm_tinh_tiet_khac"]),
+    (r"bao_cao_de_xuat\w*_tang_vat_phuong_tien$", ["lv_tang_vat", "tam_giu"]),
+    (r"bao_cao_de_xuat\w*_tham_quyen_xu_phat\w*$", ["co_quan_xu_phat"]),
+]
+
+
 def sources(key):
     for pat, src in DERIVE:
+        m = re.search(pat, key)
+        if m:
+            return [m.expand(x) if "\\" in x else x for x in src]
+    return []
+
+
+def suggest(key):
+    for pat, src in SUGGEST:
         if re.search(pat, key):
-            return src
+            return list(src)
     return []
 
 
