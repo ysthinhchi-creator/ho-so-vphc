@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 Khai báo: (1) danh sách thông tin cần nhập  (2) vị trí điền của từng thông tin trong từng biểu mẫu.
 
@@ -11,6 +11,7 @@ Mã biểu mẫu:
 
 # Cách nhận diện biểu mẫu theo tên file (không phân biệt hoa/thường)
 FORM_BY_FILENAME = [
+    ("(đk5a)", "dk5a"),
     ("(bb01)", "vphc"),
     ("(bb02)", "lv"),
     ("(bb05)", "xm"),
@@ -32,6 +33,7 @@ FORM_BY_FILENAME = [
 ALL = ("vphc", "xm", "lv", "qd2")
 
 # ------------------------------------------------------------------ THÔNG TIN CẦN NHẬP
+G9 = "9. Biên bản kiểm tra cơ sở (ĐK5a)"
 # (khoá, nhóm, tên hiển thị, kiểu, ghi chú/giá trị mặc định)
 # kiểu: text | date | time | choice:<a>|<b>
 FIELDS = [
@@ -176,23 +178,55 @@ FIELDS = [
     ("nguoi_ky_chucvu", "7. Quyết định xử phạt", "Chức vụ của người ký", "text", ""),
 
     # --- các thông báo (PC06)
-    ("phuong_xa", "8. Thông báo gửi Công an phường/xã", "Phường/xã nhận thông báo", "text", "VD: phường Bến Nghé (nhập cả chữ phường/xã)"),
-    ("nguoi_soan", "8. Thông báo gửi Công an phường/xã", "Người soạn (dòng Lưu: VT, Đ3)", "text", "Viết tắt, VD: NVA"),
-    ("tb1_so", "8. Thông báo gửi Công an phường/xã", "TB kết quả xử lý VPHC: số", "text", ""),
-    ("tb1_ngay", "8. Thông báo gửi Công an phường/xã", "TB kết quả xử lý VPHC: ngày", "date", ""),
-    ("tb2_so", "8. Thông báo gửi Công an phường/xã", "TB kết quả kiểm tra cơ sở: số", "text", ""),
-    ("tb2_ngay", "8. Thông báo gửi Công an phường/xã", "TB kết quả kiểm tra cơ sở: ngày", "date", ""),
-    ("kt_gio", "8. Thông báo gửi Công an phường/xã", "Kiểm tra: giờ", "time", "hh:mm"),
-    ("kt_ngay", "8. Thông báo gửi Công an phường/xã", "Kiểm tra: ngày", "date", ""),
-    ("kt_donvi", "8. Thông báo gửi Công an phường/xã", "Đơn vị kiểm tra", "text", ""),
-    ("kt_gcn_so", "8. Thông báo gửi Công an phường/xã", "Giấy chứng nhận đủ điều kiện ANTT: số", "text", ""),
-    ("kt_gcn_coquan", "8. Thông báo gửi Công an phường/xã", "Giấy chứng nhận ANTT: cơ quan cấp", "text", ""),
-    ("kt_gcn_ngay", "8. Thông báo gửi Công an phường/xã", "Giấy chứng nhận ANTT: ngày cấp", "date", ""),
-    ("kt_ketqua", "8. Thông báo gửi Công an phường/xã", "Kết quả kiểm tra", "text", ""),
-    ("kt_xuly", "8. Thông báo gửi Công an phường/xã", "Biện pháp xử lý / kiến nghị xử lý", "text", ""),
-    ("kt_tailieu", "8. Thông báo gửi Công an phường/xã", "Tài liệu gửi kèm", "text", ""),
-    ("tb3_so", "8. Thông báo gửi Công an phường/xã", "TB chấn chỉnh: số", "text", ""),
-    ("tb3_ngay", "8. Thông báo gửi Công an phường/xã", "TB chấn chỉnh: ngày", "date", ""),
+    ("phuong_xa", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Phường/xã nhận thông báo", "text", "VD: phường Bến Nghé (nhập cả chữ phường/xã)"),
+    ("nguoi_soan", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Người soạn (dòng Lưu: VT, Đ3)", "text", "Viết tắt, VD: NVA"),
+    ("tb1_so", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "TB kết quả xử lý VPHC: số", "text", ""),
+    ("tb1_ngay", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "TB kết quả xử lý VPHC: ngày", "date", ""),
+    ("tb2_so", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "TB kết quả kiểm tra cơ sở: số", "text", ""),
+    ("tb2_ngay", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "TB kết quả kiểm tra cơ sở: ngày", "date", ""),
+    ("kt_gio", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Kiểm tra: giờ", "time", "hh:mm"),
+    ("kt_ngay", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Kiểm tra: ngày", "date", ""),
+    ("kt_donvi", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Đơn vị kiểm tra", "text", ""),
+    ("kt_gcn_so", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Giấy chứng nhận đủ điều kiện ANTT: số", "text", ""),
+    ("kt_gcn_coquan", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Giấy chứng nhận ANTT: cơ quan cấp", "text", ""),
+    ("kt_gcn_ngay", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Giấy chứng nhận ANTT: ngày cấp", "date", ""),
+    ("kt_ketqua", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Kết quả kiểm tra", "text", ""),
+    ("kt_xuly", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Biện pháp xử lý / kiến nghị xử lý", "text", ""),
+    ("kt_tailieu", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Tài liệu gửi kèm", "text", ""),
+    ("tb3_so", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "TB chấn chỉnh: số", "text", ""),
+    ("tb3_ngay", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "TB chấn chỉnh: ngày", "date", ""),
+
+    # --- biên bản kiểm tra cơ sở kinh doanh có điều kiện về ANTT (ĐK5a)
+    # (giờ/ngày kiểm tra, GCN ANTT, thông tin cơ sở, số bản dùng chung với các mẫu khác; bỏ trống người đại diện/hành vi thì tự lấy từ phần đã nhập)
+    ("kt_gio_xong", G9, "Biên bản kiểm tra: giờ lập xong", "time", "hh:mm (ngày lập xong lấy theo ngày kiểm tra)"),
+    ("kt_can_cu", G9, "Căn cứ khác (nếu có)", "text", "Dòng 'Căn cứ ….' sau các nghị định"),
+    ("kt_tv1_hoten", G9, "Đoàn kiểm tra - người 1: họ tên", "text", "Người 1 cũng là người ký 'Đại diện đoàn/tổ kiểm tra'"),
+    ("kt_tv1_capbac", G9, "Đoàn kiểm tra - người 1: cấp bậc", "text", ""),
+    ("kt_tv1_chucvu", G9, "Đoàn kiểm tra - người 1: chức vụ", "text", ""),
+    ("kt_tv2_hoten", G9, "Đoàn kiểm tra - người 2: họ tên", "text", ""),
+    ("kt_tv2_capbac", G9, "Đoàn kiểm tra - người 2: cấp bậc", "text", ""),
+    ("kt_tv2_chucvu", G9, "Đoàn kiểm tra - người 2: chức vụ", "text", ""),
+    ("kt_tv3_hoten", G9, "Đoàn kiểm tra - người 3: họ tên", "text", "Bỏ trống thì mẫu tự bỏ dòng này"),
+    ("kt_tv3_capbac", G9, "Đoàn kiểm tra - người 3: cấp bậc", "text", ""),
+    ("kt_tv3_chucvu", G9, "Đoàn kiểm tra - người 3: chức vụ", "text", ""),
+    ("kt_tv4_hoten", G9, "Đoàn kiểm tra - người 4: họ tên", "text", "Bỏ trống thì mẫu tự bỏ dòng này"),
+    ("kt_tv4_capbac", G9, "Đoàn kiểm tra - người 4: cấp bậc", "text", ""),
+    ("kt_tv4_chucvu", G9, "Đoàn kiểm tra - người 4: chức vụ", "text", ""),
+    ("kt_nganh_nghe", G9, "Ngành, nghề đầu tư kinh doanh có điều kiện về ANTT", "text", "VD: kinh doanh dịch vụ lưu trú"),
+    ("kt_daidien", G9, "Đại diện cơ sở làm việc với đoàn: họ tên", "text", "Bỏ trống = lấy người đại diện theo pháp luật"),
+    ("kt_daidien_chucvu", G9, "Đại diện cơ sở làm việc với đoàn: chức vụ", "text", "Bỏ trống = lấy chức danh người đại diện"),
+    ("kt_ban_dkkd", G9, "Giấy chứng nhận đăng ký doanh nghiệp: bản", "text", "VD: bản chính, bản sao (có chữ \"bản\" ở đầu)"),
+    ("kt_ban_gcn", G9, "Giấy chứng nhận đủ điều kiện ANTT: bản", "text", "VD: bản chính, bản sao (có chữ \"bản\" ở đầu)"),
+    ("kt_giay_to_khac", G9, "Các giấy tờ khác", "text", ""),
+    ("kt_dichvu", G9, "Loại hình dịch vụ cơ sở đang kinh doanh", "text", ""),
+    ("kt_quymo", G9, "Quy mô (số phòng)", "text", "VD: 20"),
+    ("kt_phong_khach", G9, "Số phòng có khách", "text", ""),
+    ("kt_so_khach", G9, "Số khách", "text", ""),
+    ("kt_so_nhanvien", G9, "Số nhân viên", "text", ""),
+    ("kt_noidung_khac", G9, "Các nội dung kiểm tra khác", "text", ""),
+    ("kt_vipham", G9, "Phát hiện vi phạm, tồn tại", "text", "Bỏ trống = tự viết theo hành vi vi phạm đã chọn"),
+    ("kt_y_kien_cs", G9, "Ý kiến của cơ sở kinh doanh", "text", "Bỏ trống = 'Đã đọc và thừa nhận nội dung ghi trong biên bản là đúng.'"),
+    ("kt_ket_luan", G9, "Kết luận và kiến nghị của cơ quan Công an", "text", ""),
 ]
 
 
@@ -408,18 +442,50 @@ TB = ("tb1", "tb2", "tb3")
 S(TB, "phường/xã", "{phuong_xa}")
 R("vphc", r"^Cơ quan:\s*UBND \[phường/xã\]", r"UBND\s*\[phường/xã\]", "." * 40)      # cơ quan của đại diện chính quyền: để dấu chấm, điền tay sau
 S(TB, "ngày ký QĐ", "{qd_ngay}")
-S(TB, "tên cơ sở", "{ten_nguoi_bi_phat}")
-S(TB, "địa chỉ cơ sở", "{dia_chi_co_so}")
+S(TB + ("dk5a",), "tên cơ sở", "{ten_nguoi_bi_phat}")
+S(TB + ("dk5a",), "địa chỉ cơ sở", "{dia_chi_co_so}")
 S(TB, "hành vi vi phạm", "{hanh_vi_nt}")
 S(TB, "điều khoản vi phạm", "{quy_dinh_nt}")
 S(TB + ("qd2",), "số tiền phạt", "{muc_phat_so}")
 S(TB, "người soạn", "{nguoi_soan}")
-S(TB, "số GCN", "{kt_gcn_so}")
-S(TB, "cơ quan cấp GCN", "{kt_gcn_coquan}")
-S(TB, "ngày cấp GCN", "{kt_gcn_ngay}")
+S(TB + ("dk5a",), "số GCN", "{kt_gcn_so}")
+S(TB + ("dk5a",), "cơ quan cấp GCN", "{kt_gcn_coquan}")
+S(TB + ("dk5a",), "ngày cấp GCN", "{kt_gcn_ngay}")
 S("tb2", "giờ kiểm tra", "{kt_gio.h} giờ {kt_gio.p} phút")
 S("tb2", "ngày kiểm tra", "{kt_ngay}")
 S("tb2", "đơn vị kiểm tra", "{kt_donvi}")
 S("tb2", "ngày lập BB-VPHC", "{vphc_ngay}")
 R("tb2", r"^Biện pháp xử lý", r"\[đề nghị cơ quan[^\]]*\]", "{kt_xuly}")
 R("tb2", r"^Tài liệu gửi kèm:", r"\[biên bản kiểm tra[^\]]*\]", "{kt_tailieu}")
+
+# ---- Biên bản kiểm tra cơ sở kinh doanh có điều kiện về ANTT (ĐK5a) -------------------------------------------------
+K = "dk5a"
+R(K, r"^Vào hồi", r"hồi\s*[.…]+\s*giờ\s*[.…]+\s*phút,\s*ngày\s*" + DATE_BLANK, "hồi {kt_gio.h} giờ {kt_gio.p} phút, ngày {kt_ngay}")
+R(K, r"^Biên bản lập xong hồi", r"hồi\s*[.…]+\s*giờ\s*[.…]+\s*phút,\s*ngày\s*" + DATE_BLANK, "hồi {kt_gio_xong.h} giờ {kt_gio_xong.p} phút, ngày {kt_ngay}")
+R(K, r"^Biên bản lập thành", r"lập thành\s*[.…]+\s*bản", "lập thành {bb_so_ban} bản")
+S(K, "căn cứ khác", "{kt_can_cu}")
+for _n in (1, 2, 3, 4):
+    S(K, "họ tên thành viên %d" % _n, "{kt_tv%d_hoten}" % _n)
+    S(K, "cấp bậc thành viên %d" % _n, "{kt_tv%d_capbac}" % _n)
+    S(K, "chức vụ thành viên %d" % _n, "{kt_tv%d_chucvu}" % _n)
+S(K, "ngành, nghề kinh doanh", "{kt_nganh_nghe}")
+S(K, "họ tên đại diện cơ sở", "{kt_daidien}")
+S(K, "chức vụ đại diện cơ sở", "{kt_daidien_chucvu}")
+S(K, "số GCN đăng ký", "{tc_giayphep}")
+S(K, "nơi cấp GCN đăng ký", "{tc_noicap}")
+R(K, r"^- Giấy chứng nhận đăng ký doanh nghiệp", r"cấp lần đầu ngày\s*" + DATE_BLANK, "cấp lần đầu ngày {tc_ngaycap}{tc_gcn_thaydoi}")
+S(K, "bản GCN đăng ký", "{kt_ban_dkkd}")
+S(K, "bản GCN ANTT", "{kt_ban_gcn}")
+S(K, "giấy tờ khác", "{kt_giay_to_khac}")
+S(K, "loại hình dịch vụ", "{kt_dichvu}")
+S(K, "số phòng", "{kt_quymo}")
+S(K, "số phòng có khách", "{kt_phong_khach}")
+S(K, "số khách", "{kt_so_khach}")
+S(K, "số nhân viên", "{kt_so_nhanvien}")
+S(K, "nội dung kiểm tra khác", "{kt_noidung_khac}")
+S(K, "phát hiện vi phạm, tồn tại", "{kt_vipham}")
+S(K, "ý kiến của cơ sở kinh doanh", "{kt_y_kien_cs}")
+S(K, "kết luận, kiến nghị", "{kt_ket_luan}")
+SG(K, r"^ĐẠI DIỆN CƠ SỞ KINH DOANH", "kt_daidien")
+SG(K, r"^ĐẠI DIỆN ĐOÀN/TỔ KIỂM TRA", "kt_tv1_hoten")
+SG(K, r"^CÁN BỘ GHI BIÊN BẢN", "nlap_hoten")

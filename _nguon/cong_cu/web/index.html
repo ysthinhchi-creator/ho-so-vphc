@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -309,7 +309,7 @@ const DATEKEYS=["vphc_ngay","xm_ngay","lv_ngay","qd_ngay","tb1_ngay","tb2_ngay",
 const inputsOf=k=>[...document.querySelectorAll('[data-fk="'+k+'"]')];
 let POP=null,FIELDMODE=true,chipT=0,COMPOSING=false;
 const ic=(n,c)=>{const e=document.createElement("span");e.className="ic"+(c?" "+c:"");e.innerHTML='<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>';return e};
-const GROUPS_ICON={"0":"target","1":"user","2":"building","3":"badge","4":"users","5":"clipboard","6":"hash","7":"scale","8":"send"};
+const GROUPS_ICON={"0":"target","1":"user","2":"building","3":"badge","4":"users","5":"clipboard","6":"hash","7":"scale","8":"send","9":"clipboard"};
 
 /* ---------- tiện ích ---------- */
 function toast(m,ms=2400){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),ms)}
@@ -738,7 +738,7 @@ function fieldEl(f,pop){
     if(!S.values[k]&&!isDef){toast("Hãy nhập giá trị trước khi đánh dấu mặc định");return}
     SET.defaults=SET.defaults||{};if(isDef)delete SET.defaults[k];else SET.defaults[k]=S.values[k];
     await api("/api/settings",{defaults:SET.defaults});toast(isDef?"Đã bỏ mặc định":"Đã nhớ làm mặc định");renderLeft()}},ic("star"));
-  const use=h("span",{class:"use"},f.forms.length<META.forms.length?f.forms.map(c=>h("b",{},c.toUpperCase().replace("QD2","QĐ"))):[]);
+  const use=h("span",{class:"use"},f.forms.length<META.forms.length?f.forms.map(c=>h("b",{},c.toUpperCase().replace("QD2","QĐ").replace("DK5A","ĐK5a"))):[]);
   const chip=SUGG[k]?h("button",{class:"chip","data-sg":k,style:"display:none",onclick:e=>{const v=sugg(k);if(v){setVal(k,v,true);renderLeft();if(POP)renderPop()}}}):null;
   let rc=null;
   if(REC_RE.test(k)&&inp.addEventListener){rc=h("div",{class:"rcs"});
@@ -1099,9 +1099,10 @@ function checkIssues(cs){
   const need=(k,why)=>{if(!has(k))out.push({k,t:lab(k)+" — chưa nhập"+(why?" ("+why+")":"")})};
   const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";
   (org?["tc_ten","tc_diachi","tc_daidien"]:["cn_hoten","cn_ngaysinh","cn_cccd","cn_noio"]).forEach(k=>need(k));
-  ["hanh_vi","quy_dinh","dia_diem_vp","thoi_gian_vp","nlap_hoten","nlap_chucvu"].forEach(k=>need(k));
-  const per={vphc:["vphc_so","vphc_ngay","vphc_gio"],xm:["xm_so","xm_ngay"],lv:["lv_so","lv_ngay"],qd2:["qd_so","qd_ngay","qd_thamquyen","hinh_thuc_chinh"]};
-  cs.forEach(c=>(per[c]||[]).forEach(k=>need(k,c.toUpperCase().replace("QD2","QĐ"))));
+  const vb=cs.some(c=>["vphc","xm","lv","qd2"].includes(c));   /* biên bản kiểm tra ĐK5a/thông báo đứng riêng: không đòi hành vi, địa điểm vụ việc */
+  (vb?["hanh_vi","quy_dinh","dia_diem_vp","thoi_gian_vp","nlap_hoten","nlap_chucvu"]:cs.includes("dk5a")?["nlap_hoten"]:[]).forEach(k=>need(k));
+  const per={vphc:["vphc_so","vphc_ngay","vphc_gio"],xm:["xm_so","xm_ngay"],lv:["lv_so","lv_ngay"],qd2:["qd_so","qd_ngay","qd_thamquyen","hinh_thuc_chinh"],dk5a:["kt_gio","kt_ngay","kt_tv1_hoten"]};
+  cs.forEach(c=>(per[c]||[]).forEach(k=>need(k,c.toUpperCase().replace("QD2","QĐ").replace("DK5A","ĐK5a"))));
   (S.behs||[]).forEach((b,i)=>{const ac=authCheck(b);if(ac&&ac.level!=="ok")out.push({k:null,t:`Hành vi ${i+1}: `+ac.text});
     if(b.fine&&!b.amount)out.push({k:null,t:`Hành vi ${i+1}: chưa chọn mức tiền phạt`});
     if(b.tq==="ngoai")out.push({k:null,t:`Hành vi ${i+1}: không có trong thư viện thuộc thẩm quyền Công an — cần đối chiếu thẩm quyền`})});

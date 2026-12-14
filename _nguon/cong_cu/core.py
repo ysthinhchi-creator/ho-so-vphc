@@ -14,18 +14,22 @@ FORM_LABELS = {
     "tb1": ("Thông báo kết quả xử lý VPHC", "TB-PC06 · gửi Sở, Công an phường"),
     "tb2": ("Thông báo kết quả kiểm tra cơ sở", "TB-PC06-Đ3 · theo TT 187/2026"),
     "tb3": ("Thông báo chấn chỉnh cơ sở vi phạm", "TB-PC06 · gửi cơ sở"),
+    "dk5a": ("Biên bản kiểm tra cơ sở kinh doanh có điều kiện", "Mẫu ĐK5a · theo NĐ 96/2016"),
 }
-FORM_ORDER = ["vphc", "xm", "lv", "qd2", "tb1", "tb2", "tb3"]
+FORM_ORDER = ["vphc", "xm", "lv", "qd2", "tb1", "tb2", "tb3", "dk5a"]
 LONG = {"hanh_vi", "quy_dinh", "can_cu_lap_bb", "can_cu_xm", "qd_can_cu_nghidinh", "qd_can_cu_khac",
         "khac_phuc_cu_the", "phat_bo_sung_cu_the", "tam_giu", "thiet_hai_muc_do", "bien_phap_ngan_chan",
         "qd_thamquyen", "co_quan_xu_phat", "nguoi_thiet_hai", "tc_giayphep", "cn_noio", "tc_diachi",
-        "kt_ketqua", "kt_xuly", "kt_tailieu"}
+        "kt_ketqua", "kt_xuly", "kt_tailieu", "kt_can_cu", "kt_nganh_nghe", "kt_giay_to_khac", "kt_dichvu",
+        "kt_noidung_khac", "kt_vipham", "kt_y_kien_cs", "kt_ket_luan"}
 DERIVED = {"nguoi_vp_ten", "ten_nguoi_bi_phat", "hanh_vi_nt", "quy_dinh_nt", "dia_chi_co_so", "muc_phat_so"}
 # thông tin dẫn xuất -> các ô nhập thật mà nó dựa vào (để biết ô nhập nào dùng cho biểu mẫu nào)
 MAXB = 6      # số hành vi tối đa trong một biên bản/quyết định
 ALIAS = {"hanh_vi_nt": ["hanh_vi"], "quy_dinh_nt": ["quy_dinh"], "ten_nguoi_bi_phat": ["cn_hoten", "tc_ten"],
          "nguoi_vp_ten": ["cn_hoten", "tc_daidien"], "kho_bac_full": ["kho_bac"],
-         "dia_chi_co_so": ["cn_noio", "tc_diachi"], "muc_phat_so": ["muc_phat"]}
+         "dia_chi_co_so": ["cn_noio", "tc_diachi"], "muc_phat_so": ["muc_phat"],
+         # ĐK5a: ô bỏ trống thì tự lấy từ phần đã nhập ở chỗ khác
+         "kt_daidien": ["tc_daidien"], "kt_daidien_chucvu": ["tc_chucdanh"], "kt_vipham": ["hanh_vi", "quy_dinh"]}
 for _k in range(1, MAXB + 1):
     ALIAS["hanh_vi_%d_p" % _k] = ["hanh_vi_%d" % _k]
     ALIAS["quy_dinh_%d_p" % _k] = ["quy_dinh_%d" % _k]
@@ -163,9 +167,17 @@ def normalize(raw):
     for src, dst in (("hanh_vi", "hanh_vi_nt"), ("quy_dinh", "quy_dinh_nt")):
         if out.get(src):
             out[dst] = str(out[src]).rstrip(" .;,")
-    for k in ("kt_ketqua", "kt_xuly", "kt_tailieu"):
+    for k in ("kt_ketqua", "kt_xuly", "kt_tailieu", "kt_can_cu", "kt_giay_to_khac"):
         if out.get(k):
             out[k] = str(out[k]).rstrip(" .;")
+    # biên bản kiểm tra ĐK5a: ô bỏ trống thì lấy sẵn từ thông tin đã có
+    if not out.get("kt_daidien") and out.get("tc_daidien"):
+        out["kt_daidien"] = out["tc_daidien"]
+    if not out.get("kt_daidien_chucvu") and out.get("tc_chucdanh"):
+        out["kt_daidien_chucvu"] = out["tc_chucdanh"]
+    if not out.get("kt_vipham") and out.get("hanh_vi_nt"):
+        out["kt_vipham"] = "Cơ sở có hành vi " + out["hanh_vi_nt"] + (", vi phạm quy định tại " + out["quy_dinh_nt"] if out.get("quy_dinh_nt") else "") + "."
+    out.setdefault("kt_y_kien_cs", "Đã đọc và thừa nhận nội dung ghi trong biên bản là đúng.")
     return out, bad
 
 
@@ -377,6 +389,19 @@ def prune_optional(doc, values):
     return n
 
 
+def prune_members(doc, values):
+    """Biên bản kiểm tra ĐK5a: mẫu có sẵn 4 dòng thành viên đoàn; người 3, 4 để trống thì bỏ dòng (người 1, 2 luôn giữ)."""
+    from engine import paragraphs, para_text
+    n = 0
+    for p in list(paragraphs(doc)):
+        m = re.match(r"^- Họ tên: \[họ tên thành viên ([34])\]", para_text(p))
+        if m and not values.get("kt_tv%s_hoten" % m.group(1)):
+            p._p.getparent().remove(p._p)
+            n += 1
+    doc._pcache = None
+    return n
+
+
 _BASE = {}
 
 
@@ -397,7 +422,8 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False):
     nb = int(values.get("n_beh") or 0)
     ng = bool(values.get("gt_none"))
     doc = _load(t["path"], strip, nb, ng)
-    opt = (code == "qd2", values.get("co_bo_sung"), values.get("co_khac_phuc"))
+    opt = (code == "qd2", values.get("co_bo_sung"), values.get("co_khac_phuc"),
+           bool(values.get("kt_tv3_hoten")) if code == "dk5a" else None, bool(values.get("kt_tv4_hoten")) if code == "dk5a" else None)
     key = (t["path"], os.path.getmtime(t["path"]), bool(strip), nb, ng, values.get("loai_vp"), opt)      # bản gốc chỉ đọc: nạp một lần, dùng lại
     base = _BASE.get(key)
     if base is None:
@@ -405,6 +431,8 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False):
         prune_subject(base, values.get("loai_vp"))        # giữ bản gốc cùng cấu trúc đoạn với bản đang điền (để so sánh khi xem trước)
         if code == "qd2":
             prune_optional(base, values)
+        if code == "dk5a":
+            prune_members(base, values)
         _BASE.clear() if len(_BASE) > 20 else None
         _BASE[key] = base
     filled = 0
@@ -412,6 +440,8 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False):
     prune_subject(doc, values.get("loai_vp"))        # bỏ khối cá nhân/tổ chức không dùng (chỉ trên bản đang điền, bản gốc `base` giữ nguyên)
     if code == "qd2":
         prune_optional(doc, values)
+    if code == "dk5a":
+        prune_members(doc, values)
     for rule in mapping.RULES:
         if code in rule["forms"] and apply_rule(doc, rule, values) == "ok":
             filled += 1
