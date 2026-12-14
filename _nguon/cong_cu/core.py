@@ -17,6 +17,15 @@ FORM_LABELS = {
     "dk5a": ("Biên bản kiểm tra cơ sở kinh doanh có điều kiện", "Mẫu ĐK5a · theo NĐ 96/2016"),
 }
 FORM_ORDER = ["vphc", "xm", "lv", "qd2", "tb1", "tb2", "tb3", "dk5a"]
+# Thứ tự hiển thị và đánh số tệp xuất (mẫu thêm mới không có trong danh sách này được xếp cuối)
+ORDER_PREF = ["x_bien_ban_kiem_tra_thuong", "dk5a", "x_bien_ban_ban_giao", "tb2", "lv", "xm", "vphc", "qd2",
+              "x_bao_cao_de_xuat_xu_phat", "tb3", "tb1"]
+
+
+def reorder():
+    pos = {c: i for i, c in enumerate(FORM_ORDER)}
+    pref = {c: i for i, c in enumerate(ORDER_PREF)}
+    FORM_ORDER.sort(key=lambda c: (pref.get(c, 100), pos[c]))
 LONG = {"hanh_vi", "quy_dinh", "can_cu_lap_bb", "can_cu_xm", "qd_can_cu_nghidinh", "qd_can_cu_khac",
         "khac_phuc_cu_the", "phat_bo_sung_cu_the", "tam_giu", "thiet_hai_muc_do", "bien_phap_ngan_chan",
         "qd_thamquyen", "co_quan_xu_phat", "nguoi_thiet_hai", "tc_giayphep", "cn_noio", "tc_diachi",
@@ -63,6 +72,7 @@ HINTS = {}          # khoá thông tin -> chữ gợi ý mờ trong ô nhập (d
 
 def meta():
     import mau_them
+    reorder()
     used = field_forms()
     fields = []
     for key, group, label, typ, note in mapping.FIELDS:
@@ -227,6 +237,7 @@ def scan_templates(tdir):
     """Trả về {mã: dict(path, status)} với status: ok | doc | missing."""
     import mau_them
     mau_them.register(tdir)          # biểu mẫu thêm: file không thuộc mẫu có sẵn được nhận tự động
+    reorder()
     res = {c: dict(path=None, status="missing", file=None) for c in FORM_ORDER}
     for p in sorted(Path(tdir).iterdir()):
         if not p.is_file() or p.name.startswith("~$"):
@@ -696,6 +707,8 @@ def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False, naming
             fname = info["file"]
             if naming and not sdt:
                 fname = custom_filename(naming, code, Path(fname).stem, raw)
+            if code in FORM_ORDER:                       # đánh số theo thứ tự biểu mẫu để thư mục hồ sơ xếp đúng thứ tự
+                fname = "%02d %s" % (FORM_ORDER.index(code) + 1, re.sub(r"^\s*\d+[\s.\-_)]*", "", fname))
             out = outdir / fname
             try:
                 doc.save(str(out))

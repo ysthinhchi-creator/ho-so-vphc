@@ -1133,8 +1133,8 @@ function refreshChips(){document.querySelectorAll("[data-sg]").forEach(c=>{const
 /* ---------- Đợt 1: chọn biểu mẫu · Kho đối tượng · Tổ công tác · Hoàn tác · Kiểm tra cả bộ ---------- */
 function fshort(c){if(c.startsWith("x_")){const f=META.forms.find(x=>x.code===c);return f?f.name.slice(0,16):c}return c.toUpperCase().replace("QD2","QĐ").replace("DK5A","ĐK5a")}
 function fpGrid(){return h("div",{class:"fpg"},META.forms.map(f=>{const on=!!S.forms[f.code],p=PREV[f.code],b=on&&p?(p.error?"lỗi":(p.todo?p.todo+" chỗ trống":"✓ đủ")):(f.dyn?"Mẫu thêm":"");
-  return h("button",{class:"fpb"+(on?" on":""),onclick:()=>{undoPre();S.forms[f.code]=!on;if(!on)ACTIVE=f.code;save_draft();renderLeft();refreshPreview()}},h("span",{class:"fpn"},f.name),b?h("small",{},b):null)}))}
-const FPSETS=[["Bộ xử phạt",f=>["vphc","xm","lv","qd2","tb1"].includes(f.code)],["Bộ kiểm tra",f=>["dk5a","tb2","tb3"].includes(f.code)||f.dyn]];
+  return h("button",{class:"fpb"+(on?" on":""),onclick:()=>{undoPre();S.forms[f.code]=!on;if(!on)ACTIVE=f.code;save_draft();renderLeft();refreshPreview()}},h("span",{class:"fpn"},(META.forms.indexOf(f)+1)+". "+f.name),b?h("small",{},b):null)}))}
+const FPSETS=[["Bộ xử phạt",f=>["lv","xm","vphc","qd2","x_bao_cao_de_xuat_xu_phat","tb1"].includes(f.code)],["Bộ kiểm tra",f=>["dk5a","tb2","tb3"].includes(f.code)||(f.dyn&&f.code!=="x_bao_cao_de_xuat_xu_phat")]];
 const selCodes=()=>META.forms.filter(f=>S.forms[f.code]).map(f=>f.code);
 function fpSet(fn){undoPre();META.forms.forEach(f=>{S.forms[f.code]=!!fn(f)});const first=META.forms.find(f=>S.forms[f.code]);if(first&&!S.forms[ACTIVE])ACTIVE=first.code;save_draft();renderLeft();refreshPreview()}
 function fpBar(){
@@ -1357,7 +1357,7 @@ function drawTabs(){
     if(on&&p){bg=p.error?h("span",{class:"bg err"},"!"):(p.todo?h("span",{class:"bg todo"},p.todo+" trống"):h("span",{class:"bg done"},"✓ đủ"))}
     T.append(h("div",{class:"tab"+(ACTIVE===f.code?" on":"")+(on?"":" off"),onclick:e=>{if(e.target.tagName==="INPUT")return;closePop();ACTIVE=f.code;drawTabs();drawPreview();if(on&&!PREV[f.code])refreshPreview()}},
       h("input",{type:"checkbox",checked:on,onchange:e=>{S.forms[f.code]=e.target.checked;if(e.target.checked)ACTIVE=f.code;save_draft();renderLeft();refreshPreview()}}),
-      h("span",{},f.name),bg))});
+      h("span",{},(META.forms.indexOf(f)+1)+". "+f.name),bg))});
   fpRefresh();
   const n=Object.values(S.edits[ACTIVE]||{}).length;$("#nEd").textContent=n;$("#bUndo").style.display=n?"":"none";
   const st=document.querySelector("#qbar .st");if(st)st.innerHTML=qStatus();barState()}

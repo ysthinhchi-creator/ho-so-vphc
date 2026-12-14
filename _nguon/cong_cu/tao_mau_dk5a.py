@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Dựng biểu mẫu chuẩn "Biên bản kiểm tra cơ sở kinh doanh có điều kiện về ANTT (ĐK5a)" từ nội dung mẫu NĐ 187.
 Cùng quy ước với các biểu mẫu chuẩn khác: chỗ cần điền là ô nhập Word (chữ đỏ [tên ô]) có đặt tên;
 chỗ giờ/phút/ngày dùng ô "Điền số" với dấu chấm. Chạy lại file này để dựng lại mẫu:  python tao_mau_dk5a.py
@@ -9,8 +9,8 @@ from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
 TPL = HERE.parent / "biểu mẫu mới chuẩn"
-BASE = TPL / "5 TB kết quả kiểm tra TT187.docx"          # lấy gói styles/settings của mẫu chuẩn làm nền
-OUT = TPL / "8 Biên bản kiểm tra cơ sở (ĐK5a).docx"
+BASE = TPL / "04 TB kết quả kiểm tra TT187.docx"          # lấy gói styles/settings của mẫu chuẩn làm nền
+OUT = TPL / "02 Biên bản kiểm tra cơ sở (ĐK5a).docx"
 
 F = '<w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman"/>'
 _id = [1000]
