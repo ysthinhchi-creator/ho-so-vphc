@@ -319,6 +319,31 @@ body.wizon .mask{z-index:80!important}
 .ldel .ic,.hdel .ic,#pop .ph button .ic{width:1em;height:1em;vertical-align:-.15em}
 .hadd .ic,.hok .ic{width:1em;height:1em;vertical-align:0}.res .ic{width:1.25em;height:1.25em}.res .ic.ok{color:#16a06a}.res .ic.no{color:#d23a2f}
 .tip .ic{color:var(--acc,#2557c8);margin-right:5px}
+
+/* ===== nút nổi khối + hiệu ứng bấm ===== */
+.btn,.hb,.chip,.klc,.fpb,.seg button,.trow button{-webkit-tap-highlight-color:transparent;user-select:none}
+.btn{position:relative;background:linear-gradient(#fff,#edf2f9);border:1px solid #c5d2e3;box-shadow:0 2px 0 #b4c3d8,0 4px 8px #1a243314;gap:6px}
+.btn:hover{background:linear-gradient(#fff,#e6eef9);box-shadow:0 3px 0 #b4c3d8,0 7px 12px #1a243320;transform:translateY(-1px)}
+.btn:active{transform:translateY(2px)!important;box-shadow:0 0 0 #b4c3d8,inset 0 2px 5px #1a243326!important;transition-duration:.05s}
+.btn.pri{background:linear-gradient(#4f8cf5,#1f5fcf);border-color:#1a52b5;color:#fff;box-shadow:0 2px 0 #123f8e,0 5px 10px #2563eb50}
+.btn.pri:hover{background:linear-gradient(#5b96f8,#2468d8);box-shadow:0 3px 0 #123f8e,0 8px 14px #2563eb5c}
+.btn.on{background:linear-gradient(#eaf2ff,#d9e8ff);border-color:#7aa7ee;box-shadow:inset 0 2px 4px #2563eb30,0 1px 0 #fff}
+.btn .ic svg,.hb .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn:not(.pri) .ic{color:#2563eb}
+.hb{position:relative;box-shadow:0 2px 0 #00000040}
+.hb:active{transform:translateY(2px)!important;box-shadow:none}
+.hb.pri{box-shadow:0 2px 0 #9fb7e0,0 4px 10px #0004}
+.chip{box-shadow:0 1px 0 #b9cdf0;border-radius:18px}.chip:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.fpb{box-shadow:0 2px 0 #c3cfdf,0 3px 8px #1a24330f;transition:transform .1s,box-shadow .1s,background .15s}
+.fpb:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #1a243322}
+.fpb.on{box-shadow:0 2px 0 #2f6fe0,0 3px 8px #2563eb30}
+.klc{box-shadow:0 2px 0 #c3cfdf;transition:transform .1s,box-shadow .1s,background .15s}.klc:active{transform:translateY(2px);box-shadow:none}
+.klc b .ic{display:inline-flex;vertical-align:-3px;margin-right:4px;color:#2563eb}.klc b .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
+.rip{position:absolute;border-radius:50%;background:#ffffff88;pointer-events:none;transform:scale(0);animation:rip .5s ease-out forwards}
+.btn:not(.pri) .rip{background:#2563eb26}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.btn:not(#qChk),.hb{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.rip{display:none}.btn,.hb,.chip,.fpb{transition:none}}
 </style>
 </head>
 <body>
@@ -814,8 +839,31 @@ function renderLeft(){
   }
   L.append(h("div",{style:"margin:6px 2px;color:#6b7785;font-size:12px"},"Ở đây là các thông tin dùng chung cho nhiều biểu mẫu (và toàn bộ mục của biểu mẫu kiểm tra ĐK5a). Thông tin riêng của từng biểu mẫu (số văn bản, ngày lập, nơi gửi…): bấm thẳng vào dòng đó trên bản xem trước để điền."));
   L.append(h("div",{style:"margin:6px 2px;color:#6b7785;font-size:12px",class:"tip"},ic("star"),"Bấm ngôi sao cạnh ô để nhớ giá trị làm mặc định cho các hồ sơ sau (VD: người lập biên bản, kho bạc, mã chương…)."));
+  L.append(phCard());
   L.scrollTop=scroll;
 }
+function phCard(){const n=PHINFO.phrases||0;
+  return h("button",{class:"klc",type:"button",style:"margin:10px 0 0",onclick:phModal},h("b",{},ic("book"),"Thư viện gợi ý"),
+    h("span",{},n?`Đã học ${n} câu từ ${PHINFO.files||0} hồ sơ cũ để gợi ý khi điền. Chạm để thêm hồ sơ vào thư viện.`:"Chưa có gì. Thêm các hồ sơ đã làm để công cụ học câu từ và gợi ý cho những lần sau."))}
+async function phModal(){
+  await phLoad();const r=PHINFO,web=!!r.web;
+  const msg=h("p",{class:"s"});const paint=()=>{msg.textContent=`Đã học ${PHINFO.phrases||0} câu từ ${PHINFO.files||0} hồ sơ.`};paint();
+  const cats=Object.keys(PHX).length;
+  const kids=[h("h2",{},"Thư viện gợi ý"),msg,
+    h("p",{class:"s"},"Công cụ đọc các hồ sơ đã làm (file Word .docx hoặc hồ sơ lưu .json), ghi nhớ những câu hay dùng theo từng mục rồi gợi ý lại khi bạn điền. Dữ liệu chỉ nằm trên "+(web?"trình duyệt này.":"máy này.")+(cats?` Hiện có ${cats} mục có gợi ý.`:""))];
+  if(web){
+    const fi=h("input",{type:"file",multiple:true,accept:".docx,.json",style:"display:none",onchange:async()=>{
+      const fs=[...fi.files];if(!fs.length)return;msg.textContent="Đang đọc "+fs.length+" file…";
+      const files=await Promise.all(fs.map(f=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res({name:f.name,b64:String(fr.result).split(",")[1]||""});fr.readAsDataURL(f)})));
+      try{const o=await api("/api/learn",{files});await phLoad();paint();toast("Đã học thêm "+o.added+" câu",3000)}catch(e){toast("Không đọc được: "+e.message,4000)}fi.value=""}});
+    kids.push(fi,h("button",{class:"btn pri",onclick:()=>fi.click()},ic("plus"),"Thêm hồ sơ (.docx / .json)"));
+  }else{
+    kids.push(h("p",{class:"s"},"Thư mục thư viện: "+r.folder),
+      h("button",{class:"btn pri",onclick:()=>api("/api/phrases",{open:true})},ic("folder-open"),"Mở thư mục Thư viện"),
+      h("button",{class:"btn",style:"margin-left:6px",onclick:async()=>{msg.textContent="Đang quét…";await phLoad();paint();toast("Đã quét lại thư viện",2500)}},ic("refresh"),"Quét lại"));
+  }
+  kids.push(h("div",{class:"mf"},h("button",{class:"btn",onclick:async()=>{await api("/api/phrases",{reset:true});await phLoad();paint();toast(web?"Đã xoá dữ liệu đã học":"Đã quét lại từ đầu",2500)}},ic("trash"),web?"Xoá dữ liệu đã học":"Học lại từ đầu"),h("button",{class:"btn",onclick:closeModal},"Đóng")));
+  modal(...kids)}
 function fieldEl(f,pop){
   const k=f.key,t=f.type,val=S.values[k]||"";let inp;
   if(t.startsWith("choice:")){
@@ -942,7 +990,8 @@ const selCodes=()=>META.forms.filter(f=>S.forms[f.code]).map(f=>f.code);
 function fpSet(fn){undoPre();META.forms.forEach(f=>{S.forms[f.code]=!!fn(f)});const first=META.forms.find(f=>S.forms[f.code]);if(first&&!S.forms[ACTIVE])ACTIVE=first.code;save_draft();renderLeft();refreshPreview()}
 function fpBar(){
   const sel=new Set(selCodes()),same=fn=>{const w=META.forms.filter(fn).map(f=>f.code);return w.length>0&&w.length===sel.size&&w.every(c=>sel.has(c))};
-  const b=(t,fn,on,title)=>h("button",{class:"btn sm"+(on?" on":""),title:title||"",onclick:()=>fpSet(fn)},t);
+  const IC={"Chọn tất cả":"check","Bỏ chọn tất cả":"x","Bộ xử phạt":"scale","Bộ kiểm tra":"clipboard","Chỉ mẫu đang xem":"pointer"};
+  const b=(t,fn,on,title)=>h("button",{class:"btn sm"+(on?" on":""),title:title||"",onclick:()=>fpSet(fn)},IC[t]?ic(IC[t]):null,t);
   return h("div",{class:"fpbar"},
     b("Chọn tất cả",()=>true,sel.size===META.forms.length,"Chọn mọi biểu mẫu"),
     b("Bỏ chọn tất cả",()=>false,sel.size===0,"Bỏ chọn mọi biểu mẫu (dữ liệu đã nhập vẫn giữ nguyên)"),
@@ -1083,12 +1132,20 @@ const REC_SEED={cn_quoctich:["Việt Nam"],
   kt_daidien_chucvu:["Người đại diện theo pháp luật","Giám đốc","Chủ hộ kinh doanh","Quản lý","Chủ cơ sở"],
   kt_dichvu:["lưu trú","xoa bóp","karaoke","quán bar","vũ trường","cầm đồ","sửa chữa ô tô"]};
 const recK=k=>k.replace(/^kt_tv\d_/,"kt_tv_");
+let PHX={},PHINFO={};
+const catOf=s=>fold((s||"").replace(/\([^)]*\)/g," ").replace(/^[\s\-+*•]*(?:[IVXLC]+\.|\d+[.)\/])?\s*/,"")).replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim().replace(/\s+\d+$/,"").slice(0,60);
+function phFor(k){const out=[],add=a=>(a||[]).forEach(x=>{if(!out.includes(x))out.push(x)});
+  add(PHX[k]);add(PHX[k.replace(/_\d+$/,"")]);
+  const f=META&&META.fields.find(x=>x.key===k);
+  if(f){const c=catOf(f.label);if(c.length>=5){add(PHX[c]);for(const z in PHX)if(z!==c&&z.length>=8&&(z.startsWith(c)||c.startsWith(z)))add(PHX[z])}}
+  return out}
+async function phLoad(){try{const r=await api("/api/phrases",{});PHX=r.lib||{};PHINFO=r}catch(e){}}
 const hintOf=k=>{const f=META&&META.fields.find(x=>x.key===k);return f&&f.hint?[f.hint.replace(/^VD:\s*/,"")]:[]};
-const isRec=k=>REC_RE.test(k)||!!(META&&META.fields.some(f=>f.key===k&&(f.long||(/^x_/.test(k)&&f.type==='text'&&!/hoten|cccd|so_|_so$|sdt|ten_/.test(k)))));
+const isRec=k=>REC_RE.test(k)||phFor(k).length>0||!!(META&&META.fields.some(f=>f.key===k&&(f.long||(/^x_/.test(k)&&f.type==='text'&&!/hoten|cccd|so_|_so$|sdt|ten_/.test(k)))));
 function recNote(k,v){v=(v||"").trim();if(!isRec(k)||v.length<2||v.length>1500)return false;k=recK(k);
   const R=SET.recent=SET.recent||{},a=R[k]=R[k]||[];const i=a.indexOf(v);if(i===0)return false;if(i>0)a.splice(i,1);a.unshift(v);if(a.length>12)a.length=12;return true}
 const recSave=()=>api("/api/settings",{recent:SET.recent}).catch(()=>{});
-function recMatches(k,cur){k=recK(k);const a=[...((SET.recent||{})[k]||[]),...(REC_SEED[k]||[]),...hintOf(k)],f=fold(cur||"");
+function recMatches(k,cur){k=recK(k);const a=[...((SET.recent||{})[k]||[]),...phFor(k),...(REC_SEED[k]||[]),...hintOf(k)],f=fold(cur||"");
   /* khớp linh hoạt: gõ đầu câu, gõ vài từ khóa ở bất kỳ vị trí (không cần đúng thứ tự), hoặc gần giống nội dung đã dùng */
   const tk=f.split(/\s+/).filter(Boolean),sc=x=>{const g=fold(x);if(!f)return 1;if(g.startsWith(f))return 3;if(g.includes(f))return 2;return tk.length>1&&tk.every(t=>g.includes(t))?1:0};
   return [...new Set(a)].filter(x=>x!==cur).map((x,i)=>[x,sc(x),i]).filter(z=>z[1]>0).sort((p,q)=>q[1]-p[1]||p[2]-q[2]).slice(0,5).map(z=>z[0])}
@@ -1545,12 +1602,16 @@ $("#bWiz").onclick=()=>wizOpen(false);
 
 /* ---------- khởi động ---------- */
 window.addEventListener("error",e=>err("Lỗi giao diện: "+e.message));
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".btn:not(#qChk),.hb");if(!b||b.disabled)return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement("span");sp.className="rip";
+  sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),520)},{passive:true});
 window.addEventListener("unhandledrejection",e=>err((e.reason&&e.reason.message)||String(e.reason)));
 $("#left").addEventListener("focusin",e=>{const f=e.target.closest&&e.target.closest(".f[data-key]");if(f)locate(f.dataset.key)});
 (async function(){
   try{
     const m=await api("/api/meta");META=m.meta;SET=m.settings;CSS=m.css;OUTROOT=m.outRoot;SET.presets=SET.presets||[];window.__draft=m.draft;
   }catch(e){$("#pv").innerHTML='<div class="empty"><b>Không kết nối được máy chủ.</b><br>Hãy mở lại bằng file “MỞ CÔNG CỤ” và không đóng cửa sổ đen.</div>';return}
+  phLoad();
   api("/api/library").then(r=>{libLoad(r.docs);if(typeof LIBREADY==="function")LIBREADY()}).catch(e=>err("Không nạp được thư viện hành vi: "+e.message));
   if(META.forms.some(f=>f.status==="doc")){
     toast("Đang chuyển mẫu .doc cũ sang .docx bằng Word (khoảng 10–20 giây)…",30000);

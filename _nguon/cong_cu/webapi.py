@@ -4,7 +4,7 @@ Chỉ gồm các việc cần Python: dựng meta, xem trước, xuất file. Vi
 import json, re, shutil, base64, zipfile
 from pathlib import Path
 
-import core, render
+import core, render, thuvien
 
 TPL = Path("/mau")
 OUT = Path("/out")
@@ -22,6 +22,17 @@ def meta(_=""):
         f["status"] = tpl[f["code"]]["status"]
         f["file"] = tpl[f["code"]]["file"]
     return json.dumps(dict(meta=m, css=render.PAGE_CSS), ensure_ascii=False)
+
+
+def learn(s):
+    d = json.loads(s)
+    pairs = []
+    for f in d.get("files", []):
+        try:
+            pairs += thuvien.learn_bytes(f["name"], base64.b64decode(f["b64"]))
+        except Exception:
+            pass
+    return json.dumps(dict(pairs=pairs), ensure_ascii=False)
 
 
 def preview(s):

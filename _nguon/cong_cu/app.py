@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 if sys.stdout and hasattr(sys.stdout, "buffer"):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-import core, render, luat
+import core, render, luat, thuvien
 
 TEMPLATES = Path(os.environ["VPHC_TEMPLATES"]) if os.environ.get("VPHC_TEMPLATES") else HERE.parent / "biểu mẫu mới chuẩn"
 OUT_ROOT = Path(os.environ["VPHC_OUT"]) if os.environ.get("VPHC_OUT") else HERE.parent / "Hồ sơ đã lập"
@@ -19,9 +19,14 @@ CASES = DATA / "cases"
 SETTINGS = DATA / "settings.json"
 PORTFILE = DATA / "port.txt"
 DRAFT = DATA / "nhap_tam.json"
+THUVIEN = Path(os.environ["VPHC_LIB"]) if os.environ.get("VPHC_LIB") else HERE.parent / "Thư viện"
+TVCACHE = DATA / "thuvien_cache.json"
 DRAFT_DAYS = 3                      # bản nháp tự hết hạn sau 3 ngày
 CASES.mkdir(parents=True, exist_ok=True)
 OUT_ROOT.mkdir(parents=True, exist_ok=True)
+THUVIEN.mkdir(parents=True, exist_ok=True)
+if not (THUVIEN / 'ĐỌC TÔI.txt').exists():
+    (THUVIEN / 'ĐỌC TÔI.txt').write_text('THƯ VIỆN HỒ SƠ\n\nBỏ vào thư mục này các hồ sơ đã làm trước đây (file Word .docx hoặc hồ sơ lưu .json của công cụ).\nCông cụ tự đọc và học câu từ để gợi ý khi bạn điền (phát hiện vi phạm, kết luận, hồ sơ pháp lý...).\nCông cụ cũng tự học từ thư mục Hồ sơ đã lập và các hồ sơ đã lưu. Dữ liệu chỉ đọc trên máy này.\nThư mục hoặc file có tên bắt đầu bằng dấu _ sẽ bị bỏ qua.\n', encoding='utf-8')
 
 SEED = {
     "defaults": {"dia_danh": "Thành phố Hồ Chí Minh", "cn_quoctich": "Việt Nam", "qd_hieu_luc": "ngày ký",
@@ -307,10 +312,24 @@ class H(BaseHTTPRequestHandler):
         (CASES / (safe_name(d["name"]) + ".json")).unlink(missing_ok=True)
         return dict(cases=list_cases())
 
+    def api_phrases(self, d):
+        if d.get("open"):
+            os.startfile(str(THUVIEN))
+        with LOCK:
+            try:
+                cache = json.loads(TVCACHE.read_text(encoding="utf-8")) if TVCACHE.exists() else {}
+            except Exception:
+                cache = {}
+            if d.get("reset"):
+                cache = {}
+            lib, cache = thuvien.scan([THUVIEN, OUT_ROOT, CASES], cache)
+            TVCACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        return dict(lib=lib, files=len(cache), phrases=sum(len(v) for v in lib.values()), folder=str(THUVIEN))
+
     def api_settings(self, d):
         with SLOCK:
             s = load_settings()
-            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "pairs", "naming", "kho", "to", "hide_heads")})
+            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "pairs", "naming", "kho", "to", "hide_heads", "lib")})
             save_settings(s)
         return s
 

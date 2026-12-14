@@ -26,7 +26,7 @@ def w(rel, text):
 
 # ---------------------------------------------------------------- 1. gói mã + mẫu biểu
 with zipfile.ZipFile(OUT / "pack.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    for f in ("core", "engine", "mapping", "render", "webapi", "mau_them"):
+    for f in ("core", "engine", "mapping", "render", "webapi", "mau_them", "thuvien"):
         z.write(HERE / (f + ".py"), "app/" + f + ".py")
     n = 0
     for p in sorted(TPL.glob("*.docx")):
@@ -165,6 +165,10 @@ const API={
     if(mp)await mp;await resetSession();const v=document.getElementById("vboot");if(v)v.remove();
     return {meta:JSON.parse(JSON.stringify(METAC.meta)),settings:getSet(),cases:listCases(),css:METAC.css,outRoot:"thư mục Tải xuống của trình duyệt",draft:readDraft()}},
   library:async()=>{const l=await lib();return {docs:l.docs}},
+  async phrases(d){const s=getSet();if(d&&d.reset){s.lib={};jset("vphc_settings",s)}const lb=s.lib||{};return {lib:lb,files:s.libn||0,phrases:Object.values(lb).reduce((a,v)=>a+v.length,0),folder:"",web:true}},
+  async learn(d){const r=JSON.parse(await call("learn",JSON.stringify(d)));const s=getSet(),lb=s.lib||{},cnt={};
+    for(const [c,t] of r.pairs){const a=lb[c]=lb[c]||[];const i=a.indexOf(t);if(i>=0)a.splice(i,1);a.unshift(t);if(a.length>14)a.length=14}
+    s.lib=lb;s.libn=(s.libn||0)+(d.files||[]).length;jset("vphc_settings",s);return {added:r.pairs.length}},
   async preview(d){return JSON.parse(await call("preview",JSON.stringify(d)))},
   async export(d){d.zip=true;d.pdf=false;const r=JSON.parse(await call("export",JSON.stringify(d)));
     for(const [path,b64] of Object.entries(r.files||{})){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
@@ -178,7 +182,7 @@ const API={
     d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
   async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
   async delete_case(d){const k=CK+safe(d.name),r=jget(k,null);if(r){r._del=Date.now();jset(k,r)}return {cases:listCases()}},
-  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
+  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads","lib"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
   async clear_draft(){DB.del("vphc_draft");return {ok:true}},
   open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),
