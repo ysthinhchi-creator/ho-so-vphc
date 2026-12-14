@@ -213,7 +213,28 @@ let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWor
 })();
 </script>
 """
-rep("</body>", UPD + "</body>")
+INST = r"""
+<div id="vinst" style="display:none;position:fixed;left:10px;right:10px;bottom:78px;max-width:460px;margin:0 auto;background:#fff;color:#0f2a4a;border-radius:12px;box-shadow:0 8px 28px #0005;padding:12px 14px;z-index:9997;font:14px Segoe UI,system-ui,sans-serif;gap:10px;align-items:center">
+<span id="vinst-t" style="flex:1"></span><button id="vinst-b" style="background:#2563eb;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer">Cài</button>
+<button id="vinst-x" aria-label="Đóng" style="background:none;border:0;font-size:20px;cursor:pointer;color:#6b7785">×</button></div>
+<script>
+/* Gợi ý cài như ứng dụng (mở nhanh từ màn hình chính, chạy toàn màn hình). Hiện tối đa một lần mỗi thiết bị nếu bấm ×. */
+(()=>{
+const box=document.getElementById("vinst"),t=document.getElementById("vinst-t"),b=document.getElementById("vinst-b"),x=document.getElementById("vinst-x");
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const K="vphc_inst_no";let no=false;try{no=!!localStorage.getItem(K)}catch(e){}
+if(standalone||no)return;
+const hide=()=>{box.style.display="none";try{localStorage.setItem(K,"1")}catch(e){}};x.onclick=hide;
+let ev=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;t.textContent="Cài công cụ lên màn hình chính để mở nhanh như một ứng dụng.";b.style.display="";box.style.display="flex"});
+b.onclick=async()=>{if(!ev)return hide();ev.prompt();try{await ev.userChoice}catch(e){}ev=null;hide()};
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
+if(ios){setTimeout(()=>{t.innerHTML="Để cài: bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) rồi chọn <b>Thêm vào MH chính</b>.";b.style.display="none";box.style.display="flex"},6000)}
+addEventListener("appinstalled",()=>{box.style.display="none"});
+})();
+</script>
+"""
+rep("</body>", UPD + INST + "</body>")
 (OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
 
 # ---------------------------------------------------------------- 4. worker, manifest, phiên bản
