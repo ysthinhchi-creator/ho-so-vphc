@@ -246,7 +246,7 @@ const hide=()=>{box.style.display="none";try{localStorage.setItem(K,"1")}catch(e
 let ev=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;t.textContent="Cài công cụ lên màn hình chính để mở nhanh như một ứng dụng.";b.style.display="";box.style.display="flex"});
 b.onclick=async()=>{if(!ev)return hide();ev.prompt();try{await ev.userChoice}catch(e){}ev=null;hide()};
-const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
+const ua=navigator.userAgent,ipadOS=navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,ios=(/iPhone|iPad|iPod/.test(ua)||ipadOS)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
 if(ios){setTimeout(()=>{t.innerHTML="Để cài: bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) rồi chọn <b>Thêm vào MH chính</b>.";b.style.display="none";box.style.display="flex"},6000)}
 addEventListener("appinstalled",()=>{box.style.display="none"});
 })();
@@ -281,7 +281,7 @@ onmessage=async e=>{
 """)
 
 w("manifest.webmanifest", json.dumps(dict(
-    name="Lập hồ sơ xử phạt VPHC", short_name="Hồ sơ VPHC", description="Lập hồ sơ xử phạt vi phạm hành chính — dữ liệu chỉ nằm trên máy của bạn",
+    name="Lập hồ sơ xử phạt VPHC", short_name="Hồ sơ VPHC", description="Lập hồ sơ xử phạt vi phạm hành chính — hồ sơ được mã hóa trước khi lưu, chỉ bạn mở được",
     start_url="./", scope="./", display="standalone", background_color="#0f2a4a", theme_color="#0f2a4a", lang="vi",
     icons=[dict(src="icon-192.png", sizes="192x192", type="image/png", purpose="any"),
            dict(src="icon-512.png", sizes="512x512", type="image/png", purpose="any"),

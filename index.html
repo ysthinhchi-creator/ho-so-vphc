@@ -666,6 +666,32 @@ function behInfo(x){   /* khối chú thích dưới hành vi: mức phạt + c�
   if(x.luu_y_tq)out.push(h("div",{class:"bwarn"},"Lưu ý thẩm quyền: "+x.luu_y_tq));
   if(x.tq==="ngoai")out.push(h("div",{class:"bwarn"},TQ_WARN));
   return out}
+/* ---- thẩm quyền phạt tiền của Trưởng phòng Cảnh sát QLHC về TTXH, Công an cấp tỉnh (mức cho cá nhân; tổ chức gấp 2 lần) ----
+   Nguồn: điều "Thẩm quyền của Công an nhân dân" trong từng nghị định (khoản nêu "Trưởng phòng Công an cấp tỉnh gồm: …Trưởng phòng Cảnh sát QLHC về TTXH…"). */
+const M=n=>n*1000000;
+const AUTH={
+  "106/2025":{ref:"khoản 4 Điều 31 NĐ 106/2025",f:()=>[M(10),"phòng cháy, chữa cháy"]},
+  "282/2025":{ref:"khoản 5 Điều 55 NĐ 282/2025",f:d=>d>=37&&d<=53?[M(24),"phòng, chống bạo lực gia đình"]:d>=30&&d<=36?[M(60),"phòng, chống tệ nạn xã hội"]:d>=8&&d<=29?[M(32),"an ninh, trật tự, an toàn xã hội"]:null},
+  "283/2026":{ref:"khoản 5 Điều 58 NĐ 283/2026",f:d=>d>=49&&d<=53?[M(80),"người lao động Việt Nam đi làm việc ở nước ngoài"]:d>=8&&d<=48?[M(60),"lao động, bảo hiểm xã hội"]:null},
+  "87/2026":{ref:"khoản 5 Điều 86 NĐ 87/2026",f:d=>d>=49&&d<=81?[M(80),"quảng cáo"]:d>=11&&d<=48?[M(40),"văn hóa"]:null},
+  "90/2026":{ref:"khoản 5 Điều 106 NĐ 90/2026",f:d=>d>=96&&d<=102?[M(24),"dân số"]:d>=81&&d<=95?[M(60),"bảo hiểm y tế"]:d>=38&&d<=80?[M(80),"khám bệnh, chữa bệnh, dược, mỹ phẩm, thiết bị y tế"]:d>=5&&d<=37?[M(40),"y tế dự phòng, phòng, chống HIV/AIDS"]:null},
+  "341/2025":{ref:"khoản 5 Điều 55 NĐ 341/2025",f:()=>[M(200),"quyền tác giả, quyền liên quan"]},
+  "174/2026":{ref:"khoản 5 Điều 107 NĐ 174/2026",f:d=>(d>=7&&d<=16)||(d>=81&&d<=89)?[M(64),"bưu chính, giao dịch điện tử"]:(d>=17&&d<=80)||(d>=90&&d<=103)?[M(160),"viễn thông, tần số vô tuyến điện, công nghệ thông tin"]:null},
+  "330/2026":{ref:"Điều 72 NĐ 330/2026",none:true}
+};
+function authOf(b){
+  const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);if(!e||!e.doc)return null;
+  const key=Object.keys(AUTH).find(k=>String(e.doc.so||"").startsWith(k));if(!key)return null;
+  const a=AUTH[key];if(a.none)return {none:true,ref:a.ref};
+  const r=a.f(+e.dieu);if(!r)return null;
+  const mult=orgK()===2?2:1;return {cap:r[0]*mult,lv:r[1],ref:a.ref,org:mult===2}}
+function authCheck(b){   /* trả về {level:"over"|"maybe"|"none", text} hoặc null */
+  const a=authOf(b);if(!a)return null;
+  if(a.none)return {level:"none",text:"Trưởng phòng Cảnh sát QLHC về TTXH không có tên trong điều thẩm quyền của nghị định này ("+a.ref+") — cần chuyển người có thẩm quyền."};
+  const kk=b.fine_org?(orgK()===2?1:0.5):orgK(),mx=b.fine?toNum(b.fine.max)*kk:0,pre="Thẩm quyền Trưởng phòng CSQLHC về TTXH (lĩnh vực "+a.lv+", "+a.ref+"): phạt tiền đến "+vnd(a.cap)+(a.org?" (tổ chức)":"")+". ";
+  if(b.amount&&b.amount>a.cap)return {level:"over",text:pre+"Mức phạt đã chọn "+vnd(b.amount)+" VƯỢT thẩm quyền — phải chuyển cấp có thẩm quyền cao hơn xử phạt."};
+  if(mx>a.cap)return {level:"maybe",text:pre+"Khung phạt của hành vi tối đa "+vnd(mx)+", cao hơn thẩm quyền; cần đối chiếu Điều 52 Luật Xử lý vi phạm hành chính (cách xác định thẩm quyền theo khung phạt) trước khi xử phạt."};
+  return {level:"ok",text:pre+"Mức phạt trong thẩm quyền."}}
 function behList(){
   const B=S.behs||[];if(!B.length)return null;const k=orgK();
   const box=h("div",{class:"behs"},h("div",{class:"bh"},ic("check"),"Hành vi đã chọn ",h("span",{class:"cnt"},B.length),
@@ -679,7 +705,8 @@ function behList(){
       const lo=toNum(b.fine.min)*kk,hi=toNum(b.fine.max)*kk;
       row.append(h("div",{class:"bf"},h("span",{},(k===2?"Tổ chức ":"")+vnd(lo).replace(" đồng","")+" – "+vnd(hi)),
         [["Thấp",lo],["Giữa",(lo+hi)/2],["Cao",hi]].map(([n,v])=>h("button",{class:"chip"+(b.amount===v?" on":""),title:vnd(v),onclick:()=>setAmount(i,b.amount===v?0:v)},n))))}
-    box.append(row);behInfo(b).forEach(n=>box.append(n))});
+    box.append(row);behInfo(b).forEach(n=>box.append(n));
+    const ac=authCheck(b);if(ac&&ac.level!=="ok")box.append(h("div",{class:ac.level==="maybe"?"binfo":"bwarn",style:ac.level==="maybe"?"background:#fff7e0":""},(ac.level==="maybe"?"ⓘ ":"")+ac.text))});
   if(B.length>1&&B.some(b=>b.amount))box.append(h("div",{class:"btot"},"Tổng tiền phạt: ",h("b",{},vnd(B.reduce((s,b)=>s+(b.amount||0),0)))));
   const yn=(k,lb)=>h("div",{class:"yn"},h("span",{},lb),h("div",{class:"seg sm"},["Có","Không"].map(o=>h("button",{class:S.values[k]===o?"on":"",onclick:()=>{if(!S.touched.includes(k))S.touched.push(k);setVal(k,o,false);renderLeft()}},o))));
   box.append(h("div",{class:"binfo"},h("b",{},"Quyết định xử phạt: chỉ in mục nào chọn “Có”"),yn("co_bo_sung","Hình thức xử phạt bổ sung"),yn("co_khac_phuc","Biện pháp khắc phục hậu quả"),
@@ -1045,7 +1072,7 @@ let nextIdx=0;
 $("#bNext").onclick=()=>{const t=[...pvEl.querySelectorAll(".todo")];if(!t.length)return toast("Không còn chỗ trống");nextIdx=(nextIdx+1)%t.length;const e=t[nextIdx];e.scrollIntoView({block:"center",behavior:"smooth"});e.style.outline="2px solid #e08a00";setTimeout(()=>e.style.outline="",1200)};
 
 /* ---------- hồ sơ, xuất ---------- */
-const caseName=()=>($("#caseTitle").value.trim()||S.values.cn_hoten||S.values.tc_ten||"Hồ sơ mới");
+const caseName=()=>{const org=(S.values.loai_vp||"Cá nhân")!=="Cá nhân";return $("#caseTitle").value.trim()||(org?(S.values.tc_ten||S.values.cn_hoten):(S.values.cn_hoten||S.values.tc_ten))||"Hồ sơ mới"};
 $("#caseTitle").addEventListener("input",e=>{S.title=e.target.value;save_draft()});
 async function saveCase(){
   await histBump();
@@ -1184,14 +1211,15 @@ const openDir=async p=>{try{await api("/api/open",{path:p})}catch(e){err("Không
 $("#bQuit").onclick=async()=>{if(confirm("Tắt công cụ?")){try{await api("/api/quit",{})}catch(e){}document.body.innerHTML='<div class="empty" style="margin-top:20vh"><b>Đã tắt công cụ.</b><br>Bạn có thể đóng tab này.</div>'}};
 /* ---- nhắc ô còn thiếu / nghi sai trước khi xuất ---- */
 function checkIssues(cs){
-  const V=S.values,out=[],lab=k=>{const f=META.fields.find(x=>x.key===k);if(!f)return({qd_thamquyen:"Chức danh + cơ quan ra quyết định",hinh_thuc_chinh:"Hình thức xử phạt chính"})[k]||k;return f.label.length<22?f.group.replace(/^\d+\.\s*/,"")+": "+f.label:f.label},has=k=>String(V[k]||"").trim();
+  const V=S.values,out=[],lab=k=>{const f=META.fields.find(x=>x.key===k);if(!f)return({qd_thamquyen:"Chức danh + cơ quan ra quyết định",hinh_thuc_chinh:"Hình thức xử phạt chính"})[k]||k;return f.label.length<22&&!f.label.includes(":")?f.group.replace(/^\d+\.\s*/,"")+": "+f.label:f.label},has=k=>String(V[k]||"").trim();
   const need=(k,why)=>{if(!has(k))out.push({k,t:lab(k)+" — chưa nhập"+(why?" ("+why+")":"")})};
   const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";
   (org?["tc_ten","tc_diachi","tc_daidien"]:["cn_hoten","cn_ngaysinh","cn_cccd","cn_noio"]).forEach(k=>need(k));
   ["hanh_vi","quy_dinh","dia_diem_vp","thoi_gian_vp","nlap_hoten","nlap_chucvu"].forEach(k=>need(k));
   const per={vphc:["vphc_so","vphc_ngay","vphc_gio"],xm:["xm_so","xm_ngay"],lv:["lv_so","lv_ngay"],qd2:["qd_so","qd_ngay","qd_thamquyen","hinh_thuc_chinh"]};
   cs.forEach(c=>(per[c]||[]).forEach(k=>need(k,c.toUpperCase().replace("QD2","QĐ"))));
-  (S.behs||[]).forEach((b,i)=>{if(b.fine&&!b.amount)out.push({k:null,t:`Hành vi ${i+1}: chưa chọn mức tiền phạt`});
+  (S.behs||[]).forEach((b,i)=>{const ac=authCheck(b);if(ac&&ac.level!=="ok")out.push({k:null,t:`Hành vi ${i+1}: `+ac.text});
+    if(b.fine&&!b.amount)out.push({k:null,t:`Hành vi ${i+1}: chưa chọn mức tiền phạt`});
     if(b.tq==="ngoai")out.push({k:null,t:`Hành vi ${i+1}: không có trong thư viện thuộc thẩm quyền Công an — cần đối chiếu thẩm quyền`})});
   if(cs.includes("qd2")){if(V.co_khac_phuc==="Có"&&!has("khac_phuc_han"))out.push({k:"khac_phuc_han",t:"Thời hạn khắc phục — chưa nhập (có biện pháp khắc phục hậu quả)"});
     if(V.co_bo_sung==="Có"&&!has("phat_bo_sung_cu_the"))out.push({k:"phat_bo_sung_cu_the",t:"Nội dung hình thức xử phạt bổ sung — chưa nhập"})}
@@ -1333,7 +1361,7 @@ const hide=()=>{box.style.display="none";try{localStorage.setItem(K,"1")}catch(e
 let ev=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;t.textContent="Cài công cụ lên màn hình chính để mở nhanh như một ứng dụng.";b.style.display="";box.style.display="flex"});
 b.onclick=async()=>{if(!ev)return hide();ev.prompt();try{await ev.userChoice}catch(e){}ev=null;hide()};
-const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
+const ua=navigator.userAgent,ipadOS=navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,ios=(/iPhone|iPad|iPod/.test(ua)||ipadOS)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
 if(ios){setTimeout(()=>{t.innerHTML="Để cài: bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) rồi chọn <b>Thêm vào MH chính</b>.";b.style.display="none";box.style.display="flex"},6000)}
 addEventListener("appinstalled",()=>{box.style.display="none"});
 })();

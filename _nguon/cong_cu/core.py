@@ -465,7 +465,8 @@ _NAME_KEYS = {"vphc": ("vphc_so", "vphc_ngay"), "xm": ("xm_so", "xm_ngay"), "lv"
 
 def custom_filename(pattern, code, stem, raw):
     """Đặt tên tệp theo mẫu của đơn vị. Thẻ: {mau} tên mẫu, {ten} tên đối tượng, {so} số văn bản, {ngay} ngày lập (dd-mm-yyyy)."""
-    ten = str(raw.get("cn_hoten") or raw.get("tc_ten") or "").strip()
+    org = raw.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh")
+    ten = str((raw.get("tc_ten") or raw.get("cn_hoten")) if org else (raw.get("cn_hoten") or raw.get("tc_ten")) or "").strip()
     k_so, k_ngay = _NAME_KEYS.get(code, ("", ""))
     so = str(raw.get(k_so) or "").strip().replace("/", "-")
     ngay = str(raw.get(k_ngay) or "").strip().replace("/", "-")

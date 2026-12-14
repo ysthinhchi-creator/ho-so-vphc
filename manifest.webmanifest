@@ -1,7 +1,7 @@
 {
  "name": "Lập hồ sơ xử phạt VPHC",
  "short_name": "Hồ sơ VPHC",
- "description": "Lập hồ sơ xử phạt vi phạm hành chính — dữ liệu chỉ nằm trên máy của bạn",
+ "description": "Lập hồ sơ xử phạt vi phạm hành chính — hồ sơ được mã hóa trước khi lưu, chỉ bạn mở được",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
