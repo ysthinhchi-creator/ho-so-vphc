@@ -279,6 +279,10 @@ details.card[open]>.body{animation:fd .18s ease}@keyframes fd{from{opacity:0;tra
 input[type=search]{-webkit-appearance:none}
 button,.tab,.lit,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #mnav{display:none}
+.tabs{overflow-x:auto!important;scrollbar-width:thin}.tab{flex:1 0 104px!important}
+#qbar{position:sticky;top:-14px;z-index:5;display:flex;align-items:center;gap:8px;margin:-14px -14px 10px;padding:10px 14px;background:#ffffffee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#qbar .st{flex:1;font-size:12.5px;color:#4a5968;line-height:1.25}#qbar .st b{color:var(--navy)}
+#qbar .btn{white-space:nowrap}
 .qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.qk .chip{font-size:12.5px;padding:6px 12px}
 #wiz{display:none;position:fixed;inset:0;z-index:60;background:#f4f7fb;flex-direction:column}
 #wiz .wbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#fff;border-bottom:1px solid var(--line)}
@@ -478,6 +482,8 @@ function fmtDate(v){v=(v||"").trim();if(!v)return v;
 function fmtTime(v){v=(v||"").trim().toLowerCase().replace(/\s+/g,"");if(!v)return v;
   const m=/^(\d{1,2})(?:[:hg.]|giờ)(\d{1,2})?(?:p|phút)?$/.exec(v)||/^(\d{1,2})(\d{2})$/.exec(v)||/^(\d{1,2})$/.exec(v);
   if(!m)return v;const H=+m[1],M=m[2]==null?0:+m[2];return H<24&&M<60?String(H).padStart(2,"0")+":"+String(M).padStart(2,"0"):v}
+const PREVT={kt_gio_xong:"kt_gio",vphc_gio_xong:"vphc_gio",lv_gio_xong:"lv_gio"};
+const durTxt=n=>n<60?n+" phút":(n%60?Math.floor(n/60)+"g"+String(n%60).padStart(2,"0"):(n/60)+" giờ");
 const addMin=(t,n)=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||"");if(!m)return"";const x=(+m[1]*60+ +m[2]+n)%1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
 const dateOk=v=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);if(!m)return false;const d=new Date(+m[3],+m[2]-1,+m[1]);return d.getDate()==+m[1]&&d.getMonth()==+m[2]-1};
 const timeOk=v=>/^([01]?\d|2[0-3])[:hH.]([0-5]?\d)?$/.test(v);
@@ -836,11 +842,17 @@ function libCard(){
 /* ---------- cột trái: nhập liệu ---------- */
 function visibleFields(){
   const on=Object.keys(S.forms).filter(c=>S.forms[c]),loai=S.values.loai_vp||"Cá nhân";
-  return META.fields.filter(f=>f.key!=="loai_vp"&&(f.forms.length>=2||f.group.startsWith("9."))&&f.forms.some(c=>on.includes(c))&&!(f.group.startsWith("1.")&&loai!=="Cá nhân")&&!(f.group.startsWith("2.")&&loai==="Cá nhân"))}
+  const tvOk=k=>{const m=/^kt_tv(\d)_/.exec(k);return !m||+m[1]<=3||!!S.values["kt_tv"+(+m[1]-1)+"_hoten"]};      /* người thứ n chỉ hiện khi đã nhập người n-1 */
+  return META.fields.filter(f=>f.key!=="loai_vp"&&tvOk(f.key)&&(f.forms.length>=2||f.group.startsWith("9."))&&f.forms.some(c=>on.includes(c))&&!(f.group.startsWith("1.")&&loai!=="Cá nhân")&&!(f.group.startsWith("2.")&&loai==="Cá nhân"))}
 function renderLeft(){
   const L=$("#left"),scroll=L.scrollTop;L.innerHTML="";for(const k in els)delete els[k];
   const bad=META.forms.filter(f=>f.status!=="ok"&&S.forms[f.code]);
   if(bad.length)L.append(h("div",{class:"warnbar"},"Chưa có file .docx cho: ",bad.map(b=>b.name).join(", "),". Mở file .doc bằng Word → Save As → .docx (giữ tên), rồi tải lại trang."));
+  // thanh nhanh: tiến độ + điền lần lượt
+  {const p=PREV[ACTIVE],on=S.forms[ACTIVE]&&p&&!p.error,td=on?p.todo:null;
+    L.append(h("div",{id:"qbar"},h("div",{class:"st"},on?(td?h("span",{},h("b",{},td+" chỗ trống")," ở biểu mẫu đang xem"):h("span",{},h("b",{style:"color:#1b8a4b"},"✓ Đã điền đủ")," biểu mẫu đang xem")):"Chọn biểu mẫu ở phía trên"),
+      h("button",{class:"btn pri sm",onclick:()=>wizOpen(false)},ic("sparkle")," Điền lần lượt"),
+      h("button",{class:"btn sm",title:"Mở / thu gọn tất cả các mục",onclick:()=>{const ds=[...document.querySelectorAll("#left details.card")],open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open)}},ic("chev-down"))))}
   // loại đối tượng
   const loai=S.values.loai_vp||"Cá nhân";
   L.append(h("div",{class:"card"},h("h3",{},ic("target"),"Đối tượng vi phạm"),h("div",{class:"body"},
@@ -849,7 +861,8 @@ function renderLeft(){
   // dán nhanh
   const ta=h("textarea",{placeholder:"Dán nhanh thông tin từ CCCD / tin nhắn / Zalo… VD:\nNguyễn Văn A, nam, sinh 05/03/1990, CCCD 079090001234 cấp 01/01/2021 Cục CSQLHC, nơi ở: 12 Lê Lợi, Q1"});
   L.append(h("div",{class:"card paste"},h("h3",{},ic("sparkle"),"Dán nhanh – tự nhận diện"),h("div",{class:"body"},ta,
-    h("div",{style:"display:flex;gap:8px;align-items:center"},h("button",{class:"btn pri sm",onclick:()=>{const n=applyPaste(ta.value);toast(n?`Đã nhận diện ${n} mục`:"Không nhận diện được thông tin nào");if(n)ta.value=""}},"Nhận diện & điền"),h("span",{class:"hint",style:"font-size:11px;color:#6b7785"},"Nhận: họ tên, giới tính, ngày sinh, CCCD, ngày/nơi cấp, nơi ở…")))));
+    h("div",{style:"display:flex;gap:8px;align-items:center;flex-wrap:wrap"},h("button",{class:"btn pri sm",onclick:()=>{const n=applyPaste(ta.value);toast(n?`Đã nhận diện ${n} mục`:"Không nhận diện được thông tin nào");if(n)ta.value=""}},"Nhận diện & điền"),
+      h("button",{class:"btn sm",title:"Chụp hoặc chọn ảnh CCCD, giấy tờ, tin nhắn… công cụ đọc chữ trong ảnh ngay trên máy (ảnh không được gửi đi đâu) rồi tự điền",onclick:()=>{const i=h("input",{type:"file",accept:"image/*",multiple:true,style:"display:none"});i.onchange=()=>ocrImages([...i.files],ta);document.body.append(i);i.click();setTimeout(()=>i.remove(),60000)}},ic("search")," Từ ảnh"),h("span",{class:"hint",style:"font-size:11px;color:#6b7785"},"Nhận: họ tên, giới tính, ngày sinh, CCCD, ngày/nơi cấp, nơi ở…")))));
   L.append(libCard());
   // nhóm trường
   const groups={};visibleFields().forEach(f=>(groups[f.group]=groups[f.group]||[]).push(f));
@@ -902,9 +915,11 @@ function fieldEl(f,pop){
   let qc=null;
   if((t==="date"||t==="time")&&!val){
     const c=[],pad=n=>String(n).padStart(2,"0"),d=new Date(),f2=x=>pad(x.getDate())+"/"+pad(x.getMonth()+1)+"/"+x.getFullYear();
-    if(t==="date")c.push(["Hôm nay",f2(d)],["Hôm qua",f2(new Date(d-864e5))]);else c.push(["Bây giờ",pad(d.getHours())+":"+pad(d.getMinutes())]);
+    if(t==="date")c.push(["Hôm nay",f2(d)],["Hôm qua",f2(new Date(d-864e5))]);
+    else if(PREVT[k]&&S.values[PREVT[k]]){[15,30,45,60,90,120].forEach(n=>c.push(["Sau "+durTxt(n),addMin(S.values[PREVT[k]],n)]))}      /* các mốc giờ trong cùng biên bản cách nhau 15 phút – 2 giờ */
+    else c.push(["Bây giờ",pad(d.getHours())+":"+pad(d.getMinutes())]);
     META.fields.forEach(g=>{const gv=S.values[g.key];if(g.type===t&&g.key!==k&&gv&&!c.some(z=>z[1]===gv))c.push(["Như "+g.label.replace(/^(Ngày|Giờ)\s*/i,"").toLowerCase().slice(0,26),gv])});
-    qc=h("div",{class:"qk"},c.slice(0,5).map(([l,v])=>h("button",{class:"chip",onmousedown:e=>e.preventDefault(),onclick:()=>{setVal(k,v,true);inp.value=v;qc.remove();nextField(inp)}},l+": "+v)))}
+    qc=h("div",{class:"qk"},c.slice(0,PREVT[k]?6:5).map(([l,v])=>h("button",{class:"chip",onmousedown:e=>e.preventDefault(),onclick:()=>{setVal(k,v,true);inp.value=v;qc.remove();nextField(inp)}},l+": "+v)))}
   let rc=null;
   if(isRec(k)&&inp.addEventListener){rc=h("div",{class:"rcs"});
     const drawRc=()=>{rc.innerHTML="";for(const v of recMatches(k,inp.value))rc.append(h("button",{class:"chip",style:"display:inline-flex;margin:3px 4px 0 0;text-align:left",title:v,onmousedown:e=>e.preventDefault(),onclick:()=>{setVal(k,v,true);inp.value=v;if(inp.tagName==="TEXTAREA")autoh(inp);rc.innerHTML="";if(WIZ)wizGo(1);else{renderLeft();if(POP)renderPop()}}},v.length>(f.long?90:40)?v.slice(0,f.long?88:38)+"…":v))};
@@ -923,8 +938,10 @@ const SUGG={
   ck_diachi:["nơi ở người vi phạm",()=>S.values.cn_noio],
   kt_ngay:["ngày lập biên bản",()=>S.values.vphc_ngay],
   kt_gio:["giờ bắt đầu biên bản VPHC",()=>S.values.vphc_gio],
-  kt_gio_xong:["giờ bắt đầu + 20 phút",()=>addMin(S.values.kt_gio,20)],
-  kt_ket_luan:["yêu cầu làm việc theo ngày/địa điểm lập biên bản",()=>S.values.dia_diem_lap&&S.values.kt_ngay?"Yêu cầu đại diện cơ sở có mặt tại "+S.values.dia_diem_lap+" vào lúc … ngày "+S.values.kt_ngay+" để làm rõ nội dung vi phạm.":""],
+  kt_gio_xong:["giờ bắt đầu + 30 phút",()=>addMin(S.values.kt_gio,30)],
+  vphc_gio_xong:["giờ bắt đầu + 30 phút",()=>addMin(S.values.vphc_gio,30)],
+  lv_gio_xong2:["",()=>""],
+  kt_ket_luan:["câu mời làm việc",()=>S.values.kt_hen_ngay?"Yêu cầu đại diện cơ sở có mặt"+(S.values.kt_hen_diadiem?" tại "+S.values.kt_hen_diadiem.replace(/[ .]+$/,""):"")+(S.values.kt_hen_gio?" vào lúc "+S.values.kt_hen_gio:"")+" ngày "+S.values.kt_hen_ngay+" để làm rõ nội dung vi phạm.":""],
   lv_gio:["giờ biên bản VPHC",()=>S.values.vphc_gio],
   lv_gio_xong:["giờ lập xong biên bản VPHC",()=>S.values.vphc_gio_xong],
   tc_daidien:["họ tên người vi phạm",()=>S.values.cn_hoten],
@@ -932,6 +949,41 @@ const SUGG={
 };
 const sugg=k=>{const s=SUGG[k];return s?(s[1]()||"").trim():""};
 function refreshChips(){document.querySelectorAll("[data-sg]").forEach(c=>{const k=c.dataset.sg,v=sugg(k);const show=v&&!S.values[k];c.style.display=show?"inline-flex":"none";if(show)c.textContent="↳ Lấy "+SUGG[k][0]+": "+(v.length>46?v.slice(0,44)+"…":v)})}
+/* ---- nhập nhanh từ ảnh: đọc chữ (OCR) ngay trong trình duyệt, ảnh không rời khỏi máy ---- */
+let TESS=null;
+function loadTess(){return TESS||(TESS=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+  s.onload=()=>ok(window.Tesseract);s.onerror=()=>{TESS=null;no(new Error("Chưa tải được bộ đọc chữ (lần đầu cần có mạng, khoảng 10 MB). Thử lại khi có mạng."))};document.head.append(s)}))}
+function prepImage(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.35)";x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error("Ảnh không đọc được")),"image/png")};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("Không mở được ảnh này"))};im.src=u})}
+function ocrNormalize(t){
+  const EN="full\\s*name|date\\s*of\\s*birth|sex|nationality|place\\s*of\\s*(?:residence|origin)|date\\s*of\\s*expiry";
+  let T=t.replace(/\r/g,"").replace(new RegExp("\\s*[\\/|]\\s*(?:"+EN+")\\s*[:.]?","ig"),"").replace(new RegExp("\\b(?:"+EN+")\\s*[:.]?","ig"),"")
+    .replace(/\s+(Quốc\s*tịch|Giới\s*tính|Ngày\s*sinh|Quê\s*quán|Nơi\s*(?:thường\s*trú|cư\s*trú))/g,"\n$1")
+    .replace(/(\d{3})[ .](\d{3})[ .](\d{6})\b/g,"$1$2$3").replace(/Số\s*[\/|]?\s*(?:No\.?)?\s*[:.]?\s*(\d{9,12})/gi,"Số: $1");
+  const LAB=[[/^họ\s*(?:và\s*)?tên/i,"Họ và tên"],[/^ngày\s*sinh/i,"Ngày sinh"],[/^giới\s*tính/i,"Giới tính"],[/^quốc\s*tịch/i,"Quốc tịch"],[/^nơi\s*(?:thường\s*trú|cư\s*trú)|^địa\s*chỉ\s*thường\s*trú/i,"Nơi ở"]];
+  const L=T.split("\n").map(x=>x.trim()).filter(Boolean),out=[];
+  for(let i=0;i<L.length;i++){const l=L[i],hit=LAB.find(([re])=>re.test(l));
+    if(!hit){out.push(l);continue}
+    let rest=l.replace(hit[0],"").replace(/^[\s:\-–\/.|]+/,"").trim();
+    if(!rest&&L[i+1]&&!LAB.some(([re])=>re.test(L[i+1])))rest=L[++i];
+    out.push(hit[1]+": "+rest)}
+  return out.join("\n")}
+async function ocrImages(files,ta){
+  files=files.filter(f=>/^image\//.test(f.type));if(!files.length)return;
+  const t0=toast("Đang chuẩn bị bộ đọc chữ…",60000);let W=null;
+  try{
+    const T=await loadTess();let txt="";
+    W=await T.createWorker("vie",1,{logger:m=>{if(m.status)toast((m.status==="recognizing text"?"Đang đọc chữ… "+Math.round((m.progress||0)*100)+"%":"Đang tải dữ liệu tiếng Việt…"),60000)}});
+    for(const f of files){const b=await prepImage(f);const r=await W.recognize(b);txt+=(txt?"\n":"")+(r.data.text||"")}
+    await W.terminate();W=null;
+    const clean=ocrNormalize(txt);
+    ta.value=clean;
+    const n=applyPaste(clean);
+    toast(n?`Đã đọc ảnh và điền ${n} mục. Kiểm tra lại các ô vừa điền.`:"Đọc được chữ nhưng chưa nhận ra thông tin. Chữ đọc được đã đưa vào ô dán, bạn chỉnh rồi bấm “Nhận diện & điền”.",6000);
+    if(n)ta.value=""}
+  catch(e){toast("Không đọc được ảnh: "+(e.message||e),6000);try{W&&await W.terminate()}catch(_){}}}
 function applyPaste(t){
   const out={},T=t.replace(/ /g," ");const lines=T.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   const lab=re=>{for(const l of lines){const m=l.match(re);if(m)return m[1].trim()}};
@@ -996,10 +1048,14 @@ async function histSave(src,bump,typing){
 const histNow=()=>{const o={};HKEYS.forEach(f=>{if(S.values[f])o[f]=S.values[f]});return o};
 function histDelete(x){SET.history=(SET.history||[]).filter(y=>y!==x);api("/api/settings",{history:SET.history}).catch(()=>{});renderLeft()}
 /* ---- gợi ý khi gõ: nhớ các giá trị đã dùng (cơ quan, chức vụ, nơi cấp…) và hành vi hay đi cùng nhau ---- */
-const REC_RE=/^(kt_tv|kt_can_cu|kt_nganh|kt_dichvu|kt_giay|kt_ban_|kt_noidung|kt_ket_luan|kt_y_kien|kt_vipham|kt_ghi|kt_daidien_chucvu|cn_quoctich|cn_nghenghiep|cn_noicap|tc_noicap|tc_chucdanh|nlap_|dcq_|ccto_coquan|ccto_chucvu|ck_nghenghiep|pd_nghenghiep|cc_nghenghiep|dia_danh|co_quan_xu_phat|qd_thamquyen|qd_can_cu_|kho_bac|ngan_hang|vphc_linhvuc|can_cu_|dia_diem_lap|vphc_dd_lamviec|nguoi_thi_hanh|bien_phap_ngan_chan)/;
+const REC_RE=/^(kt_hen_diadiem|kt_tv|kt_can_cu|kt_nganh|kt_dichvu|kt_giay|kt_ban_|kt_noidung|kt_ket_luan|kt_y_kien|kt_vipham|kt_ghi|kt_daidien_chucvu|cn_quoctich|cn_nghenghiep|cn_noicap|tc_noicap|tc_chucdanh|nlap_|dcq_|ccto_coquan|ccto_chucvu|ck_nghenghiep|pd_nghenghiep|cc_nghenghiep|dia_danh|co_quan_xu_phat|qd_thamquyen|qd_can_cu_|kho_bac|ngan_hang|vphc_linhvuc|can_cu_|dia_diem_lap|vphc_dd_lamviec|nguoi_thi_hanh|bien_phap_ngan_chan)/;
 const REC_SEED={cn_quoctich:["Việt Nam"],
+  kt_ket_luan:["Yêu cầu cơ sở chấp hành đúng các quy định của pháp luật về an ninh, trật tự.","Cơ sở chấp hành tốt các quy định, chưa phát hiện vi phạm.","Lập hồ sơ xử lý vi phạm hành chính theo quy định của pháp luật.","Yêu cầu cơ sở khắc phục các tồn tại nêu trên trong thời hạn 07 ngày và báo cáo bằng văn bản."],
+  kt_vipham:["Không phát hiện vi phạm.","Cơ sở chưa xuất trình được sổ quản lý ngành nghề (Mẫu ĐK14) ban hành kèm theo Thông tư số 187/2026/TT-BCA ngày 13/11/2026;"],
+  kt_noidung_them:["Kiểm tra sổ quản lý ngành nghề, sổ ghi chép thông tin khách","Kiểm tra hệ thống camera an ninh, thiết bị PCCC"],
+  kt_hen_diadiem:["trụ sở Phòng CSQLHC về TTXH"],
   kt_tv_capbac:["Thiếu úy","Trung úy","Thượng úy","Đại úy","Thiếu tá","Trung tá","Thượng tá","Đại tá"],
-  kt_tv_chucvu:["Cán bộ","Đội trưởng","Phó Đội trưởng","Phó Trưởng phòng","Trưởng phòng"],
+  kt_tv_chucvu:["Cán bộ","Đội trưởng","Phó Đội trưởng","Phó Trưởng phòng","Trưởng phòng","Tổ trưởng"],
   kt_ban_dkkd:["bản chính","bản sao","bản phô tô"],kt_ban_gcn:["bản chính","bản sao","bản phô tô"],
   kt_daidien_chucvu:["Người đại diện theo pháp luật","Giám đốc","Chủ hộ kinh doanh","Quản lý","Chủ cơ sở"],
   kt_dichvu:["lưu trú","xoa bóp","karaoke","quán bar","vũ trường","cầm đồ","sửa chữa ô tô"]};
@@ -1068,7 +1124,9 @@ function drawTabs(){
     T.append(h("div",{class:"tab"+(ACTIVE===f.code?" on":"")+(on?"":" off"),onclick:e=>{if(e.target.tagName==="INPUT")return;closePop();ACTIVE=f.code;drawTabs();drawPreview();if(on&&!PREV[f.code])refreshPreview()}},
       h("input",{type:"checkbox",checked:on,onchange:e=>{S.forms[f.code]=e.target.checked;if(e.target.checked)ACTIVE=f.code;save_draft();renderLeft();refreshPreview()}}),
       h("span",{},f.name),bg))});
-  const n=Object.values(S.edits[ACTIVE]||{}).length;$("#nEd").textContent=n}
+  const n=Object.values(S.edits[ACTIVE]||{}).length;$("#nEd").textContent=n;
+  const st=document.querySelector("#qbar .st"),pp=PREV[ACTIVE];
+  if(st&&S.forms[ACTIVE]&&pp&&!pp.error){st.innerHTML=pp.todo?`<b>${pp.todo} chỗ trống</b> ở biểu mẫu đang xem`:'<b style="color:#1b8a4b">✓ Đã điền đủ</b> biểu mẫu đang xem'}}
 function drawPreview(){
   const pv=$("#pv"),sc=pv.scrollTop;
   if(!S.forms[ACTIVE]){const first=META.forms.find(f=>S.forms[f.code]);if(first){ACTIVE=first.code}else{pv.innerHTML='<div class="empty"><b>Chưa chọn biểu mẫu nào.</b><br>Tích chọn một biểu mẫu ở các thẻ phía trên.</div>';return}}
@@ -1180,6 +1238,8 @@ function timeIssues(){
   const afterD=(a,b,msg)=>{const x=D(a),y=D(b);if(x&&y&&y<x)out.push({k:b,msg})};
   afterT("vphc_gio","vphc_gio_xong","Giờ lập xong sớm hơn giờ bắt đầu");
   afterT("lv_gio","lv_gio_xong","Giờ lập xong sớm hơn giờ bắt đầu");
+  afterT("kt_gio","kt_gio_xong","Giờ lập xong sớm hơn giờ bắt đầu");
+  for(const [a,b] of Object.entries(PREVT).map(([b,a])=>[a,b])){const x=T(a),y=T(b);if(x!=null&&y!=null&&y>=x&&(y-x<15||y-x>120))out.push({k:b,msg:"Thường cách giờ bắt đầu từ 15 phút đến 2 giờ (đang "+durTxt(y-x)+")"})}
   afterD("vphc_ngay","qd_ngay","Ngày ký quyết định sớm hơn ngày lập biên bản vi phạm");
   afterD("vphc_ngay","hen_ngay","Ngày hẹn làm việc sớm hơn ngày lập biên bản");
   afterD("vphc_ngay","vphc_giao_ngay","Ngày giao biên bản sớm hơn ngày lập biên bản");

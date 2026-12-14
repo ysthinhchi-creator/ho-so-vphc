@@ -85,7 +85,7 @@ P.append(para(["Tại cơ sở kinh doanh: ", sdt("tên cơ sở")]))
 P.append(para(["Địa chỉ: ", sdt("địa chỉ cơ sở")]))
 
 P.append(para([bold("I. Thành phần đoàn/tổ kiểm tra")], keep=True))
-for n in (1, 2, 3, 4):
+for n in range(1, 9):
     P.append(para(["- Họ tên: ", sdt(f"họ tên thành viên {n}"), "; Cấp bậc: ", sdt(f"cấp bậc thành viên {n}"), "; Chức vụ: ", sdt(f"chức vụ thành viên {n}")]))
 P.append(para(["Đã tiến hành kiểm tra việc chấp hành các quy định, điều kiện về an ninh, trật tự đối với cơ sở kinh doanh trên đang hoạt động ngành, nghề đầu tư kinh doanh: ", sdt("ngành, nghề kinh doanh")]))
 P.append(para(["Đại diện cơ sở kinh doanh:"], keep=True))
@@ -98,6 +98,7 @@ for t in ("- Kiểm tra các giấy tờ pháp lý liên quan đến hoạt đ�
           "- Kiểm tra các điều kiện thực tế của cơ sở kinh doanh.",
           "- Kiểm tra phương tiện, hàng hóa, nhân viên, khách nghi vấn"):
     P.append(para([t]))
+P.append(para(["- ", sdt("nội dung kiểm tra bổ sung")]))
 P.append(para([bold("2. Kết quả kiểm tra:")], keep=True))
 P.append(para(["Kiểm tra hồ sơ pháp lý: Tại thời điểm kiểm tra cơ sở xuất trình được hồ sơ pháp lý như sau:"], keep=True))
 P.append(para(["- Giấy chứng nhận đăng ký doanh nghiệp số ", sdt("số GCN đăng ký"), " do ", sdt("nơi cấp GCN đăng ký"), " cấp lần đầu ngày ",

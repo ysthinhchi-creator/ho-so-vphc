@@ -21,7 +21,7 @@ LONG = {"hanh_vi", "quy_dinh", "can_cu_lap_bb", "can_cu_xm", "qd_can_cu_nghidinh
         "khac_phuc_cu_the", "phat_bo_sung_cu_the", "tam_giu", "thiet_hai_muc_do", "bien_phap_ngan_chan",
         "qd_thamquyen", "co_quan_xu_phat", "nguoi_thiet_hai", "tc_giayphep", "cn_noio", "tc_diachi",
         "kt_ketqua", "kt_xuly", "kt_tailieu", "kt_can_cu", "kt_nganh_nghe", "kt_giay_to_khac", "kt_dichvu",
-        "kt_noidung_khac", "kt_vipham", "kt_y_kien_cs", "kt_ket_luan", "kt_ghi_chu_hoso"}
+        "kt_noidung_khac", "kt_vipham", "kt_y_kien_cs", "kt_ket_luan", "kt_ghi_chu_hoso", "kt_noidung_them"}
 DERIVED = {"nguoi_vp_ten", "ten_nguoi_bi_phat", "hanh_vi_nt", "quy_dinh_nt", "dia_chi_co_so", "muc_phat_so"}
 # thông tin dẫn xuất -> các ô nhập thật mà nó dựa vào (để biết ô nhập nào dùng cho biểu mẫu nào)
 MAXB = 6      # số hành vi tối đa trong một biên bản/quyết định
@@ -30,7 +30,8 @@ ALIAS = {"hanh_vi_nt": ["hanh_vi"], "quy_dinh_nt": ["quy_dinh"], "ten_nguoi_bi_p
          "dia_chi_co_so": ["cn_noio", "tc_diachi"], "muc_phat_so": ["muc_phat"],
          # ĐK5a: ô bỏ trống thì tự lấy từ phần đã nhập ở chỗ khác
          "kt_daidien": ["tc_daidien"], "kt_daidien_chucvu": ["tc_chucdanh"], "kt_vipham": ["hanh_vi", "quy_dinh"],
-         "kt_ghi_chu_hoso": ["kt_daidien", "tc_daidien", "tc_daidien_gt"], "kt_ghi_bb": ["kt_tv1_hoten", "kt_tv1_capbac", "nlap_hoten"]}
+         "kt_ghi_chu_hoso": ["kt_daidien", "tc_daidien", "tc_daidien_gt"], "kt_ghi_bb": ["kt_tv1_hoten", "kt_tv1_capbac", "nlap_hoten"],
+         "kt_ket_luan": ["kt_hen_diadiem", "kt_hen_gio", "kt_hen_ngay"]}
 for _k in range(1, MAXB + 1):
     ALIAS["hanh_vi_%d_p" % _k] = ["hanh_vi_%d" % _k]
     ALIAS["quy_dinh_%d_p" % _k] = ["quy_dinh_%d" % _k]
@@ -163,6 +164,18 @@ def normalize(raw):
     if out.get("tc_gcn_thaydoi"):
         out["tc_gcn_thaydoi"] = "; " + str(out["tc_gcn_thaydoi"]).strip().lstrip(";, ")
     out = {k: v for k, v in out.items() if v not in (None, "")}
+    # biên bản ĐK5a: gõ "không" ở ô bổ sung → ẩn dòng đó khi in; nhiều dòng thì mỗi ý một gạch đầu dòng
+    for k in ("kt_noidung_them", "kt_noidung_khac", "kt_giay_to_khac", "kt_can_cu", "kt_ghi_chu_hoso"):
+        if str(out.get(k, "")).strip().lower().rstrip(". ") in ("không", "khong", "ko", "k", "không có", "khong co"):
+            del out[k]
+            out["kt_hide_" + k] = "1"
+    for k, dash_all in (("kt_noidung_them", False), ("kt_noidung_khac", False), ("kt_vipham", True), ("kt_ket_luan", True)):
+        if out.get(k) and "\n" in str(out[k]):
+            ls = [x.strip() for x in str(out[k]).split("\n") if x.strip()]
+            pre = lambda x: x if re.match(r"^[-+•*]\s", x) else "- " + x
+            out[k] = "\n".join(([pre(x) for x in ls] if dash_all else [ls[0]] + [pre(x) for x in ls[1:]]))
+            if not dash_all:
+                out[k] = out[k].replace("\n- ", "\n- ")
     if out.get("muc_phat"):        # "1.000.000 đồng" -> "1.000.000" khi mẫu đã có sẵn chữ "đồng"
         out["muc_phat_so"] = re.sub(r"\s*đồng\.?\s*$", "", str(out["muc_phat"]), flags=re.I)
     # bản không có dấu chấm/chấm phẩy cuối, để chèn giữa câu
@@ -180,6 +193,13 @@ def normalize(raw):
     if not out.get("kt_vipham") and out.get("hanh_vi_nt"):
         out["kt_vipham"] = "Cơ sở có hành vi " + out["hanh_vi_nt"] + (", vi phạm quy định tại " + out["quy_dinh_nt"] if out.get("quy_dinh_nt") else "") + "."
     out.setdefault("kt_y_kien_cs", "Đã đọc và thừa nhận nội dung ghi trong biên bản là đúng.")
+    if not out.get("kt_ket_luan") and out.get("kt_hen_ngay"):
+        d = out["kt_hen_ngay"]
+        d = d["full"] if isinstance(d, dict) else d
+        g = out.get("kt_hen_gio")
+        g = g["full"] if isinstance(g, dict) else g
+        out["kt_ket_luan"] = ("Yêu cầu đại diện cơ sở có mặt" + (" tại " + out["kt_hen_diadiem"].rstrip(" .") if out.get("kt_hen_diadiem") else "")
+                              + (" vào lúc " + g if g else "") + " ngày " + d + " để làm rõ nội dung vi phạm.")
     if not out.get("kt_ghi_chu_hoso") and out.get("kt_daidien"):
         gt = {"Nữ": "bà", "Nam": "ông"}.get(out.get("tc_daidien_gt"), "ông/bà")
         out["kt_ghi_chu_hoso"] = "Do %s %s là người đại diện theo pháp luật và chịu trách nhiệm về an ninh, trật tự." % (gt, out["kt_daidien"])
@@ -406,10 +426,14 @@ def prune_members(doc, values):
     n = 0
     for p in list(paragraphs(doc)):
         t = para_text(p)
-        m = re.match(r"^- Họ tên: \[họ tên thành viên ([34])\]", t)
+        m = re.match(r"^- Họ tên: \[họ tên thành viên ([3-8])\]", t)
         kill = bool(m and not values.get("kt_tv%s_hoten" % m.group(1)))
         kill = kill or (t.startswith("- Các giấy tờ khác: [") and not values.get("kt_giay_to_khac"))
-        kill = kill or (t.strip() == "[ghi chú hồ sơ pháp lý]" and not values.get("kt_ghi_chu_hoso"))
+        kill = kill or (t.strip() == "[ghi chú hồ sơ pháp lý]" and (not values.get("kt_ghi_chu_hoso") or values.get("kt_hide_kt_ghi_chu_hoso")))
+        kill = kill or (t.startswith("- Các giấy tờ khác: [") and values.get("kt_hide_kt_giay_to_khac"))
+        kill = kill or (t.startswith("- [nội dung kiểm tra bổ sung]") and values.get("kt_hide_kt_noidung_them"))
+        kill = kill or (t.startswith("- [nội dung kiểm tra khác]") and values.get("kt_hide_kt_noidung_khac"))
+        kill = kill or (t.startswith("Căn cứ [căn cứ khác]") and values.get("kt_hide_kt_can_cu"))
         if kill:
             p._p.getparent().remove(p._p)
             n += 1
@@ -507,7 +531,7 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
     ng = bool(values.get("gt_none"))
     doc = _load(t["path"], strip, nb, ng)
     opt = (code == "qd2", values.get("co_bo_sung"), values.get("co_khac_phuc"),
-           tuple(bool(values.get(k)) for k in ("kt_tv3_hoten", "kt_tv4_hoten", "kt_giay_to_khac", "kt_ghi_chu_hoso")) if code == "dk5a" else None)
+           tuple(bool(values.get(k)) for k in ["kt_tv%d_hoten" % i for i in range(3, 9)] + ["kt_giay_to_khac", "kt_ghi_chu_hoso", "kt_hide_kt_noidung_them", "kt_hide_kt_noidung_khac", "kt_hide_kt_giay_to_khac", "kt_hide_kt_ghi_chu_hoso", "kt_hide_kt_can_cu"]) if code == "dk5a" else None)
     key = (t["path"], os.path.getmtime(t["path"]), bool(strip), nb, ng, values.get("loai_vp"), opt)      # bản gốc chỉ đọc: nạp một lần, dùng lại
     base = _BASE.get(key)
     if base is None:

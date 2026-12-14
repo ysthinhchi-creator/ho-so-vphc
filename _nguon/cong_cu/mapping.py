@@ -212,6 +212,18 @@ FIELDS = [
     ("kt_tv4_hoten", G9, "Đoàn kiểm tra - người 4: họ tên", "text", "Bỏ trống thì mẫu tự bỏ dòng này"),
     ("kt_tv4_capbac", G9, "Đoàn kiểm tra - người 4: cấp bậc", "text", ""),
     ("kt_tv4_chucvu", G9, "Đoàn kiểm tra - người 4: chức vụ", "text", ""),
+    ("kt_tv5_hoten", G9, "Đoàn kiểm tra - người 5: họ tên", "text", "Bỏ trống thì mẫu tự bỏ dòng này"),
+    ("kt_tv5_capbac", G9, "Đoàn kiểm tra - người 5: cấp bậc", "text", ""),
+    ("kt_tv5_chucvu", G9, "Đoàn kiểm tra - người 5: chức vụ", "text", ""),
+    ("kt_tv6_hoten", G9, "Đoàn kiểm tra - người 6: họ tên", "text", "Bỏ trống thì mẫu tự bỏ dòng này"),
+    ("kt_tv6_capbac", G9, "Đoàn kiểm tra - người 6: cấp bậc", "text", ""),
+    ("kt_tv6_chucvu", G9, "Đoàn kiểm tra - người 6: chức vụ", "text", ""),
+    ("kt_tv7_hoten", G9, "Đoàn kiểm tra - người 7: họ tên", "text", "Bỏ trống thì mẫu tự bỏ dòng này"),
+    ("kt_tv7_capbac", G9, "Đoàn kiểm tra - người 7: cấp bậc", "text", ""),
+    ("kt_tv7_chucvu", G9, "Đoàn kiểm tra - người 7: chức vụ", "text", ""),
+    ("kt_tv8_hoten", G9, "Đoàn kiểm tra - người 8: họ tên", "text", "Bỏ trống thì mẫu tự bỏ dòng này"),
+    ("kt_tv8_capbac", G9, "Đoàn kiểm tra - người 8: cấp bậc", "text", ""),
+    ("kt_tv8_chucvu", G9, "Đoàn kiểm tra - người 8: chức vụ", "text", ""),
     ("kt_nganh_nghe", G9, "Ngành, nghề đầu tư kinh doanh có điều kiện về ANTT", "text", "VD: kinh doanh dịch vụ lưu trú"),
     ("kt_daidien", G9, "Đại diện cơ sở làm việc với đoàn: họ tên", "text", "Bỏ trống = lấy người đại diện theo pháp luật"),
     ("kt_daidien_chucvu", G9, "Đại diện cơ sở làm việc với đoàn: chức vụ", "text", "Bỏ trống = lấy chức danh người đại diện"),
@@ -223,10 +235,14 @@ FIELDS = [
     ("kt_quymo", G9, "Quy mô (số phòng)", "text", "VD: 09"),
     ("kt_phong_khach", G9, "Số phòng có khách", "text", "VD: 04"),
     ("kt_so_khach", G9, "Số khách sử dụng dịch vụ", "text", "VD: 04"),
-    ("kt_noidung_khac", G9, "Các nội dung kiểm tra khác (kiểm tra thực tế)", "text", "Nhiều ý: bấm Enter để xuống dòng, đầu mỗi ý gõ \"- \"."),
+    ("kt_noidung_them", G9, "Nội dung kiểm tra bổ sung (mục II.1)", "text", "Gõ \"không\" để ẩn dòng này khi in; bỏ trống = chừa dòng chấm để viết tay. Nhiều ý: Enter xuống dòng."),
+    ("kt_noidung_khac", G9, "Nội dung kiểm tra thực tế bổ sung", "text", "Gõ \"không\" để ẩn dòng này khi in; bỏ trống = chừa dòng chấm để viết tay. Nhiều ý: Enter xuống dòng."),
     ("kt_vipham", G9, "Phát hiện vi phạm, tồn tại", "text", "Bỏ trống = tự viết theo hành vi vi phạm đã chọn. Nhiều ý: bấm Enter để xuống dòng, đầu mỗi ý gõ \"- \"."),
     ("kt_y_kien_cs", G9, "Ý kiến của cơ sở kinh doanh", "text", "Bỏ trống = 'Đã đọc và thừa nhận nội dung ghi trong biên bản là đúng.'"),
-    ("kt_ket_luan", G9, "Kết luận và kiến nghị của cơ quan Công an", "text", "Nhiều ý: bấm Enter để xuống dòng, đầu mỗi ý gõ \"- \"."),
+    ("kt_ket_luan", G9, "Kết luận và kiến nghị của cơ quan Công an", "text", "Bỏ trống mà có nhập ngày mời làm việc: tự viết câu mời. Có thể chọn câu mẫu/câu đã dùng ở gợi ý bên dưới. Nhiều ý: Enter xuống dòng."),
+    ("kt_hen_diadiem", G9, "Kết luận: mời làm việc tại (địa điểm)", "text", "Nhập một lần rồi bấm ngôi sao để nhớ (VD: trụ sở đơn vị)"),
+    ("kt_hen_gio", G9, "Kết luận: mời làm việc lúc (giờ)", "time", ""),
+    ("kt_hen_ngay", G9, "Kết luận: mời làm việc ngày", "date", "Nhập ngày/giờ/địa điểm thì kết luận tự viết câu mời làm việc"),
     ("kt_ghi_bb", G9, "Cán bộ ghi biên bản (cấp bậc, họ tên) - dòng ký", "text", "Bỏ trống = lấy người 1 của đoàn kiểm tra"),
 ]
 
@@ -465,7 +481,7 @@ R(K, r"^Vào hồi", r"hồi\s*[.…]+\s*giờ\s*[.…]+\s*phút,\s*ngày\s*[.�
 R(K, r"^Biên bản lập xong hồi", r"hồi\s*[.…]+\s*giờ\s*[.…]+\s*phút", "hồi {kt_gio_xong.h} giờ {kt_gio_xong.p} phút")
 R(K, r"^Biên bản lập thành", r"lập thành\s*[.…]+\s*bản", "lập thành {bb_so_ban} bản")
 S(K, "căn cứ khác", "{kt_can_cu}")
-for _n in (1, 2, 3, 4):
+for _n in range(1, 9):
     S(K, "họ tên thành viên %d" % _n, "{kt_tv%d_hoten}" % _n)
     S(K, "cấp bậc thành viên %d" % _n, "{kt_tv%d_capbac}" % _n)
     S(K, "chức vụ thành viên %d" % _n, "{kt_tv%d_chucvu}" % _n)
@@ -483,6 +499,7 @@ S(K, "số phòng", "{kt_quymo}")
 S(K, "số phòng có khách", "{kt_phong_khach}")
 S(K, "số khách", "{kt_so_khach}")
 S(K, "ghi chú hồ sơ pháp lý", "{kt_ghi_chu_hoso}")
+S(K, "nội dung kiểm tra bổ sung", "{kt_noidung_them}")
 S(K, "nội dung kiểm tra khác", "{kt_noidung_khac}")
 S(K, "phát hiện vi phạm, tồn tại", "{kt_vipham}")
 S(K, "ý kiến của cơ sở kinh doanh", "{kt_y_kien_cs}")
