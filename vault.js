@@ -159,9 +159,12 @@ function showLogin(){return new Promise(res=>{
   $("#va-sh").onchange=e=>{$("#va-pw").type=e.target.checked?"text":"password"};
   $("#va-go").onclick=go;onEnter("#va-em,#va-pw",go);$("#va-fg").onclick=()=>showForgot().then(()=>res(showLogin()));$("#va-em").focus()})}
 function showForgot(){return new Promise(res=>{
-  pane('<h2>Quên mật khẩu</h2><p>Nhập email của tài khoản. Hệ thống sẽ gửi thư kèm liên kết đặt lại mật khẩu.</p><label>Email</label><input id="va-em" type="email" inputmode="email"><button class="go" id="va-go">Gửi thư đặt lại</button><div id="va-m"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div>');
+  pane('<h2>Quên mật khẩu</h2><p>Tài khoản do người quản trị cấp <b>không có hộp thư</b> nên hệ thống không tự gửi được mật khẩu mới. Hãy báo tên đăng nhập của bạn cho người quản trị để được cấp lại mật khẩu. Nếu tài khoản của bạn dùng email thật, nhập email vào đây để nhận thư đặt lại.</p><label>Tên đăng nhập hoặc email</label><input id="va-em" type="text" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go" id="va-go">Gửi thư đặt lại</button><div id="va-m"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div><p class="hint" style="margin-top:12px">Lưu ý: đổi mật khẩu đăng nhập không làm mất hồ sơ, nhưng <b>cụm khóa</b> thì không cấp lại được — hãy giữ mã khôi phục đã được cấp khi tạo cụm khóa.</p>');
   $("#va-bk").onclick=()=>res();
-  $("#va-go").onclick=async()=>{const em=$("#va-em").value.trim();if(!em)return setErr("Nhập email.");busy($("#va-go"),true,"Đang gửi…");
+  $("#va-go").onclick=async()=>{let em=$("#va-em").value.trim().toLowerCase().replace(/\s+/g,"");if(!em)return setErr("Nhập tên đăng nhập hoặc email.");
+    const dom="@"+(C.domain||"vphc.vn");if(!em.includes("@"))em+=dom;
+    if(em.endsWith(dom))return setErr("Tài khoản "+em.slice(0,-dom.length)+" không có hộp thư nên không nhận được thư. Hãy liên hệ người quản trị để được cấp lại mật khẩu.");
+    busy($("#va-go"),true,"Đang gửi…");
     try{await authReq("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email:em});setErr("Đã gửi (nếu email đúng). Hãy mở thư và bấm liên kết trong đó.",true)}catch(e){setErr(e.message)}busy($("#va-go"),false)}})}
 function showNewPass(title){return new Promise(res=>{
   pane('<h2>'+esc(title)+'</h2><p>Mật khẩu đăng nhập, tối thiểu 8 ký tự. (Khác với cụm khóa bảo vệ hồ sơ.)</p><label>Mật khẩu mới</label><input id="va-p1" type="password" autocomplete="new-password"><label>Nhập lại</label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Lưu mật khẩu</button><div id="va-m" class="err"></div>');
