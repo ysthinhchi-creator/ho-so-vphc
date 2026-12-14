@@ -1110,49 +1110,135 @@ function importText(t){      /* văn bản tự nhập/dán: một giấy tờ t
   const docs=makeDocs([{name:"Văn bản đã dán",text:t}]);
   if(docs.length===1&&(docs[0].type==="text"||docs[0].type==="cccd_vp"))return applyPaste(t);
   impOpen(docs);return -1}
-function parsePaste(t){
-  const out={},T=t.replace(/ /g," ");const lines=T.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  const lab=re=>{for(const l of lines){const m=l.match(re);if(m)return m[1].trim()}};
-  const D="(\\d{1,2}\\s*[\\/\\-.]\\s*\\d{1,2}\\s*[\\/\\-.]\\s*\\d{4})";
-  let name=lab(/^(?:họ\s*(?:và\s*)?tên|tên)\s*[:\-–]\s*(.+)$/i);
-  const first=lines[0]||"";
-  if(!name&&first&&!/\d{4}/.test(first.split(/[,;|]/)[0])){const c=first.split(/[,;|]/)[0].trim();if(/^[A-Za-zÀ-ỹ\s]{4,40}$/.test(c)&&c.split(/\s+/).length>=2&&!/công ty|doanh nghiệp|hợp tác/i.test(c))name=c}
-  if(name)out.cn_hoten=titleCase(name);
-  const g=T.match(/giới\s*tính\s*[:\-]?\s*(nam|nữ)/i)||T.split(/[,;|\n]/).map(s=>s.trim()).map(s=>/^(nam|nữ)$/i.exec(s)).find(Boolean);
-  if(g)out.cn_gioitinh=/^n[ữư]/i.test(g[1]||g[0])&&/nữ/i.test(g[1]||g[0])?"Nữ":"Nam";
-  const norm=s=>s.replace(/\s+/g,"").replace(/[\-.]/g,"/");
-  let m=T.match(new RegExp("(?:ngày\\s*sinh|sinh(?:\\s*ngày)?|dob)[^\\d]{0,25}"+D,"i"));if(m)out.cn_ngaysinh=norm(m[1]);
-  m=T.match(new RegExp("(?:ngày\\s*cấp|cấp\\s*ngày|cấp)[^\\d]{0,15}"+D,"i"));if(m)out.cn_ngaycap=norm(m[1]);
-  const ds=[...T.matchAll(new RegExp(D,"g"))].map(x=>norm(x[1]));
-  if(!out.cn_ngaysinh&&ds[0])out.cn_ngaysinh=ds[0];
-  if(!out.cn_ngaycap&&ds[1])out.cn_ngaycap=ds[1];
-  m=T.match(/\b(\d{12})\b/)||T.match(/(?:cccd|cmnd|hộ chiếu|căn cước)[^\d]{0,15}(\d{9})\b/i);if(m)out.cn_cccd=m[1];
-  let v=lab(/^(?:nơi\s*(?:ở|cư\s*trú|thường\s*trú)(?:\s*hiện\s*tại)?|địa\s*chỉ|thường\s*trú|hktt)\s*[:\-–]\s*(.+)$/i);
-  if(!v){m=T.match(/(?:nơi\s*(?:ở|cư\s*trú|thường\s*trú)(?:\s*hiện\s*tại)?|địa\s*chỉ)\s*[:\-–]\s*([^\n]+)/i);v=m&&m[1].trim()}
-  if(v)out.cn_noio=v;
-  v=lab(/^nghề\s*nghiệp\s*[:\-–]\s*(.+)$/i);if(v)out.cn_nghenghiep=v;
-  v=lab(/^quốc\s*tịch\s*[:\-–]\s*(.+)$/i);if(v)out.cn_quoctich=titleCase(v);
-  v=lab(/^nơi\s*cấp\s*[:\-–]\s*(.+)$/i);if(!v){m=T.match(/(?:cấp\s*(?:ngày\s*)?\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}[\s,]*(?:tại|bởi)?\s*)([A-Za-zÀ-ỹ][^,;\n]{3,60})/i);v=m&&m[1].trim()}
-  if(v)out.cn_noicap=v;
-  // tổ chức
-  v=lab(/^(?:tên\s*(?:công\s*ty|doanh\s*nghiệp|tổ\s*chức|cơ\s*sở))\s*[:\-–]\s*(.+)$/i)||lines.find(l=>/^(công ty|doanh nghiệp|hợp tác xã|cơ sở|chi nhánh)\b/i.test(l));
-  if(v)out.tc_ten=v;
-  m=T.match(/(?:mã\s*số\s*(?:thuế|doanh\s*nghiệp)|mst)\s*[:\-]?\s*(\d{10}(?:-\d{3})?|\d{13})/i);if(m)out.tc_msdn=m[1];
-  if(out.tc_ten&&!out.cn_hoten){
-    /* tổ chức: địa chỉ → trụ sở chính; "Người đại diện: Họ tên, chức danh, …" → người đại diện theo pháp luật */
-    out.loai_vp=S.values.loai_vp==="Hộ kinh doanh"?"Hộ kinh doanh":"Tổ chức";
-    const ad=lab(/^địa\s*chỉ(?:\s*trụ\s*sở(?:\s*chính)?)?\s*[:\-–]\s*(.+)$/i)||out.cn_noio;if(ad)out.tc_diachi=ad;
-    if(out.cn_gioitinh)out.tc_daidien_gt=out.cn_gioitinh;
-    ["cn_noio","cn_gioitinh","cn_cccd","cn_ngaysinh","cn_ngaycap","cn_noicap","cn_nghenghiep","cn_quoctich"].forEach(k=>delete out[k]);
-    const rep=lab(/^(?:người\s*đại\s*diện(?:\s*theo\s*pháp\s*luật)?|đại\s*diện(?:\s*theo\s*pháp\s*luật)?)\s*[:\-–]\s*(.+)$/i);
-    if(rep){const parts=rep.split(/[,;|]/).map(s=>s.trim()).filter(Boolean);
-      if(parts[0]&&/^[A-Za-zÀ-ỹ\s]{4,40}$/.test(parts[0]))out.tc_daidien=titleCase(parts[0]);
-      const cd=parts.find(s=>/^(tổng\s*giám\s*đốc|phó\s*giám\s*đốc|giám\s*đốc|chủ\s*tịch[^,]*|chủ\s*doanh\s*nghiệp|chủ\s*cơ\s*sở|chủ\s*hộ|quản\s*lý|chủ\s*sở\s*hữu)$/i.test(s));if(cd)out.tc_chucdanh=cd.charAt(0).toUpperCase()+cd.slice(1);
-      const gt=parts.find(s=>/^(nam|nữ)$/i.test(s));if(gt)out.tc_daidien_gt=/nữ/i.test(gt)?"Nữ":"Nam"}
-    v=lab(/^chức\s*(?:danh|vụ)\s*[:\-–]\s*(.+)$/i);if(v)out.tc_chucdanh=v;
-    const gp=T.match(/(?:số\s*)?gcn[^\d]{0,40}(\d{8,13})/i);if(gp)out.tc_giayphep=gp[1];
-  }else if(out.cn_hoten)out.loai_vp="Cá nhân";
-  return out}
+/* ===== Bộ nhận diện thông tin dán nhanh (không phụ thuộc thứ tự, chịu được lỗi OCR, tin nhắn Zalo, CCCD hai mặt…) ===== */
+function parseSmart(raw,ctx){
+  ctx=ctx||{};
+  const out={};
+  const L_="\\p{L}";
+  const TC=s=>{s=(s||"").trim();if(!s)return s;if(s!==s.toUpperCase()&&s!==s.toLowerCase())return s;return s.toLocaleLowerCase("vi").replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toLocaleUpperCase("vi"))};
+  const cap1=s=>s?s.charAt(0).toLocaleUpperCase("vi")+s.slice(1):s;
+  let T=String(raw||"").replace(/[ ​ ]/g," ").replace(/\r/g,"").replace(/[“”]/g,'"').replace(/[‐‑–—]/g,"-");
+  /* sửa nhầm lẫn OCR trong dãy số dài (O→0, l/I→1) */
+  T=T.replace(/(?<![\p{L}\d])[0-9OoIl]{12}(?![\p{L}\d])/gu,m=>(m.match(/\d/g)||[]).length>=8?m.replace(/[Oo]/g,"0").replace(/[Il]/g,"1"):m);
+  T=T.replace(/(?<![\d/.-])(\d{3})[ .](\d{3})[ .](\d{6})(?![\d/.-])/g,"$1$2$3").replace(/(?<![\d/.-])(\d{4}) (\d{4}) (\d{4})(?![\d/.-])/g,"$1$2$3");
+  const LAB="họ\\s*(?:và\\s*)?tên(?:\\s*khai\\s*sinh)?|ngày\\s*(?:tháng\\s*năm\\s*)?sinh|sinh\\s*ngày|năm\\s*sinh|giới\\s*tính|quốc\\s*tịch|dân\\s*tộc|nơi\\s*(?:thường\\s*trú|cư\\s*trú|ở(?:\\s*hiện\\s*tại)?)|thường\\s*trú|hktt|địa\\s*chỉ(?:\\s*trụ\\s*sở(?:\\s*chính)?)?|đ\\/c|đc|đ\\.c|nghề\\s*nghiệp|công\\s*việc|số\\s*(?:cccd|cmnd|định\\s*danh|căn\\s*cước)|cccd|cmnd|căn\\s*cước(?:\\s*công\\s*dân)?|ngày\\s*cấp|cấp\\s*ngày|nơi\\s*cấp|cơ\\s*quan\\s*cấp|tên\\s*(?:công\\s*ty|doanh\\s*nghiệp|cơ\\s*sở|hộ\\s*kinh\\s*doanh)|mã\\s*số\\s*(?:thuế|doanh\\s*nghiệp)|mst|người\\s*đại\\s*diện(?:\\s*theo\\s*pháp\\s*luật)?|đại\\s*diện|chủ\\s*hộ|chức\\s*(?:danh|vụ)|số\\s*(?:gcn|giấy\\s*phép|đăng\\s*ký)|gcn|ĐKKD";
+  /* tách các nhãn dính liền trên một dòng ("…; Ngày sinh: …") */
+  T=T.replace(new RegExp("(?<=\\S)[ \\t]+(?=(?:"+LAB+")\\s*[:：])","gi"),"\n");
+  const lines=T.split("\n").map(s=>s.trim()).filter(Boolean);
+  const flat=lines.join("\n");
+  const KEYW=/cộng\s*hòa|xã\s*hội|độc\s*lập|tự\s*do|hạnh\s*phúc|căn\s*cước|công\s*dân|bộ\s*công\s*an|cục\s|việt\s*nam|socialist|republic|identity|citizen|có\s*giá\s*trị|đặc\s*điểm|dấu\s*vết|ngón|họ\s*tên|họ\s*và\s*tên|ngày\s*sinh|giới\s*tính|quốc\s*tịch|nơi\s|quê\s*quán|nơi\s*cư\s*trú|cục\s*trưởng|giám\s*đốc|không\s*có/i;
+  const ORGK=/^(công\s*ty|doanh\s*nghiệp|hợp\s*tác\s*xã|htx|hộ\s*kinh\s*doanh|chi\s*nhánh|nhà\s*hàng|khách\s*sạn|quán|karaoke|spa|massage|cửa\s*hàng|tiệm|trung\s*tâm|trường|cơ\s*sở|tổ\s*chức)\b/i;
+  const ADDRK=/(?<![\p{L}])(số\s*nhà|đường|phố|phường|xã|thị\s*trấn|quận|huyện|tp\.?|thành\s*phố|tỉnh|thôn|ấp|khu\s*phố|kp\.?|hẻm|ngõ|ngách|tổ\s*\d|khóm|p\.\s*\d|q\.\s*\d)(?![\p{L}])/iu;
+  const taken=new Set();
+  const strip=s=>(s||"").replace(/^[\s:：\-,;.]+|[\s,;]+$/g,"").replace(/\s+/g," ");
+  const validName=s=>{s=strip(s);if(!s||/\d|[@#$%^&*()_+=\[\]{}<>\\\/|"]/.test(s))return null;const w=s.split(" ");if(w.length<2||w.length>7||s.length>45)return null;
+    if(!w.every(x=>/^[\p{L}.'-]+$/u.test(x)))return null;if(KEYW.test(s)||ORGK.test(s)||ADDRK.test(s)||/^(nam|nữ)$/i.test(s))return null;return s};
+  /* ---------- 1) số CCCD / CMND ---------- */
+  let m=/(?<![\d/.-])(\d{12})(?![\d/.-])/.exec(flat);
+  if(m)out.cn_cccd=m[1];
+  else if((m=/(?:cmnd|chứng\s*minh|cccd|căn\s*cước|số)[^\d\n]{0,25}(\d{9})(?!\d)/i.exec(flat)))out.cn_cccd=m[1];
+  /* ---------- 2) các ngày ---------- */
+  const DRE=/(?<![\d])(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4}|\d{2})(?![\d])|ngày\s*(\d{1,2})\s*tháng\s*(\d{1,2})\s*năm\s*(\d{4})|(?<=(?:sinh|cấp)[^\d\n]{0,12})(?<![\d])(\d{2})(\d{2})(\d{4})(?![\d])/giu;
+  const dates=[];
+  for(const x of flat.matchAll(DRE)){let d,mo,y;if(x[1]){d=+x[1];mo=+x[2];y=+x[3];if(x[3].length===2)y=y>30?1900+y:2000+y}else if(x[4]){d=+x[4];mo=+x[5];y=+x[6]}else{d=+x[7];mo=+x[8];y=+x[9]}
+    const dt=new Date(y,mo-1,d);if(!(y>1900&&y<2100&&dt.getMonth()===mo-1&&dt.getDate()===d))continue;
+    const s=String(d).padStart(2,"0")+"/"+String(mo).padStart(2,"0")+"/"+y,ls=flat.lastIndexOf("\n",x.index)+1,ctxs=flat.slice(Math.max(ls,x.index-30),x.index).toLowerCase();
+    let kind=null;if(/hết\s*hạn|giá\s*trị\s*đến|expiry|đến\s*ngày$/.test(ctxs))kind="skip";else if(/sinh|dob|birth/.test(ctxs)&&!/cấp/.test(ctxs.slice(ctxs.search(/sinh|dob|birth/))))kind="sinh";else if(/cấp|issue/.test(ctxs))kind="cap";
+    dates.push({s,y,kind,idx:x.index,len:x[0].length,dt})}
+  const pick=k=>(dates.find(d=>d.kind===k)||{}).s;
+  let sinh=pick("sinh"),cap=pick("cap");
+  const free=dates.filter(d=>!d.kind);
+  const now=new Date();
+  if(!sinh){const c=free.filter(d=>(now-d.dt)/31557600000>=14&&(now-d.dt)/31557600000<=110).sort((a,b)=>a.dt-b.dt)[0];if(c){sinh=c.s;free.splice(free.indexOf(c),1)}}
+  if(!cap){const c=free.filter(d=>d.dt<=now&&(!sinh||d.s!==sinh)).sort((a,b)=>a.dt-b.dt)[0];if(c&&(!sinh||c.dt>pickDate(sinh)))cap=c.s}
+  function pickDate(s){const [d,m_,y]=s.split("/");return new Date(+y,+m_-1,+d)}
+  if(sinh)out.cn_ngaysinh=sinh;if(cap&&cap!==sinh)out.cn_ngaycap=cap;
+  /* ---------- 3) giới tính ---------- */
+  let g=/giới\s*tính\s*[:：]?\s*(nam|nữ|nu\b)/i.exec(flat);
+  if(g)out.cn_gioitinh=/^n[ữu]/i.test(g[1])&&/ữ|^nu/i.test(g[1])?"Nữ":"Nam";
+  else{const gg=[...flat.matchAll(/(?<![\p{L}])(nam|nữ)(?![\p{L}])/giu)].find(x=>!/việt\s*$/i.test(flat.slice(Math.max(0,x.index-6),x.index)));
+    if(gg)out.cn_gioitinh=/nữ/i.test(gg[1])?"Nữ":"Nam"}
+  /* ---------- 4) họ tên người ---------- */
+  const cutName=s=>{s=(s||"").split(/[,;|(]|\s+-\s+|\s+(?:giới\s*tính|sinh|ngày\s*sinh|nam|nữ|cccd|cmnd|căn\s*cước|chức\s*(?:danh|vụ)|sn|sđt|đt|điện\s*thoại)(?![\p{L}])/iu)[0];return s};
+  let name=null,nameLine=-1;
+  for(let i=0;i<lines.length&&!name;i++){const mm=/^(?:họ\s*(?:và\s*)?tên(?:\s*khai\s*sinh)?|họ\s*tên|tên(?!\s*(?:công\s*ty|doanh\s*nghiệp|cơ\s*sở|hộ|đường)))\s*[:：\-]?\s*(.*)$/i.exec(lines[i]);
+    if(!mm)continue;let v=cutName(mm[1]);if(!strip(v)&&lines[i+1])v=cutName(lines[i+1]),nameLine=i+1;else nameLine=i;name=validName(v)}
+  if(!name){const mm=/(?<![\p{L}])(ông|bà|anh|chị|đối\s*tượng|người\s*vi\s*phạm|công\s*dân|cá\s*nhân|chủ\s*cơ\s*sở|chủ\s*hộ)\s*[:：]?\s+([\p{L}][\p{L}\s.'-]{3,50})/iu.exec(flat);
+    if(mm){const v=validName(cutName(mm[2]));if(v){name=v;if(!out.cn_gioitinh)out.cn_gioitinh=/^(bà|chị)/i.test(mm[1])?"Nữ":/^(ông|anh)/i.test(mm[1])?"Nam":undefined;if(!out.cn_gioitinh)delete out.cn_gioitinh}}}
+  if(!name){for(let i=0;i<lines.length&&!name;i++){if(ORGK.test(lines[i]))continue;
+    for(const c of lines[i].split(/[,;|]|\s{2,}|\t/)){const v=validName(c.replace(/^(?:\d+[.)]\s*)/,""));if(v){name=v;break}}}}
+  /* ---------- 5) tổ chức ---------- */
+  let org=null,mst=null;
+  for(const l of lines){const mm=/^(?:tên\s*(?:công\s*ty|doanh\s*nghiệp|cơ\s*sở|hộ\s*kinh\s*doanh|tổ\s*chức)(?:\s*viết\s*bằng\s*tiếng\s*việt)?)\s*[:：\-]?\s*(.+)$/i.exec(l);if(mm){org=mm[1];break}}
+  if(!org){for(const l of lines){if(ORGK.test(l)&&!/^(cơ sở|tổ chức)\s*[:：]?$/i.test(l)){org=l;break}}}
+  if(org){org=org.split(/\s*[,;|]\s*(?:địa\s*chỉ|mst|mã\s*số|đại\s*diện|người\s*đại)|\s*[,;|]\s*(?=\d)/i)[0].replace(/\s*\((?:mst|mã).*$/i,"");org=strip(org);if(NOLOWER(org))org=orgCaseS(org)}
+  function NOLOWER(s){return !/\p{Ll}/u.test(s)}
+  function orgCaseS(v){const ACR=new Set(["tnhh","mtv","dv","cp","tm","sx","xnk","vn","tp","dn","tmdv","hkd"]);const LOW=new Set(["ty","cổ","phần","trách","nhiệm","hữu","hạn","viên","một","hai","và","của"]);return v.toLowerCase().split(" ").map((w,i)=>{if(ACR.has(w)||w.split("-").every(p=>ACR.has(p)))return w.toUpperCase();if(i>0&&LOW.has(w))return w;return w.charAt(0).toUpperCase()+w.slice(1)}).join(" ")}
+  m=/(?:mã\s*số\s*(?:thuế|doanh\s*nghiệp)|mst|msdn)\s*[:：\-]?\s*(\d{10}(?:\s*-\s*\d{3})?|\d{13})/i.exec(flat);if(m)mst=m[1].replace(/\s+/g,"");
+  /* ---------- 6) địa chỉ ---------- */
+  const addrLab=/^(?:nơi\s*(?:thường\s*trú|cư\s*trú|ở(?:\s*hiện\s*tại)?)|thường\s*trú|hktt|địa\s*chỉ(?:\s*(?:trụ\s*sở(?:\s*chính)?|kinh\s*doanh|cơ\s*sở))?|đ\/c|đc|đ\.c|ở\s*tại|trú\s*tại|ngụ\s*tại|hộ\s*khẩu(?:\s*thường\s*trú)?)\s*[:：\-]?\s*(.*)$/i;
+  const addrs=[];
+  for(let i=0;i<lines.length;i++){
+    let mm=addrLab.exec(lines[i]);
+    if(!mm){const inl=/(?:nơi\s*(?:thường\s*trú|cư\s*trú|ở(?:\s*hiện\s*tại)?)|thường\s*trú|hktt|địa\s*chỉ|đ\/c|đc|ở\s*tại|trú\s*tại|ngụ\s*tại)\s*[:：\-]\s*(.+)$/i.exec(lines[i]);if(inl)mm=[0,inl[1]]}
+    if(!mm){const inl2=/(?:^|[,;\s])(?:ở|trú|ngụ|cư\s*ngụ|thường\s*trú)\s+(?:tại\s+)?(.+)$/iu.exec(lines[i]);if(inl2&&ADDRK.test(inl2[1]))mm=[0,inl2[1]]}
+    if(mm){let v=mm[1].trim();let j=i+1;
+      if(!v&&lines[j]){v=lines[j];j++}
+      while(lines[j]&&(/[,;]$/.test(v)||(v.length<14&&ADDRK.test(lines[j])))&&!new RegExp("^(?:"+LAB+")\\s*[:：]","i").test(lines[j])){v+=" "+lines[j];j++}
+      v=v.replace(/[,;]\s*(?:mst|mã\s*số|đại\s*diện|người\s*đại|sđt|đt|điện\s*thoại|email|giám\s*đốc|chủ\s*hộ)[\s\S]*$/i,"");addrs.push({v:strip(v),line:i,tc:/trụ\s*sở|kinh\s*doanh|cơ\s*sở/i.test(lines[i])})}}
+  if(!addrs.length){        /* không nhãn: dòng/đoạn trông như địa chỉ */
+    for(let i=0;i<lines.length;i++){const l=lines[i];if(KEYW.test(l)&&!ADDRK.test(l))continue;if(ORGK.test(l))continue;
+      const segs=l.split(/\s*[;|]\s*/);for(const sg of segs){if(/\d{9,}|^\d{1,2}[\/.]\d/.test(sg)&&!ADDRK.test(sg))continue;
+        const k=[...sg.matchAll(new RegExp(ADDRK.source,"giu"))].length;if(k>=2||(k>=1&&/^\d+[A-Za-z]?[\/\d]*\s/.test(sg))){
+          const mm=/(?:^|,\s*)(\d+[A-Za-z]?(?:[\/-]\d+[A-Za-z]?)*\s+[\p{L}].*)$/u.exec(sg);addrs.push({v:strip(mm?mm[1]:sg),line:i});break}}
+      if(addrs.length)break}}
+  /* ---------- 7) nơi cấp ---------- */
+  let noicap=null;
+  m=/(?:nơi\s*cấp|cơ\s*quan\s*cấp|cấp\s*tại|do)\s*[:：]?\s*([^\n;]{4,90})/i.exec(flat);if(m&&/cục|công\s*an|\bca\b|sở|ubnd|ủy\s*ban|cảnh\s*sát|csqlhc|bộ/i.test(m[1]))noicap=m[1];
+  if(!noicap){m=/((?:cục\s*(?:trưởng\s*cục\s*)?)?(?:cảnh\s*sát\s*(?:quản\s*lý\s*hành\s*chính|qlhc|đkql\s*cư\s*trú)|csqlhc|cs\s*qlhc|quản\s*lý\s*xuất\s*nhập\s*cảnh|qlxnc)[^\n,;]{0,50})/i.exec(flat);if(m)noicap=m[1]}
+  if(!noicap&&dates.some(d=>d.kind==="cap")){const d=dates.find(x=>x.kind==="cap"),rest=flat.slice(d.idx+d.len,d.idx+d.len+90).split(/\n|;/)[0].replace(/^[\s,:\-]*(?:tại|bởi|do)?\s*/i,"");
+    if(/^(cục|công\s*an|ca\b|sở|ubnd|ủy\s*ban|cảnh\s*sát|csqlhc|bộ)/i.test(rest))noicap=rest.split(",")[0]}
+  if(noicap){noicap=strip(noicap.replace(/^cục\s*trưởng\s+/i,""));
+    noicap=noicap.replace(/\b(?:CS\s*QLHC|CSQLHC)\b(?!\s*về)/gi,"Cảnh sát quản lý hành chính về trật tự xã hội").replace(/\b(?:CS\s*QLHC|CSQLHC)\b/gi,"Cảnh sát quản lý hành chính").replace(/\bTTXH\b/gi,"trật tự xã hội").replace(/\bQLXNC\b/gi,"Quản lý xuất nhập cảnh").replace(/^CA\b/,"Công an").replace(/\bTP\.?\s?HCM\b/gi,"TP. Hồ Chí Minh");
+    noicap=noicap.replace(/hành chính về trật tự xã hội.*$/i,m_=>m_.replace(/\s*(?:\d|ngày).*$/,"")).replace(/\s+/g," ").trim();noicap=cap1(NOLOWER(noicap)?noicap.toLowerCase():noicap)}
+  /* ---------- 8) quốc tịch, nghề nghiệp ---------- */
+  m=/quốc\s*tịch\s*[:：\-]?\s*([\p{L}\s]{3,25}?)(?:\n|,|;|$|\s+(?:dân|nơi|quê|giới))/iu.exec(flat);if(m)out.cn_quoctich=TC(strip(m[1]).split(" ").slice(0,3).join(" "));
+  m=/(?:nghề\s*nghiệp|công\s*việc|làm\s*nghề)\s*[:：\-]?\s*([^\n,;]{3,50})/i.exec(flat);if(m)out.cn_nghenghiep=strip(m[1]);
+  /* ---------- 9) đại diện, chức danh, GCN (tổ chức) ---------- */
+  const CHUCDANH=/(tổng\s*giám\s*đốc|phó\s*(?:tổng\s*)?giám\s*đốc|giám\s*đốc|chủ\s*tịch(?:\s*hội\s*đồng\s*(?:quản\s*trị|thành\s*viên))?|chủ\s*doanh\s*nghiệp(?:\s*tư\s*nhân)?|chủ\s*cơ\s*sở|chủ\s*hộ(?:\s*kinh\s*doanh)?|quản\s*lý|chủ\s*sở\s*hữu|đại\s*diện\s*theo\s*pháp\s*luật|trưởng\s*chi\s*nhánh)/i;
+  let rep=null,chucdanh=null,repg=null;
+  for(let i=0;i<lines.length;i++){const mm=/^(?:người\s*đại\s*diện(?:\s*theo\s*pháp\s*luật)?|đại\s*diện(?:\s*theo\s*pháp\s*luật)?|đ\/d|chủ\s*hộ(?:\s*kinh\s*doanh)?|chủ\s*cơ\s*sở|giám\s*đốc|chủ\s*doanh\s*nghiệp)\s*[:：\-]?\s*(.*)$/i.exec(lines[i]);
+    if(!mm)continue;let v=mm[1]||lines[i+1]||"";const gt=/(?<![\p{L}])(ông|bà|anh|chị)(?![\p{L}])/iu.exec(v);if(gt)repg=/bà|chị/i.test(gt[1])?"Nữ":"Nam";
+    const cd=CHUCDANH.exec(v)||CHUCDANH.exec(lines[i]);if(cd)chucdanh=cap1(cd[1].toLowerCase());if(!cd&&/^(giám\s*đốc|chủ)/i.test(lines[i]))chucdanh=cap1((CHUCDANH.exec(lines[i])||[])[1]||"");
+    v=v.replace(/^(?:ông|bà|anh|chị)\s+/i,"");const n=validName(v.split(/[,;|(]|\s+-\s+/)[0]);if(n){rep=n;break}}
+  m=/(?:chức\s*(?:danh|vụ))\s*[:：\-]?\s*([^\n,;]{3,40})/i.exec(flat);if(m)chucdanh=cap1(strip(m[1]));
+  const gp=/(?:gcn|giấy\s*chứng\s*nhận|đkkd|giấy\s*phép\s*kinh\s*doanh|số\s*đăng\s*ký)[^\d\n]{0,40}(\d[\dA-Z\/.-]{6,14})/i.exec(flat);
+  /* ---------- tổng hợp ---------- */
+  const isOrg=!!org&&(!name||ORGK.test(lines[0]||"")||/tên\s*(?:công\s*ty|doanh\s*nghiệp|cơ\s*sở)/i.test(flat)||ctx.loai==="Tổ chức"||ctx.loai==="Hộ kinh doanh");
+  if(isOrg){
+    out.loai_vp=(ctx.loai==="Hộ kinh doanh"||/^hộ\s*kinh\s*doanh/i.test(org))?"Hộ kinh doanh":"Tổ chức";
+    out.tc_ten=org;if(mst)out.tc_msdn=mst;
+    const ad=addrs.find(a=>a.tc)||addrs[0];if(ad)out.tc_diachi=fixAddr(ad.v);
+    const r=rep||(name&&name!==org?name:null);if(r){out.tc_daidien=TC(r);const gt=repg||out.cn_gioitinh;if(gt)out.tc_daidien_gt=gt}
+    if(chucdanh)out.tc_chucdanh=chucdanh;
+    if(gp)out.tc_giayphep=gp[1]||mst;else if(mst)out.tc_giayphep=mst;
+    if(cap)out.tc_ngaycap=cap;if(noicap)out.tc_noicap=noicap;
+    for(const k of ["cn_cccd","cn_ngaysinh","cn_ngaycap","cn_gioitinh","cn_quoctich","cn_nghenghiep"])delete out[k];
+    if(cap)out.tc_ngaycap=cap;
+    return out}
+  if(name)out.cn_hoten=TC(name);
+  if(!out.cn_gioitinh&&name){if(/\sThị\s/i.test(" "+name+" "))out.cn_gioitinh="Nữ";else if(/\sVăn\s/i.test(" "+name+" "))out.cn_gioitinh="Nam"}
+  if(addrs[0])out.cn_noio=fixAddr(addrs[0].v);
+  if(noicap)out.cn_noicap=noicap;
+  if(out.cn_hoten||out.cn_cccd)out.loai_vp="Cá nhân";
+  if(!out.loai_vp)delete out.loai_vp;
+  for(const k in out)if(out[k]===undefined||out[k]==="")delete out[k];
+  return out;
+  function fixAddr(a){return strip(a).replace(/\bTP\.?\s?HCM\b|\bTPHCM\b|\bTp\.?\s?HCM\b|\bHCM\b/gi,"TP. Hồ Chí Minh").replace(/\bTp\.\s?/g,"TP. ").replace(/(^|[,\s])Q\.?\s?(\d{1,2})\b/g,"$1Quận $2").replace(/(^|[,\s])P\.?\s?(\d{1,2})\b/g,"$1phường $2").replace(/(^|[,\s])Q\.\s?([\p{L}])/gu,"$1Quận $2").replace(/(^|[,\s])P\.\s?([\p{L}])/gu,"$1phường $2").replace(/(^|[,\s])KP\.?\s?(\d+)/g,"$1khu phố $2").replace(/\s+/g," ").replace(/\s+,/g,",")}
+}
+
+
+function parsePaste(t){return parseSmart(t,{loai:S.values.loai_vp})}
 function applyValues(out){let n=0;for(const k in out){setVal(k,out[k],true);n++}
   if(n)renderLeft();return n}
 function applyPaste(t){return applyValues(parsePaste(t))}
