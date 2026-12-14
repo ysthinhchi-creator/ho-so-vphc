@@ -358,6 +358,10 @@ def hide_blank(doc, heads=False):
             before = engine.para_text(p)[:m.start()]
             lb = re.search(r"(?:^|[;,]|^[-+*]\s*)\s*([^;,:\[\]]{1,40}:)\s*$", before)
             a = lb.start(1) if lb else m.start()      # bỏ cả nhãn "Họ tên:" đứng ngay trước chỗ trống
+            if not lb:                                 # bỏ chữ nối đứng ngay trước chỗ trống: "vào lúc", "ngày", "số", "đồng chí"…
+                cw = re.search(r"(?<!\S)(?:vào lúc|lúc|ngày|số|tại|địa chỉ|do|quy định tại|đồng chí|đ/c|cccd số)\s*$", before, re.I)
+                if cw:
+                    a = cw.start()
             engine.replace_span(p, a, m.end(), "")
         for _ in range(12):                              # dọn dấu ; , còn lại
             t2 = engine.para_text(p)
@@ -369,6 +373,16 @@ def hide_blank(doc, heads=False):
             if a == b:
                 break
             engine.replace_span(p, a, b, "")
+        for _ in range(4):                               # ngoặc đơn rỗng sau khi bỏ chỗ trống bên trong
+            mm = re.search(r"\s*\(\s*\)", engine.para_text(p))
+            if not mm:
+                break
+            engine.replace_span(p, mm.start(), mm.end(), "")
+        for _ in range(4):                               # khoảng trắng đứng trước dấu câu
+            mm = re.search(r"(?<=\S) +(?=[.,;](?:\s|$))", engine.para_text(p))
+            if not mm:
+                break
+            engine.replace_span(p, mm.start(), mm.end(), "")
         for _ in range(8):                               # gộp khoảng trắng thừa do bỏ chỗ trống
             mm = re.search(r"(?<=\S)  +(?=\S)", engine.para_text(p))
             if not mm:
