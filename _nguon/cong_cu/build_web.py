@@ -184,7 +184,7 @@ cfgp = HERE / "web_config.json"
 if cfgp.exists():
     CFG = json.loads(cfgp.read_text(encoding="utf-8-sig"))
 ACCOUNTS = bool(CFG.get("url") and CFG.get("anon"))
-w("config.js", "window.VPHC_CONFIG=" + json.dumps(dict(url=CFG.get("url", ""), anon=CFG.get("anon", "")), ensure_ascii=False) + ";\n")
+w("config.js", "window.VPHC_CONFIG=" + json.dumps(dict(url=CFG.get("url", ""), anon=CFG.get("anon", ""), domain=CFG.get("domain", "vphc.vn")), ensure_ascii=False) + ";\n")
 (OUT / "vault.js").write_text((HERE / "web_vault.js").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
 print("Tài khoản (Supabase):", "BẬT" if ACCOUNTS else "tắt (lưu cục bộ trong trình duyệt)")
 if ACCOUNTS:
