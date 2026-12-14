@@ -1,6 +1,6 @@
 {
- "phien_ban": "2026.12.14.2303",
- "ghi_chu": "Thanh điều khiển hồ sơ (chọn/bỏ chọn, bộ mẫu, nút chữ), nút nổi Xuất, gợi ý trong Điền lần lượt",
+ "phien_ban": "2026.12.14.2307",
+ "ghi_chu": "Mẫu thêm: ô bảng chưa điền không còn sót nhãn, bỏ hàng trống",
  "luat": {
   "106/2025/NĐ-CP": "05/12/2026",
   "174/2026/NĐ-CP": "05/12/2026",

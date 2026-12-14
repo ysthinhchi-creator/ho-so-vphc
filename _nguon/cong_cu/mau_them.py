@@ -284,6 +284,7 @@ def hide_blank(doc):
     """Khi xuất file mẫu thêm: chỗ chưa điền KHÔNG hiện gì. Dòng chỉ có nhãn ngắn + chỗ trống thì bỏ cả dòng."""
     import engine
     n = 0
+    emptied = set()
     for p in list(engine.paragraphs(doc)):
         t = engine.para_text(p)
         toks = list(_TOK.finditer(t))
@@ -297,7 +298,12 @@ def hide_blank(doc):
         if only_labels and _norm(rest) in _REST:      # dòng chưa điền gì: chỉ còn đúng phần chữ cố định của mẫu
             siblings = [c for c in par if c.tag == W + "p"]
             if par.tag == W + "tc" and len(siblings) <= 1:
-                pass                      # ô bảng phải còn ít nhất một đoạn: chỉ xoá chữ
+                full = engine.para_text(p)       # ô bảng phải còn ít nhất một đoạn: xoá sạch chữ (cả nhãn), giữ đoạn rỗng
+                if full:
+                    engine.replace_span(p, 0, len(full), "")
+                emptied.add(par)
+                n += 1
+                continue
             else:
                 par.remove(el)
                 n += 1
@@ -317,5 +323,19 @@ def hide_blank(doc):
             if a == b:
                 break
             engine.replace_span(p, a, b, "")
+        for _ in range(8):                               # gộp khoảng trắng thừa do bỏ chỗ trống
+            mm = re.search(r"(?<=\S)  +(?=\S)", engine.para_text(p))
+            if not mm:
+                break
+            engine.replace_span(p, mm.start(), mm.end(), " ")
         n += 1
+    for tc in emptied:                                   # hàng bảng mà mọi ô đều đã trống thì bỏ cả hàng
+        tr = tc.getparent()
+        if tr is None or tr.tag != W + "tr":
+            continue
+        tbl = tr.getparent()
+        if tbl is None:
+            continue                                     # hàng này đã bỏ ở lượt trước (nhiều ô cùng hàng)
+        if all(not "".join(t.text or "" for t in c.iter(W + "t")).strip() for c in tr.findall(W + "tc")) and len(tbl.findall(W + "tr")) > 1:
+            tbl.remove(tr)
     return n
