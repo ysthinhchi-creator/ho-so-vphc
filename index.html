@@ -1290,7 +1290,8 @@ function phFor(k){const out=[],add=a=>(a||[]).forEach(x=>{if(!out.includes(x))ou
   return out}
 async function phLoad(){try{const r=await api("/api/phrases",{});PHX=r.lib||{};PHINFO=r}catch(e){}}
 const dienBien=V=>{const p=[];if(V.kt_dichvu)p.push("cơ sở kinh doanh "+V.kt_dichvu);if(V.kt_quymo)p.push("quy mô "+V.kt_quymo);const k=[];if(V.kt_phong_khach)k.push(V.kt_phong_khach+" phòng có khách");if(V.kt_so_khach)k.push(V.kt_so_khach+" khách sử dụng dịch vụ");if(k.length)p.push("tại thời điểm kiểm tra có "+k.join(", "));let t=p.length?"Qua kiểm tra, "+p.join(", ")+".":"";if(V.kt_noidung_khac)t+=(t?" ":"")+V.kt_noidung_khac;return t};
-const srcVal=src=>{const V=S.values;for(const s of src||[]){const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";const v=s==="@ten"?(org?(V.tc_ten||V.cn_hoten):(V.cn_hoten||V.tc_ten)):s==="@dienbien"?dienBien(V):V[s];if(v&&String(v).trim())return String(v).trim()}return ""};
+const addMin15=(V,s)=>{const i=s.indexOf(":"),n=+s.slice(2,i),m=/(\d{1,2})\s*(?:giờ|h|:)\s*(\d{1,2})?/.exec(String(V[s.slice(i+1)]||""));if(!m)return "";const x=+m[1]*60+(+m[2]||0)+n;if(x>=1440)return "";return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
+const srcVal=src=>{const V=S.values;for(const s of src||[]){const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";const v=s.startsWith("@+")?addMin15(V,s):s==="@ten"?(org?(V.tc_ten||V.cn_hoten):(V.cn_hoten||V.tc_ten)):s==="@dienbien"?dienBien(V):V[s];if(v&&String(v).trim())return String(v).trim()}return ""};
 const hintOf=k=>{const f=META&&META.fields.find(x=>x.key===k);return f&&f.hint?[f.hint.replace(/^VD:\s*/,"")]:[]};
 const isRec=k=>REC_RE.test(k)||phFor(k).length>0||!!(META&&META.fields.some(f=>f.key===k&&(f.long||(/^x_/.test(k)&&f.type==='text'&&!/hoten|cccd|so_|_so$|sdt|ten_/.test(k)))));
 function recNote(k,v){v=(v||"").trim();if(!isRec(k)||v.length<2||v.length>1500)return false;k=recK(k);

@@ -291,7 +291,7 @@ DERIVE = [
     (r"_cap_bac_ben_nhan$", ["kt_nhan_capbac"]),
     (r"_chuc_vu_ben_nhan$", ["kt_nhan_chucvu"]),
     (r"_don_vi_ben_nhan$", ["kt_nhan_donvi"]),
-    (r"ban_giao_bien_ban_ket_thuc_luc$", ["kt_gio_xong", "vphc_gio_xong"]),
+    (r"ban_giao_bien_ban_ket_thuc_luc$", ["@+15:kt_gio_xong", "@+15:x_bien_ban_kiem_tra_thuong_bien_ban_lap_xong_hoi"]),   # kết thúc bàn giao = giờ bắt đầu + 15 phút
     (r"ban_giao_gio_phut$", ["kt_gio_xong", "x_bien_ban_kiem_tra_thuong_bien_ban_lap_xong_hoi"]),   # bắt đầu bàn giao = giờ kết thúc biên bản kiểm tra (ĐK5a hoặc kiểm tra thường)
     (r"ban_giao_ngay_thang_nam$", ["kt_ngay", "vphc_ngay"]),
     # --- Biên bản kiểm tra thường: dùng chung với ĐK5a và phần nhập nhanh
@@ -343,6 +343,12 @@ def suggest(key):
     return []
 
 
+def _hm(v):
+    """"16:30" / "16 giờ 30 phút" -> (giờ, phút) hoặc None."""
+    m = re.search(r"(\d{1,2})\s*(?:giờ|h|:)\s*(\d{1,2})?", str(v or ""))
+    return (int(m.group(1)), int(m.group(2) or 0)) if m else None
+
+
 def derive(raw, code):
     """Bản sao của raw, ô mẫu thêm còn trống được điền từ thông tin dùng chung."""
     out = dict(raw)
@@ -351,7 +357,16 @@ def derive(raw, code):
         if not key.startswith(code + "_") or str(out.get(key) or "").strip():
             continue
         for s in sources(key):
-            v = ((raw.get("tc_ten") or raw.get("cn_hoten")) if org else (raw.get("cn_hoten") or raw.get("tc_ten"))) if s == "@ten" else raw.get(s)
+            if s.startswith("@+"):                       # "@+15:khoá" = giờ của khoá nguồn cộng thêm 15 phút
+                n, _, src = s[2:].partition(":")
+                hm = _hm(raw.get(src))
+                v = None
+                if hm and hm[0] * 60 + hm[1] + int(n) < 1440:      # qua nửa đêm thì để trống (mẫu ghi "cùng ngày")
+                    t = hm[0] * 60 + hm[1] + int(n)
+                    v = "%02d:%02d" % (t // 60, t % 60)
+                s = "@" + s            # đã là giờ chuẩn, bỏ qua bước đổi định dạng bên dưới
+            else:
+                v = ((raw.get("tc_ten") or raw.get("cn_hoten")) if org else (raw.get("cn_hoten") or raw.get("tc_ten"))) if s == "@ten" else raw.get(s)
             if str(v or "").strip():
                 if s.startswith("x_") and not re.fullmatch(r"\d{1,2}:\d{2}", str(v).strip()):   # "16 giờ 30 phút" -> 16:30
                     m = re.search(r"(\d{1,2})\s*(?:giờ|h|:)\s*(\d{1,2})?", str(v))
