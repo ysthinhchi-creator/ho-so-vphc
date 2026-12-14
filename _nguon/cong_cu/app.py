@@ -315,7 +315,7 @@ class H(BaseHTTPRequestHandler):
     def api_settings(self, d):
         with SLOCK:
             s = load_settings()
-            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history")})
+            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "pairs")})
             save_settings(s)
         return s
 

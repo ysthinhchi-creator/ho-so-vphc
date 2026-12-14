@@ -562,6 +562,34 @@ function behList(){
   box.append(h("div",{class:"binfo"},h("b",{},"Quyết định xử phạt: chỉ in mục nào chọn “Có”"),yn("co_bo_sung","Hình thức xử phạt bổ sung"),yn("co_khac_phuc","Biện pháp khắc phục hậu quả"),
     h("div",{class:"bnote"},"Tự xác định theo hành vi đã chọn; bạn có thể đổi lại nếu thấy không đúng.")));
   return box}
+/* ---- gợi ý tình tiết giảm nhẹ / tăng nặng → gợi ý mức phạt (tham khảo Điều 9, 10 Luật Xử lý vi phạm hành chính) ---- */
+const TT_G=["Đã ngăn chặn, làm giảm tác hại hoặc tự nguyện khắc phục hậu quả, bồi thường thiệt hại","Tự nguyện khai báo, thành thật hối lỗi","Vi phạm trong tình trạng bị kích động về tinh thần do hành vi trái pháp luật của người khác","Vi phạm do bị ép buộc hoặc bị lệ thuộc về vật chất, tinh thần","Là phụ nữ mang thai, người già yếu, người có bệnh hoặc khuyết tật làm hạn chế khả năng nhận thức","Vi phạm vì hoàn cảnh đặc biệt khó khăn không do mình gây ra","Vi phạm do trình độ lạc hậu"];
+const TT_T=["Vi phạm có tổ chức","Vi phạm nhiều lần trong cùng lĩnh vực hoặc tái phạm","Xúi giục, lôi kéo người chưa thành niên vi phạm; ép buộc người bị lệ thuộc vi phạm","Vi phạm đối với người chưa thành niên, người già, người khuyết tật, phụ nữ mang thai","Lăng mạ, phỉ báng người đang thi hành công vụ","Lợi dụng chức vụ, quyền hạn để vi phạm","Lợi dụng hoàn cảnh chiến tranh, thiên tai, dịch bệnh để vi phạm","Vi phạm có quy mô lớn, số lượng hoặc trị giá hàng hóa lớn","Sử dụng công nghệ cao để vi phạm"];
+let TTOPEN=false;
+const ttSel=(key,list)=>{const t=S.values[key]||"";return list.filter(x=>t.includes(x))};
+function ttToggle(key,label){const cur=(S.values[key]||"").split(/;\s*/).map(x=>x.trim().replace(/\.$/,"")).filter(Boolean);
+  const i=cur.indexOf(label);if(i>=0)cur.splice(i,1);else cur.push(label);setVal(key,cur.length?cur.join("; ")+".":"",true);renderLeft()}
+function ttLevel(){const g=ttSel("tinh_tiet_giam_nhe",TT_G).length,t=ttSel("tinh_tiet_tang_nang",TT_T).length;return g>t?"Thấp":t>g?"Cao":"Giữa"}
+function ttApply(lv){const k=orgK();(S.behs||[]).forEach(b=>{if(!b.fine)return;const kk=b.fine_org?(k===2?1:0.5):k,lo=toNum(b.fine.min)*kk,hi=toNum(b.fine.max)*kk;b.amount=lv==="Thấp"?lo:lv==="Cao"?hi:(lo+hi)/2});composeBeh();renderLeft()}
+function ttPanel(){
+  if(!(S.behs||[]).some(b=>b.fine))return null;
+  const mk=(key,list,t)=>h("div",{},h("div",{class:"bnote",style:"font-weight:600;margin:6px 0 2px"},t),list.map(x=>h("label",{style:"display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:3px 0;cursor:pointer"},
+    h("input",{type:"checkbox",checked:ttSel(key,list).includes(x),onchange:()=>ttToggle(key,x)}),h("span",{},x))));
+  const lv=ttLevel(),ng=ttSel("tinh_tiet_giam_nhe",TT_G).length,nt=ttSel("tinh_tiet_tang_nang",TT_T).length;
+  const d=h("details",{class:"binfo",open:TTOPEN||ng+nt>0,ontoggle:e=>{TTOPEN=e.target.open}},h("summary",{style:"cursor:pointer;font-weight:700"},"Tình tiết giảm nhẹ / tăng nặng"+(ng+nt?` (${ng} giảm, ${nt} tăng)`:"")+" → gợi ý mức phạt"),
+    mk("tinh_tiet_giam_nhe",TT_G,"Giảm nhẹ"),mk("tinh_tiet_tang_nang",TT_T,"Tăng nặng"),
+    h("div",{style:"margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"},h("span",{class:"bnote"},ng+nt?`Nghiêng về mức ${lv.toLowerCase()} của khung.`:"Chưa có tình tiết nào: thường áp dụng mức giữa của khung."),
+      h("button",{class:"btn sm",onclick:()=>ttApply(lv)},"Áp dụng mức “"+lv+"”")),
+    h("div",{class:"bnote"},"Chỉ là gợi ý tham khảo Điều 9, 10 Luật Xử lý vi phạm hành chính; cần đối chiếu hồ sơ và quy định tại nghị định áp dụng."));
+  return d}
+/* ---- gợi ý hành vi hay đi cùng: dựa trên các hồ sơ bạn đã xuất ---- */
+function pairsPanel(){
+  const B=S.behs||[];if(!B.length)return null;const P=SET.pairs||{},sc={};
+  for(const b of B)for(const [q,n] of Object.entries(P[b.quy_dinh]||{}))if(!B.some(x=>x.quy_dinh===q))sc[q]=(sc[q]||0)+n;
+  const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([q])=>LIB.find(x=>x.quy_dinh.replace(/;\s*$/,"")===q||x.quy_dinh===q)).filter(Boolean);
+  if(!top.length)return null;
+  return h("div",{class:"binfo"},h("b",{},"Thường đi kèm hành vi này (từ các hồ sơ bạn đã lập)"),
+    top.map(e=>h("div",{class:"hc",style:"margin-top:6px",title:e.hanh_vi,onclick:()=>libUse(e)},h("div",{class:"hm"},h("div",{class:"hq"},shortCite(e)),h("div",{class:"hv"},e.hanh_vi.replace(/[.;]+$/,""))),h("div",{class:"hr"},h("span",{class:"hadd"},ic("plus"))))))}
 let HMORE=false;
 function histList(q){
   const hs=(SET.history||[]).slice().sort((a,b)=>(b.count||0)-(a.count||0)||(b.last||0)-(a.last||0));
@@ -615,7 +643,7 @@ function libCard(){
     if(applies(e.bo_sung,e))sel.append(h("div",{class:"lhint"},"Hình thức phạt bổ sung của Điều "+e.dieu+": "+e.bo_sung),
       h("button",{class:"btn sm",onclick:()=>{setVal("phat_bo_sung",e.bo_sung,true);toast("Đã điền hình thức phạt bổ sung — hãy kiểm tra điều kiện áp dụng",3500)}},"Dùng làm hình thức phạt bổ sung"));
   }
-  box.append(h("div",{class:"f"},inp));if(LIBDOCS.length>1)box.append(chips);const bl=behList();if(bl)box.append(bl);box.append(mid,res,sel);draw();
+  box.append(h("div",{class:"f"},inp));if(LIBDOCS.length>1)box.append(chips);const bl=behList();if(bl){box.append(bl);const tp=ttPanel();if(tp)box.append(tp);const pp=pairsPanel();if(pp)box.append(pp)}box.append(mid,res,sel);draw();
   return h("div",{class:"card"},h("h3",{},ic("book"),"Hành vi vi phạm",h("span",{class:"cnt"},LIB.length+" hành vi trong luật")),box)}
 
 /* ---------- cột trái: nhập liệu ---------- */
@@ -678,7 +706,12 @@ function fieldEl(f,pop){
     await api("/api/settings",{defaults:SET.defaults});toast(isDef?"Đã bỏ mặc định":"Đã nhớ làm mặc định");renderLeft()}},ic("star"));
   const use=h("span",{class:"use"},f.forms.length<META.forms.length?f.forms.map(c=>h("b",{},c.toUpperCase().replace("QD2","QĐ"))):[]);
   const chip=SUGG[k]?h("button",{class:"chip","data-sg":k,style:"display:none",onclick:e=>{const v=sugg(k);if(v){setVal(k,v,true);renderLeft();if(POP)renderPop()}}}):null;
-  const el=h("div",{class:"f","data-key":pop?null:k},h("label",{},f.label,pop?null:use,pop?null:star),inp,chip,f.note&&(f.note.length>=40)?h("div",{class:"hint"},f.note):null);
+  let rc=null;
+  if(REC_RE.test(k)&&inp.addEventListener){rc=h("div",{class:"rcs"});
+    const drawRc=()=>{rc.innerHTML="";for(const v of recMatches(k,inp.value))rc.append(h("button",{class:"chip",style:"display:inline-flex;margin:3px 4px 0 0",title:v,onmousedown:e=>e.preventDefault(),onclick:()=>{setVal(k,v,true);renderLeft();if(POP)renderPop()}},v.length>40?v.slice(0,38)+"…":v))};
+    inp.addEventListener("focus",drawRc);inp.addEventListener("input",drawRc);
+    inp.addEventListener("blur",()=>{rc.innerHTML="";if(recNote(k,inp.value))recSave()})}
+  const el=h("div",{class:"f","data-key":pop?null:k},h("label",{},f.label,pop?null:use,pop?null:star),inp,chip,rc,f.note&&(f.note.length>=40)?h("div",{class:"hint"},f.note):null);
   if(chip)setTimeout(refreshChips,0);
   return el;
 }
@@ -760,7 +793,20 @@ async function histSave(src,bump,typing){
 }
 const histNow=()=>{const o={};HKEYS.forEach(f=>{if(S.values[f])o[f]=S.values[f]});return o};
 function histDelete(x){SET.history=(SET.history||[]).filter(y=>y!==x);api("/api/settings",{history:SET.history}).catch(()=>{});renderLeft()}
-const histBump=()=>{const B=S.behs||[];return B.length?Promise.all(B.map(b=>histSave({hanh_vi:b.hanh_vi,quy_dinh:b.quy_dinh+";",hinh_thuc_chinh:b.fine?"Phạt tiền":"",fine:b.fine},true))):histSave(histNow(),true)};
+/* ---- gợi ý khi gõ: nhớ các giá trị đã dùng (cơ quan, chức vụ, nơi cấp…) và hành vi hay đi cùng nhau ---- */
+const REC_RE=/^(cn_quoctich|cn_nghenghiep|cn_noicap|tc_noicap|tc_chucdanh|nlap_|dcq_|ccto_coquan|ccto_chucvu|ck_nghenghiep|pd_nghenghiep|cc_nghenghiep|dia_danh|co_quan_xu_phat|qd_thamquyen|qd_can_cu_|kho_bac|ngan_hang|vphc_linhvuc|can_cu_|dia_diem_lap|vphc_dd_lamviec|nguoi_thi_hanh|bien_phap_ngan_chan)/;
+const REC_SEED={cn_quoctich:["Việt Nam"]};
+function recNote(k,v){v=(v||"").trim();if(!REC_RE.test(k)||v.length<2||v.length>200)return false;
+  const R=SET.recent=SET.recent||{},a=R[k]=R[k]||[];const i=a.indexOf(v);if(i===0)return false;if(i>0)a.splice(i,1);a.unshift(v);if(a.length>8)a.length=8;return true}
+const recSave=()=>api("/api/settings",{recent:SET.recent}).catch(()=>{});
+function recMatches(k,cur){const a=[...((SET.recent||{})[k]||[]),...(REC_SEED[k]||[])],f=fold(cur||"");
+  return [...new Set(a)].filter(x=>x!==cur&&(!f||fold(x).includes(f))).slice(0,4)}
+function recNoteAll(){let ch=false;for(const k in S.values)if(recNote(k,S.values[k]))ch=true;return ch}
+async function pairsNote(){const B=(S.behs||[]).map(b=>b.quy_dinh);if(B.length<2)return;const P=SET.pairs=SET.pairs||{};
+  for(const a of B)for(const b of B)if(a!==b){const m=P[a]=P[a]||{};m[b]=(m[b]||0)+1}
+  const ks=Object.keys(P);if(ks.length>300)for(const k of ks.slice(0,ks.length-300))delete P[k];
+  try{await api("/api/settings",{pairs:P})}catch(e){}}
+const histBump=()=>{if(recNoteAll())recSave();pairsNote();const B=S.behs||[];return B.length?Promise.all(B.map(b=>histSave({hanh_vi:b.hanh_vi,quy_dinh:b.quy_dinh+";",hinh_thuc_chinh:b.fine?"Phạt tiền":"",fine:b.fine},true))):histSave(histNow(),true)};
 function ask(title,label,def){return new Promise(res=>{
   const inp=h("input",{type:"text",style:"width:100%;padding:9px 11px;border:1px solid #cfd8e4;border-radius:8px;font:inherit"});inp.value=def||"";
   modal(h("h2",{},title),h("p",{class:"s",style:"white-space:pre-line"},label),inp,h("div",{class:"mf"},h("button",{class:"btn",onclick:()=>{closeModal();res(null)}},"Huỷ"),h("button",{class:"btn pri",onclick:()=>{closeModal();res(inp.value.trim())}},"OK")));
@@ -912,12 +958,32 @@ const openRoot=async()=>{try{const r=await api("/api/open_root",{});toast("Đã 
 $("#bRoot").onclick=openRoot;
 const openDir=async p=>{try{await api("/api/open",{path:p})}catch(e){err("Không mở được thư mục: "+e.message)}};
 $("#bQuit").onclick=async()=>{if(confirm("Tắt công cụ?")){try{await api("/api/quit",{})}catch(e){}document.body.innerHTML='<div class="empty" style="margin-top:20vh"><b>Đã tắt công cụ.</b><br>Bạn có thể đóng tab này.</div>'}};
+/* ---- nhắc ô còn thiếu / nghi sai trước khi xuất ---- */
+function checkIssues(cs){
+  const V=S.values,out=[],lab=k=>{const f=META.fields.find(x=>x.key===k);if(!f)return({qd_thamquyen:"Chức danh + cơ quan ra quyết định",hinh_thuc_chinh:"Hình thức xử phạt chính"})[k]||k;return f.label.length<22?f.group.replace(/^\d+\.\s*/,"")+": "+f.label:f.label},has=k=>String(V[k]||"").trim();
+  const need=(k,why)=>{if(!has(k))out.push({k,t:lab(k)+" — chưa nhập"+(why?" ("+why+")":"")})};
+  const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";
+  (org?["tc_ten","tc_diachi","tc_daidien"]:["cn_hoten","cn_ngaysinh","cn_cccd","cn_noio"]).forEach(k=>need(k));
+  ["hanh_vi","quy_dinh","dia_diem_vp","thoi_gian_vp","nlap_hoten","nlap_chucvu"].forEach(k=>need(k));
+  const per={vphc:["vphc_so","vphc_ngay","vphc_gio"],xm:["xm_so","xm_ngay"],lv:["lv_so","lv_ngay"],qd2:["qd_so","qd_ngay","qd_thamquyen","hinh_thuc_chinh"]};
+  cs.forEach(c=>(per[c]||[]).forEach(k=>need(k,c.toUpperCase().replace("QD2","QĐ"))));
+  (S.behs||[]).forEach((b,i)=>{if(b.fine&&!b.amount)out.push({k:null,t:`Hành vi ${i+1}: chưa chọn mức tiền phạt`});
+    if(b.tq==="ngoai")out.push({k:null,t:`Hành vi ${i+1}: không có trong thư viện thuộc thẩm quyền Công an — cần đối chiếu thẩm quyền`})});
+  if(cs.includes("qd2")){if(V.co_khac_phuc==="Có"&&!has("khac_phuc_han"))out.push({k:"khac_phuc_han",t:"Thời hạn khắc phục — chưa nhập (có biện pháp khắc phục hậu quả)"});
+    if(V.co_bo_sung==="Có"&&!has("phat_bo_sung_cu_the"))out.push({k:"phat_bo_sung_cu_the",t:"Nội dung hình thức xử phạt bổ sung — chưa nhập"})}
+  for(const f of META.fields){const v=has(f.key);if(!v)continue;if(f.type==="date"&&!dateOk(v))out.push({k:f.key,t:f.label+" — ngày không hợp lệ: "+v});if(f.type==="time"&&!timeOk(v))out.push({k:f.key,t:f.label+" — giờ không hợp lệ: "+v})}
+  return out.filter((x,i)=>out.findIndex(y=>y.t===x.t)===i)}
 $("#bExport").onclick=()=>{
   const cs=codes();if(!cs.length)return toast("Hãy chọn ít nhất một biểu mẫu");
+  const iss=checkIssues(cs);
+  const issBox=iss.length?h("div",{style:"background:#fff7e0;border:1px solid #f2c94c;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px;max-height:30vh;overflow:auto"},
+    h("b",{},"Nên xem lại trước khi xuất ("+iss.length+")"),
+    ...iss.map(x=>h("div",{style:"padding:2px 0;"+(x.k?"cursor:pointer;text-decoration:underline dotted":"")},"• "+x.t)).map((el,i)=>{const x=iss[i];if(x.k)el.onclick=()=>{closeModal();const t=document.querySelector(`[data-key="${x.k}"]`)||document.querySelector(`[data-fk="${x.k}"]`);if(t){t.scrollIntoView({block:"center"});const i=t.matches("input,textarea")?t:t.querySelector("input,textarea");if(i)i.focus()}else toast("Ô này nằm trên bản xem trước: bấm thẳng vào dòng đó để điền",3500)};return el})):h("div",{style:"color:#15803d;font-size:13px;margin:8px 0"},"✓ Các thông tin chính đã đầy đủ.");
   const o={docx:true,pdf:false,zip:false,open:true,strip:S.strip};
   const opt=(k,t,s)=>h("label",{class:"opt"},h("input",{type:"checkbox",checked:o[k],onchange:e=>o[k]=e.target.checked}),h("div",{},h("b",{},t),h("span",{},s)));
   const edTotal=Object.values(S.edits).reduce((a,b)=>a+Object.keys(b).length,0);
   modal(h("h2",{},"Xuất file"),h("p",{class:"s"},`${cs.length} biểu mẫu · lưu vào thư mục “Hồ sơ đã lập / ${caseName()}”${edTotal?` · gồm ${edTotal} chỗ sửa tay`:""}`),
+    issBox,
     opt("docx","Word (.docx) – để in/chỉnh tiếp","Giữ nguyên định dạng mẫu gốc, đã điền sẵn dữ liệu"),
     opt("pdf","PDF","Bản để gửi/xem nhanh (dựng từ bản xem trước)"),
     opt("zip","Nén tất cả thành 1 file .zip","Tiện gửi cả bộ hồ sơ"),
