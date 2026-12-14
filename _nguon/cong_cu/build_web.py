@@ -54,14 +54,12 @@ def rep(old, new, count=1):
 
 
 rep('it.ok&&it.path?h("button",{class:"btn sm",onclick:()=>api("/api/open",{path:it.path})},"Mở"):null,', "null,")
-rep('it.ok&&it.pdf?h("button",{class:"btn sm",onclick:()=>api("/api/open",{path:it.pdf})},"PDF"):null,', "null,")
 rep('h("a",{class:"btn sm",style:"text-decoration:none",href:"/download?path="+encodeURIComponent(it.path),download:true},"Tải")',
     'h("button",{class:"btn sm",onclick:()=>window.__dl(it.path)},"Tải")')
 rep('h("button",{class:"btn",onclick:openRoot},ic("folder")," Thư mục tổng"),h("button",{class:"btn pri",onclick:()=>openDir(r.folder)},ic("folder-open")," Mở thư mục hồ sơ này")',
     'h("button",{class:"btn pri",onclick:()=>{const z=r.report.find(x=>x.code==="zip");if(z&&z.path)window.__dl(z.path)}},ic("folder-open")," Tải tất cả (.zip)")')
 rep("if(o.open)openDir(r.folder);", 'if(o.open){const z=r.report.find(x=>x.code==="zip");if(z&&z.path)window.__dl(z.path)}')
 rep('opt("open","Mở thư mục sau khi xuất","")', 'opt("open","Tự tải gói .zip về máy ngay","Các file cũng có nút Tải riêng trong bảng kết quả")')
-rep('opt("pdf","PDF","Bản để gửi/xem nhanh (dựng từ bản xem trước)"),', "")
 rep('opt("zip","Nén tất cả thành 1 file .zip","Tiện gửi cả bộ hồ sơ"),', "")
 rep("lưu vào thư mục “Hồ sơ đã lập / ${caseName()}”", "tải về máy với tên “${caseName()}”")
 # --- hồ sơ: tải từng hồ sơ / sao lưu tất cả / mở từ file (chỉ bản web)
@@ -180,7 +178,7 @@ const API={
     d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
   async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
   async delete_case(d){const k=CK+safe(d.name),r=jget(k,null);if(r){r._del=Date.now();jset(k,r)}return {cases:listCases()}},
-  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
+  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
   async clear_draft(){DB.del("vphc_draft");return {ok:true}},
   open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),

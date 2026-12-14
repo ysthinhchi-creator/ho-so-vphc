@@ -611,14 +611,41 @@ _PV, _USED = {}, None
 _NAME_KEYS = {"vphc": ("vphc_so", "vphc_ngay"), "xm": ("xm_so", "xm_ngay"), "lv": ("lv_so", "lv_ngay"), "qd2": ("qd_so", "qd_ngay")}
 
 
+def short_name(stem):
+    """Tên mẫu gọn: bỏ số thứ tự đầu tên và mã trong ngoặc cuối tên, VD "2 Biên bản vi phạm hành chính (BB01)" -> "Biên bản vi phạm hành chính"."""
+    s = re.sub(r"^\s*\d+[\s.\-_)]*", "", stem or "")
+    s = re.sub(r"\s*\([^()]{1,12}\)\s*$", "", s)
+    return s.strip() or stem
+
+
+def _file_date(code, raw):
+    """Ngày dùng đặt tên tệp: ngày kiểm tra/lập của chính biểu mẫu đó, không có thì lấy ngày kiểm tra chung."""
+    get = lambda k: str(raw.get(k) or "").strip()
+    if code in _NAME_KEYS:
+        d = get(_NAME_KEYS[code][1])
+        if d:
+            return d
+    if code.startswith("x_"):
+        for key, _g, label, typ, _n in mapping.FIELDS:
+            if key.startswith(code + "_") and typ == "date" and label.lower().startswith("ngày") and get(key):
+                return get(key)
+    for k in ("kt_ngay", "vphc_ngay", "xm_ngay", "lv_ngay", "qd_ngay"):
+        if get(k):
+            return get(k)
+    return ""
+
+
 def custom_filename(pattern, code, stem, raw):
-    """Đặt tên tệp theo mẫu của đơn vị. Thẻ: {mau} tên mẫu, {ten} tên đối tượng, {so} số văn bản, {ngay} ngày lập (dd-mm-yyyy)."""
+    """Đặt tên tệp theo mẫu của đơn vị. Thẻ: {mau} tên mẫu (đã rút gọn), {ten} tên công ty/đối tượng, {so} số văn bản, {ngay} ngày kiểm tra/lập (dd-mm-yyyy)."""
     org = raw.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh")
     ten = str((raw.get("tc_ten") or raw.get("cn_hoten")) if org else (raw.get("cn_hoten") or raw.get("tc_ten")) or "").strip()
+    ten = re.sub(r"\s+", " ", ten)
+    if len(ten) > 45:
+        ten = ten[:45].rsplit(" ", 1)[0]
     k_so, k_ngay = _NAME_KEYS.get(code, ("", ""))
     so = str(raw.get(k_so) or "").strip().replace("/", "-")
-    ngay = str(raw.get(k_ngay) or "").strip().replace("/", "-")
-    s = pattern.replace("{mau}", stem).replace("{ten}", ten).replace("{so}", so).replace("{ngay}", ngay)
+    ngay = _file_date(code, raw).replace("/", "-")
+    s = pattern.replace("{mau}", short_name(stem)).replace("{ten}", ten).replace("{so}", so).replace("{ngay}", ngay)
     s = re.sub(r'[\\/:*?"<>|]+', " ", s)
     s = re.sub(r"\(\s*\)|\[\s*\]", "", s)                       # thẻ rỗng trong ngoặc
     s = re.sub(r"(\s*[-–_,]\s*){2,}", " - ", s)                 # dấu nối thừa do thẻ rỗng
@@ -627,7 +654,7 @@ def custom_filename(pattern, code, stem, raw):
     return (s[:120] or stem) + ".docx"
 
 
-def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False, naming=None):
+def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False, naming=None, hide_heads=False):
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     report = []
@@ -641,7 +668,7 @@ def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False, naming
             if not sdt:
                 if code.startswith("x_"):
                     import mau_them
-                    mau_them.hide_blank(doc)       # mẫu thêm: chỗ chưa điền không hiện
+                    mau_them.hide_blank(doc, hide_heads)       # mẫu thêm: chỗ chưa điền không hiện
                 else:
                     blank_to_dots(doc)
             fname = info["file"]
@@ -738,27 +765,3 @@ def find_edge():
         if os.path.exists(p):
             return p
     return None
-
-
-def to_pdf(docx_path, pdf_path):
-    """Xuất PDF từ bản xem trước (dùng Edge/Chrome không giao diện)."""
-    import subprocess, tempfile, os
-    from render import render_doc, PAGE_CSS
-    exe = find_edge()
-    if not exe:
-        raise RuntimeError("Không tìm thấy Edge/Chrome để xuất PDF")
-    doc = Document(str(docx_path))
-    h, _t, _f = render_doc(doc, None, with_edit=False)
-    sec = doc.sections[0]
-    css = PAGE_CSS.replace(".fill{", ".xfill{").replace(".todo{", ".xtodo{") + (
-        "@page{size:%.0fpt %.0fpt;margin:0}body{margin:0}.page{box-shadow:none!important}"
-        % (sec.page_width.pt, sec.page_height.pt))
-    h = re.sub(r'class="([^"]*)\b(fill|todo)\b', lambda m: 'class="' + m.group(1), h)
-    page = f"<!doctype html><meta charset=utf-8><style>{css}</style>{h}"
-    tmp = Path(tempfile.mkdtemp()) / "p.html"
-    tmp.write_text(page, encoding="utf-8")
-    prof = tempfile.mkdtemp()
-    subprocess.run([exe, "--headless=new", "--disable-gpu", f"--user-data-dir={prof}", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf_path}", tmp.as_uri()], timeout=90, capture_output=True)
-    if not Path(pdf_path).exists():
-        raise RuntimeError("Xuất PDF không thành công")

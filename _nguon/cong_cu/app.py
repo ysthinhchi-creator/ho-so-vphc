@@ -185,21 +185,12 @@ class H(BaseHTTPRequestHandler):
         title = safe_name(d.get("case"))
         folder = OUT_ROOT / title
         with LOCK:
-            rep = core.generate(d["values"], d["codes"], TEMPLATES, folder, d.get("edits"), d.get("strip", True), naming=d.get("naming") or None)
-        if d.get("pdf"):
-            for it in rep:
-                if it.get("ok"):
-                    try:
-                        pdf = Path(it["path"]).with_suffix(".pdf")
-                        core.to_pdf(it["path"], pdf)
-                        it["pdf"] = str(pdf)
-                    except Exception as e:
-                        it["pdf_error"] = str(e)
+            rep = core.generate(d["values"], d["codes"], TEMPLATES, folder, d.get("edits"), d.get("strip", True), naming=d.get("naming") or None, hide_heads=bool(d.get("hide_heads")))
         if d.get("zip"):
             z = folder / (title + ".zip")
             with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
                 for it in rep:
-                    for k in ("path", "pdf"):
+                    for k in ("path",):
                         if it.get(k):
                             zf.write(it[k], Path(it[k]).name)
             rep.append(dict(ok=True, code="zip", name="Gói nén (.zip)", file=z.name, path=str(z)))
@@ -319,7 +310,7 @@ class H(BaseHTTPRequestHandler):
     def api_settings(self, d):
         with SLOCK:
             s = load_settings()
-            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "pairs", "naming", "kho", "to")})
+            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "pairs", "naming", "kho", "to", "hide_heads")})
             save_settings(s)
         return s
 

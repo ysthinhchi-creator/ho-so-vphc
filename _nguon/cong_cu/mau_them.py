@@ -280,14 +280,17 @@ def report():
 
 
 
-def hide_blank(doc):
+def hide_blank(doc, heads=False):
     """Khi xuất file mẫu thêm: chỗ chưa điền KHÔNG hiện gì. Dòng chỉ có nhãn ngắn + chỗ trống thì bỏ cả dòng."""
     import engine
     n = 0
     emptied = set()
+    recs = []
     for p in list(engine.paragraphs(doc)):
         t = engine.para_text(p)
         toks = list(_TOK.finditer(t))
+        rec = {"p": p, "tok": bool(toks), "gone": False}
+        recs.append(rec)
         if not toks:
             continue
         rest = _TOK.sub("", t)
@@ -302,10 +305,12 @@ def hide_blank(doc):
                 if full:
                     engine.replace_span(p, 0, len(full), "")
                 emptied.add(par)
+                rec["gone"] = True
                 n += 1
                 continue
             else:
                 par.remove(el)
+                rec["gone"] = True
                 n += 1
                 continue
         for m in reversed(toks):
@@ -338,4 +343,37 @@ def hide_blank(doc):
             continue                                     # hàng này đã bỏ ở lượt trước (nhiều ô cùng hàng)
         if all(not "".join(t.text or "" for t in c.iter(W + "t")).strip() for c in tr.findall(W + "tc")) and len(tbl.findall(W + "tr")) > 1:
             tbl.remove(tr)
+    if heads:
+        _drop_empty_heads(recs)
     return n
+
+
+_HEAD = re.compile(r"^\s*(?:[IVXLC]+\.|\d+\.)\s+\S")
+
+
+def _drop_empty_heads(recs):
+    """Tuỳ chọn: bỏ tiêu đề mục (I., 2., "Kiểm tra thực tế:") khi mọi dòng bên dưới đều đã trống và bị bỏ."""
+    import engine
+    for _round in range(4):
+        changed = False
+        for i, r in enumerate(recs):
+            if r["tok"] or r["gone"]:
+                continue
+            t = engine.para_text(r["p"]).strip()
+            if not t or len(t) > 110 or not (_HEAD.match(t) or t.endswith(":")):
+                continue
+            j = i + 1
+            while j < len(recs) and recs[j]["gone"]:
+                j += 1
+            if j == i + 1:
+                continue                      # bên dưới không có dòng nào bị bỏ
+            if j < len(recs) and recs[j]["tok"]:
+                continue                      # tiếp theo là dòng có điền
+            par = r["p"]._p.getparent()
+            if par is None or (par.tag == W + "tc" and len([c for c in par if c.tag == W + "p"]) <= 1):
+                continue
+            par.remove(r["p"]._p)
+            r["gone"] = True
+            changed = True
+        if not changed:
+            break

@@ -34,7 +34,7 @@ def export(s):
     title = safe_name(d.get("case"))
     folder = OUT / title
     shutil.rmtree(folder, ignore_errors=True)
-    rep = core.generate(d["values"], d["codes"], TPL, folder, d.get("edits"), d.get("strip", True), naming=d.get("naming") or None)
+    rep = core.generate(d["values"], d["codes"], TPL, folder, d.get("edits"), d.get("strip", True), naming=d.get("naming") or None, hide_heads=bool(d.get("hide_heads")))
     files = {}
     for it in rep:
         if it.get("ok"):
