@@ -62,8 +62,12 @@ def list_cases():
             org = v.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh")
             sub = " · ".join(x for x in (v.get("tc_ten") if org else v.get("cn_hoten"), v.get("cn_hoten") if org else v.get("tc_ten")) if x)
             nb = len((d.get("state") or {}).get("behs") or [])
+            stt = d.get("state") or {}
             out.append(dict(name=p.stem, title=d.get("title", p.stem), sub=sub, loai=v.get("loai_vp", ""), nbeh=nb,
-                            when=time.strftime("%d/%m/%Y %H:%M", time.localtime(p.stat().st_mtime))))
+                            when=time.strftime("%d/%m/%Y %H:%M", time.localtime(p.stat().st_mtime)),
+                            status=stt.get("status", ""), tien=sum((b.get("amount") or 0) for b in (stt.get("behs") or [])),
+                            ngay=v.get("qd_ngay") or v.get("vphc_ngay") or "", so_bb=v.get("vphc_so", ""), so_qd=v.get("qd_so", ""),
+                            hv=[(b.get("quy_dinh") or "") for b in (stt.get("behs") or [])], ts=int(p.stat().st_mtime * 1000)))
         except Exception:
             pass
     return out
@@ -181,7 +185,7 @@ class H(BaseHTTPRequestHandler):
         title = safe_name(d.get("case"))
         folder = OUT_ROOT / title
         with LOCK:
-            rep = core.generate(d["values"], d["codes"], TEMPLATES, folder, d.get("edits"), d.get("strip", True))
+            rep = core.generate(d["values"], d["codes"], TEMPLATES, folder, d.get("edits"), d.get("strip", True), naming=d.get("naming") or None)
         if d.get("pdf"):
             for it in rep:
                 if it.get("ok"):
@@ -315,7 +319,7 @@ class H(BaseHTTPRequestHandler):
     def api_settings(self, d):
         with SLOCK:
             s = load_settings()
-            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "pairs")})
+            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "pairs", "naming")})
             save_settings(s)
         return s
 

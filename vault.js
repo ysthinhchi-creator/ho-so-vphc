@@ -272,5 +272,5 @@ function gate(){return gated||(gated=(async()=>{
 function bindUI(){const b=document.getElementById("bQuit");if(!b)return;b.title="Tài khoản: "+(SESS&&SESS.email||"");b.onclick=accountModal}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshData();else flush(true)});
 addEventListener("pagehide",()=>flush(true));
-window.VPHC_VAULT={DB,gate,refresh:refreshData,flush:()=>flush(),bindUI,logout:()=>logout(),account:accountModal};
+window.VPHC_VAULT={DB,gate,refresh:refreshData,flush:()=>flush(),sync:()=>({pending:pend.size,bad,online:navigator.onLine!==false}),bindUI,logout:()=>logout(),account:accountModal};
 })();

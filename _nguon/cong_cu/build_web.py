@@ -65,8 +65,8 @@ rep('opt("pdf","PDF","Bản để gửi/xem nhanh (dựng từ bản xem trướ
 rep('opt("zip","Nén tất cả thành 1 file .zip","Tiện gửi cả bộ hồ sơ"),', "")
 rep("lưu vào thư mục “Hồ sơ đã lập / ${caseName()}”", "tải về máy với tên “${caseName()}”")
 # --- hồ sơ: tải từng hồ sơ / sao lưu tất cả / mở từ file (chỉ bản web)
-rep('d.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."));d.classList.add("show");return}',
-    'd.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."));if(window.__caseFoot)d.append(window.__caseFoot(d));d.classList.add("show");return}')
+rep('d.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."),toolsRow(d));d.classList.add("show");return}',
+    'd.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."),toolsRow(d));if(window.__caseFoot)d.append(window.__caseFoot(d));d.classList.add("show");return}')
 rep('const box=h("div",{});d.append(q,box);', 'const box=h("div",{});d.append(q,box);if(window.__caseFoot)d.append(window.__caseFoot(d));')
 rep('h("button",{title:"Xoá",onclick:async ev=>',
     'window.__caseDl?h("button",{title:"Tải hồ sơ này về máy (file .vphc.json)",style:"color:#1f5fbf",onclick:ev=>{ev.stopPropagation();window.__caseDl(c.name)}},ic("download")):null,h("button",{title:"Xoá",onclick:async ev=>')
@@ -101,7 +101,9 @@ const caseKeys=()=>DB.keys(CK);
 function listCases(){
   return caseKeys().map(k=>{const d=jget(k,null);if(!d||d._del)return null;const v=(d.state||{}).values||{};const org=v.loai_vp==="Tổ chức"||v.loai_vp==="Hộ kinh doanh";
     const sub=[org?v.tc_ten:v.cn_hoten,org?v.cn_hoten:v.tc_ten].filter(Boolean).join(" · ");
-    return {name:k.slice(CK.length),title:d.title||k.slice(CK.length),sub,loai:v.loai_vp||"",nbeh:((d.state||{}).behs||[]).length,when:dmy(d._when||0)+" "+hm(d._when||0),_t:d._when||0}})
+    const st=d.state||{};
+    return {name:k.slice(CK.length),title:d.title||k.slice(CK.length),sub,loai:v.loai_vp||"",nbeh:(st.behs||[]).length,when:dmy(d._when||0)+" "+hm(d._when||0),_t:d._when||0,
+      status:st.status||"",tien:(st.behs||[]).reduce((s,b)=>s+(b.amount||0),0),ngay:v.qd_ngay||v.vphc_ngay||"",so_bb:v.vphc_so||"",so_qd:v.qd_so||"",hv:(st.behs||[]).map(b=>b.quy_dinh||""),ts:d._when||0}})
     .filter(Boolean).sort((a,b)=>b._t-a._t).map(({_t,...r})=>r)}
 /* --- thùng rác: xóa hồ sơ chỉ ĐÁNH DẤU (_del), giữ 30 ngày rồi mới xóa hẳn --- */
 const TRASH_MS=30*864e5;
@@ -178,7 +180,7 @@ const API={
     d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
   async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
   async delete_case(d){const k=CK+safe(d.name),r=jget(k,null);if(r){r._del=Date.now();jset(k,r)}return {cases:listCases()}},
-  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
+  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
   async clear_draft(){DB.del("vphc_draft");return {ok:true}},
   open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),

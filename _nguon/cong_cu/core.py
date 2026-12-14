@@ -460,7 +460,25 @@ def preview(raw, codes, tdir, edits=None, strip=True):
 _PV, _USED = {}, None
 
 
-def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False):
+_NAME_KEYS = {"vphc": ("vphc_so", "vphc_ngay"), "xm": ("xm_so", "xm_ngay"), "lv": ("lv_so", "lv_ngay"), "qd2": ("qd_so", "qd_ngay")}
+
+
+def custom_filename(pattern, code, stem, raw):
+    """Đặt tên tệp theo mẫu của đơn vị. Thẻ: {mau} tên mẫu, {ten} tên đối tượng, {so} số văn bản, {ngay} ngày lập (dd-mm-yyyy)."""
+    ten = str(raw.get("cn_hoten") or raw.get("tc_ten") or "").strip()
+    k_so, k_ngay = _NAME_KEYS.get(code, ("", ""))
+    so = str(raw.get(k_so) or "").strip().replace("/", "-")
+    ngay = str(raw.get(k_ngay) or "").strip().replace("/", "-")
+    s = pattern.replace("{mau}", stem).replace("{ten}", ten).replace("{so}", so).replace("{ngay}", ngay)
+    s = re.sub(r'[\\/:*?"<>|]+', " ", s)
+    s = re.sub(r"\(\s*\)|\[\s*\]", "", s)                       # thẻ rỗng trong ngoặc
+    s = re.sub(r"(\s*[-–_,]\s*){2,}", " - ", s)                 # dấu nối thừa do thẻ rỗng
+    s = re.sub(r"^[\s\-–_,.]+|[\s\-–_,.]+$", "", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return (s[:120] or stem) + ".docx"
+
+
+def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False, naming=None):
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     report = []
@@ -473,10 +491,13 @@ def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False):
         else:
             if not sdt:
                 blank_to_dots(doc)
-            out = outdir / info["file"]
+            fname = info["file"]
+            if naming and not sdt:
+                fname = custom_filename(naming, code, Path(fname).stem, raw)
+            out = outdir / fname
             try:
                 doc.save(str(out))
-                item.update(ok=True, file=info["file"], path=str(out), filled=info["filled"], edits=info["edits"])
+                item.update(ok=True, file=fname, path=str(out), filled=info["filled"], edits=info["edits"])
                 if sdt:
                     item["sdt"] = info.get("sdt", {})
             except PermissionError:
