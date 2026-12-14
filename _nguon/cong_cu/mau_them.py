@@ -280,6 +280,46 @@ def report():
 
 
 
+# Ô của mẫu thêm tự lấy từ thông tin đã nhập ở chỗ khác (nhập nhanh) khi người dùng chưa điền riêng.
+# (đuôi khoá ô, [các khoá nguồn theo thứ tự ưu tiên]); "@ten" = tên tổ chức/hộ kinh doanh hoặc cá nhân theo loại đối tượng.
+DERIVE = [
+    (r"_ten_to_chuc_ca_nhan_vi_pham$", ["@ten"]),
+    (r"_dia_chi_noi_ban_giao$", ["dia_diem_lap", "kt_hen_diadiem"]),
+    (r"_cap_bac_ben_ban_giao$", ["kt_tv1_capbac"]),
+    (r"_chuc_vu_ben_ban_giao$", ["kt_tv1_chucvu"]),
+    (r"_don_vi_ben_ban_giao$", ["kt_donvi"]),
+    (r"_cap_bac_ben_nhan$", ["kt_nhan_capbac"]),
+    (r"_chuc_vu_ben_nhan$", ["kt_nhan_chucvu"]),
+    (r"_don_vi_ben_nhan$", ["kt_nhan_donvi"]),
+    (r"ban_giao_gio_phut$", ["kt_gio_xong"]),
+    (r"ban_giao_ngay_thang_nam$", ["kt_ngay", "vphc_ngay"]),
+    (r"_gio_phut$", ["kt_gio", "vphc_gio"]),
+    (r"_ngay_thang_nam$", ["kt_ngay", "vphc_ngay"]),
+]
+
+
+def sources(key):
+    for pat, src in DERIVE:
+        if re.search(pat, key):
+            return src
+    return []
+
+
+def derive(raw, code):
+    """Bản sao của raw, ô mẫu thêm còn trống được điền từ thông tin dùng chung."""
+    out = dict(raw)
+    org = raw.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh")
+    for key in list(_ST["keys"]):
+        if not key.startswith(code + "_") or str(out.get(key) or "").strip():
+            continue
+        for s in sources(key):
+            v = ((raw.get("tc_ten") or raw.get("cn_hoten")) if org else (raw.get("cn_hoten") or raw.get("tc_ten"))) if s == "@ten" else raw.get(s)
+            if str(v or "").strip():
+                out[key] = v
+                break
+    return out
+
+
 def hide_blank(doc, heads=False):
     """Khi xuất file mẫu thêm: chỗ chưa điền KHÔNG hiện gì. Dòng chỉ có nhãn ngắn + chỗ trống thì bỏ cả dòng."""
     import engine
