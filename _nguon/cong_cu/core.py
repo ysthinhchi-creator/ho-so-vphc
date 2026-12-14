@@ -360,14 +360,13 @@ def prune_optional(doc, values):
     b = idx(r"b\) Hình thức xử phạt bổ sung")
     c = idx(r"c\) Biện pháp khắc phục hậu quả")
     if b is not None and c is not None:
+        # Không áp dụng → vẫn GIỮ tiêu đề mục và ghi rõ "Không có" (giá trị do build() điền); chỉ bỏ các dòng chi tiết đi kèm
         if no_bs:
-            kill += range(b, c)
+            kill += range(b + 1, c)
         if no_kp:
             end = idx(r"cho: \(16\)", c)
             end = end if end is not None else idx(r"Điều 2\.", c) - 1
-            kill += range(c, end + 1)
-        elif no_bs:
-            replace_span(ps[c], 0, 2, "b)")
+            kill += range(c + 1, end + 1)
     n = 0
     for i in sorted(set(kill), reverse=True):
         par = ps[i]._p.getparent()
@@ -390,6 +389,11 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False):
     if not t or t["status"] != "ok":
         return None, None, ("Chưa có file .docx của mẫu này (hãy lưu bản .doc thành .docx)" if t and t["status"] == "doc"
                             else "Không tìm thấy file mẫu")
+    if code == "qd2":                                  # chọn "Không" → ghi rõ "Không có" thay vì bỏ trống/bỏ mục
+        if values.get("co_bo_sung") == "Không":
+            values["phat_bo_sung"] = "Không có"
+        if values.get("co_khac_phuc") == "Không":
+            values["khac_phuc"] = "Không có"
     nb = int(values.get("n_beh") or 0)
     ng = bool(values.get("gt_none"))
     doc = _load(t["path"], strip, nb, ng)

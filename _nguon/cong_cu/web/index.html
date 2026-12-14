@@ -465,10 +465,25 @@ function applies(txt,e){
 function behFlags(b){
   const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
   return e?{bs:applies(e.bo_sung,e),kp:applies(e.khac_phuc,e)}:{bs:true,kp:true}}      /* hành vi nhập tay: chưa rõ → giữ mục trong quyết định */
+/* tách văn bản của Điều thành từng hình thức/biện pháp; chỉ giữ cái áp dụng đúng khoản, điểm của hành vi */
+function pickClauses(txt,e){
+  if(!txt)return [];const foreign=!/^\s*(việt nam)?\s*$/i.test(S.values.cn_quoctich||"");
+  return txt.split(/;\s+(?=[A-ZĐ])/).map(c=>c.trim().replace(/[.;]+$/,"")).filter(c=>c&&applies(c,e)&&(foreign||!/trục xuất/i.test(c)))
+    .map(c=>{const m=c.match(/^(.*?)\s+(?:đối với\s+(?:hành vi|các hành vi)|quy định tại)\b/i);return (m?m[1]:c).replace(/[,\s]+$/,"")})}
+const bsType=h=>{const m=h.match(/^(Tịch thu|Tước quyền sử dụng|Đình chỉ hoạt động|Trục xuất)/i);return /trục xuất/i.test(h)?"Trục xuất":m?m[1]+(/^Tước/i.test(m[1])?" giấy phép, chứng chỉ hành nghề":/^Tịch/i.test(m[1])?" tang vật, phương tiện vi phạm hành chính":""):h};
 function setBsKp(){
-  const fl=(S.behs||[]).map(behFlags);
-  if(!S.touched.includes("co_bo_sung"))setVal("co_bo_sung",fl.length?(fl.some(f=>f.bs)?"Có":"Không"):"",false);
-  if(!S.touched.includes("co_khac_phuc"))setVal("co_khac_phuc",fl.length?(fl.some(f=>f.kp)?"Có":"Không"):"",false)}
+  const B=S.behs||[],fl=B.map(behFlags);
+  /* gợi ý nội dung từ văn bản luật: có thì ghi rõ, không có thì ghi "Không có" */
+  const es=B.map(b=>LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi)),known=es.length&&es.every(Boolean);
+  const put=(k,v)=>{if(!S.touched.includes(k))setVal(k,v,false)};
+  const uniq=a=>[...new Set(a)];
+  const bs=known?uniq(es.flatMap(e=>pickClauses(e.bo_sung,e))):[],kp=known?uniq(es.flatMap(e=>pickClauses(e.khac_phuc,e))):[];
+  put("co_bo_sung",!fl.length?"":known?(bs.length?"Có":"Không"):(fl.some(f=>f.bs)?"Có":"Không"));
+  put("co_khac_phuc",!fl.length?"":known?(kp.length?"Có":"Không"):(fl.some(f=>f.kp)?"Có":"Không"));
+  if(known){
+    put("phat_bo_sung",bs.length?uniq(bs.map(bsType)).join("; "):"Không có");put("phat_bo_sung_cu_the",bs.length?bs.join("; ")+".":"");
+    put("khac_phuc",kp.length?kp.join("; "):"Không có");put("khac_phuc_cu_the",kp.length?kp.join("; ")+".":"")}
+  else if(!B.length){put("phat_bo_sung","");put("phat_bo_sung_cu_the","");put("khac_phuc","");put("khac_phuc_cu_the","")}}
 function composeBeh(){
   const B=S.behs||[];if(!B.length)return;
   B.forEach(b=>{if(b.gtF!==undefined)b.gt=gtCalc(b)});
