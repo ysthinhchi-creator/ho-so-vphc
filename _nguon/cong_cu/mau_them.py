@@ -21,11 +21,19 @@ COMP = [
     ("hm2", re.compile(r"(" + BL + r"\s*giờ\s*" + BL + r")(?=\s*ngày)", re.I)),
     ("date", re.compile(r"(" + BL + r"\s*/\s*" + BL + r"\s*/\s*" + BL + ")")),
 ]
+_TOK = re.compile(r"\[[^\[\]\n]{0,80}\]")
+_REST = set()
+
+
+def _norm(x):
+    return re.sub(r"\s+", " ", x).strip()
+
+
 BRK = re.compile(r"\[[.…\s]{2,}\]?")
 FMT = {"text": "{%s}", "date": "{%s}", "time": "{%s}", "dmy": "{%s.d} tháng {%s.m} năm {%s.y}", "hm": "{%s.h} giờ {%s.p} phút", "h": "{%s.h}", "hm2": "{%s.h} giờ {%s.p}"}
 TYPE = {"text": "text", "date": "date", "dmy": "date", "hm": "time", "h": "time", "hm2": "time", "time": "time"}
 GENERIC = {"gioi tinh", "ho va ten", "ho ten", "chuc vu", "chuc danh", "dia chi", "ngay", "nghe nghiep", "quoc tich", "ghi chu", "noi dung"}
-LONGHINT = ("noi dung", "y kien", "dien bien", "mo ta", "ghi chu", "ly do", "ket luan", "kien nghi", "hanh vi", "tinh tiet", "nhan xet", "dia chi")
+LONGHINT = ("noi dung", "y kien", "dien bien", "mo ta", "ghi chu", "ly do", "ket luan", "kien nghi", "hanh vi", "tinh tiet", "nhan xet", "dia chi", "ho so phap ly", "thuc te", "phat hien", "can cu", "kiem tra")
 
 
 def fold(s):
@@ -147,6 +155,10 @@ def prepare(doc):
             engine.replace_span(p, s, e, "[" + alias + "]")
     engine._TXT.clear()
     doc._pcache = None
+    for p in ps:                                   # nhớ phần chữ cố định của từng dòng có chỗ trống
+        t = engine.para_text(p)
+        if _TOK.search(t):
+            _REST.add(_norm(_TOK.sub("", t)))
     return out
 
 
@@ -257,3 +269,46 @@ def register(tdir):
 
 def report():
     return dict(_ST["info"])
+
+
+
+
+def hide_blank(doc):
+    """Khi xuất file mẫu thêm: chỗ chưa điền KHÔNG hiện gì. Dòng chỉ có nhãn ngắn + chỗ trống thì bỏ cả dòng."""
+    import engine
+    n = 0
+    for p in list(engine.paragraphs(doc)):
+        t = engine.para_text(p)
+        toks = list(_TOK.finditer(t))
+        if not toks:
+            continue
+        rest = _TOK.sub("", t)
+        rest_clean = re.sub(r"[\s\t.,;:\-–+*()/…]+", " ", rest).strip()
+        only_labels = len(rest_clean) <= 60 and not re.search(r"[a-zà-ỹ]{2,}\s+[a-zà-ỹ]{2,}\s+[a-zà-ỹ]{2,}\s+[a-zà-ỹ]{2,}\s+[a-zà-ỹ]{2,}\s+[a-zà-ỹ]{2,}", rest_clean)
+        el = p._p
+        par = el.getparent()
+        if only_labels and _norm(rest) in _REST:      # dòng chưa điền gì: chỉ còn đúng phần chữ cố định của mẫu
+            siblings = [c for c in par if c.tag == W + "p"]
+            if par.tag == W + "tc" and len(siblings) <= 1:
+                pass                      # ô bảng phải còn ít nhất một đoạn: chỉ xoá chữ
+            else:
+                par.remove(el)
+                n += 1
+                continue
+        for m in reversed(toks):
+            before = engine.para_text(p)[:m.start()]
+            lb = re.search(r"(?:^|[;,]|^[-+*]\s*)\s*([^;,:\[\]]{1,40}:)\s*$", before)
+            a = lb.start(1) if lb else m.start()      # bỏ cả nhãn "Họ tên:" đứng ngay trước chỗ trống
+            engine.replace_span(p, a, m.end(), "")
+        for _ in range(12):                              # dọn dấu ; , còn lại
+            t2 = engine.para_text(p)
+            mm = (re.search(r"[;,][ \t]*(?=[;,])", t2) or re.search(r"[;,][ \t]*(?=\.?\s*$)", t2)
+                  or re.match(r"(?:\s*[-+*]\s*)?([;,][ \t]*)", t2))
+            if not mm:
+                break
+            a, b = (mm.span(1) if mm.re.groups else mm.span())
+            if a == b:
+                break
+            engine.replace_span(p, a, b, "")
+        n += 1
+    return n

@@ -636,7 +636,11 @@ def generate(raw, codes, tdir, outdir, edits=None, strip=True, sdt=False, naming
             item.update(ok=False, error=info)
         else:
             if not sdt:
-                blank_to_dots(doc)
+                if code.startswith("x_"):
+                    import mau_them
+                    mau_them.hide_blank(doc)       # mẫu thêm: chỗ chưa điền không hiện
+                else:
+                    blank_to_dots(doc)
             fname = info["file"]
             if naming and not sdt:
                 fname = custom_filename(naming, code, Path(fname).stem, raw)
