@@ -21,6 +21,36 @@ PORTFILE = DATA / "port.txt"
 DRAFT = DATA / "nhap_tam.json"
 THUVIEN = Path(os.environ["VPHC_LIB"]) if os.environ.get("VPHC_LIB") else HERE.parent / "Thư viện"
 TVCACHE = DATA / "thuvien_cache.json"
+TRASH = DATA / "thung_rac"
+HIST = DATA / "lich_su_ho_so"
+TRASH_DAYS = 30
+
+
+def _snapshot(name):
+    src = CASES / (name + ".json")
+    if not src.exists():
+        return
+    HIST.mkdir(parents=True, exist_ok=True)
+    try:
+        if HIST.glob(name + "__*.json"):
+            last = max(HIST.glob(name + "__*.json"), key=lambda x: x.stat().st_mtime, default=None)
+            if last and last.read_bytes() == src.read_bytes():
+                return
+    except Exception:
+        pass
+    shutil.copyfile(str(src), str(HIST / ("%s__%d.json" % (name, int(time.time())))))
+    old = sorted(HIST.glob(name + "__*.json"), key=lambda x: x.stat().st_mtime, reverse=True)
+    for p in old[15:]:
+        p.unlink(missing_ok=True)
+
+
+def _purge_trash():
+    if TRASH.exists():
+        for p in TRASH.glob("*.json"):
+            if time.time() - p.stat().st_mtime > TRASH_DAYS * 86400:
+                p.unlink(missing_ok=True)
+
+
 DRAFT_DAYS = 3                      # bản nháp tự hết hạn sau 3 ngày
 CASES.mkdir(parents=True, exist_ok=True)
 OUT_ROOT.mkdir(parents=True, exist_ok=True)
@@ -315,6 +345,7 @@ class H(BaseHTTPRequestHandler):
         cur = safe_name(d["file"]) if d.get("file") else None
         if cur and (CASES / (cur + ".json")).exists():       # hồ sơ đã lưu/đã mở: lưu đè đúng hồ sơ đó
             name = cur
+            _snapshot(name)                                  # giữ bản trước khi ghi đè (nhật ký thay đổi, tối đa 15 bản/hồ sơ)
         else:                                                # hồ sơ mới: không bao giờ ghi đè hồ sơ khác trùng tên
             base = safe_name(d.get("name"))
             name, n = base, 2
@@ -342,9 +373,59 @@ class H(BaseHTTPRequestHandler):
     def api_load_case(self, d):
         return json.loads((CASES / (safe_name(d["name"]) + ".json")).read_text(encoding="utf-8"))
 
-    def api_delete_case(self, d):
-        (CASES / (safe_name(d["name"]) + ".json")).unlink(missing_ok=True)
+    def api_delete_case(self, d):                            # không xóa hẳn: chuyển vào thùng rác 30 ngày
+        n = safe_name(d["name"])
+        src = CASES / (n + ".json")
+        if src.exists():
+            TRASH.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(src), str(TRASH / ("%s__%d.json" % (n, int(time.time())))))
         return dict(cases=list_cases())
+
+    def api_list_trash(self, d):
+        _purge_trash()
+        out = []
+        for p in sorted(TRASH.glob("*.json"), key=lambda x: x.stat().st_mtime, reverse=True) if TRASH.exists() else []:
+            nm, _, ts = p.stem.rpartition("__")
+            try:
+                dd = json.loads(p.read_text(encoding="utf-8"))
+                v = (dd.get("state") or {}).get("values") or {}
+                out.append(dict(file=p.stem, name=nm, title=dd.get("title", nm), sub=v.get("tc_ten") or v.get("cn_hoten") or "", del_=int(ts) * 1000 if ts.isdigit() else 0))
+            except Exception:
+                pass
+        return dict(items=out)
+
+    def api_restore_trash(self, d):
+        p = TRASH / (safe_name(d["file"]) + ".json")
+        if not p.exists():
+            raise ValueError("Không còn trong thùng rác")
+        nm = p.stem.rpartition("__")[0] or p.stem
+        name, n = nm, 2
+        while (CASES / (name + ".json")).exists():
+            name = "%s (%d)" % (nm, n)
+            n += 1
+        CASES.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(p), str(CASES / (name + ".json")))
+        return dict(name=name, cases=list_cases())
+
+    def api_purge_trash(self, d):
+        (TRASH / (safe_name(d["file"]) + ".json")).unlink(missing_ok=True)
+        return {"ok": True}
+
+    def api_case_versions(self, d):
+        out = []
+        for p in sorted(HIST.glob(safe_name(d["name"]) + "__*.json"), reverse=True) if HIST.exists() else []:
+            ts = p.stem.rpartition("__")[2]
+            out.append(dict(file=p.stem, ts=int(ts) * 1000 if ts.isdigit() else 0))
+        return dict(items=out)
+
+    def api_restore_version(self, d):                        # khôi phục: bản hiện tại cũng được giữ lại trước khi thay
+        p = HIST / (safe_name(d["file"]) + ".json")
+        name = safe_name(d["name"])
+        if not p.exists():
+            raise ValueError("Không tìm thấy bản cũ")
+        _snapshot(name)
+        shutil.copyfile(str(p), str(CASES / (name + ".json")))
+        return dict(name=name, cases=list_cases())
 
     def api_phrases(self, d):
         if d.get("open"):
@@ -363,7 +444,7 @@ class H(BaseHTTPRequestHandler):
     def api_settings(self, d):
         with SLOCK:
             s = load_settings()
-            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "hidden", "pairs", "naming", "kho", "to", "hide_heads", "lib", "abbr")})
+            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "hidden", "pairs", "naming", "kho", "to", "hide_heads", "lib", "abbr", "diaban")})
             save_settings(s)
         return s
 

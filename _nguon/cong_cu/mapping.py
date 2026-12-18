@@ -113,6 +113,7 @@ FIELDS = [
     ("dia_diem_lap", "5. Nội dung vụ việc", "Địa điểm lập biên bản", "text", "BB VPHC, BB làm việc"),
     ("vphc_linhvuc", "5. Nội dung vụ việc", "Lĩnh vực quản lý nhà nước (BB VPHC)", "text", "VD: an ninh, trật tự"),
     ("vphc_ly_do_lap", "5. Nội dung vụ việc", "Lý do lập biên bản tại trụ sở/địa điểm khác", "text", "BB VPHC"),
+    ("vphc_noi_lap", "5. Nội dung vụ việc", "Nơi lập biên bản (BB VPHC)", "choice:trụ sở cơ quan|địa điểm khác", "BB VPHC"),
     ("vphc_dd_lamviec", "5. Nội dung vụ việc", "Địa điểm làm việc (BB VPHC)", "text", "BB VPHC"),
     ("pt_nhan_dientu", "5. Nội dung vụ việc", "Phương thức nhận điện tử", "text", "BB VPHC; VD: email, VNeID"),
     ("ly_do_khong_ky", "5. Nội dung vụ việc", "Lý do không ký biên bản", "text", "BB VPHC, BB làm việc"),
@@ -441,7 +442,7 @@ RULES = []
 BL = "[.…]"                       # ký tự chấm
 DATE_BLANK = r"[.…]+ ?/ ?[.…]+ ?/ ?[.…]*"
 MK = r"(?:\(\d+\)\s*)?"            # số chú thích đứng trước ô, VD: "(2) [địa điểm]"
-MAXB = 6                           # số hành vi tối đa
+MAXB = 30                          # số hành vi tối đa
 
 
 def R(forms, para, find, fmt, nth=0, rep=False, anchor=None):

@@ -33,7 +33,7 @@ LONG = {"hanh_vi", "quy_dinh", "can_cu_lap_bb", "can_cu_xm", "qd_can_cu_nghidinh
         "kt_noidung_khac", "kt_vipham", "kt_y_kien_cs", "kt_ket_luan", "kt_ghi_chu_hoso", "kt_noidung_them"}
 DERIVED = {"nguoi_vp_ten", "ten_nguoi_bi_phat", "hanh_vi_nt", "quy_dinh_nt", "dia_chi_co_so", "muc_phat_so"}
 # thông tin dẫn xuất -> các ô nhập thật mà nó dựa vào (để biết ô nhập nào dùng cho biểu mẫu nào)
-MAXB = 6      # số hành vi tối đa trong một biên bản/quyết định
+MAXB = 30     # số hành vi tối đa trong một biên bản/quyết định (đủ rộng để coi như không giới hạn)
 ALIAS = {"hanh_vi_nt": ["hanh_vi"], "quy_dinh_nt": ["quy_dinh"], "ten_nguoi_bi_phat": ["cn_hoten", "tc_ten"],
          "nguoi_vp_ten": ["cn_hoten", "tc_daidien"], "kho_bac_full": ["kho_bac"],
          "dia_chi_co_so": ["cn_noio", "tc_diachi"], "muc_phat_so": ["muc_phat"],
@@ -155,6 +155,10 @@ def normalize(raw):
             if out.get(a):
                 out[a + "_1"] = out[a]
         n = 1
+    try:
+        n = max(n, min(MAXB, int(out.get("xr_hv") or 0)))       # người dùng bấm "+ Thêm hành vi": dựng sẵn khối hành vi trống
+    except (TypeError, ValueError):
+        pass
     out["n_beh"] = n
     for k in range(1, n + 1):
         hv = out.get("hanh_vi_%d" % k)
@@ -224,6 +228,12 @@ def normalize(raw):
     for src, dst in (("hanh_vi", "hanh_vi_nt"), ("quy_dinh", "quy_dinh_nt")):
         if out.get(src):
             out[dst] = str(out[src]).rstrip(" .;,")
+    if out.get("n_beh", 0) > 1:     # nhiều hành vi: các thông báo ghép đủ các hành vi/điều khoản, không chỉ hành vi đầu
+        for src, dst in (("hanh_vi", "hanh_vi_nt"), ("quy_dinh", "quy_dinh_nt")):
+            ls = [str(out.get("%s_%d" % (src, k)) or "").strip().rstrip(" .;,") for k in range(1, out["n_beh"] + 1)]
+            ls = [x for x in ls if x]
+            if len(ls) > 1:
+                out[dst] = "; ".join(("%s" % x) for x in ls)
     for k in ("kt_ketqua", "kt_xuly", "kt_tailieu", "kt_can_cu", "kt_giay_to_khac"):
         if out.get(k):
             out[k] = str(out[k]).rstrip(" .;")
@@ -345,9 +355,24 @@ def layout_behaviours(doc, n):
     import copy
     from docx.text.paragraph import Paragraph
     from engine import paragraphs, para_text
+    kmax = min(max(n, 0), MAXB)
+    if n < 3 and any(re.match(r"^Hành vi 3: ", para_text(p)) for p in paragraphs(doc)):
+        # mẫu có sẵn 3 khối "Hành vi 1–3" (hành vi + các dòng "- Vi phạm quy định…/Khung tiền phạt/Tình tiết/Hình thức"): chỉ giữ số khối đang dùng
+        for k in (3, 2):
+            if k <= max(n, 1):
+                continue
+            ps = list(paragraphs(doc))
+            i0 = next((i for i, p in enumerate(ps) if re.match(r"^Hành vi %d: " % k, para_text(p))), None)
+            if i0 is None:
+                continue
+            j = i0 + 1
+            while j < len(ps) and j < i0 + 8 and re.match(r"^- (Vi phạm quy định|Khung tiền phạt|Tình tiết tăng nặng|Hình thức xử phạt chính)", para_text(ps[j])):
+                j += 1
+            for p in ps[i0:j]:
+                p._p.getparent().remove(p._p)
+            doc._pcache = None
     if n <= 0:
         return
-    kmax = min(n, MAXB)
     for p in list(paragraphs(doc)):
         t = para_text(p)
         if re.match(r"^(?:2\. Đã (?:có|thực hiện)[^:]*hành vi vi phạm hành chính:|3\. Quy định tại:|Cụ thể:)\s*\(\d+\)\s*$", t):
@@ -602,6 +627,44 @@ def prune_optional(doc, values):
     return n
 
 
+def prune_blank(doc, code, values, post=False):
+    """Bỏ câu/dòng tùy chọn khi không có dữ liệu; chọn nơi lập biên bản. post=True: chạy sau khi đã điền."""
+    from engine import paragraphs, para_text, replace_span
+    n = 0
+    for p in list(paragraphs(doc)):
+        t = para_text(p).strip()
+        if not post:
+            if code in ("tb1", "tb2", "tb3") and not values.get("kt_gcn_so") and "Cơ sở hoạt động theo Giấy chứng nhận đủ điều kiện về an ninh, trật tự số" in t:
+                nt = re.sub(r"\s*Cơ sở hoạt động theo Giấy chứng nhận đủ điều kiện về an ninh, trật tự số[^\n]*?cấp ngày[^.\n]*\.", "", t)
+                if nt != t:
+                    set_para_text(p, nt.rstrip())
+                    n += 1
+            elif code == "qd2" and ((not values.get("gttt_so") and re.match(r"^Căn cứ Biên bản phiên giải trình trực tiếp số:", t))
+                                    or (not values.get("gqxp_so") and re.match(r"^Căn cứ Quyết định số:\s*(?:[.…]+|\[[^\]]*\])\s*/QĐ-GQXP", t))):
+                p._p.getparent().remove(p._p)
+                n += 1
+            elif code == "vphc" and "<trụ sở cơ quan của người có thẩm quyền lập biên bản/địa điểm khác:>(*)" in t:
+                pick = "địa điểm khác" if values.get("vphc_noi_lap") == "địa điểm khác" else "trụ sở cơ quan của người có thẩm quyền lập biên bản"
+                m = re.search(r"<trụ sở cơ quan của người có thẩm quyền lập biên bản/địa điểm khác:>\(\*\)", t)
+                if m and replace_span(p, m.start(), m.end(), pick):
+                    n += 1
+        elif code.startswith("x_bao_cao"):
+            if re.match(r"^\d\. Kết quả làm việc với đối tượng liên quan:\s*$", t):
+                p._p.getparent().remove(p._p)
+                n += 1
+    if post and code.startswith("x_bao_cao"):          # đánh số lại các mục còn lại (mục 1 là danh sách tự đánh số của mẫu)
+        k = 1
+        for p in list(paragraphs(doc)):
+            t = para_text(p)
+            m = re.match(r"^(\d)\. (Kết quả làm việc với đối tượng liên quan:|Kết quả xác minh vi phạm)", t)
+            if m:
+                k += 1
+                if int(m.group(1)) != k:
+                    set_para_text(p, "%d. %s" % (k, t[3:]))
+    doc._pcache = None
+    return n
+
+
 def prune_members(doc, values):
     """Biên bản kiểm tra ĐK5a: mẫu có sẵn 4 dòng thành viên đoàn; người 3, 4 để trống thì bỏ dòng (người 1, 2 luôn giữ).
     Dòng 'Các giấy tờ khác' và dòng ghi chú sau hồ sơ pháp lý cũng chỉ giữ khi có nội dung."""
@@ -730,6 +793,7 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
         prune_subject(base, values.get("loai_vp"))        # giữ bản gốc cùng cấu trúc đoạn với bản đang điền (để so sánh khi xem trước)
         if code == "qd2":
             prune_optional(base, values)
+        prune_blank(base, code, values)
         if code == "dk5a":
             prune_members(base, values)
         _BASE.clear() if len(_BASE) > 20 else None
@@ -742,11 +806,13 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
     prune_subject(doc, values.get("loai_vp"))        # bỏ khối cá nhân/tổ chức không dùng (chỉ trên bản đang điền, bản gốc `base` giữ nguyên)
     if code == "qd2":
         prune_optional(doc, values)
+    prune_blank(doc, code, values)
     if code == "dk5a":
         prune_members(doc, values)
     for rule in mapping.RULES:
         if code in rule["forms"] and apply_rule(doc, rule, values) == "ok":
             filled += 1
+    prune_blank(doc, code, values, post=True)
     if values.get("hkd") and not code.startswith("x_"):
         import mau_them
         mau_them.hkd_swap(doc)                        # mẫu có sẵn: đổi nhãn sau khi đã điền (để quy tắc điền vẫn nhận ra nhãn gốc)

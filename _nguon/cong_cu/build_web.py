@@ -65,7 +65,7 @@ rep("lưu vào thư mục “Hồ sơ đã lập / ${caseName()}”", "tải v�
 # --- hồ sơ: tải từng hồ sơ / sao lưu tất cả / mở từ file (chỉ bản web)
 rep('d.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."),toolsRow(d));d.classList.add("show");return}',
     'd.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."),toolsRow(d));if(window.__caseFoot)d.append(window.__caseFoot(d));d.classList.add("show");return}')
-rep('const box=h("div",{});d.append(q,box);', 'const box=h("div",{});d.append(q,box);if(window.__caseFoot)d.append(window.__caseFoot(d));')
+rep('d.append(q,fl,box);', 'd.append(q,fl,box);if(window.__caseFoot)d.append(window.__caseFoot(d));')
 rep('h("button",{title:"Xoá",onclick:async ev=>',
     'window.__caseDl?h("button",{title:"Tải hồ sơ này về máy (file .vphc.json)",style:"color:#1f5fbf",onclick:ev=>{ev.stopPropagation();window.__caseDl(c.name)}},ic("download")):null,h("button",{title:"Xoá",onclick:async ev=>')
 rep("</head>", '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a">'
@@ -183,6 +183,11 @@ const API={
     d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
   async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
   async delete_case(d){const k=CK+safe(d.name),r=jget(k,null);if(r){r._del=Date.now();jset(k,r)}return {cases:listCases()}},
+  async list_trash(){return {items:listTrash().map(c=>({file:c.name,name:c.name,title:c.title,sub:c.sub,del_:c.del}))}},
+  async restore_trash(d){const k=CK+safe(d.file),r=jget(k,null);if(r){delete r._del;jset(k,r)}return {name:safe(d.file),cases:listCases()}},
+  async purge_trash(d){DB.del(CK+safe(d.file));return {ok:true}},
+  async case_versions(){return {items:[]}},
+  async restore_version(){throw new Error("Bản web chưa lưu lịch sử phiên bản")},
   async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads","lib"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
   async clear_draft(){DB.del("vphc_draft");return {ok:true}},

@@ -242,7 +242,7 @@ def register(tdir):
         for alias, kind in aliases:
             _m = re.fullmatch(r"(hành vi vi phạm|điều khoản vi phạm|khung tiền phạt|tình tiết tăng nặng|số tiền phạt) 3", alias)
             if _m:
-                _ex += [("%s %d" % (_m.group(1), _k), kind) for _k in range(4, 7)]
+                _ex += [("%s %d" % (_m.group(1), _k), kind) for _k in range(4, core.MAXB + 1)]
         _top = {}                                  # dòng đánh số (hồ sơ pháp lý N…): chỉ thêm ô từ số lớn nhất của mẫu tới 60 (mỗi ô một lần)
         for alias, kind in list(aliases):
             _m = re.fullmatch(r"(hồ sơ pháp lý|kết quả kiểm tra thực tế|phát hiện vi phạm|họ tên thành viên|cấp bậc thành viên|chức vụ thành viên) (\d+)", alias)
@@ -322,6 +322,7 @@ DERIVE = [
     # --- Báo cáo đề xuất xử phạt
     (r"bao_cao_de_xuat\w*_so_cccd_nguoi_dai_dien$", ["cn_cccd"]),
     (r"bao_cao_de_xuat\w*_don_vi_lap_ho_so$", ["kt_nhan_donvi"]),
+    (r"bao_cao_de_xuat\w*_chuc_vu_cua_nguoi_ky$", ["nguoi_ky_chucvu"]),
     (r"_gio_phut$", ["kt_gio", "vphc_gio"]),
     (r"_ngay_thang_nam$", ["kt_ngay", "vphc_ngay"]),
 ]
@@ -367,6 +368,10 @@ def _hm(v):
 def derive(raw, code):
     """Bản sao của raw, ô mẫu thêm còn trống được điền từ thông tin dùng chung."""
     out = dict(raw)
+    if code.startswith("x_bao_cao"):                 # báo cáo đề xuất: các mục thường ghi "Không" thì mặc định "Không"
+        for k in ("tinh_tiet_tang_nang", "tinh_tiet_giam_nhe", "phat_bo_sung"):
+            if not str(out.get(k) or "").strip():
+                out[k] = "Không"
     org = raw.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh")
     for key in list(_ST["keys"]):
         if not key.startswith(code + "_") or str(out.get(key) or "").strip():
