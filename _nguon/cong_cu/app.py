@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Máy chủ cục bộ cho công cụ lập hồ sơ xử phạt VPHC. Chạy: python app.py (hoặc bấm Mo_cong_cu.bat)."""
-import sys, io, os, json, re, time, threading, webbrowser, socket, traceback, zipfile, shutil
+import subprocess, sys, io, os, json, re, time, threading, webbrowser, socket, traceback, zipfile, shutil
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
@@ -258,6 +258,31 @@ class H(BaseHTTPRequestHandler):
                 out.append(dict(code=s["code"], changes=ch))
         return dict(updates=out, watching=len(WORD))
 
+    def api_word_push(self, d):
+        """Đẩy giá trị vừa nhập ở cột trái vào file Word ĐANG MỞ (qua ô nhập có thẻ), để gợi ý / nhập nhanh / kho vi phạm dùng được cả khi đang ở chế độ Word."""
+        vals = d.get("values") or {}
+        done = 0
+        for path, s in list(WORD.items()):
+            m = {tag: vals[i["key"]] for tag, i in s["init"].items() if i["key"] in vals}
+            if not m:
+                continue
+            tmp = Path(os.environ.get("TEMP", ".")) / "vphc_word_push.json"
+            tmp.write_text(json.dumps(dict(path=path, map=m), ensure_ascii=False), encoding="utf-8")
+            ps = (r"$ErrorActionPreference='Stop';$j=Get-Content -Raw -Encoding UTF8 '%s'|ConvertFrom-Json;"
+                  r"$w=[Runtime.InteropServices.Marshal]::GetActiveObject('Word.Application');$doc=$null;"
+                  r"foreach($d in $w.Documents){if($d.FullName -eq $j.path){$doc=$d}};if(-not $doc){exit 3};$n=0;"
+                  r"foreach($cc in $doc.ContentControls){$p=$j.map.PSObject.Properties[$cc.Tag];if($p){$v=[string]$p.Value;"
+                  r"if($v -ne ''){$cc.Range.Text=$v}else{try{$cc.Range.Text=''}catch{}};$n++}};Write-Output $n") % str(tmp).replace("'", "''")
+            try:
+                r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps], capture_output=True, text=True, timeout=25)
+                if r.returncode == 0:
+                    done += int((r.stdout.strip() or "0").splitlines()[-1])
+                    for tag, v in m.items():
+                        s["init"][tag]["text"], s["init"][tag]["ph"] = v, not v
+            except Exception:
+                pass
+        return dict(ok=True, n=done)
+
     def api_convert(self, d):
         """Tự chuyển các mẫu .doc cũ sang .docx (cùng tên) bằng Word."""
         import convert
@@ -338,7 +363,7 @@ class H(BaseHTTPRequestHandler):
     def api_settings(self, d):
         with SLOCK:
             s = load_settings()
-            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "pairs", "naming", "kho", "to", "hide_heads", "lib")})
+            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "hidden", "pairs", "naming", "kho", "to", "hide_heads", "lib", "abbr")})
             save_settings(s)
         return s
 

@@ -350,7 +350,7 @@ def apply_rule(doc, rule, values):
                 break
             g1 = m.group(1) if m.re.groups and m.group(1) else ""
             new = out.replace("\0G1\0", g1)
-            if m.start() > 0 and text[m.start() - 1] not in " \t\n([/" and new[:1] not in (" ", ""):
+            if m.start() > 0 and text[m.start() - 1] not in " \t\n([/" and new[:1] not in (" ", "", ";", ",", "."):
                 new = " " + new      # tránh dính chữ liền với từ đứng trước
             nxt = text[m.end():m.end() + 1]
             if nxt.isalpha() and new and (new[-1].isalnum() or new[-1] in ",;:)"):

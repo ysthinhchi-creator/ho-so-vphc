@@ -59,6 +59,8 @@ def field_forms():
         used.setdefault(k, set()).update(("vphc", "xm", "qd2"))
     for k in range(1, MAXB + 1):
         used["gt_%d" % k] = {"vphc"}
+    for _k in ("tc_thaydoi_lan", "tc_thaydoi_ngay", "tc_thaydoi_lan2", "tc_thaydoi_ngay2", "tc_thaydoi_lan3", "tc_thaydoi_ngay3"):
+        used[_k] = set(used.get("tc_gcn_thaydoi", ()))
     used["loai_vp"] = set(mapping.ALL)
     used["co_bo_sung"] = used["co_khac_phuc"] = {"qd2"}
     for alias, reals in ALIAS.items():
@@ -86,10 +88,15 @@ def meta():
 
 # ---------------------------------------------------------------- chuẩn hoá giá trị
 def parse_date(v):
+    s = str(v).strip().split(" ")[0] if re.match(r"^\d{4}-\d{1,2}-\d{1,2}", str(v).strip()) else str(v)       # 2026-08-17 hoặc 2026-08-17 00:00:00 (dán từ Excel)
+    mi = re.match(r"^\s*(\d{4})-(\d{1,2})-(\d{1,2})\s*$", s)
     m = re.match(r"^\s*(\d{1,2})\s*[/\-.]\s*(\d{1,2})\s*[/\-.]\s*(\d{4})\s*$", str(v))
-    if not m:
+    if mi:
+        y, mo, d = map(int, mi.groups())
+    elif m:
+        d, mo, y = map(int, m.groups())
+    else:
         return None
-    d, mo, y = map(int, m.groups())
     try:
         datetime.date(y, mo, d)
     except ValueError:
@@ -99,10 +106,12 @@ def parse_date(v):
 
 def parse_time(v):
     v = str(v).strip().lower()
-    m = re.match(r"^(\d{1,2})\s*(?:[:hg.]|giờ)\s*(\d{1,2})?\s*(?:p|phút)?$", v) or re.match(r"^(\d{1,2})(\d{2})$", v)
+    v = re.sub(r"\s+", " ", v).replace("’", "'")
+    m = (re.match(r"^(\d{1,2})\s*(?:[:hg.]|giờ|gio)\s*(\d{1,2})?\s*(?:p|ph|phút|phut|'|:\d{1,2})?$", v)       # 15:10, 15h10, 15 giờ 10 phút, 15:10:00 (Excel)
+         or re.match(r"^(\d{1,2})(\d{2})$", v) or re.match(r"^(\d{1,2})$", v))
     if not m:
         return None
-    h, mi = int(m.group(1)), int(m.group(2) or 0)
+    h, mi = int(m.group(1)), int((m.group(2) if m.re.groups > 1 else None) or 0)
     if h > 23 or mi > 59:
         return None
     return {"full": f"{h:02d}:{mi:02d}", "h": f"{h:02d}", "p": f"{mi:02d}"}
@@ -125,6 +134,8 @@ def normalize(raw):
             bad.append(k)
         else:
             out[k] = p
+    if out.get("loai_vp") == "Hộ kinh doanh":
+        out["hkd"] = "1"                              # để biểu mẫu thêm đổi "doanh nghiệp" thành "hộ kinh doanh"
     if out.get("loai_vp") == "Hộ kinh doanh":        # hộ kinh doanh: điền như tổ chức (khối thông tin tổ chức); mức phạt như cá nhân do giao diện tính
         out["loai_vp"] = "Tổ chức"
     tc = out.get("loai_vp") == "Tổ chức"
@@ -175,8 +186,25 @@ def normalize(raw):
         out["kho_bac_full"] = kb if re.match(r"(?i)kho bạc", kb) else "Kho bạc Nhà nước " + kb
     out["dia_chi_co_so"] = (out.get("tc_diachi") or out.get("cn_noio")) if tc else (out.get("cn_noio") or out.get("tc_diachi"))
     # GCN đăng ký có thay đổi: giữ nguyên cấu trúc mẫu, chỉ nối thêm "; đăng ký thay đổi lần thứ N ngày … (nơi cấp: …)" khi có nhập
+    if not out.get("tc_gcn_thaydoi"):                  # nhập có cấu trúc: tối đa 3 lần thay đổi (lần thứ + ngày)
+        _ds = []
+        for _i in ("", "2", "3"):
+            _l, _nd = out.get("tc_thaydoi_lan" + _i), out.get("tc_thaydoi_ngay" + _i)
+            _nd = _nd.get("full") if isinstance(_nd, dict) else _nd
+            if _l or _nd:
+                _mm = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", str(_nd or ""))
+                if _mm:
+                    _nd = "%d tháng %d năm %s" % (int(_mm.group(1)), int(_mm.group(2)), _mm.group(3))
+                _ds.append(("đăng ký thay đổi lần thứ %s" % _l if _l else "đăng ký thay đổi") + (" ngày %s" % _nd if _nd else ""))
+        if _ds:
+            out["tc_gcn_thaydoi"] = "; ".join(_ds)
     if out.get("tc_gcn_thaydoi"):
         out["tc_gcn_thaydoi"] = "; " + str(out["tc_gcn_thaydoi"]).strip().lstrip(";, ")
+    for _k in ("qd_can_cu_nghidinh", "qd_can_cu_khac"):          # mẫu đã có sẵn chữ "Căn cứ": bỏ chữ thừa khi dán từ Excel
+        if isinstance(out.get(_k), str):
+            out[_k] = re.sub(r"[;,.\s]+$", "", re.sub(r"\s+", " ", re.sub(r"(?i)(^|;\s*)căn cứ\s+", r"\1", out[_k])).strip())
+    if isinstance(out.get("gqxp_so"), str):                  # mẫu tự thêm đuôi "/QĐ-GQXP"
+        out["gqxp_so"] = re.sub(r"\s*/\s*QĐ-GQXP\s*$", "", out["gqxp_so"].strip())
     out = {k: v for k, v in out.items() if v not in (None, "")}
     # biên bản ĐK5a: gõ "không" ở ô bổ sung → ẩn dòng đó khi in; nhiều dòng thì mỗi ý một gạch đầu dòng
     for k in ("kt_noidung_them", "kt_noidung_khac", "kt_giay_to_khac", "kt_can_cu", "kt_ghi_chu_hoso"):
@@ -214,9 +242,6 @@ def normalize(raw):
         g = g["full"] if isinstance(g, dict) else g
         out["kt_ket_luan"] = ("Yêu cầu đại diện cơ sở có mặt" + (" tại " + out["kt_hen_diadiem"].rstrip(" .") if out.get("kt_hen_diadiem") else "")
                               + (" vào lúc " + g if g else "") + " ngày " + d + " để làm rõ nội dung vi phạm.")
-    if not out.get("kt_ghi_chu_hoso") and out.get("kt_daidien"):
-        gt = {"Nữ": "bà", "Nam": "ông"}.get(out.get("tc_daidien_gt"), "ông/bà")
-        out["kt_ghi_chu_hoso"] = "Do %s %s là người đại diện theo pháp luật và chịu trách nhiệm về an ninh, trật tự." % (gt, out["kt_daidien"])
     if not out.get("kt_ghi_bb"):
         if out.get("kt_tv1_hoten"):
             out["kt_ghi_bb"] = ((out.get("kt_tv1_capbac") or "") + " " + out["kt_tv1_hoten"]).strip()
@@ -336,7 +361,7 @@ def layout_behaviours(doc, n):
                 set_para_text(p, t[len("Hành vi 1: "):])
             elif "; [điều khoản vi phạm 2]" in t:
                 set_para_text(p, t.replace("; [điều khoản vi phạm 2]", ""))
-    elif n >= 3:
+    elif n >= 3 and not any(re.match(r"^Hành vi 3\b", para_text(p)) for p in paragraphs(doc)):   # mẫu đã có sẵn khối 'Hành vi 3' thì giữ nguyên cấu trúc
         for pat in (r"^Hành vi 2: \[hành vi vi phạm 2\]", r"^Hành vi 2: \[điều khoản vi phạm 2\]", r"^Hành vi 2 \("):
             src = next((p for p in paragraphs(doc) if re.match(pat, para_text(p))), None)
             if src is None:
@@ -352,10 +377,143 @@ def layout_behaviours(doc, n):
             t = para_text(p)
             if "; [điều khoản vi phạm 2]" in t:
                 set_para_text(p, t.replace("; [điều khoản vi phạm 2]", "".join("; [điều khoản vi phạm %d]" % k for k in range(2, kmax + 1))))
+    elif n >= 4:                                          # mẫu có sẵn 3 khối "Hành vi 1–3" (5 dòng mỗi khối): nhân khối 3 cho hành vi thứ 4 trở đi
+        ps = list(paragraphs(doc))
+        i3 = next((i for i, p in enumerate(ps) if re.match(r"^Hành vi 3: ", para_text(p))), None)
+        if i3 is not None:
+            blk = []
+            for p in ps[i3:i3 + 8]:
+                t = para_text(p)
+                if blk and re.match(r"^Hành vi \d", t):
+                    break
+                if blk and not (t.startswith("- Vi phạm quy định") or t.startswith("- Khung tiền phạt") or t.startswith("- Tình tiết tăng nặng") or t.startswith("- Hình thức xử phạt chính")):
+                    break
+                blk.append(p)
+            if blk:
+                prev = blk[-1]._p
+                for k in range(4, kmax + 1):
+                    for src in blk:
+                        el = copy.deepcopy(src._p)
+                        prev.addnext(el)
+                        prev = el
+                        t = para_text(src)
+                        t = re.sub(r"Hành vi 3\b", "Hành vi %d" % k, t)
+                        t = re.sub(r"(\[[^\]]*?) 3\]", lambda m: m.group(1) + " %d]" % k, t)
+                        t = t.replace("[tình tiết tăng nặng]", "[tình tiết tăng nặng %d]" % k)
+                        set_para_text(Paragraph(el, src._parent), t)
     doc._pcache = None
 
 
-def _load(path, strip, nb, ng=False):
+_NUM_FAM = re.compile(r"\[(hồ sơ pháp lý|kết quả kiểm tra thực tế|phát hiện vi phạm) (\d+)\]")
+NUM_MAX = 60
+
+
+def numbered_need(values, code):
+    """Số dòng thêm cần nhân cho lượt làm việc này (đã điền hoặc người dùng bấm "+ Thêm dòng" – khoá xr_<mục>).
+    Mẫu thêm: ("x", hồ sơ, kết quả thực tế, phát hiện vi phạm); ĐK5a: ("d", hồ sơ, thực tế, vi phạm)."""
+    vals = values or {}
+    if code == "dk5a":
+        fam = ("hoso", "thucte", "vipham")
+        pat = r"^dk5a_(hoso|thucte|vipham)_(\d+)$"
+        pre = "xr_dk5a_"
+    elif code.startswith("x_"):
+        fam = ("ho_so_phap_ly", "ket_qua_kiem_tra_thuc_te", "phat_hien_vi_pham")
+        pat = r"^x_.+_(ho_so_phap_ly|ket_qua_kiem_tra_thuc_te|phat_hien_vi_pham)_(\d+)$"
+        pre = "xr_x_"
+    else:
+        return ()
+    m = [0, 0, 0]
+    tv = 0                                           # thành viên đoàn kiểm tra (mẫu thêm 01: nhân dòng khi vượt số dòng của mẫu)
+    for k, v in vals.items():
+        g = re.match(r"^kt_tv(\d)_hoten$", k)
+        if g and str(v or "").strip():
+            tv = max(tv, int(g.group(1)))
+        if k == "xr_kt_tv":
+            try:
+                tv = max(tv, int(v))
+            except (TypeError, ValueError):
+                pass
+        g = re.match(pat, k)
+        if g and str(v or "").strip():
+            i = fam.index(g.group(1))
+            m[i] = max(m[i], int(g.group(2)))
+        elif k.startswith(pre):
+            for i, f in enumerate(fam):
+                if k.endswith("_" + f) or k.endswith(f):
+                    try:
+                        m[i] = max(m[i], int(v))
+                    except (TypeError, ValueError):
+                        pass
+    if code == "dk5a":
+        return ("d",) + tuple(m) if any(m) else ()
+    return ("x",) + tuple(m) + (tv,) if (any(x >= 2 for x in m) or tv >= 5) else ()
+
+
+_DK5A_ANCHOR = (("dòng hồ sơ pháp lý", "- Giấy chứng nhận đủ điều kiện về an ninh"), ("dòng kết quả kiểm tra", "- Cơ sở hoạt động, kinh doanh dịch vụ"),
+                ("dòng phát hiện vi phạm", "[phát hiện vi phạm, tồn tại]"))
+
+
+def layout_dk5a(d, need):
+    """ĐK5a: nhân thêm dòng (hồ sơ pháp lý / kết quả kiểm tra thực tế / phát hiện vi phạm) ngay sau dòng neo, chỉ trong file xuất lần này."""
+    import copy
+    from engine import paragraphs, para_text
+    from docx.text.paragraph import Paragraph
+    paras = paragraphs(d)
+    for (alias, anchor), n in zip(_DK5A_ANCHOR, need):
+        if not n:
+            continue
+        p0 = next((p for p in paras if anchor in para_text(p)), None)
+        if p0 is None:
+            continue
+        prev = p0
+        for k in range(1, min(n, NUM_MAX) + 1):
+            el = copy.deepcopy(p0._p)
+            prev._p.addnext(el)
+            np_ = Paragraph(el, p0._parent)
+            set_para_text(np_, "- [%s %d]" % (alias, k))
+            prev = np_
+    d._pcache = None
+
+
+def layout_numbered(d, need):
+    """Mẫu chỉ có sẵn vài dòng đánh số (VD hồ sơ pháp lý 1–5): nhân thêm dòng cuối cho lượt làm việc này (tới NUM_MAX dòng); file mẫu gốc không đổi.
+    need = (hồ sơ pháp lý, kết quả kiểm tra thực tế, phát hiện vi phạm)."""
+    import copy
+    from engine import paragraphs, para_text
+    from docx.text.paragraph import Paragraph
+    want = {"hồ sơ pháp lý": need[0], "kết quả kiểm tra thực tế": need[1], "phát hiện vi phạm": need[2]}
+    if len(need) > 3 and need[3] >= 5:             # thành viên đoàn: nhân dòng "- Họ tên: [họ tên thành viên N] …" tới tối đa 8
+        tvl = None
+        for p in paragraphs(d):
+            m = re.search(r"\[họ tên thành viên (\d+)\]", para_text(p))
+            if m and (tvl is None or int(m.group(1)) > tvl[0]):
+                tvl = (int(m.group(1)), p)
+        if tvl:
+            prev = tvl[1]
+            for k in range(tvl[0] + 1, min(need[3], 8) + 1):
+                el = copy.deepcopy(tvl[1]._p)
+                prev._p.addnext(el)
+                np_ = Paragraph(el, tvl[1]._parent)
+                set_para_text(np_, re.sub(r"(thành viên) \d+", lambda m: "%s %d" % (m.group(1), k), para_text(tvl[1])))
+                prev = np_
+    last = {}
+    for p in paragraphs(d):
+        for m in _NUM_FAM.finditer(para_text(p)):
+            n = int(m.group(2))
+            if m.group(1) not in last or n > last[m.group(1)][0]:
+                last[m.group(1)] = (n, p)
+    for fam, (n0, p0) in last.items():
+        prev = p0
+        for k in range(n0 + 1, min(want.get(fam, 0), NUM_MAX) + 1):
+            el = copy.deepcopy(p0._p)
+            prev._p.addnext(el)
+            np_ = Paragraph(el, p0._parent)
+            set_para_text(np_, _NUM_FAM.sub(lambda m: "[%s %d]" % (m.group(1), k), para_text(p0)))
+            prev = np_
+    d._pcache = None
+
+
+def _load(path, strip, nb, ng=False, nx=()):
     import engine
     from engine import paragraphs, para_text
     import mau_them
@@ -365,6 +523,11 @@ def _load(path, strip, nb, ng=False):
     if mau_them.is_dynamic(path):
         mau_them.prepare(d)
     layout_behaviours(d, nb)
+    if nx:
+        if nx[0] == "x":
+            layout_numbered(d, nx[1:])
+        else:
+            layout_dk5a(d, nx[1:])
     if ng:      # không hành vi nào được giải trình: bỏ 2 đoạn hướng dẫn thủ tục giải trình
         for p in list(paragraphs(d)):
             if re.match(r"^Trong thời hạn 0[25] ngày làm việc, kể từ ngày lập biên bản này", para_text(p)):
@@ -447,7 +610,7 @@ def prune_members(doc, values):
     for p in list(paragraphs(doc)):
         t = para_text(p)
         m = re.match(r"^- Họ tên: \[họ tên thành viên ([3-8])\]", t)
-        kill = bool(m and not values.get("kt_tv%s_hoten" % m.group(1)))
+        kill = bool(m and not values.get("kt_tv%s_hoten" % m.group(1)) and int(m.group(1)) > int(values.get("xr_kt_tv") or 0))
         kill = kill or (t.startswith("- Các giấy tờ khác: [") and not values.get("kt_giay_to_khac"))
         kill = kill or (t.strip() == "[ghi chú hồ sơ pháp lý]" and (not values.get("kt_ghi_chu_hoso") or values.get("kt_hide_kt_ghi_chu_hoso")))
         kill = kill or (t.startswith("- Các giấy tờ khác: [") and values.get("kt_hide_kt_giay_to_khac"))
@@ -552,13 +715,18 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
             values["khac_phuc"] = "Không có"
     nb = int(values.get("n_beh") or 0)
     ng = bool(values.get("gt_none"))
-    doc = _load(t["path"], strip, nb, ng)
+    nx = numbered_need(raw, code)
+    values["xr_kt_tv"] = str(raw.get("xr_kt_tv") or "")                  # dòng thêm chỉ áp dụng cho file xuất lần này, không sửa file mẫu gốc
+    doc = _load(t["path"], strip, nb, ng, nx)
     opt = (code == "qd2", values.get("co_bo_sung"), values.get("co_khac_phuc"),
-           tuple(bool(values.get(k)) for k in ["kt_tv%d_hoten" % i for i in range(3, 9)] + ["kt_giay_to_khac", "kt_ghi_chu_hoso", "kt_hide_kt_noidung_them", "kt_hide_kt_noidung_khac", "kt_hide_kt_giay_to_khac", "kt_hide_kt_ghi_chu_hoso", "kt_hide_kt_can_cu"]) if code == "dk5a" else None)
-    key = (t["path"], os.path.getmtime(t["path"]), bool(strip), nb, ng, values.get("loai_vp"), opt)      # bản gốc chỉ đọc: nạp một lần, dùng lại
+           tuple(bool(values.get(k)) for k in ["kt_tv%d_hoten" % i for i in range(3, 9)] + [values.get("xr_kt_tv"), "kt_giay_to_khac", "kt_ghi_chu_hoso", "kt_hide_kt_noidung_them", "kt_hide_kt_noidung_khac", "kt_hide_kt_giay_to_khac", "kt_hide_kt_ghi_chu_hoso", "kt_hide_kt_can_cu"]) if code == "dk5a" else None)
+    key = (t["path"], os.path.getmtime(t["path"]), bool(strip), nb, ng, values.get("loai_vp"), opt, bool(values.get("hkd")), nx)      # bản gốc chỉ đọc: nạp một lần, dùng lại
     base = _BASE.get(key)
     if base is None:
-        base = _load(t["path"], strip, nb, ng)
+        base = _load(t["path"], strip, nb, ng, nx)
+        if values.get("hkd"):
+            import mau_them
+            mau_them.hkd_swap(base)
         prune_subject(base, values.get("loai_vp"))        # giữ bản gốc cùng cấu trúc đoạn với bản đang điền (để so sánh khi xem trước)
         if code == "qd2":
             prune_optional(base, values)
@@ -568,6 +736,9 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
         _BASE[key] = base
     filled = 0
     doc._sdt = bool(sdt)                              # chế độ "mở bằng Word": bọc chỗ điền thành ô nhập có thẻ để đồng bộ ngược
+    if values.get("hkd") and code.startswith("x_"):
+        import mau_them
+        mau_them.hkd_swap(doc)                        # hộ kinh doanh: đổi chữ "doanh nghiệp" theo mẫu hộ kinh doanh
     prune_subject(doc, values.get("loai_vp"))        # bỏ khối cá nhân/tổ chức không dùng (chỉ trên bản đang điền, bản gốc `base` giữ nguyên)
     if code == "qd2":
         prune_optional(doc, values)
@@ -576,6 +747,9 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
     for rule in mapping.RULES:
         if code in rule["forms"] and apply_rule(doc, rule, values) == "ok":
             filled += 1
+    if values.get("hkd") and not code.startswith("x_"):
+        import mau_them
+        mau_them.hkd_swap(doc)                        # mẫu có sẵn: đổi nhãn sau khi đã điền (để quy tắc điền vẫn nhận ra nhãn gốc)
     if values.get("loai_vp") in ("Cá nhân", "Tổ chức"):
         choose_placeholders(doc, values["loai_vp"])
     if split and not sdt and code == "dk5a":
@@ -599,7 +773,7 @@ def preview(raw, codes, tdir, edits=None, strip=True):
         _USED = field_forms()
     for code in codes:
         # bộ nhớ đệm: chỉ dựng lại khi dữ liệu mà biểu mẫu này thực sự dùng thay đổi
-        rel = {k: v for k, v in raw.items() if (code in _USED.get(k, ()) or k == "loai_vp") and str(v or "").strip()}
+        rel = {k: v for k, v in raw.items() if (code in _USED.get(k, ()) or k == "loai_vp" or k.startswith("xr_")) and str(v or "").strip()}
         t = scan_templates(tdir).get(code)
         mt = os.path.getmtime(t["path"]) if t and t.get("path") else 0
         key = (code, json.dumps(rel, sort_keys=True, ensure_ascii=False),

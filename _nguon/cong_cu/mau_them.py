@@ -238,6 +238,19 @@ def register(tdir):
         _ST["codes"].append(code)
         _ST["paths"].add(str(p))
         _ST["pcode"][str(p)] = code
+        _ex = []                                    # khối "Hành vi 3" của mẫu: nhân thêm ô cho hành vi thứ 4–6 (core.layout_behaviours nhân đoạn khi có nhiều hành vi)
+        for alias, kind in aliases:
+            _m = re.fullmatch(r"(hành vi vi phạm|điều khoản vi phạm|khung tiền phạt|tình tiết tăng nặng|số tiền phạt) 3", alias)
+            if _m:
+                _ex += [("%s %d" % (_m.group(1), _k), kind) for _k in range(4, 7)]
+        _top = {}                                  # dòng đánh số (hồ sơ pháp lý N…): chỉ thêm ô từ số lớn nhất của mẫu tới 60 (mỗi ô một lần)
+        for alias, kind in list(aliases):
+            _m = re.fullmatch(r"(hồ sơ pháp lý|kết quả kiểm tra thực tế|phát hiện vi phạm|họ tên thành viên|cấp bậc thành viên|chức vụ thành viên) (\d+)", alias)
+            if _m and int(_m.group(2)) >= 2:
+                _top[_m.group(1)] = (max(_top.get(_m.group(1), (0,))[0], int(_m.group(2))), kind)
+        for _name, (_mx, kind) in _top.items():
+            _ex += [("%s %d" % (_name, _k), kind) for _k in range(_mx + 1, 9 if "thành viên" in _name else 61)]
+        aliases = list(aliases) + [x for i, x in enumerate(_ex) if x not in aliases and x not in _ex[:i]]
         for alias, kind in aliases:
             key = shared.get(alias) if kind == "text" else None
             if key is None and kind == "text":
@@ -305,8 +318,10 @@ DERIVE = [
     (r"kiem_tra_thuong\w*_chuc_danh$", ["tc_chucdanh"]),
     (r"kiem_tra_thuong\w*_dia_diem_kiem_tra$", ["tc_diachi", "dia_diem_lap"]),
     (r"kiem_tra_thuong\w*_can_cu_kiem_tra$", ["kt_can_cu"]),
+    (r"kiem_tra_thuong\w*_bien_ban_lap_xong_hoi$", ["kt_gio_xong"]),
     # --- Báo cáo đề xuất xử phạt
     (r"bao_cao_de_xuat\w*_so_cccd_nguoi_dai_dien$", ["cn_cccd"]),
+    (r"bao_cao_de_xuat\w*_don_vi_lap_ho_so$", ["kt_nhan_donvi"]),
     (r"_gio_phut$", ["kt_gio", "vphc_gio"]),
     (r"_ngay_thang_nam$", ["kt_ngay", "vphc_ngay"]),
 ]
@@ -489,3 +504,20 @@ def _drop_empty_heads(recs):
             changed = True
         if not changed:
             break
+
+
+# Hộ kinh doanh: các nhãn của tổ chức được thay bằng nhãn của hộ kinh doanh (chỉ chữ cố định của mẫu, không đụng ô điền).
+HKD_SWAP = [
+    ("Số GCN đăng ký đầu tư/doanh nghiệp hoặc GP thành lập/đăng ký hoạt động", "Số GCN đăng ký hộ kinh doanh"),
+    ("Mã số doanh nghiệp", "Mã số hộ kinh doanh"),
+]
+
+
+def hkd_swap(doc):
+    import engine
+    for p in list(engine.paragraphs(doc)):
+        for a, b in HKD_SWAP:
+            t = engine.para_text(p)
+            i = t.find(a)
+            if i >= 0:
+                engine.replace_span(p, i, i + len(a), b)

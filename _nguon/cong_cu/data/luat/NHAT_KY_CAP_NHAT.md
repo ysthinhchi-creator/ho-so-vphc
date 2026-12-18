@@ -142,3 +142,28 @@ Ghi chú: dữ liệu chỉ hiện trong công cụ sau khi người dùng tắt
 - Kiểm tra chất lượng: luat.load_all() nạp 8 văn bản, không có dòng "BỎ QUA".
 - Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
 - Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục trước). Lưu ý: hạn mức Lawgical đang cạn, cân nhắc gói trả phí hoặc chuyển nguồn khác.
+
+## 15/12/2026 18:15 - Ngày lẻ, không tra cứu
+- Mục đã tra: ngày lẻ, không tra (không gọi Lawgical, tiết kiệm hạn mức).
+- Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
+- Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục trước). Mục 106/2025 chưa xác minh được từ 14/12 do hết hạn mức; ngày chẵn kế tiếp (16/12) sẽ có k khác theo vòng xoay.
+
+## 16/12/2026 14:50 - Ngày chẵn, tra 90/2026 (k=4)
+- Mục đã tra: 1 lượt Lawgical search_legal_docs "sửa đổi, bổ sung Nghị định số 90/2026/NĐ-CP".
+- Kết quả: NĐ 90/2026/NĐ-CP (xử phạt VPHC lĩnh vực y tế) có hiệu lực từ 15/05/2026 (Điều 115), thay thế NĐ 117/2020/NĐ-CP. Không thấy nghị định/VBHN nào sửa đổi, bổ sung hay thay thế. Các kết quả khác là văn bản không liên quan (số trùng 90/2026 của địa phương, thông tư BCA).
+- Kiểm tra chất lượng: luat.load_all() nạp 8 văn bản, không có dòng "BỎ QUA". Số hành vi: 162 / 941 / 529 / 80 / 561 / 193 / 528 / 352 (tổng 3.346).
+- Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
+- Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục trước). Mục 106/2025 vẫn chưa xác minh từ 14/12 (hết hạn mức); k=5 (18/12) sẽ tra 330/2026.
+
+## 17/12/2026 11:30 - Ngày lẻ, không tra cứu
+- Mục đã tra: ngày lẻ, không tra (không gọi Lawgical, tiết kiệm hạn mức).
+- Kiểm tra chất lượng: luat.load_all() nạp 8 văn bản, không có dòng "BỎ QUA". Số hành vi: 162 / 941 / 529 / 80 / 561 / 193 / 528 / 352 (tổng 3.346).
+- Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
+- Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục đã ghi trước đó). Mục 106/2025 vẫn chưa xác minh; k=5 (18/12) sẽ tra 330/2026.
+
+## 18/12/2026 - Ngày chẵn, tra 330/2026 (k=5)
+- Mục đã tra: 1 lượt Lawgical search_legal_docs "sửa đổi, bổ sung Nghị định số 330/2026/NĐ-CP".
+- Kết quả: NĐ 330/2026/NĐ-CP (an ninh mạng, bảo vệ dữ liệu cá nhân) có hiệu lực từ 19/08/2026 (Điều 80). Không thấy nghị định/VBHN nào sửa đổi, bổ sung hay thay thế (các kết quả khác không liên quan).
+- Kiểm tra chất lượng: luat.load_all() nạp 8 văn bản, không có dòng "BỎ QUA".
+- Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
+- Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục trước; 106/2025 vẫn chưa xác minh từ 14/12, 283/2026 khoản 3 Điều 66 vẫn cần người duyệt).
