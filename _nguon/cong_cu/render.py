@@ -135,7 +135,7 @@ def para_html(p, idx, base_text, default_pt, with_edit=True, gen_text=None):
             css.append(f"text-indent:{pf.first_line_indent.pt:.1f}pt")
         body = seg_html(segs[0]) or "<br>"
         return f'<div class="{klass}"{attrs} style="{";".join(css)}">{body}</div>'
-    if len(norm) > 60:   # đoạn dài: dùng chế độ chữ chạy liền, tab là khoảng chấm cố định
+    if len(norm) > 60 or "\n" in norm:   # đoạn dài hoặc có ngắt dòng: dùng chế độ chữ chạy liền, tab là khoảng chấm cố định
         if pf.first_line_indent:
             css.append(f"text-indent:{pf.first_line_indent.pt:.1f}pt")
         out = []
@@ -229,7 +229,7 @@ def render_doc(doc, base_doc=None, with_edit=True, gen=None):
 PAGE_CSS = """
 .page{background:#fff;box-sizing:border-box;font-family:'Times New Roman',Times,serif;line-height:1.28;color:#000;
  transform-origin:top left}
-.p{white-space:pre-wrap;word-break:break-word;margin:0;min-height:1em;outline:none;border-radius:2px}
+.p{tab-size:36pt;white-space:pre-wrap;word-break:break-word;margin:0;min-height:1em;outline:none;border-radius:2px}
 .p.tabs{display:flex;align-items:baseline}
 .p .seg{min-width:0}
 .lead{flex:1 1 1.5em;min-width:1.2em;height:.8em;margin:0 2px;align-self:flex-end}

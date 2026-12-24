@@ -668,6 +668,7 @@ main{gap:8px;padding:0 8px 8px}
 #pv .page.flow table{width:100%!important;table-layout:auto!important}#pv .page.flow td{width:auto!important;overflow-wrap:anywhere}
 /* ===== gọn menu ===== */
 #bCheck,#bUndo{display:none!important}
+#left textarea{tab-size:4}
 .jsel{flex:none;font:600 13px/1.3 inherit;font-family:inherit;border:1px solid #e9c4c4;border-radius:8px;background:#fff;color:#ba0c2f;padding:6px 8px;box-shadow:0 3px 0 #dba9ad;cursor:pointer}
 .flist{max-height:52vh;overflow:auto}.fitem{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #f1d3d3;cursor:pointer;font-size:14px}.fitem input{width:18px;height:18px;accent-color:#ba0c2f}
 #qbar .qb{justify-content:flex-start}#qbar .qb .btn{flex:none!important;width:auto!important}
@@ -2164,6 +2165,7 @@ function hoanSua(){
 function veEbar(){const B=$("#ebar");B.innerHTML="";B.hidden=!SUA;if(!SUA)return;
   const b=(t,tip,f,c)=>h("button",{type:"button",class:"btn sm"+(c?" "+c:""),title:tip,onmousedown:e=>e.preventDefault(),onclick:f},t);
   B.append(b("↶","Hoàn tác lần thêm, xóa gần nhất",hoanSua),b("+ Dòng","Thêm dòng (phím Enter)",()=>suaCauTruc("padd")),b("− Dòng","Xóa dòng đang chọn",()=>suaCauTruc("pdel")),
+    b("⇥ Thụt","Thụt đầu dòng (phím Tab)",()=>{if(!pvEl.contains(document.activeElement))return toast("Đặt con trỏ vào chỗ cần thụt trước",2400);thut()}),
     b("+ Hàng","Thêm hàng bên dưới",()=>suaCauTruc("radd"),"tb"),b("− Hàng","Xóa hàng",()=>suaCauTruc("rdel"),"tb"),b("+ Cột","Thêm cột bên phải",()=>suaCauTruc("cadd"),"tb"),b("− Cột","Xóa cột",()=>suaCauTruc("cdel"),"tb"),
     b("Mẫu gốc","Bỏ hết chỗ đã sửa của biểu mẫu này",veMauGoc));trongBang()}
 function trongBang(){const el=SELI!=null&&paraOf(SELI),t=!!(el&&el.closest("td"));document.querySelectorAll("#ebar .tb").forEach(x=>x.hidden=!t)}
@@ -2238,6 +2240,11 @@ pvEl.addEventListener("input",e=>{
   const txt=extract(el).replace(/\n$/,""),base=el.dataset.t,i=+el.dataset.i,ed=S.edits[ACTIVE]=S.edits[ACTIVE]||{};
   if(txt===base){delete ed[i];el.classList.remove("edited")}else{ed[i]={i,base,text:txt};el.classList.add("edited")}
   $("#nEd").textContent=Object.keys(ed).length;$("#bUndo").style.display=Object.keys(ed).length?"":"none";save_draft()});
+const thut=()=>document.execCommand("insertText",false,"\t");
+pvEl.addEventListener("keydown",e=>{if(e.key==="Tab"&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&e.target.closest(".p[data-i]")){e.preventDefault();thut()}});
+/* ô nhập nhiều dòng: Tab ở đầu một dòng mới cũng thụt đầu dòng (nơi khác vẫn chuyển ô như cũ) */
+document.addEventListener("keydown",e=>{const t=e.target;if(e.key!=="Tab"||e.shiftKey||e.ctrlKey||e.altKey||t.tagName!=="TEXTAREA")return;
+  if(t.value[t.selectionStart-1]!=="\n")return;e.preventDefault();document.execCommand("insertText",false,"\t")});
 pvEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();if(!SUA&&e.target.closest(".p[data-i]"))document.execCommand("insertLineBreak")}});
 pvEl.addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text").replace(/\r?\n/g," ");e.preventDefault();document.execCommand("insertText",false,t)});
 $("#bUndo").onclick=()=>{if(!Object.keys(S.edits[ACTIVE]||{}).length)return toast("Chưa có chỗ nào sửa tay");S.edits[ACTIVE]={};save_draft();refreshPreview();toast("Đã bỏ các chỗ sửa tay của mẫu này")};
