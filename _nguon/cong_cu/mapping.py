@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 Khai báo: (1) danh sách thông tin cần nhập  (2) vị trí điền của từng thông tin trong từng biểu mẫu.
 
@@ -161,6 +161,8 @@ FIELDS = [
     ("gqxp_ngay", "6. Số - ngày - giờ các văn bản", "Quyết định giao quyền xử phạt: ngày", "date", ""),
 
     # --- quyết định xử phạt
+    ("tb_doituong", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Thông báo: mức phạt ghi cho", "choice:tổ chức|cá nhân|hộ kinh doanh", "Bỏ trống = theo loại đối tượng vi phạm"),
+    ("tb_vipham", "8. Kiểm tra cơ sở và thông báo gửi Công an phường/xã", "Thông báo: đoạn hành vi - quy định - mức phạt", "text", "Bỏ trống = tự viết theo hành vi và mức phạt đã chọn."),
     ("qd_thamquyen", "7. Quyết định xử phạt", "Chức danh + tên cơ quan ra quyết định", "text", "Dòng 'THẨM QUYỀN BAN HÀNH' (QĐ-XPVPHC)"),
     ("qd_can_cu_nghidinh", "7. Quyết định xử phạt", "Căn cứ: nghị định quy định xử phạt lĩnh vực cụ thể", "text", "Căn cứ (4) trong QĐ-XPVPHC"),
     ("qd_can_cu_khac", "7. Quyết định xử phạt", "Căn cứ khác (nếu có)", "text", "Căn cứ (5) trong QĐ-XPVPHC"),
@@ -473,7 +475,7 @@ S("qd2", "số QĐ giao quyền", "{gqxp_so}")
 S(("qd2", "tb1", "tb3"), "số QĐ", "{qd_so}")
 
 LAPNGAY = r"lập ngày\s*" + DATE_BLANK
-R(("xm", "qd2"), r"/BB-VPHC lập ngày", LAPNGAY, "lập ngày {vphc_ngay}", nth="all")
+R(("xm", "qd2"), r"/BB-VPHC lập ngày", r"(?<=/BB-VPHC )" + LAPNGAY, "lập ngày {vphc_ngay}")
 R("vphc", r"/BB-LV lập ngày", LAPNGAY, "lập ngày {lv_ngay}")
 R("qd2", r"/BB-XM lập ngày", LAPNGAY, "lập ngày {xm_ngay}")
 R("qd2", r"/BB-GTTT lập ngày", LAPNGAY, "lập ngày {gttt_ngay}")
@@ -575,7 +577,8 @@ S(("xm", "qd2"), "tình tiết tăng nặng", "{tinh_tiet_tang_nang}")
 S("vphc", "biện pháp ngăn chặn, bảo đảm xử lý", "{bien_phap_ngan_chan}")
 S("vphc", "tang vật, phương tiện bị tạm giữ", "{tam_giu}")
 S("vphc", "người có thẩm quyền xử phạt", "{co_quan_xu_phat}")
-S(("vphc", "lv", "qd2"), "họ tên cá nhân/người đại diện", "{nguoi_vp_ten}")
+S(("vphc", "lv"), "họ tên cá nhân/người đại diện", "{nguoi_bb_ten}")      # có người đại diện theo ủy quyền thì ghi người này
+S("qd2", "họ tên cá nhân/người đại diện", "{nguoi_vp_ten}")
 S("vphc", "lĩnh vực quản lý nhà nước", "{vphc_linhvuc}")
 S("vphc", "lý do lập biên bản tại trụ sở/địa điểm khác", "{vphc_ly_do_lap}")
 S("vphc", "địa điểm làm việc", "{vphc_dd_lamviec}")
@@ -616,25 +619,54 @@ S("qd2", "cơ quan, tổ chức phối hợp", "{noi_gui_biet}")
 
 # ---- Họ tên người ký (nằm dưới tiêu đề từng chức danh) -------------------------------------------------
 SIGN = r"\[họ tên người ký\]"
-def SG(form, anchor, key):
-    S(form, "họ tên người ký", "{%s}" % key, nth=0, anchor=anchor)
-SG("lv", r"^CỦA TỔ CHỨC CÓ LIÊN QUAN ĐẾN VỤ VIỆC", "nguoi_vp_ten")
-SG("lv", r"^NGƯỜI LẬP BIÊN BẢN", "nlap_hoten")
-SG("lv", r"^NGƯỜI CHỨNG KIẾN", "ck_hoten")
-SG("lv", r"^NGƯỜI NHẬN BIÊN BẢN", "nguoi_vp_ten")
-SG("vphc", r"^CỦA TỔ CHỨC VI PHẠM", "nguoi_vp_ten")
-SG("vphc", r"^NGƯỜI LẬP BIÊN BẢN", "nlap_hoten")
-SG("vphc", r"^ĐẠI DIỆN CHÍNH QUYỀN", "dcq_hoten")
-SG("vphc", r"^NGƯỜI PHIÊN DỊCH", "pd_hoten")
-SG("vphc", r"^NGƯỜI CHỨNG KIẾN", "ck_hoten")
-SG("vphc", r"^NGƯỜI NHẬN BIÊN BẢN", "nguoi_vp_ten")
-SG("xm", r"^CỦA TỔ CHỨC VI PHẠM", "nguoi_vp_ten")
-SG("xm", r"^NGƯỜI LẬP BIÊN BẢN", "nlap_hoten")
-SG("xm", r"^THÔNG TIN XÁC MINH", "cc_hoten")
-SG("qd2", r"^NGƯỜI NHẬN QUYẾT ĐỊNH", "nguoi_vp_ten")
-SG("vphc", r"^CỦA TỔ CHỨC BỊ THIỆT HẠI", "dd_thiet_hai")
-SG("xm", r"^CỦA TỔ CHỨC BỊ THIỆT HẠI", "dd_thiet_hai")
-SG("lv", r"^TỔ CHỨC BỊ THIỆT HẠI", "dd_thiet_hai")
+# Mỗi ô ký là một thông tin riêng của từng mẫu (ky_<mẫu>_<khoá gốc>): bỏ trống thì lấy theo khoá gốc,
+# gõ tên khác thì chỉ mẫu đó đổi.
+SIGNERS = []                          # (khoá riêng, khoá gốc)
+NGUOI_KY = "9. Người ký (chỉ đổi ở mẫu này)"
+
+
+def _ky(form, base, label):
+    key = "ky_%s_%s" % (form, base)
+    if all(k != key for k, _b in SIGNERS):
+        SIGNERS.append((key, base))
+        FIELDS.append((key, NGUOI_KY, label, "text", "Chỉ đổi người ký ở mẫu này; bỏ trống = lấy theo thông tin chung."))
+    return "{%s}" % key
+
+
+def SG(form, anchor, key, label):
+    S(form, "họ tên người ký", _ky(form, key, label), nth=0, anchor=anchor)
+
+
+SG("lv", r"^CỦA TỔ CHỨC CÓ LIÊN QUAN ĐẾN VỤ VIỆC", "nguoi_bb_ten", "BB làm việc - ký: người liên quan / được ủy quyền")
+SG("lv", r"^NGƯỜI LẬP BIÊN BẢN", "nlap_hoten", "BB làm việc - ký: người lập biên bản")
+SG("lv", r"^NGƯỜI CHỨNG KIẾN", "ck_hoten", "BB làm việc - ký: người chứng kiến")
+SG("lv", r"^NGƯỜI NHẬN BIÊN BẢN", "nguoi_bb_ten", "BB làm việc - ký: người nhận")
+SG("vphc", r"^CỦA TỔ CHỨC VI PHẠM", "nguoi_bb_ten", "BB vi phạm - ký: người vi phạm / được ủy quyền")
+SG("vphc", r"^NGƯỜI LẬP BIÊN BẢN", "nlap_hoten", "BB vi phạm - ký: người lập biên bản")
+SG("vphc", r"^ĐẠI DIỆN CHÍNH QUYỀN", "dcq_hoten", "BB vi phạm - ký: đại diện chính quyền")
+SG("vphc", r"^NGƯỜI PHIÊN DỊCH", "pd_hoten", "BB vi phạm - ký: người phiên dịch")
+SG("vphc", r"^NGƯỜI CHỨNG KIẾN", "ck_hoten", "BB vi phạm - ký: người chứng kiến")
+SG("vphc", r"^NGƯỜI NHẬN BIÊN BẢN", "nguoi_bb_ten", "BB vi phạm - ký: người nhận")
+SG("xm", r"^CỦA TỔ CHỨC VI PHẠM", "nguoi_vp_ten", "BB xác minh - ký: người vi phạm")
+SG("xm", r"^NGƯỜI LẬP BIÊN BẢN", "nlap_hoten", "BB xác minh - ký: người lập biên bản")
+SG("xm", r"^THÔNG TIN XÁC MINH", "cc_hoten", "BB xác minh - ký: người cung cấp thông tin")
+SG("qd2", r"^NGƯỜI NHẬN QUYẾT ĐỊNH", "nguoi_vp_ten", "Quyết định - ký: người nhận")
+SG("vphc", r"^CỦA TỔ CHỨC BỊ THIỆT HẠI", "dd_thiet_hai", "BB vi phạm - ký: bên bị thiệt hại")
+SG("xm", r"^CỦA TỔ CHỨC BỊ THIỆT HẠI", "dd_thiet_hai", "BB xác minh - ký: bên bị thiệt hại")
+SG("lv", r"^TỔ CHỨC BỊ THIỆT HẠI", "dd_thiet_hai", "BB làm việc - ký: bên bị thiệt hại")
+for _f, _n in (("qd2", "Quyết định"), ("tb1", "TB kết quả xử lý"), ("tb2", "TB kết quả kiểm tra"), ("tb3", "TB chấn chỉnh")):
+    R(_f, r"^(?:Đại tá|Thượng tá|Trung tá) [^;:,.]{4,40}$", r"^.*$", _ky(_f, "lanhdao", _n + " - cấp bậc, họ tên lãnh đạo ký"))
+_BG = "x_bien_ban_ban_giao"
+R(_BG, r"^\[cấp bậc thành viên 2\] \[họ tên thành viên 2\]$", r"^.*$", _ky("bg", "giao", "BB bàn giao - ký: bên bàn giao (cấp bậc, họ tên)"))
+R(_BG, r"^\[cấp bậc thành viên 8\] \[họ tên thành viên 8\]$", r"^.*$", _ky("bg", "nhan", "BB bàn giao - ký: bên nhận (cấp bậc, họ tên)"))
+
+# ---- Quyết định xử phạt: thẩm quyền ban hành --------------------------------------------------
+R("qd2", r"^THẨM QUYỀN BAN HÀNH", r"^THẨM QUYỀN BAN HÀNH.*$", "{qd_thamquyen}")
+# ---- Biên bản xác minh: căn cứ thêm biên bản làm việc -----------------------------------------
+S("xm", "số BB-LV", "{lv_so}")
+R("xm", r"/BB-LV lập ngày", r"(?<=/BB-LV )lập ngày\s*" + DATE_BLANK, "lập ngày {lv_ngay}")
+# ---- Thông báo: đoạn hành vi + quy định + mức phạt --------------------------------------------
+S(("tb1", "tb2", "tb3"), "nội dung hành vi và mức phạt", "{tb_vipham}")
 
 # ---- Các thông báo PC06 ------------------------------------------------------------------------------------
 SO = r"^\s*Số:.*TB-PC06"
@@ -697,4 +729,4 @@ for _k in range(1, 61):       # dòng thêm (core.layout_dk5a nhân đoạn khi 
     S(K, "dòng phát hiện vi phạm %d" % _k, "{dk5a_vipham_%d}" % _k)
 S(K, "ý kiến của cơ sở kinh doanh", "{kt_y_kien_cs}")
 S(K, "kết luận, kiến nghị", "{kt_ket_luan}")
-SG(K, r"^CÁN BỘ GHI BIÊN BẢN", "kt_ghi_bb")
+S(K, "họ tên người ký", "{kt_ghi_bb}", nth=0, anchor=r"^CÁN BỘ GHI BIÊN BẢN")

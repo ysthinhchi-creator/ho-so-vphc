@@ -28,10 +28,10 @@ def reorder():
     FORM_ORDER.sort(key=lambda c: (pref.get(c, 100), pos[c]))
 LONG = {"hanh_vi", "quy_dinh", "can_cu_lap_bb", "can_cu_xm", "qd_can_cu_nghidinh", "qd_can_cu_khac",
         "khac_phuc_cu_the", "phat_bo_sung_cu_the", "tam_giu", "thiet_hai_muc_do", "bien_phap_ngan_chan",
-        "qd_thamquyen", "co_quan_xu_phat", "nguoi_thiet_hai", "tc_giayphep", "cn_noio", "tc_diachi",
+        "qd_thamquyen", "co_quan_xu_phat", "nguoi_thiet_hai", "tc_giayphep", "cn_noio", "tc_diachi", "tb_vipham",
         "kt_ketqua", "kt_xuly", "kt_tailieu", "kt_can_cu", "kt_nganh_nghe", "kt_giay_to_khac", "kt_dichvu",
         "kt_noidung_khac", "kt_vipham", "kt_y_kien_cs", "kt_ket_luan", "kt_ghi_chu_hoso", "kt_noidung_them"}
-DERIVED = {"nguoi_vp_ten", "ten_nguoi_bi_phat", "hanh_vi_nt", "quy_dinh_nt", "dia_chi_co_so", "muc_phat_so"}
+DERIVED = {"nguoi_bb_ten", "nguoi_vp_ten", "ten_nguoi_bi_phat", "hanh_vi_nt", "quy_dinh_nt", "dia_chi_co_so", "muc_phat_so"}
 # thông tin dẫn xuất -> các ô nhập thật mà nó dựa vào (để biết ô nhập nào dùng cho biểu mẫu nào)
 MAXB = 30     # số hành vi tối đa trong một biên bản/quyết định (đủ rộng để coi như không giới hạn)
 ALIAS = {"hanh_vi_nt": ["hanh_vi"], "quy_dinh_nt": ["quy_dinh"], "ten_nguoi_bi_phat": ["cn_hoten", "tc_ten"],
@@ -44,6 +44,10 @@ ALIAS = {"hanh_vi_nt": ["hanh_vi"], "quy_dinh_nt": ["quy_dinh"], "ten_nguoi_bi_p
 for _k in range(1, MAXB + 1):
     ALIAS["hanh_vi_%d_p" % _k] = ["hanh_vi_%d" % _k]
     ALIAS["quy_dinh_%d_p" % _k] = ["quy_dinh_%d" % _k]
+ALIAS["nguoi_bb_ten"] = ["tc_uyquyen", "cn_hoten", "tc_daidien"]
+ALIAS["tb_vipham"] = ["hanh_vi", "quy_dinh", "muc_phat", "tb_doituong"]
+for _key, _base in mapping.SIGNERS:
+    ALIAS[_key] = ALIAS.get(_base, [] if _base in ("lanhdao", "giao", "nhan") else [_base])
 _PH = re.compile(r"\{(\w+)(?:\.\w)?\}")
 
 
@@ -61,6 +65,9 @@ def field_forms():
         used["gt_%d" % k] = {"vphc"}
     for _k in ("tc_thaydoi_lan", "tc_thaydoi_ngay", "tc_thaydoi_lan2", "tc_thaydoi_ngay2", "tc_thaydoi_lan3", "tc_thaydoi_ngay3"):
         used[_k] = set(used.get("tc_gcn_thaydoi", ()))
+    for k in range(1, MAXB + 1):          # thông báo ghép từng hành vi + mức phạt
+        for a in ("hanh_vi_%d", "quy_dinh_%d", "muc_phat_%d"):
+            used.setdefault(a % k, set()).update(("tb1", "tb2", "tb3"))
     used["loai_vp"] = set(mapping.ALL)
     used["co_bo_sung"] = used["co_khac_phuc"] = {"qd2"}
     for alias, reals in ALIAS.items():
@@ -78,7 +85,7 @@ def meta():
     used = field_forms()
     fields = []
     for key, group, label, typ, note in mapping.FIELDS:
-        forms = sorted(used.get(key, []), key=FORM_ORDER.index)
+        forms = sorted((f for f in used.get(key, []) if f in FORM_ORDER), key=FORM_ORDER.index)
         if not forms:
             continue
         fields.append(dict(key=key, group=group, label=label, type=typ, note=note, forms=forms, long=key in LONG, hint=HINTS.get(key, ""), src=(mau_them.sources(key) if key.startswith("x_") else []), sug=(mau_them.suggest(key) if key.startswith("x_") else [])))
@@ -252,12 +259,54 @@ def normalize(raw):
         g = g["full"] if isinstance(g, dict) else g
         out["kt_ket_luan"] = ("Yêu cầu đại diện cơ sở có mặt" + (" tại " + out["kt_hen_diadiem"].rstrip(" .") if out.get("kt_hen_diadiem") else "")
                               + (" vào lúc " + g if g else "") + " ngày " + d + " để làm rõ nội dung vi phạm.")
+    # biên bản làm việc / vi phạm: có người đại diện theo ủy quyền thì người này nhận biên bản và ký
+    out["nguoi_bb_ten"] = (out.get("tc_uyquyen") if tc else None) or out.get("nguoi_vp_ten")
+    out.setdefault("qd_thamquyen", "TRƯỞNG PHÒNG CẢNH SÁT QUẢN LÝ HÀNH CHÍNH VỀ TRẬT TỰ XÃ HỘI")
+    if not out.get("tb_vipham"):
+        doan = tb_violations(out, tc)
+        if doan:
+            out["tb_vipham"] = doan
+    for key, base in mapping.SIGNERS:
+        if not out.get(key) and out.get(base):
+            out[key] = out[base]
+    out = {k: v for k, v in out.items() if v not in (None, "")}
     if not out.get("kt_ghi_bb"):
         if out.get("kt_tv1_hoten"):
             out["kt_ghi_bb"] = ((out.get("kt_tv1_capbac") or "") + " " + out["kt_tv1_hoten"]).strip()
         elif out.get("nlap_hoten"):
             out["kt_ghi_bb"] = out["nlap_hoten"]
     return out, bad
+
+
+def tb_violations(v, tc):
+    """Đoạn hành vi trong các thông báo: hành vi, quy định tại ..., mức phạt đối với tổ chức/cá nhân; từ 2 hành vi có thêm dòng tổng."""
+    dt = v.get("tb_doituong") or ("hộ kinh doanh" if v.get("hkd") else ("tổ chức" if tc else "cá nhân"))
+    n = v.get("n_beh") or 0
+    items, amounts = [], []
+    for k in range(1, n + 1):
+        hv = str(v.get("hanh_vi_%d" % k) or "").strip().rstrip(" .;,")
+        if not hv and not v.get("quy_dinh_%d" % k):
+            continue
+        if len(hv) > 1 and hv[1].islower():
+            hv = hv[0].lower() + hv[1:]
+        tien = v.get("muc_phat_%d" % k) or (v.get("muc_phat_so") if n == 1 else None)
+        qd = str(v.get("quy_dinh_%d" % k) or "").strip()
+        s = hv + (", quy định tại " + qd if qd else "")
+        if tien:
+            s += ", mức phạt đối với %s là %s đồng" % (dt, tien)
+            amounts.append(int(re.sub(r"\D", "", str(tien)) or 0))
+        items.append(s)
+    if len(items) < 2:
+        return items[0] if items else ""
+    lines = ["- Hành vi %d: %s;" % (i, s) for i, s in enumerate(items, 1)]
+    tong = v.get("muc_phat_so")
+    if not tong and len(amounts) == len(items):
+        tong = "{:,}".format(sum(amounts)).replace(",", ".")
+    if tong:
+        lines.append("Tổng mức tiền phạt là: %s đồng" % tong)
+    else:
+        lines[-1] = lines[-1].rstrip(";")
+    return "\n" + "\n".join(lines)
 
 
 def detect_form(name):
@@ -641,8 +690,7 @@ def prune_blank(doc, code, values, post=False):
                 if nt != t:
                     set_para_text(p, nt.rstrip())
                     n += 1
-            elif code == "qd2" and ((not values.get("gttt_so") and re.match(r"^Căn cứ Biên bản phiên giải trình trực tiếp số:", t))
-                                    or (not values.get("gqxp_so") and re.match(r"^Căn cứ Quyết định số:\s*(?:[.…]+|\[[^\]]*\])\s*/QĐ-GQXP", t))):
+            elif code == "qd2" and not values.get("gttt_so") and re.match(r"^Căn cứ Biên bản phiên giải trình trực tiếp số:", t):
                 p._p.getparent().remove(p._p)
                 n += 1
             elif code == "vphc" and "<trụ sở cơ quan của người có thẩm quyền lập biên bản/địa điểm khác:>(*)" in t:
@@ -689,7 +737,7 @@ def prune_members(doc, values):
     return n
 
 
-def split_breaks(doc):
+def split_breaks(doc, skip=()):
     """Ô nhập nhiều dòng (bấm Enter) → tách thành các đoạn riêng, mỗi đoạn giữ nguyên định dạng (thụt đầu dòng, căn đều)."""
     import copy
     from engine import paragraphs
@@ -697,6 +745,8 @@ def split_breaks(doc):
     n = 0
     for p in list(paragraphs(doc)):
         el = p._p
+        if el in skip:                      # đoạn mẫu vốn đã có ngắt dòng (quốc hiệu, tiêu ngữ...): giữ nguyên
+            continue
         for r in [k for k in el if k.tag == W + "r" and k.find(W + "br") is not None and len([c for c in k if c.tag != W + "rPr"]) > 1]:
             parts, cur = [], []
             for c in r:
@@ -812,6 +862,8 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
     prune_blank(doc, code, values)
     if code == "dk5a":
         prune_members(doc, values)
+    from engine import paragraphs as _ps, para_text as _pt
+    had_br = {p._p for p in _ps(doc) if "\n" in _pt(p)}
     for rule in mapping.RULES:
         if code in rule["forms"] and apply_rule(doc, rule, values) == "ok":
             filled += 1
@@ -821,8 +873,8 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
         mau_them.hkd_swap(doc)                        # mẫu có sẵn: đổi nhãn sau khi đã điền (để quy tắc điền vẫn nhận ra nhãn gốc)
     if values.get("loai_vp") in ("Cá nhân", "Tổ chức"):
         choose_placeholders(doc, values["loai_vp"])
-    if split and not sdt and code == "dk5a":
-        split_breaks(doc)
+    if split and not sdt:
+        split_breaks(doc, had_br)
     from engine import paragraphs, para_text
     gen = [para_text(p) for p in paragraphs(doc)]
     applied = apply_edits(doc, edits)

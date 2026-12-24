@@ -15,6 +15,8 @@ BASE = HERE / "kiem_thu_lien_thong.json"
 
 def values(fields):
     v, mark = {}, {}
+    # ô ghi đè (người ký riêng, đoạn hành vi tự viết) bỏ qua: nhập vào sẽ che mất thông tin gốc cần kiểm tra
+    fields = [f for f in fields if f["key"] != "tb_vipham" and not f["key"].startswith("ky_")]
     for i, f in enumerate(fields):
         k, t = f["key"], f.get("type", "text")
         if t.startswith("choice:"):

@@ -840,6 +840,8 @@ function setBsKp(){
   put("co_bo_sung",!fl.length?"":known?(bs.length?"Có":"Không"):(fl.some(f=>f.bs)?"Có":"Không"));
   put("co_khac_phuc",!fl.length?"":known?(kp.length?"Có":"Không"):(fl.some(f=>f.kp)?"Có":"Không"));
   if(known){
+    const nd=uniq(es.map(e=>e.doc&&e.doc.so&&e.doc.ngay?`Nghị định số ${e.doc.so} ngày ${e.doc.ngay} của ${e.doc.co_quan||"Chính phủ"} ${String(e.doc.ten||"").replace(/^\s*Nghị định\s*/i,"").replace(/^./,c=>c.toLowerCase())}`.trim():"").filter(Boolean));
+    if(nd.length)put("qd_can_cu_nghidinh",nd.join("; "));
     put("phat_bo_sung",bs.length?uniq(bs.map(bsType)).join("; "):"Không có");put("phat_bo_sung_cu_the",bs.length?bs.join("; ")+".":"");
     put("khac_phuc",kp.length?kp.join("; "):"Không có");put("khac_phuc_cu_the",kp.length?kp.join("; ")+".":"")}
   else if(!B.length){put("phat_bo_sung","");put("phat_bo_sung_cu_the","");put("khac_phuc","");put("khac_phuc_cu_the","")}}
@@ -954,25 +956,47 @@ function behList(){
   box.append(h("div",{class:"binfo"},h("b",{},"Quyết định xử phạt: chỉ in mục nào chọn “Có”"),yn("co_bo_sung","Hình thức xử phạt bổ sung"),yn("co_khac_phuc","Biện pháp khắc phục hậu quả"),
     h("div",{class:"bnote"},"Tự xác định theo hành vi đã chọn; bạn có thể đổi lại nếu thấy không đúng.")));
   return box}
-/* ---- gợi ý tình tiết giảm nhẹ / tăng nặng → gợi ý mức phạt (tham khảo Điều 9, 10 Luật Xử lý vi phạm hành chính) ---- */
-const TT_G=["Đã ngăn chặn, làm giảm tác hại hoặc tự nguyện khắc phục hậu quả, bồi thường thiệt hại","Tự nguyện khai báo, thành thật hối lỗi","Vi phạm trong tình trạng bị kích động về tinh thần do hành vi trái pháp luật của người khác","Vi phạm do bị ép buộc hoặc bị lệ thuộc về vật chất, tinh thần","Là phụ nữ mang thai, người già yếu, người có bệnh hoặc khuyết tật làm hạn chế khả năng nhận thức","Vi phạm vì hoàn cảnh đặc biệt khó khăn không do mình gây ra","Vi phạm do trình độ lạc hậu"];
-const TT_T=["Vi phạm có tổ chức","Vi phạm nhiều lần trong cùng lĩnh vực hoặc tái phạm","Xúi giục, lôi kéo người chưa thành niên vi phạm; ép buộc người bị lệ thuộc vi phạm","Vi phạm đối với người chưa thành niên, người già, người khuyết tật, phụ nữ mang thai","Lăng mạ, phỉ báng người đang thi hành công vụ","Lợi dụng chức vụ, quyền hạn để vi phạm","Lợi dụng hoàn cảnh chiến tranh, thiên tai, dịch bệnh để vi phạm","Vi phạm có quy mô lớn, số lượng hoặc trị giá hàng hóa lớn","Sử dụng công nghệ cao để vi phạm"];
+/* ---- tình tiết giảm nhẹ / tăng nặng → mức phạt và thời hạn (Điều 9, 10, khoản 4 Điều 23 Luật XLVPHC; Điều 9 NĐ 118/2021 sửa bởi NĐ 68/2025) ---- */
+const TT_G=["Đã ngăn chặn, làm giảm bớt tác hại của vi phạm hành chính hoặc tự nguyện khắc phục hậu quả, bồi thường thiệt hại","Đã tự nguyện khai báo, thành thật hối lỗi; tích cực giúp đỡ cơ quan chức năng phát hiện, xử lý vi phạm","Vi phạm trong tình trạng bị kích động về tinh thần do hành vi trái pháp luật của người khác; vượt quá giới hạn phòng vệ chính đáng hoặc yêu cầu của tình thế cấp thiết","Vi phạm do bị ép buộc hoặc bị lệ thuộc về vật chất, tinh thần","Người vi phạm là phụ nữ mang thai, người già yếu, người có bệnh hoặc khuyết tật làm hạn chế khả năng nhận thức, điều khiển hành vi","Vi phạm vì hoàn cảnh đặc biệt khó khăn không do mình gây ra","Vi phạm do trình độ lạc hậu"];
+const TT_T=["Vi phạm có tổ chức","Vi phạm nhiều lần, tái phạm","Xúi giục, lôi kéo, sử dụng người chưa thành niên vi phạm; ép buộc người bị lệ thuộc vi phạm","Sử dụng người biết rõ đang mắc bệnh làm mất khả năng nhận thức, điều khiển hành vi để vi phạm","Lăng mạ, phỉ báng người đang thi hành công vụ; vi phạm có tính chất côn đồ","Lợi dụng chức vụ, quyền hạn để vi phạm","Lợi dụng chiến tranh, thiên tai, thảm họa, dịch bệnh hoặc khó khăn đặc biệt của xã hội để vi phạm","Vi phạm trong thời gian đang chấp hành hình phạt tù hoặc biện pháp xử lý hành chính","Tiếp tục vi phạm mặc dù người có thẩm quyền đã yêu cầu chấm dứt","Sau khi vi phạm đã trốn tránh, che giấu vi phạm","Vi phạm có quy mô lớn, số lượng hoặc trị giá hàng hóa lớn","Vi phạm đối với nhiều người, trẻ em, người già, người khuyết tật, phụ nữ mang thai"];
 let TTOPEN=false;
 const ttSel=(key,list)=>{const t=S.values[key]||"";return list.filter(x=>t.includes(x))};
-function ttToggle(key,label){const cur=(S.values[key]||"").split(/;\s*/).map(x=>x.trim().replace(/\.$/,"")).filter(Boolean);
-  const i=cur.indexOf(label);if(i>=0)cur.splice(i,1);else cur.push(label);setVal(key,cur.length?cur.join("; ")+".":"",true);renderLeft()}
-function ttLevel(){const g=ttSel("tinh_tiet_giam_nhe",TT_G).length,t=ttSel("tinh_tiet_tang_nang",TT_T).length;return g>t?"Thấp":t>g?"Cao":"Giữa"}
-function ttApply(lv){const k=orgK();(S.behs||[]).forEach(b=>{if(!b.fine)return;const kk=b.fine_org?(k===2?1:0.5):k,lo=toNum(b.fine.min)*kk,hi=toNum(b.fine.max)*kk;b.amount=lv==="Thấp"?lo:lv==="Cao"?hi:(lo+hi)/2});composeBeh();renderLeft()}
+function ttToggle(key,list,label){const cur=ttSel(key,list);const i=cur.indexOf(label);if(i>=0)cur.splice(i,1);else cur.push(label);
+  const extra=String(S.values[key]||"").split(/\.\s*|\n/).join(". ");let rest=extra;list.forEach(x=>{rest=rest.split(x).join("")});rest=rest.replace(/^[\s;.]+|[\s;.]+$/g,"").replace(/(;\s*){2,}/g,"; ");
+  const all=[...cur,...(rest?[rest]:[])];setVal(key,all.length?all.join("; ")+".":"",true);renderLeft()}
+const ttNet=()=>ttSel("tinh_tiet_tang_nang",TT_T).length-ttSel("tinh_tiet_giam_nhe",TT_G).length;
+/* giảm trừ một tăng nặng với một giảm nhẹ; còn từ 02 trở lên → tối thiểu/tối đa; còn 01 → nửa khung tương ứng (đề xuất điểm giữa nửa khung) */
+function ttCalc(lo,hi,net){const mid=(lo+hi)/2;
+  if(net>=2)return {v:hi,range:[hi,hi],why:"còn từ 02 tình tiết tăng nặng: áp dụng mức tối đa"};
+  if(net===1)return {v:(mid+hi)/2,range:[mid,hi],why:"còn 01 tình tiết tăng nặng: trên mức trung bình đến dưới mức tối đa"};
+  if(net===-1)return {v:(lo+mid)/2,range:[lo,mid],why:"còn 01 tình tiết giảm nhẹ: trên mức tối thiểu đến dưới mức trung bình"};
+  if(net<=-2)return {v:lo,range:[lo,lo],why:"còn từ 02 tình tiết giảm nhẹ: áp dụng mức tối thiểu"};
+  return {v:mid,range:[mid,mid],why:"không có hoặc đã giảm trừ hết tình tiết: mức trung bình của khung"}}
+const behRange=b=>{const k=orgK(),kk=b.fine_org?(k===2?1:0.5):k;return [toNum(b.fine.min)*kk,toNum(b.fine.max)*kk]};
+function ttApply(){const net=ttNet();(S.behs||[]).forEach(b=>{if(!b.fine)return;const [lo,hi]=behRange(b);b.amount=Math.round(ttCalc(lo,hi,net).v)});composeBeh();renderLeft()}
+/* hình thức bổ sung có thời hạn (tước giấy phép, đình chỉ): cũng theo mức trung bình, tăng nặng, giảm nhẹ */
+function ttTerms(){const out=[],net=ttNet();for(const b of S.behs||[]){const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);if(!e)continue;
+  for(const c of String(e.bo_sung||"").split(/;\s+(?=[A-ZĐ])/)){if(!applies(c,e))continue;const m=c.match(/từ\s+(\d+)\s*(tháng|ngày)?\s*đến\s+(\d+)\s*(tháng|ngày)/i);if(!m||!/Tước|Đình chỉ/i.test(c))continue;
+    const unit=m[4].toLowerCase(),f=unit==="tháng"?30:1,fu=(m[2]||unit).toLowerCase()==="tháng"?30:1,r=ttCalc(+m[1]*fu,+m[3]*f,net),d=Math.round(r.v);
+    const txt=unit==="tháng"?(Math.floor(d/30)?String(Math.floor(d/30)).padStart(2,"0")+" tháng":"")+(d%30?" "+(d%30)+" ngày":""):d+" ngày";
+    const head=c.match(/^(.*?)\s+(?:có thời hạn\s+)?từ\s+\d/i);const name=(head?head[1]:c).replace(/\s*(có thời hạn)?\s*$/i,"").trim();
+    const line=name+" trong thời hạn "+txt.trim();if(!out.some(o=>o.line===line))out.push({line,khung:"từ "+m[1]+" "+(m[2]||unit)+" đến "+m[3]+" "+unit,why:r.why})}}
+  return out}
 function ttPanel(){
-  if(!(S.behs||[]).some(b=>b.fine))return null;
+  const B=(S.behs||[]);if(!B.length)return null;
   const mk=(key,list,t)=>h("div",{},h("div",{class:"bnote",style:"font-weight:600;margin:6px 0 2px"},t),list.map(x=>h("label",{style:"display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:3px 0;cursor:pointer"},
-    h("input",{type:"checkbox",checked:ttSel(key,list).includes(x),onchange:()=>ttToggle(key,x)}),h("span",{},x))));
-  const lv=ttLevel(),ng=ttSel("tinh_tiet_giam_nhe",TT_G).length,nt=ttSel("tinh_tiet_tang_nang",TT_T).length;
-  const d=h("details",{class:"binfo",open:TTOPEN||ng+nt>0,ontoggle:e=>{TTOPEN=e.target.open}},h("summary",{style:"cursor:pointer;font-weight:700"},"Tình tiết giảm nhẹ / tăng nặng"+(ng+nt?` (${ng} giảm, ${nt} tăng)`:"")+" → gợi ý mức phạt"),
-    mk("tinh_tiet_giam_nhe",TT_G,"Giảm nhẹ"),mk("tinh_tiet_tang_nang",TT_T,"Tăng nặng"),
-    h("div",{style:"margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"},h("span",{class:"bnote"},ng+nt?`Nghiêng về mức ${lv.toLowerCase()} của khung.`:"Chưa có tình tiết nào: thường áp dụng mức giữa của khung."),
-      h("button",{class:"btn sm",onclick:()=>ttApply(lv)},"Áp dụng mức “"+lv+"”")),
-    h("div",{class:"bnote"},"Chỉ là gợi ý tham khảo Điều 9, 10 Luật Xử lý vi phạm hành chính; cần đối chiếu hồ sơ và quy định tại nghị định áp dụng."));
+    h("input",{type:"checkbox",checked:ttSel(key,list).includes(x),onchange:()=>ttToggle(key,list,x)}),h("span",{},x))));
+  const ng=ttSel("tinh_tiet_giam_nhe",TT_G).length,nt=ttSel("tinh_tiet_tang_nang",TT_T).length,net=nt-ng;
+  const rows=B.map((b,i)=>{if(!b.fine)return null;const [lo,hi]=behRange(b),r=ttCalc(lo,hi,net);
+    return h("div",{class:"bnote",style:"margin-top:4px"},h("b",{},"Hành vi "+(i+1)+": đề xuất "+vnd(r.v)),r.range[0]!==r.range[1]?" (được chọn trong khoảng "+vnd(r.range[0]).replace(" đồng","")+" – "+vnd(r.range[1])+")":"")});
+  const terms=ttTerms();
+  const d=h("details",{class:"binfo",open:TTOPEN||ng+nt>0,ontoggle:e=>{TTOPEN=e.target.open}},h("summary",{style:"cursor:pointer;font-weight:700"},"Tình tiết giảm nhẹ / tăng nặng"+(ng+nt?` (${ng} giảm, ${nt} tăng)`:"")+" → đề xuất mức phạt"),
+    mk("tinh_tiet_giam_nhe",TT_G,"Giảm nhẹ (Điều 9)"),mk("tinh_tiet_tang_nang",TT_T,"Tăng nặng (Điều 10)"),
+    h("div",{class:"bnote",style:"margin-top:8px"},"Cách tính: "+ttCalc(0,4,net).why+"."),rows,
+    rows.some(Boolean)?h("button",{class:"btn sm",style:"margin-top:6px",onclick:()=>ttApply()},"Áp dụng mức đề xuất"):null,
+    terms.length?h("div",{style:"margin-top:8px"},h("div",{class:"bnote",style:"font-weight:600"},"Hình thức xử phạt bổ sung có thời hạn"),terms.map(t=>h("div",{class:"bnote"},t.line+" (khung "+t.khung+")")),
+      h("button",{class:"btn sm",style:"margin-top:4px",onclick:()=>{["co_bo_sung","phat_bo_sung_cu_the"].forEach(k=>{if(!S.touched.includes(k))S.touched.push(k)});setVal("co_bo_sung","Có",false);setVal("phat_bo_sung_cu_the",terms.map(t=>t.line).join("; ")+".",false);renderLeft();toast("Đã ghi thời hạn vào quyết định",2200)}},"Ghi thời hạn vào quyết định")):null,
+    h("div",{class:"bnote",style:"margin-top:8px"},"Biện pháp khắc phục hậu quả và tịch thu tang vật không tăng, giảm theo tình tiết. Tình tiết đã là dấu hiệu định khung của hành vi thì không tính là tăng nặng. Đây là gợi ý, cần đối chiếu nguyên văn và hồ sơ trước khi ký."));
   return d}
 /* ---- gợi ý hành vi hay đi cùng: dựa trên các hồ sơ bạn đã xuất ---- */
 function pairsPanel(){
@@ -1299,8 +1323,8 @@ function fieldEl(f,pop){
     const isTxt=t==="text";      /* ô văn bản: khung nhiều dòng, tự giãn theo nội dung để dễ dán/chỉnh sửa */
     inp=h(isTxt?"textarea":"input",isTxt?{rows:1,"data-fk":k,placeholder:f.hint||(f.note&&f.note.length<40?f.note:"")}:{type:"text","data-fk":k,inputmode:"numeric",autocomplete:"off",maxlength:t==="date"?10:t==="time"?20:null,enterkeyhint:"next",placeholder:t==="date"?"dd/mm/yyyy (gõ 10122026, hn = hôm nay, +2 = sau ngày kiểm tra 2 ngày)":"hh:mm (gõ 1430 → 14:30; +30 = sau giờ trước 30 phút; bg = bây giờ)"});
     inp.value=val;if(dv)inp.placeholder=dv+"  (tự lấy từ phần nhập nhanh)";
-    if(isTxt){inp.classList.add("tx");setTimeout(()=>autoh(inp),0);inp.addEventListener("input",()=>autoh(inp));inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();nextField(inp)}});
-      inp.addEventListener("paste",e=>{const tx=(e.clipboardData||window.clipboardData).getData("text");if(/[\r\n]/.test(tx)){e.preventDefault();document.execCommand("insertText",false,tx.replace(/\s*[\r\n]+\s*/g," ").trim())}})}
+    const oneLine=/hoten|_ten$|capbac|chucvu|chucdanh|_so$|msdn|cccd|giayphep|quoctich|^ky_/.test(k);
+    if(isTxt){inp.classList.add("tx");setTimeout(()=>autoh(inp),0);inp.addEventListener("input",()=>autoh(inp));inp.addEventListener("paste",e=>{const tx=(e.clipboardData||window.clipboardData).getData("text");if(oneLine&&/[\r\n]/.test(tx)){e.preventDefault();document.execCommand("insertText",false,tx.replace(/\s*[\r\n]+\s*/g," ").trim())}})}
     inp.addEventListener("input",e=>{
       let v=e.target.value,done=false;
       const del=!!(e.inputType&&e.inputType.startsWith("delete"));
@@ -1311,7 +1335,7 @@ function fieldEl(f,pop){
       inp.classList.toggle("bad",!!v&&done===false&&((t==="date"&&v.length>=10&&!dateOk(v))||(t==="time"&&/^\d{1,2}:\d{2}$/.test(v)&&!timeOk(v))));
       setVal(k,v,true);
       if(done&&e.inputType&&e.inputType.startsWith("insert"))setTimeout(()=>nextField(inp),80)});
-    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();nextField(inp)}});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&(inp.tagName==="INPUT"||(oneLine&&!e.shiftKey)||e.ctrlKey||e.metaKey)){e.preventDefault();if(inp.tagName==="INPUT"||oneLine)nextField(inp)}});
     inp.addEventListener("blur",e=>{let v=e.target.value;
       if(t==="date"||t==="time"){const n=t==="date"?fmtDate(v,k):fmtTime(v,k);if(n!==v){e.target.value=v=n;setVal(k,n,true)}
         inp.classList.toggle("bad",!!v&&!(t==="date"?dateOk(v):timeOk(v)))}
@@ -1496,7 +1520,7 @@ function fpCard(pre){
     ))}
 
 /* ---- Kho địa bàn: phường/xã → công an phường, kho bạc, ngân hàng, mã chương… điền một lần ---- */
-const DBK=["phuong_xa","noi_gui_biet","kho_bac","ngan_hang","so_tk_nsnn","ma_co_quan","ma_chuong","ma_tieu_muc","han_nop_phat","qd_thamquyen","nguoi_ky_chucvu","dia_danh"];
+const DBK=["phuong_xa","noi_gui_biet","kho_bac","ngan_hang","so_tk_nsnn","ma_co_quan","ma_chuong","ma_tieu_muc","han_nop_phat","qd_thamquyen","nguoi_ky_chucvu","dia_danh","nguoi_thi_hanh","gqxp_so","gqxp_ngay"];
 function dbOpen(){const box=h("div",{style:"max-height:46vh;overflow:auto"});
   const draw=()=>{box.innerHTML="";const D=SET.diaban||[];
     if(!D.length)box.append(h("div",{class:"hint",style:"padding:8px 2px"},"Chưa có địa bàn nào. Điền xong các ô như Công an phường/xã, Kho bạc, mã chương… ở hồ sơ đang làm rồi bấm “Lưu bộ này làm địa bàn”; lần sau chọn một cái là điền hết."));
@@ -1622,8 +1646,16 @@ async function histSave(src,bump,typing){
 const histNow=()=>{const o={};HKEYS.forEach(f=>{if(S.values[f])o[f]=S.values[f]});return o};
 function histDelete(x){SET.history=(SET.history||[]).filter(y=>y!==x);api("/api/settings",{history:SET.history}).catch(()=>{});renderLeft()}
 /* ---- gợi ý khi gõ: nhớ các giá trị đã dùng (cơ quan, chức vụ, nơi cấp…) và hành vi hay đi cùng nhau ---- */
-const REC_RE=/^(kt_hen_diadiem|kt_tv|kt_can_cu|kt_nganh|kt_dichvu|kt_giay|kt_ban_|kt_noidung|kt_ket_luan|kt_y_kien|kt_vipham|kt_ghi|kt_daidien_chucvu|cn_quoctich|cn_nghenghiep|cn_noicap|tc_noicap|tc_chucdanh|nlap_|dcq_|ccto_coquan|ccto_chucvu|ck_nghenghiep|pd_nghenghiep|cc_nghenghiep|dia_danh|co_quan_xu_phat|qd_thamquyen|qd_can_cu_|kho_bac|ngan_hang|vphc_linhvuc|can_cu_|dia_diem_lap|vphc_dd_lamviec|nguoi_thi_hanh|bien_phap_ngan_chan)/;
+const REC_RE=/^(kt_hen_diadiem|kt_tv|kt_can_cu|kt_nganh|kt_dichvu|kt_giay|kt_ban_|kt_noidung|kt_ket_luan|kt_y_kien|kt_vipham|kt_ghi|kt_daidien_chucvu|cn_quoctich|cn_nghenghiep|cn_noicap|tc_noicap|tc_chucdanh|nlap_|dcq_|ccto_coquan|ccto_chucvu|ck_nghenghiep|pd_nghenghiep|cc_nghenghiep|dia_danh|co_quan_xu_phat|qd_thamquyen|qd_can_cu_|kho_bac|ngan_hang|vphc_linhvuc|can_cu_|dia_diem_lap|vphc_dd_lamviec|nguoi_thi_hanh|bien_phap_ngan_chan|noi_gui_biet|ma_co_quan|ma_chuong|ma_tieu_muc|han_nop_phat|qd_hieu_luc|so_tk_nsnn|tam_giu|gqxp_so|khac_phuc_han)/;
 const REC_SEED={cn_quoctich:["Việt Nam"],
+  qd_thamquyen:["TRƯỞNG PHÒNG CẢNH SÁT QUẢN LÝ HÀNH CHÍNH VỀ TRẬT TỰ XÃ HỘI"],
+  qd_can_cu_nghidinh:["Nghị định số 282/2025/NĐ-CP của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh, trật tự, an toàn xã hội; phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình","Nghị định số 106/2025/NĐ-CP của Chính phủ quy định xử phạt vi phạm hành chính về phòng cháy, chữa cháy và cứu nạn, cứu hộ"],
+  qd_can_cu_khac:["Nghị định số 118/2021/NĐ-CP ngày 23/12/2021 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Xử lý vi phạm hành chính, được sửa đổi, bổ sung bởi Nghị định số 68/2025/NĐ-CP ngày 18/3/2025","Nghị định số 189/2025/NĐ-CP của Chính phủ quy định chi tiết Luật Xử lý vi phạm hành chính về thẩm quyền xử phạt vi phạm hành chính, được sửa đổi, bổ sung bởi Nghị định số 311/2026/NĐ-CP ngày 06/8/2026","Nghị định số 96/2016/NĐ-CP ngày 01/7/2016 của Chính phủ quy định điều kiện về an ninh, trật tự đối với một số ngành, nghề đầu tư kinh doanh có điều kiện, được sửa đổi, bổ sung bởi Nghị định số 56/2023/NĐ-CP, Nghị định số 58/2026/NĐ-CP"],
+  kho_bac:["khu vực II"],
+  ngan_hang:["Ngân hàng Nông nghiệp và Phát triển nông thôn Việt Nam (Agribank) Chi nhánh Sài Gòn, số 20 đường Võ Văn Kiệt, phường Sài Gòn, TP. Hồ Chí Minh"],
+  ma_chuong:["009"],ma_tieu_muc:["4263","4278","4263, 4278"],han_nop_phat:["10"],khac_phuc_han:["10"],qd_hieu_luc:["ngày ký"],
+  nguoi_thi_hanh:["Đội 3 – Phòng Cảnh sát Quản lý hành chính về trật tự xã hội, Công an TP. Hồ Chí Minh"],
+  noi_gui_biet:["Công an phường nơi cơ sở hoạt động","Ủy ban nhân dân phường nơi cơ sở hoạt động","Sở Tài chính TP. Hồ Chí Minh"],
   kt_ket_luan:["Yêu cầu cơ sở chấp hành đúng các quy định của pháp luật về an ninh, trật tự.","Cơ sở chấp hành tốt các quy định, chưa phát hiện vi phạm.","Lập hồ sơ xử lý vi phạm hành chính theo quy định của pháp luật.","Yêu cầu cơ sở khắc phục các tồn tại nêu trên trong thời hạn 07 ngày và báo cáo bằng văn bản."],
   kt_vipham:["Không phát hiện vi phạm.","Cơ sở chưa xuất trình được sổ quản lý ngành nghề (Mẫu ĐK14) ban hành kèm theo Thông tư số 187/2026/TT-BCA ngày 13/11/2026;"],
   kt_noidung_them:["Kiểm tra sổ quản lý ngành nghề, sổ ghi chép thông tin khách","Kiểm tra hệ thống camera an ninh, thiết bị PCCC"],

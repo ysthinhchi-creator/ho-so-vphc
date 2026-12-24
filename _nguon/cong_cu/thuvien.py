@@ -83,6 +83,29 @@ def learn_docx(data):
     return res
 
 
+_QD = (("ma_co_quan", r"Mã cơ quan ra quyết định xử phạt\s*:\s*(\d{6,12})"),
+       ("ma_chuong", r"Mã chương\s*:?\s*(\d{3})\b"),
+       ("ma_tieu_muc", r"mã tiểu mục\)\s*:?\s*(\d{4}(?:\s*,\s*\d{4})*)"),
+       ("so_tk_nsnn", r"Tài khoản thu NSNN\s*:?\s*(\d{4}(?:\.\d+)+)"),
+       ("han_nop_phat", r"trong thời hạn\s*(\d{1,3})\s*ngày, kể từ ngày nhận được"),
+       ("kho_bac", r"Kho bạc Nhà nước\s+((?:Khu vực|khu vực)\s+[IVXL\d]+)"),
+       ("ngan_hang", r"tại (Ngân hàng [^\[\]…]{20,220}?Hồ Chí Minh)"),
+       ("nguoi_thi_hanh", r"^(?:\d\.\s*)?Gửi cho\s+(Đội [^\[\]…]{8,200}?)\s+để tổ chức thực hiện"),
+       ("qd_can_cu_nghidinh", r"^Căn cứ (Nghị định(?: số)? [^\[\]…]{20,600}?xử phạt vi phạm hành chính[^\[\]…]{0,600}?)\s*[;.]?$"),
+       ("qd_can_cu_khac", r"^Căn cứ (Nghị định(?: số)? (?![^;]*xử phạt)[^\[\]…]{20,600}?)\s*[;.]?$"))
+
+
+def learn_decision(paras):
+    """Câu từ riêng của quyết định xử phạt: căn cứ, Điều 3 (kho bạc, ngân hàng, mã ngân sách, đơn vị thực hiện)."""
+    out = []
+    for t in paras:
+        for key, pat in _QD:
+            m = re.search(pat, t)
+            if m:
+                out.append((key, m.group(1).strip()))
+    return out
+
+
 def learn_case(obj):
     """Hồ sơ đã lưu (.json của công cụ) -> list[(khoá ô, giá trị)]"""
     v = ((obj.get("state") or obj).get("values")) or {}
@@ -98,7 +121,7 @@ def learn_case(obj):
 def learn_bytes(name, data):
     n = name.lower()
     if n.endswith(".docx"):
-        return learn_docx(data)
+        return learn_docx(data) + learn_decision(docx_paragraphs(data))
     if n.endswith(".json"):
         return learn_case(json.loads(data.decode("utf-8-sig")))
     return []
@@ -130,7 +153,7 @@ def scan(dirs, cache=None):
             key = str(p)
             seen.add(key)
             st = p.stat()
-            sig = [st.st_mtime, st.st_size]
+            sig = [st.st_mtime, st.st_size + 1_000_000_000]        # cộng hằng số: buộc đọc lại khi cách học thay đổi
             c = cache.get(key)
             if not c or c[:2] != sig:
                 try:
