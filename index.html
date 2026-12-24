@@ -525,6 +525,35 @@ body.wizon .mask{z-index:80!important}
 /* màu nhấn vàng cho nút xuất, biểu tượng mẫu */
 .hb.pri,.hb.pri:hover{background:linear-gradient(#ffdc6b,#f5c542);color:#4a1d00}
 .fpn .ic{width:15px;height:15px;color:var(--acc);margin-right:4px;vertical-align:-3px;flex:none}.fpn .ic svg{width:15px;height:15px}
+
+/* ===== bố cục theo việc + nút hình khối (lún khi bấm, nhún khi nhả) ===== */
+main.slim .jobs{gap:9px;margin-bottom:10px}main.slim .jobb{padding:7px 10px;gap:9px}main.slim .jobb small{display:none}main.slim .jobb b{font-size:13.5px}main.slim .jobb .ic,main.slim .jobb .ic svg{width:21px;height:21px}
+main.slim .fpg{margin-top:4px}main.slim #left .fpg .fpb{min-height:60px;font-size:11.5px;padding:8px 2px 6px}
+.jobs{display:flex;flex-direction:column;gap:12px;margin:2px 0 14px}
+.jobb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #ecd9d5;border-radius:14px;padding:11px 14px;background:#fff;color:#3a1512;font:inherit;cursor:pointer;box-shadow:0 5px 0 #d3aaa5,0 8px 14px #3a151214;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;user-select:none}
+.jobb .ic,.jobb .ic svg{width:28px;height:28px;flex:none}.jobb .ic svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.jobb .ic{color:var(--acc)}
+.jobb span:last-child{display:flex;flex-direction:column}.jobb b{font-size:15px}.jobb small{font-size:12px;opacity:.75}
+.jobb.on{background:linear-gradient(#b8302a,#9a1f19);border-color:#7f1712;color:#fff;box-shadow:0 5px 0 #5e100c,0 8px 14px #5e100c40}.jobb.on .ic{color:#ffd45c}
+.jobb:active{transform:translateY(5px);box-shadow:0 0 0 #d3aaa5}
+#left .fpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 8px;margin-bottom:14px}
+#left .fpg .fpb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px 3px 8px;min-height:68px;border-radius:12px;font-size:12px;box-shadow:0 4px 0 #d3aaa5}
+#left .fpg .fpb .fpn{display:flex;flex-direction:column;align-items:center;gap:3px;white-space:normal;line-height:1.2}
+#left .fpg .fpb .fpn i{position:absolute;left:6px;top:4px;font-size:10px}
+#left .fpg .fpb .fpn .ic,#left .fpg .fpb .fpn .ic svg{width:22px;height:22px;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#left .fpg .fpb small{display:block;position:absolute;right:3px;top:-7px}
+#left .fpg .fpb.on{border:2px solid var(--acc);background:#fdeeec;box-shadow:0 4px 0 #a8231c}
+#left .fpg .fpb:active{transform:translateY(4px);box-shadow:0 0 0 #d3aaa5}
+.jobfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-bottom:6px}
+.jobfoot .go{flex:1;justify-content:center;min-height:44px;font-weight:700;background:linear-gradient(#ffdc6b,#f5c542);border-color:#d9a716;color:#4a1d00}.jobfoot .go .ic{color:#4a1d00}
+.btn,.btn:hover{box-shadow:0 4px 0 #d0b5b0,0 6px 10px #2d222014}
+.btn.pri,.btn.pri:hover{box-shadow:0 4px 0 #6e140f,0 7px 12px #b3261e40}
+.jobfoot .go,.jobfoot .go:hover{background:linear-gradient(#ffdc6b,#f5c542);box-shadow:0 4px 0 #a87d0a,0 7px 12px #a87d0a30}
+.btn:active,.jobfoot .go:active{transform:translateY(4px)!important;box-shadow:0 0 0 #d0b5b0!important}
+.hb{box-shadow:0 3px 0 #00000055}.hb:active{transform:translateY(3px)!important;box-shadow:none}
+#fab{box-shadow:0 5px 0 #4a0c0c,0 10px 18px #0004}#fab:active{transform:translateY(5px);box-shadow:none}
+.nhun{animation:nhun .38s ease-out}
+@keyframes nhun{0%{transform:translateY(4px)}45%{transform:translateY(-4px)}72%{transform:translateY(2px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.nhun{animation:none}.jobb{transition:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a1616"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hồ sơ VPHC"><link rel="apple-touch-icon" href="icon-192.png"><style>#bWord,#bRoot{display:none!important}#vboot{position:fixed;inset:0;background:#7a1616f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:9999;font:15px Segoe UI,system-ui,sans-serif;text-align:center;padding:20px}#vboot small{opacity:.75;max-width:420px}#vupd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#7a1616;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 8px 26px #0006;display:none;gap:12px;align-items:center;z-index:9998;font:14px Segoe UI,system-ui,sans-serif}#vupd button{background:#f2c94c;color:#7a1616;border:0;border-radius:7px;padding:6px 12px;font-weight:700;cursor:pointer}</style></head>
 <body>
@@ -1199,7 +1228,7 @@ function renderLeft(){applySlim();drawStages();
     h("div",{class:"seg sm",style:"width:100%"},["Cá nhân","Tổ chức","Hộ kinh doanh"].map(x=>h("button",{class:loai===x?"on":"",style:"flex:1",title:"Đối tượng vi phạm",onclick:()=>setVal("loai_vp",x,true)},x))),
     loai==="Hộ kinh doanh"?h("div",{class:"hint",style:"margin-top:6px"},"Nhập thông tin hộ kinh doanh ở mục “Tổ chức vi phạm” (tên hộ, địa chỉ, GCN đăng ký hộ kinh doanh, chủ hộ = người đại diện). Mức phạt tính như CÁ NHÂN."):null);
   if(!slim()&&innerWidth>1000)L.append(h("button",{class:"btn sm",style:"margin:0 0 8px",title:"Quay về cột hẹp, nhập trực tiếp trên bản xem trước",onclick:()=>setList(false)},"◀ Thu gọn danh sách ô"));
-  if(slim()){L.append(h("div",{class:"card"},h("div",{class:"body"},subj,h("details",{class:"fpmore"},h("summary",{},"Tất cả biểu mẫu ▾"),fpBar(),fpGrid()))));
+  if(slim()){L.append(h("div",{class:"card"},h("div",{class:"body"},jobBar(),subj,fpGrid(),jobFoot(false),h("details",{class:"fpmore"},h("summary",{},"Chọn nhanh ▾"),fpBar()))));
     L.append(libCard());
     L.append(h("div",{id:"todo"},todoCard()||""));
     L.append(h("div",{id:"orph"},orphanCard()||""));
@@ -1398,7 +1427,7 @@ const shortName=f=>SHORTN[f.code]||f.name.replace(/^(Biên bản)/i,"BB").replac
 function fshort(c){if(c.startsWith("x_")){const f=META.forms.find(x=>x.code===c);return f?f.name.slice(0,16):c}return c.toUpperCase().replace("QD2","QĐ").replace("DK5A","ĐK5a")}
 /* biểu tượng theo loại mẫu */
 const FORM_IC={x_bien_ban_kiem_tra_thuong:"badge",dk5a:"badge",x_bien_ban_ban_giao:"package",tb2:"speaker",lv:"pen",xm:"search",vphc:"warn",qd2:"gavel",x_bao_cao_de_xuat_xu_phat:"report",tb3:"speaker",tb1:"send"};
-function fpGrid(){return h("div",{class:"fpg"},META.forms.map(f=>{const on=!!S.forms[f.code],p=PREV[f.code],b=on&&p?(p.error?"lỗi":(p.todo?p.todo+" chỗ trống":"✓ đủ")):(f.dyn?"Mẫu thêm":"");
+function fpGrid(){const cur=jobOf(ACTIVE);return h("div",{class:"fpg"},META.forms.filter(f=>ALLF||S.forms[f.code]||jobOf(f.code)===cur).map(f=>{const on=!!S.forms[f.code],p=PREV[f.code],b=on&&p?(p.error?"lỗi":(p.todo?p.todo+" chỗ trống":"✓ đủ")):(f.dyn?"Mẫu thêm":"");
   return h("button",{class:"fpb"+(on?" on":"")+(on&&ACTIVE===f.code?" cur":""),title:f.name+(on?(ACTIVE!==f.code?" — bấm để mở (bấm lần nữa để bỏ chọn)":" — đang mở"):" — bấm để chọn"),onclick:()=>{if(on&&ACTIVE!==f.code&&FOCUS){ACTIVE=f.code;closePop();renderLeft();drawTabs();drawPreview();if(!PREV[f.code])refreshPreview();return}undoPre();S.forms[f.code]=!on;exclPair(f.code);if(!on)ACTIVE=f.code;else if(ACTIVE===f.code){const nx=META.forms.find(x=>S.forms[x.code]);if(nx)ACTIVE=nx.code}save_draft();renderLeft();refreshPreview()}},h("span",{class:"fpn"},h("i",{},String(META.forms.indexOf(f)+1)),ic(FORM_IC[f.code]||"file-word"),shortName(f)),b?h("small",{class:/chỗ trống/.test(b)?"td":""},/chỗ trống/.test(b)?b.replace(" chỗ trống",""):b==="✓ đủ"?"✓":b):null)}))}
 const FPSETS=[["Bộ xử phạt",f=>["lv","xm","vphc","qd2","x_bao_cao_de_xuat_xu_phat","tb1"].includes(f.code)],["Bộ kiểm tra",f=>["dk5a","tb2","tb3"].includes(f.code)||(f.dyn&&f.code!=="x_bao_cao_de_xuat_xu_phat"&&f.code!=="x_bien_ban_kiem_tra_thuong")]];
 const KT_PAIR=["dk5a","x_bien_ban_kiem_tra_thuong"];      /* trong một hồ sơ chỉ dùng biên bản ĐK5a HOẶC biên bản kiểm tra thường */
@@ -1413,9 +1442,8 @@ function fpBar(){
     b("Chọn tất cả",()=>true,sel.size===META.forms.length,"Chọn mọi biểu mẫu"),
     b("Bỏ chọn tất cả",()=>false,sel.size===0,"Bỏ chọn mọi biểu mẫu (dữ liệu đã nhập vẫn giữ nguyên)"),
     h("span",{class:"sepv"}),
-    ...FPSETS.map(([t,fn])=>b(t,fn,same(fn),"Chọn sẵn đúng bộ này")),
-    b("Chỉ mẫu đang xem",f=>f.code===ACTIVE,sel.size===1&&sel.has(ACTIVE),"Chỉ giữ lại mẫu đang xem"))}
-function fpRefresh(){const g=document.querySelector(".fpg");if(g)g.replaceWith(fpGrid());const bar=document.querySelector(".fpbar");if(bar)bar.replaceWith(fpBar())}
+        b("Chỉ mẫu đang xem",f=>f.code===ACTIVE,sel.size===1&&sel.has(ACTIVE),"Chỉ giữ lại mẫu đang xem"))}
+function fpRefresh(){const j=document.querySelector(".jobs");if(j)j.replaceWith(jobBar());const g=document.querySelector(".fpg");if(g)g.replaceWith(fpGrid());const bar=document.querySelector(".fpbar");if(bar)bar.replaceWith(fpBar())}
 function qStatus(){const p=PREV[ACTIVE],n=selCodes().length,on=S.forms[ACTIVE]&&p&&!p.error,td=on?p.todo:null;
   const a="Đã chọn <b>"+n+"/"+META.forms.length+"</b> mẫu";
   if(!n)return a+" — hãy chọn ít nhất một biểu mẫu";
@@ -1430,10 +1458,35 @@ function barState(){
   if(c){const nb=c.querySelector(".nb");let n=0;try{const cs=codes();n=cs.length?checkIssues(cs).length:0}catch(e){}
     if(nb){nb.textContent=n;nb.style.display=n?"inline-block":"none"}}
   const f=$("#fab");if(f){const n=selCodes().length;f.querySelector(".fl").textContent="Xuất"+(n?" ("+n+")":"")}}
+/* ---- Bố cục theo việc: Đi kiểm tra · Xử phạt · Báo cáo ---- */
+const JOBS=[{id:"kt",ten:"Đi kiểm tra",mo:"Lập biên bản tại cơ sở",ic:"clipboard",codes:["x_bien_ban_kiem_tra_thuong","dk5a","x_bien_ban_ban_giao","tb2","tb3"]},
+  {id:"xp",ten:"Xử phạt",mo:"Từ làm việc đến quyết định",ic:"gavel",codes:["lv","xm","vphc","qd2","tb1"]},
+  {id:"bc",ten:"Báo cáo",mo:"Đề xuất lãnh đạo",ic:"report",codes:["x_bao_cao_de_xuat_xu_phat"]}];
+const jobOf=c=>(JOBS.find(j=>j.codes.includes(c))||JOBS[0]).id;       /* mẫu thêm mới chưa phân việc nằm ở "Đi kiểm tra" */
+const jobForms=id=>META.forms.filter(f=>jobOf(f.code)===id).map(f=>f.code);
+let ALLF=false;
+function jobDefault(id){const c=jobForms(id);if(id!=="kt")return c;
+  const bb=S.forms.dk5a?"dk5a":"x_bien_ban_kiem_tra_thuong";return c.filter(x=>x===bb||x==="x_bien_ban_ban_giao"||x==="tb2")}
+function goJob(id){const cur=jobOf(ACTIVE),sel=selCodes();
+  if(id===cur&&sel.some(c=>jobOf(c)===id))return;
+  undoPre();S.jobSel=S.jobSel||{};if(id!==cur)S.jobSel[cur]=sel.filter(c=>jobOf(c)===cur);
+  let next=(S.jobSel[id]||[]).filter(c=>jobForms(id).includes(c));if(!next.length)next=jobDefault(id);
+  if(!next.length)return;
+  META.forms.forEach(f=>{S.forms[f.code]=next.includes(f.code)});ALLF=false;ACTIVE=next[0];save_draft();renderLeft();refreshPreview()}
+function jobBar(){const cur=jobOf(ACTIVE);
+  return h("div",{class:"jobs"},JOBS.filter(j=>jobForms(j.id).length).map(j=>h("button",{type:"button",class:"jobb"+(j.id===cur?" on":""),"aria-pressed":String(j.id===cur),onclick:()=>goJob(j.id)},
+    ic(j.ic),h("span",{},h("b",{},j.ten),h("small",{},j.mo)))))}
+function startInput(btn){const c=btn.closest(".card"),n=c&&c.nextElementSibling;if(!n)return;n.scrollIntoView({behavior:"smooth",block:"start"});const i=n.querySelector("input:not([type=checkbox]),textarea");if(i)setTimeout(()=>i.focus({preventScroll:true}),450)}
+/* nút khối: nhún một nhịp sau khi bấm (kể cả khi giao diện vừa dựng lại nút đó) */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".jobb,.fpb,.btn,.hb,#fab,.seg button");if(!b||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cls=b.classList[0],txt=(b.querySelector("b,.fpn")||b).textContent;
+  setTimeout(()=>{const x=b.isConnected?b:[...document.querySelectorAll(cls?"."+cls:"button")].find(y=>(y.querySelector("b,.fpn")||y).textContent===txt);
+    if(!x)return;x.classList.remove("nhun");void x.offsetWidth;x.classList.add("nhun");setTimeout(()=>x.classList.remove("nhun"),420)},30)},true);
+const jobFoot=go=>h("div",{class:"jobfoot"},h("button",{type:"button",class:"btn sm",onclick:()=>{ALLF=!ALLF;fpRefresh()}},"Mẫu của việc khác"),go?h("button",{type:"button",class:"btn go",onclick:e=>startInput(e.currentTarget)},ic("pen"),"Bắt đầu nhập liệu"):null);
 function fpCard(pre){
-  return h("div",{class:"card"},h("h3",{},ic("clipboard"),"Đối tượng và biểu mẫu"),h("div",{class:"body"},pre||null,
+  return h("div",{class:"card"},h("h3",{},ic("clipboard"),"Đối tượng và biểu mẫu"),h("div",{class:"body"},jobBar(),pre||null,
     
-    h("label",{class:"fpfocus",style:"display:flex;gap:6px;align-items:center;font-size:12.5px;margin-bottom:8px;cursor:pointer"},h("input",{type:"checkbox",checked:FOCUS,onchange:e=>{FOCUS=e.target.checked;try{localStorage.setItem("vphc_focus",FOCUS?"1":"0")}catch(x){}renderLeft()}}),"Chỉ hiện ô của mẫu đang mở"),h("details",{class:"fpmore"},h("summary",{},"Chọn nhanh ▾"),fpBar()),fpGrid(),
+    h("label",{class:"fpfocus",style:"display:flex;gap:6px;align-items:center;font-size:12.5px;margin-bottom:8px;cursor:pointer"},h("input",{type:"checkbox",checked:FOCUS,onchange:e=>{FOCUS=e.target.checked;try{localStorage.setItem("vphc_focus",FOCUS?"1":"0")}catch(x){}renderLeft()}}),"Chỉ hiện ô của mẫu đang mở"),h("details",{class:"fpmore"},h("summary",{},"Chọn nhanh ▾"),fpBar()),fpGrid(),jobFoot(true),
     ))}
 
 /* ---- Kho địa bàn: phường/xã → công an phường, kho bạc, ngân hàng, mã chương… điền một lần ---- */
