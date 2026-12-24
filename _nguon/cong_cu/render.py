@@ -100,7 +100,11 @@ def para_html(p, idx, base_text, default_pt, with_edit=True, gen_text=None):
             style = f' style="font-size:{f[4]}pt"' if f[4] and abs(f[4] - default_pt) > 0.1 else ""
             out.append(f'<span class="{" ".join(k)}"{style}>{t}</span>' if (k or style) else t)
             i = j
-        return "".join(out)
+        body = "".join(out)
+        fi = p.paragraph_format.first_line_indent
+        if fi and fi.pt > 0:      # xuống dòng trong đoạn: file xuất tách thành đoạn riêng nên bản xem trước cũng thụt đầu dòng
+            body = body.replace("<br>", f'<br><span contenteditable="false" style="display:inline-block;width:{fi.pt:.1f}pt;text-indent:0"></span>')
+        return body
 
     pf = p.paragraph_format
     al = p.alignment if p.alignment is not None else (p.style.paragraph_format.alignment if p.style is not None else None)

@@ -475,6 +475,9 @@ body.wizon .mask{z-index:80!important}
 .ttamt{width:130px;font-weight:700}
 .ttrow{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid #f7e4df}
 .ttrow>span{color:var(--mut)}
+.ttask{margin:5px 0;font-size:12px}.ttask .bf{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.ttask .chip{margin:0;padding:4px 12px;border-radius:20px;border:1px solid #e3d4d0;background:#fff;color:#463733;font-weight:600;font-size:11.5px}
+.ttask .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .ttrow .bf{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .ttrow .bf .chip{margin:0;padding:3px 11px;border-radius:20px;border:1px solid #e3d4d0;background:#fff;color:#463733;font-weight:600;font-size:11.5px}
 .ttrow .bf .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -977,15 +980,15 @@ function behList(){
     h("div",{class:"bnote"},"Tự xác định theo hành vi đã chọn; bạn có thể đổi lại nếu thấy không đúng.")));
   return box}
 /* ---- tình tiết giảm nhẹ / tăng nặng RIÊNG TỪNG HÀNH VI (Điều 9, 10, khoản 4 Điều 23 Luật XLVPHC; Điều 9 NĐ 118/2021 sửa bởi NĐ 68/2025) ---- */
-const TT_G=["Đã ngăn chặn, làm giảm bớt tác hại của vi phạm hành chính hoặc tự nguyện khắc phục hậu quả, bồi thường thiệt hại","Đã tự nguyện khai báo, thành thật hối lỗi; tích cực giúp đỡ cơ quan chức năng phát hiện, xử lý vi phạm","Vi phạm trong tình trạng bị kích động về tinh thần do hành vi trái pháp luật của người khác; vượt quá giới hạn phòng vệ chính đáng hoặc yêu cầu của tình thế cấp thiết","Vi phạm do bị ép buộc hoặc bị lệ thuộc về vật chất, tinh thần","Người vi phạm là phụ nữ mang thai, người già yếu, người có bệnh hoặc khuyết tật làm hạn chế khả năng nhận thức, điều khiển hành vi","Vi phạm vì hoàn cảnh đặc biệt khó khăn không do mình gây ra","Vi phạm do trình độ lạc hậu"];
+const TT_G=["Đã ngăn chặn, làm giảm bớt tác hại của vi phạm hành chính hoặc tự nguyện khắc phục hậu quả, bồi thường thiệt hại","Đã tự nguyện khai báo, thành thật hối lỗi; tích cực giúp đỡ cơ quan chức năng phát hiện, xử lý vi phạm","Vi phạm trong tình trạng bị kích động về tinh thần do hành vi trái pháp luật của người khác; vượt quá giới hạn phòng vệ chính đáng hoặc yêu cầu của tình thế cấp thiết","Vi phạm do bị ép buộc hoặc bị lệ thuộc về vật chất, tinh thần","Người vi phạm là phụ nữ mang thai, người già yếu, người có bệnh hoặc khuyết tật làm hạn chế khả năng nhận thức, điều khiển hành vi","Vi phạm vì hoàn cảnh đặc biệt khó khăn không do mình gây ra","Vi phạm do trình độ lạc hậu","Cá nhân, tổ chức vi phạm có thành tích xuất sắc trong sản xuất, chiến đấu, học tập hoặc công tác","Người vi phạm là người có công với cách mạng hoặc là cha đẻ, mẹ đẻ, vợ, chồng, con đẻ, con nuôi của liệt sĩ, người có công nuôi liệt sĩ","Vi phạm lần đầu mà hành vi vi phạm có mức tối đa của khung tiền phạt đến 5.000.000 đồng đối với cá nhân hoặc đến 10.000.000 đồng đối với tổ chức","Vi phạm trong trường hợp thực hiện nhiệm vụ, giải pháp đổi mới, sáng tạo, vì lợi ích chung"];
 const TT_T=["Vi phạm có tổ chức","Vi phạm nhiều lần, tái phạm","Xúi giục, lôi kéo, sử dụng người chưa thành niên vi phạm; ép buộc người bị lệ thuộc vi phạm","Sử dụng người biết rõ đang mắc bệnh làm mất khả năng nhận thức, điều khiển hành vi để vi phạm","Lăng mạ, phỉ báng người đang thi hành công vụ; vi phạm có tính chất côn đồ","Lợi dụng chức vụ, quyền hạn để vi phạm","Lợi dụng chiến tranh, thiên tai, thảm họa, dịch bệnh hoặc khó khăn đặc biệt của xã hội để vi phạm","Vi phạm trong thời gian đang chấp hành hình phạt tù hoặc biện pháp xử lý hành chính","Tiếp tục vi phạm mặc dù người có thẩm quyền đã yêu cầu chấm dứt","Sau khi vi phạm đã trốn tránh, che giấu vi phạm","Vi phạm có quy mô lớn, số lượng hoặc trị giá hàng hóa lớn","Vi phạm đối với nhiều người, trẻ em, người già, người khuyết tật, phụ nữ mang thai"];
 /* nhận tình tiết từ mô tả bằng từ khóa (chạy tại máy, người dùng luôn kiểm tra lại). ["g"|"t", thứ tự trong danh sách, mẫu] */
 const TT_RX=[["g",0,/ngăn chặn|làm giảm( bớt)? (tác hại|hậu quả)|tự nguyện khắc phục|bồi thường/],["g",1,/tự nguyện khai báo|thành thật|thành khẩn|hối lỗi|ăn năn|tích cực (giúp đỡ|hợp tác|phối hợp)/],
 ["g",2,/bị kích động|phòng vệ chính đáng|tình thế cấp thiết/],["g",3,/bị ép buộc|bị cưỡng ép|bị lệ thuộc/],["g",4,/(người vi phạm|đương sự|chủ (hộ|cơ sở))[^.]{0,30}(mang thai|già yếu|khuyết tật|bị bệnh)|đang mang thai|già yếu/],
-["g",5,/hoàn cảnh (đặc biệt )?khó khăn/],["g",6,/trình độ lạc hậu/],["t",0,/vi phạm có tổ chức/],["t",1,/nhiều lần/],["t",2,/(xúi giục|lôi kéo|sử dụng|ép buộc)[^.]{0,30}(chưa thành niên|trẻ em|người bị lệ thuộc)/],
+["g",5,/hoàn cảnh (đặc biệt )?khó khăn/],["g",6,/trình độ lạc hậu/],["g",7,/thành tích xuất sắc/],["g",8,/người có công|liệt sĩ|thương binh|bệnh binh/],["g",9,/vi phạm lần đầu|lần đầu (tiên )?vi phạm/],["g",10,/đổi mới[, ]+(và )?sáng tạo/],["t",0,/vi phạm có tổ chức/],["t",2,/(xúi giục|lôi kéo|sử dụng|ép buộc)[^.]{0,30}(chưa thành niên|trẻ em|người bị lệ thuộc)/],
 ["t",3,/tâm thần|mất khả năng nhận thức/],["t",4,/lăng mạ|phỉ báng|chửi bới|côn đồ/],["t",5,/lợi dụng chức vụ|lợi dụng quyền hạn/],["t",6,/lợi dụng (thiên tai|dịch|chiến tranh|thảm họa)/],["t",7,/đang chấp hành (hình phạt|biện pháp xử lý)/],
 ["t",8,/tiếp tục vi phạm|yêu cầu chấm dứt/],["t",9,/trốn tránh|che giấu|bỏ trốn/],["t",10,/quy mô lớn|số lượng lớn|trị giá lớn/],["t",11,/vi phạm (đối với|với) (nhiều người|trẻ em|người già|người khuyết tật|phụ nữ mang thai)/]];
-const RX_TAI=/tái phạm|(đã|từng)( từng)?( bị)? (xử phạt|lập biên bản|bị phạt)|bị (xử )?phạt (về|đối với) (hành vi|lỗi)/;
+const RX_TAI=/tái phạm|(đã|từng)( từng)?( bị)?( ra quyết định)? (xử phạt|bị phạt)|bị (xử )?phạt (về|đối với) (hành vi|lỗi)/;
 const phuDinh=(t,i)=>/(^|\s)(không|chưa|chẳng)\s+(\S+\s+){0,2}$/.test(t.slice(Math.max(0,i-22),i));
 const coRx=(t,rx)=>{const m=t.match(rx);return !!m&&!phuDinh(t,m.index)};
 const DRX=/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/;
@@ -993,24 +996,45 @@ function toDate(x){if(x&&typeof x==="object")x=x.full||"";x=String(x||"");let m=
   m=x.match(DRX)||x.match(/(\d{1,2}) tháng (\d{1,2}) năm (\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null}
 const dmy=d=>d?String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear():"";
 const addM=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
-/* tái phạm: Điều 7 Luật XLVPHC — quá 06 tháng (cảnh cáo) hoặc 01 năm (hình thức khác) kể từ ngày chấp hành xong thì coi như chưa bị xử phạt */
+/* Luật XLVPHC — khoản 5 Điều 2: tái phạm = đã bị ra quyết định xử phạt, chưa hết thời hạn được coi là chưa bị xử phạt (Điều 7) mà lại thực hiện ĐÚNG hành vi đó.
+   Khoản 6 Điều 2: vi phạm nhiều lần = đã thực hiện đúng hành vi đó, chưa bị xử lý, chưa hết thời hiệu (Điều 6).
+   Điểm d khoản 1 Điều 3: vi phạm nhiều lần thì phạt từng lần, trừ khi Chính phủ quy định là tình tiết tăng nặng.
+   Không đủ dữ kiện thì hỏi, không tự suy đoán. */
 function taiPham(b){
-  const t=String(b.xm||"").toLowerCase();if(!coRx(t,RX_TAI))return null;
-  const xong=t.match(/(nộp (tiền )?phạt|nộp tiền|chấp hành xong|đã chấp hành)[^\d]{0,30}(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4}|\d{1,2} tháng \d{1,2} năm \d{4})/);
-  const dXong=toDate(b.prevXong)||(xong?toDate(xong[3]):null);
-  const rest=xong?t.replace(xong[0],""):t,dQd=toDate(b.prevNgay)||toDate((rest.match(DRX)||rest.match(/\d{1,2} tháng \d{1,2} năm \d{4}/)||[""])[0]);
+  const t=String(b.xm||"").toLowerCase(),tai=coRx(t,RX_TAI),lap=coRx(t,/nhiều lần/),chua=/chưa (bị )?(ra quyết định )?(xử phạt|xử lý)/.test(t);
+  if(!tai&&!lap&&!chua&&!coRx(t,/(đã|từng)( từng)?( có)?( bị)? (vi phạm|lập biên bản)/))return null;
+  const khac=/(hành vi|lỗi) khác|khác (với )?(hành vi|lỗi)|không cùng (một )?(hành vi|lỗi)/.test(t);
+  const cung=b.cung!==undefined?b.cung:khac?false:coRx(t,/cùng (một )?(hành vi|lỗi)|(hành vi|lỗi) (này|trên|nêu trên)/)?true:undefined;
+  const phat=b.daPhat!==undefined?b.daPhat:chua?false:tai?true:undefined,r={ok:false,cung,phat};
+  if(cung===undefined)return {...r,why:"chưa rõ lỗi trước đây có đúng là hành vi này không nên chưa tính tăng nặng"};
+  if(!cung)return {...r,why:"lỗi trước đây là hành vi khác nên không phải tái phạm hay vi phạm nhiều lần (khoản 5, 6 Điều 2 Luật XLVPHC)"};
+  if(phat===undefined)return {...r,why:"cần biết lần trước đã bị ra quyết định xử phạt hay chưa"};
   const V=S.values,nay=toDate(V.kt_ngay)||toDate(V.lv_ngay)||toDate(V.vphc_ngay)||new Date();
-  const cc=/cảnh cáo/.test(t),n=cc?6:12,han=cc?"06 tháng":"01 năm",r={dQd,dXong,nay};
-  if(dQd&&nay<dQd)return {...r,ok:false,why:"lần vi phạm này ("+dmy(nay)+") trước ngày quyết định xử phạt cũ nên không phải tái phạm"};
-  if(dXong)return nay<=addM(dXong,n)?{...r,ok:true,why:"còn trong thời hạn "+han+" kể từ ngày chấp hành xong "+dmy(dXong)}:{...r,ok:false,why:"đã quá "+han+" kể từ ngày chấp hành xong "+dmy(dXong)+": coi như chưa bị xử phạt"};
-  if(dQd&&nay<=addM(dQd,n))return {...r,ok:true,why:"mới "+han+" trở lại kể từ quyết định ngày "+dmy(dQd)+" nên chắc chắn còn trong thời hạn"};
-  return {...r,ok:false,hoi:true,why:dQd?"đã quá "+han+" kể từ ngày quyết định, cần ngày chấp hành xong để kết luận":"cần ngày quyết định xử phạt trước và ngày chấp hành xong"}}
+  const RD=/(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4}|\d{1,2} tháng \d{1,2} năm \d{4})/;
+  if(!phat){   /* vi phạm nhiều lần */
+    const d=toDate(b.prevVp)||toDate((t.match(RD)||[""])[0]),x={...r,nl:true,dVp:d};
+    if(!d)return {...x,hoi:true,why:"cần ngày của lần vi phạm trước để kiểm tra thời hiệu"};
+    if(nay<d)return {...x,hoi:true,why:"ngày lần vi phạm trước đang sau ngày vi phạm này, hãy kiểm tra lại"};
+    if(nay>addM(d,12))return {...x,why:"lần vi phạm ngày "+dmy(d)+" đã quá thời hiệu 01 năm nên không tính (lĩnh vực có thời hiệu 02 năm theo Điều 6 thì tự tích tình tiết)"};
+    x.dem=true;
+    return b.nl?{...x,ok:true,why:"vi phạm nhiều lần, tính là tăng nặng theo quy định của nghị định"}
+      :{...x,why:"vi phạm nhiều lần cùng hành vi: xử phạt từng lần, chỉ tính tăng nặng nếu nghị định của lĩnh vực quy định như vậy (điểm d khoản 1 Điều 3 Luật XLVPHC)"}}
+  const xong=t.match(new RegExp("(nộp (tiền )?phạt|nộp tiền|chấp hành xong|đã chấp hành|hết thời hiệu thi hành)[^\\d]{0,30}"+RD.source));
+  const dXong=toDate(b.prevXong)||(xong?toDate(xong[3]):null);
+  const rest=xong?t.replace(xong[0],""):t,dQd=toDate(b.prevNgay)||toDate((rest.match(RD)||[""])[0]);
+  const cc=/cảnh cáo/.test(t),n=cc?6:12,han=cc?"06 tháng":"01 năm",x={...r,dQd,dXong};
+  if(dQd&&nay<dQd)return {...x,hoi:true,why:"lần vi phạm này ("+dmy(nay)+") trước ngày quyết định xử phạt cũ nên không phải tái phạm"};
+  if(dXong)return nay<=addM(dXong,n)?{...x,ok:true,why:"tái phạm, còn trong thời hạn "+han+" kể từ ngày "+dmy(dXong)+" (Điều 7)"}:{...x,why:"đã quá "+han+" kể từ ngày "+dmy(dXong)+" nên được coi là chưa bị xử phạt (Điều 7)"};
+  if(dQd&&nay<=addM(dQd,n))return {...x,ok:true,why:"tái phạm, chưa quá "+han+" kể từ quyết định ngày "+dmy(dQd)+" nên chắc chắn còn trong thời hạn (Điều 7)"};
+  return {...x,hoi:true,why:dQd?"đã quá "+han+" kể từ ngày quyết định, cần ngày chấp hành xong hoặc ngày hết thời hiệu thi hành":"cần ngày quyết định xử phạt trước và ngày chấp hành xong"}}
 function ttDetect(b){const t=String(b.xm||"").toLowerCase(),out=new Set();
   TT_RX.forEach(([loai,i,rx])=>{if(coRx(t,rx))out.add((loai==="g"?TT_G:TT_T)[i])});
   const tp=taiPham(b);if(tp&&tp.ok)out.add(TT_T[1]);
-  if(tp&&!tp.ok&&!/nhiều lần/.test(t))out.delete(TT_T[1]);
   return out}
+const lanDauDuoc=b=>!!b.fine&&behRange(b)[1]<=(orgK()===2?10000000:5000000);
 function ttOf(b){const set=ttDetect(b);(b.them||[]).forEach(x=>set.add(x));(b.bo||[]).forEach(x=>set.delete(x));
+  if(orgK()===2)set.delete(TT_G[8]);                          /* điểm m: chỉ áp dụng cho cá nhân */
+  if(!lanDauDuoc(b)||set.has(TT_T[1]))set.delete(TT_G[9]);    /* điểm o: theo mức tối đa của khung; đã tái phạm thì không phải lần đầu */
   return {g:TT_G.filter(x=>set.has(x)),t:TT_T.filter(x=>set.has(x))}}
 const behNet=b=>{const t=ttOf(b);return t.t.length-t.g.length};
 function ttSet(b,label,on){b.them=(b.them||[]).filter(x=>x!==label);b.bo=(b.bo||[]).filter(x=>x!==label);(on?b.them:b.bo).push(label);
@@ -1047,9 +1071,18 @@ function ttResult(b,i){
   const out=h("div",{class:"ttres"}),T=ttOf(b),net=T.t.length-T.g.length,tp=taiPham(b),e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
   const chip=(x,cls,pre)=>h("span",{class:"ttchip "+cls},pre+x,h("button",{title:"Bỏ tình tiết này","aria-label":"Bỏ tình tiết",onclick:()=>ttSet(b,x,false)},ic("x")));
   out.append(h("div",{class:"ttchips"},T.t.map(x=>chip(x,"up","Tăng nặng: ")),T.g.map(x=>chip(x,"down","Giảm nhẹ: "))));
-  if(tp){out.append(h("div",{class:tp.ok?"ttnote":"ttnote warn"},"Tái phạm: "+tp.why+"."));
-    if(tp.hoi||b.prevNgay||b.prevXong){const inp=(k,lb,v)=>h("label",{},lb,h("input",{type:"text",inputmode:"numeric",placeholder:"dd/mm/yyyy",value:b[k]||dmy(v),onchange:ev=>{b[k]=ev.target.value;composeBeh();behRefresh()}}));
-      out.append(h("div",{class:"ttdates"},inp("prevNgay","Ngày quyết định phạt trước",tp.dQd),inp("prevXong","Ngày chấp hành xong",tp.dXong)))}}
+  if(tp){out.append(h("div",{class:tp.ok?"ttnote":"ttnote warn"},tp.why+"."));
+    const tinhLai=()=>{b.them=(b.them||[]).filter(x=>x!==TT_T[1]);b.bo=(b.bo||[]).filter(x=>x!==TT_T[1]);if(b.fine)b.auto=true;composeBeh();behRefresh();save_draft()};
+    const hoi=(cau,key,val,chon)=>out.append(h("div",{class:"ttask"},h("span",{},cau),h("div",{class:"bf"},chon.map(([n,v])=>h("button",{class:"chip"+(val===v?" on":""),onclick:()=>{b[key]=v;tinhLai()}},n)))));
+    hoi("Lỗi trước đây có phải chính hành vi này: “"+String(b.hanh_vi).replace(/[.;]+$/,"")+"”?","cung",tp.cung,[["Đúng hành vi này",true],["Hành vi khác",false]]);
+    if(tp.cung)hoi("Lần trước đã bị ra quyết định xử phạt chưa?","daPhat",tp.phat,[["Đã bị xử phạt",true],["Chưa bị xử phạt",false]]);
+    if(tp.dem)hoi("Nghị định của lĩnh vực này xử lý vi phạm nhiều lần thế nào?","nl",!!b.nl,[["Phạt từng lần",false],["Quy định là tăng nặng",true]]);
+    const inp=(k,lb,v)=>h("label",{},lb,h("input",{type:"text",inputmode:"numeric",placeholder:"dd/mm/yyyy",value:b[k]||dmy(v),onchange:ev=>{b[k]=ev.target.value;tinhLai()}}));
+    if(tp.cung&&tp.nl&&(tp.hoi||b.prevVp))out.append(h("div",{class:"ttdates"},inp("prevVp","Ngày vi phạm lần trước",tp.dVp)));
+    if(tp.cung&&tp.phat&&(tp.hoi||b.prevNgay||b.prevXong))out.append(h("div",{class:"ttdates"},inp("prevNgay","Ngày quyết định phạt trước",tp.dQd),inp("prevXong","Ngày chấp hành xong (hoặc hết thời hiệu thi hành)",tp.dXong)))}
+  const mt=String(b.xm||"").toLowerCase(),da=ttDetect(b);(b.them||[]).forEach(x=>da.add(x));
+  if(da.has(TT_G[9])&&!lanDauDuoc(b))out.append(h("div",{class:"ttnote warn"},"Không tính “vi phạm lần đầu”: khung tiền phạt của hành vi vượt 5 triệu (cá nhân) / 10 triệu (tổ chức) — điểm o khoản 1 Điều 9 Luật 40/2026."));
+  if(da.has(TT_G[8])&&orgK()===2)out.append(h("div",{class:"ttnote warn"},"Tình tiết người có công, thân nhân liệt sĩ chỉ áp dụng cho cá nhân."));
   if(b.fine){const [lo,hi]=behRange(b),r=ttCalc(lo,hi,net);
     const chon=[["Đề xuất",Math.round(r.v)],["Thấp",lo],["Giữa",(lo+hi)/2],["Cao",hi]];
     out.append(h("div",{class:"ttrow"},h("span",{},"Phạt tiền"),h("div",{},
@@ -1066,10 +1099,10 @@ function ttCard(b,i){
   if(b.auto===undefined)b.auto=!b.amount;
   const res=h("div",{id:"tt-res-"+i},ttResult(b,i));let timer;
   const ta=h("textarea",{class:"ttxm",rows:2,"aria-label":"Tình tiết xác minh hành vi "+(i+1),placeholder:"Tình tiết xác minh của hành vi này (để trống nếu không có). VD: Ngày 10/6/2026 đã bị xử phạt về hành vi này, nộp phạt ngày 15/6/2026.",
-    oninput:ev=>{b.xm=ev.target.value;clearTimeout(timer);timer=setTimeout(()=>{if(b.fine&&b.xm.trim())b.auto=true;composeBeh();behRefresh();save_draft()},600)}});
+    oninput:ev=>{b.xm=ev.target.value;delete b.cung;delete b.daPhat;delete b.nl;clearTimeout(timer);timer=setTimeout(()=>{if(b.fine&&b.xm.trim())b.auto=true;composeBeh();behRefresh();save_draft()},600)}});
   ta.value=b.xm||"";
   const list=(arr,t)=>h("div",{},h("div",{class:"ttnote",style:"font-weight:700"},t),arr.map(x=>h("label",{class:"ttck"},h("input",{type:"checkbox","data-tt":x,onchange:ev=>ttSet(b,x,ev.target.checked)}),h("span",{},x))));
-  const more=h("details",{open:!!b._open,ontoggle:ev=>{b._open=ev.target.open}},h("summary",{},"Tự chọn tình tiết"),list(TT_G,"Giảm nhẹ (Điều 9)"),list(TT_T,"Tăng nặng (Điều 10)"));
+  const more=h("details",{open:!!b._open,ontoggle:ev=>{b._open=ev.target.open}},h("summary",{},"Tự chọn tình tiết"),list(TT_G,"Giảm nhẹ (Điều 9; 4 mục cuối theo Luật 40/2026, được áp dụng từ ngày công bố — khoản 1 Điều 131)"),list(TT_T,"Tăng nặng (Điều 10)"));
   const card=h("div",{class:"ttcard",id:"tt-card-"+i},ta,res,more);ttSync(card,b);return card}
 function ttSync(card,b){const T=ttOf(b),on=new Set([...T.g,...T.t]);card.querySelectorAll("input[data-tt]").forEach(c=>{c.checked=on.has(c.dataset.tt)})}
 /* chỉ vẽ lại phần kết quả, giữ nguyên ô đang gõ */
