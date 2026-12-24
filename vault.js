@@ -15,10 +15,10 @@ const ITER=600000;
 /* ---------- thông báo lỗi tiếng Việt ---------- */
 function viMsg(j,st){
   const m=String((j&&(j.error_description||j.msg||j.message||j.error))||"");
-  if(/invalid login|invalid_credentials/i.test(m))return"Sai email hoặc mật khẩu.";
+  if(/invalid login|invalid_credentials/i.test(m))return"Sai tên đăng nhập hoặc mật khẩu.";
   if(/not confirmed/i.test(m))return"Tài khoản chưa được xác nhận. Hãy liên hệ người quản trị.";
   if(/rate limit|too many|over_.*rate/i.test(m)||st===429)return"Thao tác quá nhiều lần. Hãy chờ vài phút rồi thử lại.";
-  if(/password.*(short|least|weak)|weak_password/i.test(m))return"Mật khẩu quá yếu (cần tối thiểu 8 ký tự).";
+  if(/password.*(short|least|weak)|weak_password/i.test(m))return"Mật khẩu chưa đạt yêu cầu: từ 8 ký tự, chữ đầu viết hoa, có số và ký tự đặc biệt.";
   if(/same.*password|different from the old/i.test(m))return"Mật khẩu mới phải khác mật khẩu cũ.";
   if(/signups? .*disabled|not allowed/i.test(m))return"Chưa được cấp quyền. Hãy liên hệ người quản trị.";
   return m||("Lỗi máy chủ ("+st+")")}
@@ -115,29 +115,34 @@ async function refreshData(){
   }catch(e){}}
 
 /* ---------- giao diện đăng nhập ---------- */
-const CSS=`#va{position:fixed;inset:0;z-index:10001;background:radial-gradient(120% 120% at 0 0,#9c2a22,#7a1616 55%,#4a0c0c);display:flex;align-items:center;justify-content:center;padding:16px;font:15px "Segoe UI",system-ui,sans-serif;overflow:auto}
-#va .c{background:#fff;color:#2d2220;border-radius:18px;max-width:430px;width:100%;padding:26px 24px;box-shadow:0 24px 70px #0008}
-#va h2{margin:0 0 4px;font-size:20px;color:#7a1616}#va p{margin:6px 0 14px;color:#756663;font-size:13.5px;line-height:1.45}
-#va label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px;color:#51403c}
-#va input[type=email],#va input[type=password],#va input[type=text]{width:100%;border:1px solid #dfd6d4;border-radius:10px;padding:12px;font-size:16px;outline:none;box-sizing:border-box}
-#va input:focus{border-color:#b3261e;box-shadow:0 0 0 3px #b3261e26}
-#va .chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;margin:14px 0 0}#va .chk input{margin-top:3px}
-#va button.go{width:100%;margin-top:16px;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(#df534c,#b3261e);cursor:pointer}
-#va button.go:disabled{opacity:.55;cursor:default}
-#va button.sec{border:1px solid #dfd6d4;background:#fff;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer;color:#463733;margin:4px 6px 0 0;font-size:14px}
-#va a{color:#b3261e;cursor:pointer;font-size:13.5px;text-decoration:underline}#va .lk{display:flex;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap}
-#va .err{color:#b3261e;font-size:13.5px;margin-top:10px;min-height:18px}#va .ok{color:#15803d;font-size:13.5px;margin-top:10px}
-#va .code{font:700 19px/1.5 Consolas,monospace;background:#fdf7f5;border:1px dashed #e0706a;border-radius:12px;padding:14px;text-align:center;letter-spacing:1px;word-break:break-all;margin:10px 0;user-select:all}
-#va .warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;font-size:13px;color:#7a5a00;margin:10px 0}
-#va .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}#va .hd svg{width:38px;height:38px;flex:none}
-#va-stat{position:fixed;left:10px;bottom:10px;z-index:60;background:#291f1c;color:#fff;padding:7px 12px;border-radius:9px;font:13px "Segoe UI",system-ui,sans-serif;display:none;box-shadow:0 6px 18px #0005}
-#va-stat.err{background:#b3261e}
-@media(max-width:820px){#va-stat{bottom:70px}}`;
+const CSS=`#va{position:fixed;inset:0;z-index:10001;background:radial-gradient(90% 60% at 100% 45%,#a8122b,transparent 70%),#8f0d1f;display:flex;padding:16px;font:14px Inter,"Segoe UI",system-ui,sans-serif;overflow:auto}
+#va .c{background:#ffe2e2;color:#272b41;border-radius:16px;max-width:473px;width:100%;margin:auto;padding:30px clamp(20px,9vw,52px);box-shadow:0 24px 70px #0006;box-sizing:border-box;height:max-content}
+#va h2{margin:0 0 6px;font-size:21px;color:#ba0c2f;text-align:center;text-transform:uppercase}#va p{margin:6px 0 14px;color:#4d4650;font-size:13.5px;line-height:1.45}
+#va label{display:block;font-size:14px;margin:14px 0 6px;color:#1f1f29}#va label i{color:#e5484d;font-style:normal;margin-left:2px}
+#va input[type=password],#va input[type=text]{width:100%;height:40px;border:1px solid #dee2e6;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#272b41;outline:none;box-sizing:border-box}
+#va input:focus{border-color:#ba0c2f;box-shadow:0 0 0 3px #ba0c2f26}
+#va .pw{position:relative}#va .pw input{padding-right:46px}#va .eye{position:absolute;right:2px;top:2px;width:40px;height:36px;border:0;background:none;color:#5b5f73;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#va .eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#va .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:14px 0 0}#va .chk input{margin-top:3px;accent-color:#ba0c2f}
+#va button.go{width:100%;height:43px;margin-top:20px;border:0;border-radius:8px;font:700 16px Inter,"Segoe UI",system-ui,sans-serif;color:#fff;background:#ba0c2f;cursor:pointer}
+#va button.go:hover{background:#a50b29}#va button.go:disabled{opacity:.55;cursor:default}
+#va button.sec{border:1px solid #dee2e6;background:#fff;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:#ba0c2f;margin:4px 6px 0 0}
+#va a{color:#ba0c2f;cursor:pointer;font-weight:500}#va a:hover{text-decoration:underline}#va .lk{display:flex;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap}
+#va .err{color:#ba0c2f;font-size:13.5px;margin-top:10px;min-height:18px}#va .ok{color:#15803d;font-size:13.5px;margin-top:10px}
+#va .code{font:700 19px/1.5 Consolas,monospace;background:#fff;border:1px dashed #ba0c2f;border-radius:8px;padding:14px;text-align:center;letter-spacing:1px;word-break:break-all;margin:10px 0;user-select:all}
+#va .warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:10px 12px;font-size:13px;color:#7a5a00;margin:10px 0}
+#va .hd{text-align:center;color:#ba0c2f;border-bottom:1px solid #ba0c2f;padding-bottom:14px;margin-bottom:16px}#va .hd svg{width:82px;height:82px;display:block;margin:0 auto 10px}#va .hd b{display:block;font-size:16px}#va .hd span{display:block;font-size:13.5px;margin-top:4px}
+#va-stat{position:fixed;left:10px;bottom:10px;z-index:60;background:#291f1c;color:#fff;padding:7px 12px;border-radius:9px;font:13px Inter,"Segoe UI",system-ui,sans-serif;display:none;box-shadow:0 6px 18px #0005}
+#va-stat.err{background:#ba0c2f}
+@media(max-width:820px){#va-stat{bottom:70px}#va .hd svg{width:64px;height:64px}#va .c{padding-top:22px;padding-bottom:22px}}`;
 const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2 58 11v20c0 17-11 28-26 33C17 59 6 48 6 31V11z" fill="#f5c542"/><path d="M32 7 53 14.5V31c0 13-8 22-21 27C19 53 11 44 11 31V14.5z" fill="#8e1b1b"/><path d="M32 15 35.9 24 45.7 25 38.3 31.5 40.5 41.1 32 36.1 23.5 41.1 25.7 31.5 18.3 25 28.1 24z" fill="#f5c542"/><path d="M19 46q7-4 13 1 6-5 13-1" stroke="#f5c542" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
 let ov=null;
 function pane(html){if(!document.getElementById("va-css")){const s=document.createElement("style");s.id="va-css";s.textContent=CSS;document.head.append(s)}
   if(!ov){ov=document.createElement("div");ov.id="va";document.body.append(ov)}
-  ov.innerHTML='<div class="c"><div class="hd">'+LOGO+'<div><b style="font-size:16px;color:#7a1616">Lập hồ sơ xử phạt VPHC</b><div style="font-size:12px;color:#928481">Hồ sơ của bạn được mã hóa trước khi lưu</div></div></div>'+html+'</div>';return ov}
+  ov.innerHTML='<div class="c"><div class="hd">'+LOGO+'<b>PHÒNG CSQLHC VỀ TTXH</b><span>Công cụ lập hồ sơ xử phạt vi phạm hành chính</span></div>'+html+'</div>';return ov}
+/* tên đăng nhập là mã ngành dạng xxx-xxx; mật khẩu mới: từ 8 ký tự, chữ đầu viết hoa, có số và ký tự đặc biệt */
+const MA_NGANH=/^\d{3}-\d{3}$/;
+const loiMatKhau=p=>p.length<8?"Mật khẩu cần ít nhất 8 ký tự.":!/^\p{Lu}/u.test(p)?"Ký tự đầu tiên phải là chữ viết hoa.":!/\d/.test(p)?"Mật khẩu cần có ít nhất một chữ số.":!/[^\p{L}\p{N}\s]/u.test(p)?"Mật khẩu cần có ký tự đặc biệt, ví dụ @ hoặc #.":"";
+const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const $=s=>ov.querySelector(s);
 const closeOv=()=>{if(ov){ov.remove();ov=null}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -146,14 +151,21 @@ const setErr=(m,okk)=>{const e=$("#va-m");if(e){e.className=okk?"ok":"err";e.tex
 function onEnter(sel,fn){ov.querySelectorAll(sel).forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")fn()}))}
 
 function showLogin(){return new Promise(res=>{
-  pane('<h2>Đăng nhập</h2><p>Dùng tài khoản do người quản trị cấp.</p><label>Tên đăng nhập hoặc email</label><input id="va-em" type="text" autocomplete="off" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false"><label>Mật khẩu</label><input id="va-pw" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="chk"><input id="va-sh" type="checkbox"> Hiện mật khẩu để kiểm tra</label><button class="go" id="va-go">Đăng nhập</button><div id="va-m" class="err"></div><div class="lk"><a id="va-fg">Quên mật khẩu?</a></div><p style="font-size:12px;opacity:.7;margin-top:10px">Mật khẩu không được lưu lại: mỗi lần mở lại ứng dụng, bạn nhập mật khẩu và sau đó là <b>cụm khóa</b> bảo vệ hồ sơ.</p>');
-  const go=async()=>{let em=$("#va-em").value.trim().toLowerCase().replace(/\s+/g,""),pw=$("#va-pw").value;if(!em||!pw)return setErr("Nhập tên đăng nhập (hoặc email) và mật khẩu.");
+  pane('<h2>Đăng nhập</h2><label>Tên đăng nhập<i>*</i></label><input id="va-em" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mã ngành, dạng xxx-xxx"><label>Mật khẩu<i>*</i></label><div class="pw"><input id="va-pw" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Nhập mật khẩu của bạn"><button type="button" class="eye" id="va-sh" title="Hiện / ẩn mật khẩu" aria-label="Hiện mật khẩu">'+EYE+'</button></div><button class="go" id="va-go">Đăng nhập</button><div id="va-m" class="err"></div><div class="lk"><a id="va-fg">Quên mật khẩu?</a><a id="va-hd">Hướng dẫn đăng nhập</a></div>');
+  const go=async()=>{let em=$("#va-em").value.trim().toLowerCase().replace(/\s+/g,""),pw=$("#va-pw").value;if(!em||!pw)return setErr("Nhập tên đăng nhập và mật khẩu.");
+    if(!em.includes("@")&&!MA_NGANH.test(em))return setErr("Tên đăng nhập là mã ngành dạng xxx-xxx. Tài khoản cũ: nhập đầy đủ địa chỉ email.");
     if(!em.includes("@"))em+="@"+(C.domain||"vphc.vn");   /* chỉ gõ tên → tự ghép đuôi của đơn vị */
     busy($("#va-go"),true,"Đang đăng nhập…");setErr("");
     try{const j=await authReq("/auth/v1/token?grant_type=password",{email:em,password:pw});saveSess(mkSess(j));res()}
     catch(e){setErr(e.message);busy($("#va-go"),false)}};
-  $("#va-sh").onchange=e=>{$("#va-pw").type=e.target.checked?"text":"password"};
+  $("#va-sh").onclick=()=>{const p=$("#va-pw");p.type=p.type==="password"?"text":"password";$("#va-sh").setAttribute("aria-label",p.type==="text"?"Ẩn mật khẩu":"Hiện mật khẩu")};
+  /* gõ liền 6 số → tự chèn gạch nối */
+  $("#va-em").oninput=e=>{const x=e.target.value;if(/^\d{4,6}$/.test(x))e.target.value=x.slice(0,3)+"-"+x.slice(3)};
+  $("#va-hd").onclick=()=>showGuide().then(()=>res(showLogin()));
   $("#va-go").onclick=go;onEnter("#va-em,#va-pw",go);$("#va-fg").onclick=()=>showForgot().then(()=>res(showLogin()));$("#va-em").focus()})}
+function showGuide(){return new Promise(res=>{
+  pane('<h2>Hướng dẫn đăng nhập</h2><p><b>Tên đăng nhập</b> là mã ngành, dạng xxx-xxx.</p><p><b>Mật khẩu</b> ít nhất 8 ký tự, ký tự đầu là chữ viết hoa, có số và ký tự đặc biệt.</p><p>Đăng nhập xong, nhập tiếp <b>cụm khóa</b> để mở hồ sơ. Mật khẩu và cụm khóa không được lưu lại.</p><p>Chưa có tài khoản hoặc quên mật khẩu: báo người quản trị.</p><button class="go" id="va-go">Quay lại đăng nhập</button>');
+  $("#va-go").onclick=()=>res()})}
 function showForgot(){return new Promise(res=>{
   pane('<h2>Quên mật khẩu</h2><p>Tài khoản do người quản trị cấp <b>không có hộp thư</b> nên hệ thống không tự gửi được mật khẩu mới. Hãy báo tên đăng nhập của bạn cho người quản trị để được cấp lại mật khẩu. Nếu tài khoản của bạn dùng email thật, nhập email vào đây để nhận thư đặt lại.</p><label>Tên đăng nhập hoặc email</label><input id="va-em" type="text" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go" id="va-go">Gửi thư đặt lại</button><div id="va-m"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div><p class="hint" style="margin-top:12px">Lưu ý: đổi mật khẩu đăng nhập không làm mất hồ sơ, nhưng <b>cụm khóa</b> thì không cấp lại được — hãy giữ mã khôi phục đã được cấp khi tạo cụm khóa.</p>');
   $("#va-bk").onclick=()=>res();
@@ -163,8 +175,8 @@ function showForgot(){return new Promise(res=>{
     busy($("#va-go"),true,"Đang gửi…");
     try{await authReq("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email:em});setErr("Đã gửi (nếu email đúng). Hãy mở thư và bấm liên kết trong đó.",true)}catch(e){setErr(e.message)}busy($("#va-go"),false)}})}
 function showNewPass(title){return new Promise(res=>{
-  pane('<h2>'+esc(title)+'</h2><p>Mật khẩu đăng nhập, tối thiểu 8 ký tự. (Khác với cụm khóa bảo vệ hồ sơ.)</p><label>Mật khẩu mới</label><input id="va-p1" type="password" autocomplete="new-password"><label>Nhập lại</label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Lưu mật khẩu</button><div id="va-m" class="err"></div>');
-  const go=async()=>{const a=$("#va-p1").value,b=$("#va-p2").value;if(a.length<8)return setErr("Mật khẩu cần tối thiểu 8 ký tự.");if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
+  pane('<h2>'+esc(title)+'</h2><p>Ít nhất 8 ký tự, ký tự đầu là chữ viết hoa, có số và ký tự đặc biệt. (Khác với cụm khóa bảo vệ hồ sơ.)</p><label>Mật khẩu mới</label><input id="va-p1" type="password" autocomplete="new-password"><label>Nhập lại</label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Lưu mật khẩu</button><div id="va-m" class="err"></div>');
+  const go=async()=>{const a=$("#va-p1").value,b=$("#va-p2").value;const loi=loiMatKhau(a);if(loi)return setErr(loi);if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
     busy($("#va-go"),true,"Đang lưu…");try{await authReq("/auth/v1/user",{password:a},"PUT",await token());res()}catch(e){setErr(e.message);busy($("#va-go"),false)}};
   $("#va-go").onclick=go;onEnter("#va-p1,#va-p2",go)})}
 function showSetup(){return new Promise(res=>{

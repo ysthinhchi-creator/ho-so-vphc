@@ -468,6 +468,51 @@ main.slim .fpg{margin-top:4px}main.slim #left .fpg .fpb{min-height:60px;font-siz
 #stages .mtab.cur{background:linear-gradient(#b8302a,#9a1f19);border-color:#7f1712;color:#fff;box-shadow:0 4px 0 #5e100c}#stages .mtab.off{opacity:.65}
 #stsub:empty{display:none}
 @media(max-width:820px){#qUndo.dis,#qRedo.dis{display:none!important}}
+
+/* ===== giao diện đỏ đô – nền đỏ sẫm – thẻ hồng nhạt ===== */
+:root{--navy:#ba0c2f;--navy2:#8f0d1f;--acc:#ba0c2f;--ink:#272b41;--mut:#6b6577;--line:#f1d3d3;--bg:#fff5f5}
+body,button,input,textarea,select,#vboot{font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body{background:#8f0d1f}
+header{background:#8f0d1f;box-shadow:none;height:58px}header:after{display:none}
+.hb,.hb:hover{box-shadow:none;border-radius:8px}.hb:active{transform:translateY(1px)!important}
+.hb.pri,.hb.pri:hover{background:#fff;color:#ba0c2f;border-color:#fff}
+main{gap:8px;padding:0 8px 8px}
+#split{left:calc(var(--lw,clamp(420px,36vw,620px)) + 7px)}
+#left{background:#ffe2e2;border:0;border-radius:14px}
+#right{background:#fff;border-radius:14px;overflow:hidden}
+#qbar{background:#ffe2e2f2;border-color:#f1c4c4}
+.card,.impcard{border:0;border-radius:12px;box-shadow:none}
+.card>h3,.card>summary{text-transform:uppercase;font-size:12.5px;padding:11px 14px}.card>h3:before,.card>summary:before{display:none}
+.f input,.f textarea,.f select,.ttsel{border-color:#dee2e6;border-radius:8px}
+.seg{background:#fff}.seg button.on{background:#ba0c2f;color:#fff;box-shadow:none}
+.btn,.btn:hover{background:#fff;border:1px solid #e9c4c4;box-shadow:none;border-radius:8px;color:#272b41}
+.btn:hover{background:#fff5f5;transform:none}.btn:active{transform:translateY(1px)!important;box-shadow:none!important}
+.btn.pri,.btn.pri:hover,.jobfoot .go,.jobfoot .go:hover{background:#ba0c2f;border-color:#ba0c2f;color:#fff;box-shadow:none}
+.btn.pri:hover,.jobfoot .go:hover{background:#a50b29}.jobfoot .go .ic{color:#fff}
+.btn.on{background:#ffe2e2;border-color:#ba0c2f;box-shadow:none}
+.chip,.fpb,.klc,.sgb,.sgb.on{box-shadow:none}
+/* ba bước: một hàng */
+.jobs,main.slim .jobs{flex-direction:row;gap:6px;margin:0 0 10px}
+.jobb,main.slim .jobb{flex:1;flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:9px 4px;border:0;border-radius:10px;box-shadow:none;color:#272b41}
+.jobb small{display:none}.jobb b,main.slim .jobb b{font-size:13px}.jobb .ic,.jobb .ic svg,main.slim .jobb .ic,main.slim .jobb .ic svg{width:22px;height:22px}
+.jobb.on{background:#ba0c2f;color:#fff;box-shadow:none}.jobb.on .ic{color:#ffd54a}.jobb:active{transform:translateY(1px);box-shadow:none}
+/* biểu mẫu: danh sách một cột có biểu tượng */
+#left .fpg,main.slim .fpg{grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:10px}
+#left .fpg .fpb,main.slim #left .fpg .fpb{flex-direction:row;justify-content:flex-start;text-align:left;min-height:38px;padding:7px 10px;gap:8px;border:1px solid transparent;border-radius:8px;background:#fff;box-shadow:none;font-size:13px}
+#left .fpg .fpb .fpn{flex-direction:row;gap:8px;flex:1}#left .fpg .fpb .fpn i{position:static;min-width:16px;order:-1}
+#left .fpg .fpb .fpn .ic,#left .fpg .fpb .fpn .ic svg{width:18px;height:18px}
+#left .fpg .fpb small{position:static;margin-left:auto}
+#left .fpg .fpb.on{border:1px solid #ba0c2f;background:#fff;box-shadow:inset 3px 0 0 #ba0c2f}
+#left .fpg .fpb:active{transform:translateY(1px);box-shadow:none}
+#stages{background:#fff}#stages .mtab.cur{background:#ba0c2f;border-color:#ba0c2f;box-shadow:none}
+#pv{background:#f7e9e9}
+.modal h2{color:#ba0c2f}
+@media(max-width:820px){
+  header{height:calc(50px + env(safe-area-inset-top))}
+  main{padding:0 6px 6px;gap:0}#left{border-radius:12px}#right{border-radius:12px}
+  #mnav{border-top:0}#mnav button.wizb{background:#ba0c2f}#mnav button.xuat{background:#ba0c2f;color:#fff}
+  .jobb,main.slim .jobb{padding:8px 2px}
+}
 </style>
 </head>
 <body>

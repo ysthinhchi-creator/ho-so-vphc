@@ -69,11 +69,11 @@ rep('d.append(h("div",{style:"padding:16px;color:#7f7471"},"Chưa có hồ sơ n
 rep('d.append(q,fl,box);', 'd.append(q,fl,box);if(window.__caseFoot)d.append(window.__caseFoot(d));')
 rep('h("button",{title:"Xoá",onclick:async ev=>',
     'window.__caseDl?h("button",{title:"Tải hồ sơ này về máy (file .vphc.json)",style:"color:#bd2921",onclick:ev=>{ev.stopPropagation();window.__caseDl(c.name)}},ic("download")):null,h("button",{title:"Xoá",onclick:async ev=>')
-rep("</head>", '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a1616">'
+rep("</head>", '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8f0d1f">'
     '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hồ sơ VPHC">'
     '<link rel="apple-touch-icon" href="icon-192.png">'
-    '<style>#bWord,#bQuit,#bRoot{display:none!important}#vboot{position:fixed;inset:0;background:#7a1616f2;color:#fff;display:flex;flex-direction:column;'
+    '<style>#bWord,#bQuit,#bRoot{display:none!important}#vboot{position:fixed;inset:0;background:#8f0d1ff2;color:#fff;display:flex;flex-direction:column;'
     'align-items:center;justify-content:center;gap:10px;z-index:9999;font:15px Segoe UI,system-ui,sans-serif;text-align:center;padding:20px}'
     '#vboot small{opacity:.75;max-width:420px}#vupd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#7a1616;color:#fff;'
     'padding:10px 14px;border-radius:10px;box-shadow:0 8px 26px #0006;display:none;gap:12px;align-items:center;z-index:9998;font:14px Segoe UI,system-ui,sans-serif}'
@@ -291,7 +291,7 @@ onmessage=async e=>{
 
 w("manifest.webmanifest", json.dumps(dict(
     name="Lập hồ sơ xử phạt VPHC", short_name="Hồ sơ VPHC", description="Lập hồ sơ xử phạt vi phạm hành chính — hồ sơ được mã hóa trước khi lưu, chỉ bạn mở được",
-    start_url="./", scope="./", display="standalone", background_color="#7a1616", theme_color="#7a1616", lang="vi",
+    start_url="./", scope="./", display="standalone", background_color="#8f0d1f", theme_color="#8f0d1f", lang="vi",
     icons=[dict(src="icon-192.png", sizes="192x192", type="image/png", purpose="any"),
            dict(src="icon-512.png", sizes="512x512", type="image/png", purpose="any"),
            dict(src="icon-maskable-512.png", sizes="512x512", type="image/png", purpose="maskable")]), ensure_ascii=False, indent=1))
