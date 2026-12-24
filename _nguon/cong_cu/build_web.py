@@ -64,20 +64,20 @@ rep('opt("open","Mở thư mục sau khi xuất","")', 'opt("open","Tự tải g
 rep('opt("zip","Nén tất cả thành 1 file .zip","Tiện gửi cả bộ hồ sơ"),', "")
 rep("lưu vào thư mục “Hồ sơ đã lập / ${caseName()}”", "tải về máy với tên “${caseName()}”")
 # --- hồ sơ: tải từng hồ sơ / sao lưu tất cả / mở từ file (chỉ bản web)
-rep('d.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."),toolsRow(d));d.classList.add("show");return}',
-    'd.append(h("div",{style:"padding:16px;color:#6b7785"},"Chưa có hồ sơ nào được lưu."),toolsRow(d));if(window.__caseFoot)d.append(window.__caseFoot(d));d.classList.add("show");return}')
+rep('d.append(h("div",{style:"padding:16px;color:#7f7471"},"Chưa có hồ sơ nào được lưu."),toolsRow(d));d.classList.add("show");return}',
+    'd.append(h("div",{style:"padding:16px;color:#7f7471"},"Chưa có hồ sơ nào được lưu."),toolsRow(d));if(window.__caseFoot)d.append(window.__caseFoot(d));d.classList.add("show");return}')
 rep('d.append(q,fl,box);', 'd.append(q,fl,box);if(window.__caseFoot)d.append(window.__caseFoot(d));')
 rep('h("button",{title:"Xoá",onclick:async ev=>',
-    'window.__caseDl?h("button",{title:"Tải hồ sơ này về máy (file .vphc.json)",style:"color:#1f5fbf",onclick:ev=>{ev.stopPropagation();window.__caseDl(c.name)}},ic("download")):null,h("button",{title:"Xoá",onclick:async ev=>')
-rep("</head>", '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a">'
+    'window.__caseDl?h("button",{title:"Tải hồ sơ này về máy (file .vphc.json)",style:"color:#bd2921",onclick:ev=>{ev.stopPropagation();window.__caseDl(c.name)}},ic("download")):null,h("button",{title:"Xoá",onclick:async ev=>')
+rep("</head>", '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a1616">'
     '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hồ sơ VPHC">'
     '<link rel="apple-touch-icon" href="icon-192.png">'
-    '<style>#bWord,#bQuit,#bRoot{display:none!important}#vboot{position:fixed;inset:0;background:#0f2a4af2;color:#fff;display:flex;flex-direction:column;'
+    '<style>#bWord,#bQuit,#bRoot{display:none!important}#vboot{position:fixed;inset:0;background:#7a1616f2;color:#fff;display:flex;flex-direction:column;'
     'align-items:center;justify-content:center;gap:10px;z-index:9999;font:15px Segoe UI,system-ui,sans-serif;text-align:center;padding:20px}'
-    '#vboot small{opacity:.75;max-width:420px}#vupd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0f2a4a;color:#fff;'
+    '#vboot small{opacity:.75;max-width:420px}#vupd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#7a1616;color:#fff;'
     'padding:10px 14px;border-radius:10px;box-shadow:0 8px 26px #0006;display:none;gap:12px;align-items:center;z-index:9998;font:14px Segoe UI,system-ui,sans-serif}'
-    '#vupd button{background:#f2c94c;color:#0f2a4a;border:0;border-radius:7px;padding:6px 12px;font-weight:700;cursor:pointer}</style></head>')
+    '#vupd button{background:#f2c94c;color:#7a1616;border:0;border-radius:7px;padding:6px 12px;font-weight:700;cursor:pointer}</style></head>')
 
 SHIM = r"""
 <script>
@@ -113,10 +113,10 @@ window.__trashCount=()=>listTrash().length;
 setTimeout(()=>{try{purgeTrash()}catch(e){}},4000);   /* sau khi dữ liệu tài khoản đã nạp */
 window.__openTrash=drop=>{if(drop)drop.classList.remove("show");
   const draw=()=>{const L=listTrash();const rows=L.length?L.map(c=>{const left=Math.max(0,Math.ceil((TRASH_MS-(Date.now()-c.del))/864e5));
-    return h("div",{style:"display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #e3e9f1"},
-      h("div",{style:"flex:1;min-width:0"},h("b",{},c.title),c.sub&&c.sub!==c.title?h("small",{style:"display:block;color:#6b7785"},c.sub):null,h("small",{style:"display:block;color:#6b7785"},"Xóa "+dmy(c.del)+" · còn "+left+" ngày")),
+    return h("div",{style:"display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #f1e6e3"},
+      h("div",{style:"flex:1;min-width:0"},h("b",{},c.title),c.sub&&c.sub!==c.title?h("small",{style:"display:block;color:#7f7471"},c.sub):null,h("small",{style:"display:block;color:#7f7471"},"Xóa "+dmy(c.del)+" · còn "+left+" ngày")),
       h("button",{class:"btn sm",onclick:()=>{const d=jget(CK+c.name,null);if(d){delete d._del;jset(CK+c.name,d)}say("Đã khôi phục: "+c.title);draw()}},"Khôi phục"),
-      h("button",{class:"btn sm",style:"color:#b3261e",onclick:()=>{if(confirm("Xóa vĩnh viễn '"+c.title+"'? Không thể khôi phục.")){DB.del(CK+c.name);draw()}}},"Xóa hẳn"))}):[h("div",{style:"padding:16px 0;color:#6b7785"},"Thùng rác trống.")];
+      h("button",{class:"btn sm",style:"color:#b3261e",onclick:()=>{if(confirm("Xóa vĩnh viễn '"+c.title+"'? Không thể khôi phục.")){DB.del(CK+c.name);draw()}}},"Xóa hẳn"))}):[h("div",{style:"padding:16px 0;color:#7f7471"},"Thùng rác trống.")];
     modal(h("h2",{},"Thùng rác"),h("p",{class:"s"},"Hồ sơ đã xóa được giữ 30 ngày rồi tự xóa hẳn."),h("div",{style:"max-height:50vh;overflow:auto"},...rows),h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},"Đóng")))};
   draw()};
 function readDraft(){const d=jget("vphc_draft",null);if(!d)return null;if(Date.now()-d.when>3*864e5){DB.del("vphc_draft");return null}d.when_txt=hm(d.when)+" "+dmy(d.when);return d}
@@ -138,8 +138,8 @@ window.__importFiles=async files=>{let ok=0,bad=0,last=null;
   say(ok?("Đã mở "+ok+" hồ sơ từ file"+(bad?" ("+bad+" file không hợp lệ)":"")+" — xem ở nút Mở hồ sơ"):"File không phải hồ sơ của công cụ này",3500);return {ok,bad,last}};
 window.__caseFoot=drop=>{const inp=document.createElement("input");inp.type="file";inp.accept=".json,.vphc,application/json";inp.multiple=true;inp.style.display="none";
   inp.onchange=async()=>{await window.__importFiles([...inp.files]);inp.value="";drop.classList.remove("show")};
-  const mk=(t,fn)=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="flex:1;padding:9px 6px;border:1px solid #cfd8e4;background:#f4f8fd;border-radius:8px;font:inherit;font-size:13px;cursor:pointer";b.onclick=e=>{e.stopPropagation();fn()};return b};
-  const r=document.createElement("div");r.style.cssText="display:flex;gap:8px;padding:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e9f1";
+  const mk=(t,fn)=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="flex:1;padding:9px 6px;border:1px solid #dfd6d4;background:#fcf6f5;border-radius:8px;font:inherit;font-size:13px;cursor:pointer";b.onclick=e=>{e.stopPropagation();fn()};return b};
+  const r=document.createElement("div");r.style.cssText="display:flex;gap:8px;padding:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid #f1e6e3";
   const nt=window.__trashCount();
   r.append(mk("Mở từ file…",()=>inp.click()),mk("Sao lưu tất cả",window.__backupAll),mk("Thùng rác"+(nt?" ("+nt+")":""),()=>window.__openTrash(drop)),inp);r.addEventListener("click",e=>e.stopPropagation());return r};
 addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
@@ -241,9 +241,9 @@ let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWor
 </script>
 """
 INST = r"""
-<div id="vinst" style="display:none;position:fixed;left:10px;right:10px;bottom:78px;max-width:460px;margin:0 auto;background:#fff;color:#0f2a4a;border-radius:12px;box-shadow:0 8px 28px #0005;padding:12px 14px;z-index:9997;font:14px Segoe UI,system-ui,sans-serif;gap:10px;align-items:center">
-<span id="vinst-t" style="flex:1"></span><button id="vinst-b" style="background:#2563eb;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer">Cài</button>
-<button id="vinst-x" aria-label="Đóng" style="background:none;border:0;font-size:20px;cursor:pointer;color:#6b7785">×</button></div>
+<div id="vinst" style="display:none;position:fixed;left:10px;right:10px;bottom:78px;max-width:460px;margin:0 auto;background:#fff;color:#7a1616;border-radius:12px;box-shadow:0 8px 28px #0005;padding:12px 14px;z-index:9997;font:14px Segoe UI,system-ui,sans-serif;gap:10px;align-items:center">
+<span id="vinst-t" style="flex:1"></span><button id="vinst-b" style="background:#b3261e;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer">Cài</button>
+<button id="vinst-x" aria-label="Đóng" style="background:none;border:0;font-size:20px;cursor:pointer;color:#7f7471">×</button></div>
 <script>
 /* Gợi ý cài như ứng dụng (mở nhanh từ màn hình chính, chạy toàn màn hình). Hiện tối đa một lần mỗi thiết bị nếu bấm ×. */
 (()=>{
@@ -291,7 +291,7 @@ onmessage=async e=>{
 
 w("manifest.webmanifest", json.dumps(dict(
     name="Lập hồ sơ xử phạt VPHC", short_name="Hồ sơ VPHC", description="Lập hồ sơ xử phạt vi phạm hành chính — hồ sơ được mã hóa trước khi lưu, chỉ bạn mở được",
-    start_url="./", scope="./", display="standalone", background_color="#0f2a4a", theme_color="#0f2a4a", lang="vi",
+    start_url="./", scope="./", display="standalone", background_color="#7a1616", theme_color="#7a1616", lang="vi",
     icons=[dict(src="icon-192.png", sizes="192x192", type="image/png", purpose="any"),
            dict(src="icon-512.png", sizes="512x512", type="image/png", purpose="any"),
            dict(src="icon-maskable-512.png", sizes="512x512", type="image/png", purpose="maskable")]), ensure_ascii=False, indent=1))
@@ -305,7 +305,7 @@ try:
     import core
     edge = core.find_edge()
     for name, size, pad in (("icon-192.png", 192, 0.06), ("icon-512.png", 512, 0.06), ("icon-maskable-512.png", 512, 0.2)):
-        bg = "#0f2a4a" if "maskable" in name else "transparent"
+        bg = "#7a1616" if "maskable" in name else "transparent"
         page = OUT / "_icon.html"
         page.write_text(f'<!doctype html><meta charset=utf-8><body style="margin:0;background:{bg}"><div style="width:{size}px;height:{size}px;padding:{int(size*pad)}px;box-sizing:border-box">'
                         f'<div style="width:100%;height:100%">{logo.replace("<svg", "<svg style=width:100%;height:100%", 1)}</div></div>', encoding="utf-8")

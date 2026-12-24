@@ -115,29 +115,29 @@ async function refreshData(){
   }catch(e){}}
 
 /* ---------- giao diện đăng nhập ---------- */
-const CSS=`#va{position:fixed;inset:0;z-index:10001;background:radial-gradient(120% 120% at 0 0,#1d4f8f,#0f2a4a 55%,#0a1f38);display:flex;align-items:center;justify-content:center;padding:16px;font:15px "Segoe UI",system-ui,sans-serif;overflow:auto}
-#va .c{background:#fff;color:#1a2433;border-radius:18px;max-width:430px;width:100%;padding:26px 24px;box-shadow:0 24px 70px #0008}
-#va h2{margin:0 0 4px;font-size:20px;color:#0f2a4a}#va p{margin:6px 0 14px;color:#5b6b7d;font-size:13.5px;line-height:1.45}
-#va label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px;color:#33425a}
-#va input[type=email],#va input[type=password],#va input[type=text]{width:100%;border:1px solid #cfd8e4;border-radius:10px;padding:12px;font-size:16px;outline:none;box-sizing:border-box}
-#va input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb26}
+const CSS=`#va{position:fixed;inset:0;z-index:10001;background:radial-gradient(120% 120% at 0 0,#9c2a22,#7a1616 55%,#4a0c0c);display:flex;align-items:center;justify-content:center;padding:16px;font:15px "Segoe UI",system-ui,sans-serif;overflow:auto}
+#va .c{background:#fff;color:#2d2220;border-radius:18px;max-width:430px;width:100%;padding:26px 24px;box-shadow:0 24px 70px #0008}
+#va h2{margin:0 0 4px;font-size:20px;color:#7a1616}#va p{margin:6px 0 14px;color:#756663;font-size:13.5px;line-height:1.45}
+#va label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px;color:#51403c}
+#va input[type=email],#va input[type=password],#va input[type=text]{width:100%;border:1px solid #dfd6d4;border-radius:10px;padding:12px;font-size:16px;outline:none;box-sizing:border-box}
+#va input:focus{border-color:#b3261e;box-shadow:0 0 0 3px #b3261e26}
 #va .chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;margin:14px 0 0}#va .chk input{margin-top:3px}
-#va button.go{width:100%;margin-top:16px;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(#3b7bf0,#2563eb);cursor:pointer}
+#va button.go{width:100%;margin-top:16px;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(#df534c,#b3261e);cursor:pointer}
 #va button.go:disabled{opacity:.55;cursor:default}
-#va button.sec{border:1px solid #cfd8e4;background:#fff;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer;color:#2c3b4d;margin:4px 6px 0 0;font-size:14px}
-#va a{color:#2563eb;cursor:pointer;font-size:13.5px;text-decoration:underline}#va .lk{display:flex;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap}
+#va button.sec{border:1px solid #dfd6d4;background:#fff;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer;color:#463733;margin:4px 6px 0 0;font-size:14px}
+#va a{color:#b3261e;cursor:pointer;font-size:13.5px;text-decoration:underline}#va .lk{display:flex;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap}
 #va .err{color:#b3261e;font-size:13.5px;margin-top:10px;min-height:18px}#va .ok{color:#15803d;font-size:13.5px;margin-top:10px}
-#va .code{font:700 19px/1.5 Consolas,monospace;background:#f3f7ff;border:1px dashed #6a93e0;border-radius:12px;padding:14px;text-align:center;letter-spacing:1px;word-break:break-all;margin:10px 0;user-select:all}
+#va .code{font:700 19px/1.5 Consolas,monospace;background:#fdf7f5;border:1px dashed #e0706a;border-radius:12px;padding:14px;text-align:center;letter-spacing:1px;word-break:break-all;margin:10px 0;user-select:all}
 #va .warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;font-size:13px;color:#7a5a00;margin:10px 0}
 #va .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}#va .hd svg{width:38px;height:38px;flex:none}
-#va-stat{position:fixed;left:10px;bottom:10px;z-index:60;background:#17212e;color:#fff;padding:7px 12px;border-radius:9px;font:13px "Segoe UI",system-ui,sans-serif;display:none;box-shadow:0 6px 18px #0005}
+#va-stat{position:fixed;left:10px;bottom:10px;z-index:60;background:#291f1c;color:#fff;padding:7px 12px;border-radius:9px;font:13px "Segoe UI",system-ui,sans-serif;display:none;box-shadow:0 6px 18px #0005}
 #va-stat.err{background:#b3261e}
 @media(max-width:820px){#va-stat{bottom:70px}}`;
-const LOGO='<svg viewBox="0 0 64 64"><path d="M32 2.5 56 11v19c0 16-10.5 27.5-24 33C18.5 57.5 8 46 8 30V11z" fill="#f2c94c"/><path d="M32 6 52.5 13.2V30c0 14-9 24-20.5 29.2C20.5 54 11.5 44 11.5 30V13.2z" fill="#2557c8"/><rect x="24" y="29" width="16" height="13" rx="2.5" fill="#fff"/><path d="M27 29v-4a5 5 0 0 1 10 0v4" stroke="#fff" stroke-width="3" fill="none"/></svg>';
+const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2 58 11v20c0 17-11 28-26 33C17 59 6 48 6 31V11z" fill="#f5c542"/><path d="M32 7 53 14.5V31c0 13-8 22-21 27C19 53 11 44 11 31V14.5z" fill="#8e1b1b"/><path d="M32 15 35.9 24 45.7 25 38.3 31.5 40.5 41.1 32 36.1 23.5 41.1 25.7 31.5 18.3 25 28.1 24z" fill="#f5c542"/><path d="M19 46q7-4 13 1 6-5 13-1" stroke="#f5c542" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
 let ov=null;
 function pane(html){if(!document.getElementById("va-css")){const s=document.createElement("style");s.id="va-css";s.textContent=CSS;document.head.append(s)}
   if(!ov){ov=document.createElement("div");ov.id="va";document.body.append(ov)}
-  ov.innerHTML='<div class="c"><div class="hd">'+LOGO+'<div><b style="font-size:16px;color:#0f2a4a">Lập hồ sơ xử phạt VPHC</b><div style="font-size:12px;color:#7a8799">Hồ sơ của bạn được mã hóa trước khi lưu</div></div></div>'+html+'</div>';return ov}
+  ov.innerHTML='<div class="c"><div class="hd">'+LOGO+'<div><b style="font-size:16px;color:#7a1616">Lập hồ sơ xử phạt VPHC</b><div style="font-size:12px;color:#928481">Hồ sơ của bạn được mã hóa trước khi lưu</div></div></div>'+html+'</div>';return ov}
 const $=s=>ov.querySelector(s);
 const closeOv=()=>{if(ov){ov.remove();ov=null}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

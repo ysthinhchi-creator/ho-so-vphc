@@ -235,12 +235,12 @@ PAGE_CSS = """
 .b{font-weight:bold}.i{font-style:italic}.u{text-decoration:underline}.sup{vertical-align:super;font-size:.75em}
 .fill{background:#d9f2e3;border-radius:2px;box-shadow:0 0 0 1px #d9f2e3}
 .todo{background:#fff1d6;box-shadow:0 0 0 1px #fff1d6}
-.note{color:#8a8f98;font-size:.82em}
-@keyframes flash{0%{box-shadow:0 0 0 0 #1d6fe0aa;background:#cfe2ff}60%{box-shadow:0 0 0 8px #1d6fe000;background:#e3eeff}100%{box-shadow:0 0 0 0 #1d6fe000;background:transparent}}
+.note{color:#958f8d;font-size:.82em}
+@keyframes flash{0%{box-shadow:0 0 0 0 #d72f26aa;background:#f5ded9}60%{box-shadow:0 0 0 8px #d72f2600;background:#f9ece9}100%{box-shadow:0 0 0 0 #d72f2600;background:transparent}}
 .p.flash{animation:flash 1.4s ease-out}
-.p[contenteditable=true]:hover{background:#f3f7ff}
-.p[contenteditable=true]:focus{background:#eaf1ff;box-shadow:0 0 0 2px #9ec0ff}
-.p.edited{box-shadow:inset 3px 0 0 #3b82f6}
+.p[contenteditable=true]:hover{background:#fdf7f5}
+.p[contenteditable=true]:focus{background:#fbf1ee;box-shadow:0 0 0 2px #f0b0ad}
+.p.edited{box-shadow:inset 3px 0 0 #e05851}
 table{border-collapse:collapse;table-layout:fixed;width:100%}
 td{vertical-align:top;padding:0 3px}
 table.bd td{border:1px solid #333;padding:2px 4px}
