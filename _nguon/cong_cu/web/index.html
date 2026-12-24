@@ -1521,8 +1521,7 @@ function fieldEl(f,pop){
     const isTxt=t==="text";      /* ô văn bản: khung nhiều dòng, tự giãn theo nội dung để dễ dán/chỉnh sửa */
     inp=h(isTxt?"textarea":"input",isTxt?{rows:1,"data-fk":k,placeholder:f.hint||(f.note&&f.note.length<40?f.note:"")}:{type:"text","data-fk":k,inputmode:"numeric",autocomplete:"off",maxlength:t==="date"?10:t==="time"?20:null,enterkeyhint:"next",placeholder:t==="date"?"dd/mm/yyyy (gõ 10122026, hn = hôm nay, +2 = sau ngày kiểm tra 2 ngày)":"hh:mm (gõ 1430 → 14:30; +30 = sau giờ trước 30 phút; bg = bây giờ)"});
     inp.value=val;if(dv)inp.placeholder=dv+"  (tự lấy từ phần nhập nhanh)";
-    const oneLine=/hoten|_ten$|capbac|chucvu|chucdanh|_so$|msdn|cccd|giayphep|quoctich|^ky_/.test(k);
-    if(isTxt){inp.classList.add("tx");setTimeout(()=>autoh(inp),0);inp.addEventListener("input",()=>autoh(inp));inp.addEventListener("paste",e=>{const tx=(e.clipboardData||window.clipboardData).getData("text");if(oneLine&&/[\r\n]/.test(tx)){e.preventDefault();document.execCommand("insertText",false,tx.replace(/\s*[\r\n]+\s*/g," ").trim())}})}
+    if(isTxt){inp.classList.add("tx");inp.setAttribute("enterkeyhint","enter");setTimeout(()=>autoh(inp),0);inp.addEventListener("input",()=>autoh(inp))}
     inp.addEventListener("input",e=>{
       let v=e.target.value,done=false;
       const del=!!(e.inputType&&e.inputType.startsWith("delete"));
@@ -1533,7 +1532,7 @@ function fieldEl(f,pop){
         done=/^\d{2}:\d{2}$/.test(v)&&timeOk(v)}
       inp.classList.toggle("bad",!!v&&done===false&&((t==="date"&&v.length>=10&&!dateOk(v))||(t==="time"&&/^\d{1,2}:\d{2}$/.test(v)&&!timeOk(v))));
       setVal(k,v,true)});
-    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&(inp.tagName==="INPUT"||(oneLine&&!e.shiftKey)||e.ctrlKey||e.metaKey)){e.preventDefault();if(inp.tagName==="INPUT"||oneLine)nextField(inp)}});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&(inp.tagName==="INPUT"||e.ctrlKey||e.metaKey)){e.preventDefault();if(inp.tagName==="INPUT")nextField(inp)}});
     inp.addEventListener("blur",e=>{let v=e.target.value;
       if(t==="date"||t==="time"){const n=t==="date"?fmtDate(v,k):fmtTime(v,k);if(n!==v){e.target.value=v=n;setVal(k,n,true)}
         inp.classList.toggle("bad",!!v&&!(t==="date"?dateOk(v):timeOk(v)))}
@@ -2029,12 +2028,12 @@ function trongBang(){const el=SELI!=null&&paraOf(SELI),t=!!(el&&el.closest("td")
 pvEl.addEventListener("focusin",()=>{if(SUA)trongBang()});
 pvEl.addEventListener("keydown",e=>{
   if(!SUA||e.isComposing)return;const el=e.target.closest&&e.target.closest(".p[data-i]");if(!el)return;
-  if(e.key==="Enter"){e.preventDefault();SELI=+el.dataset.i;suaCauTruc("padd")}
+  if(e.key==="Enter"){e.preventDefault();if(e.shiftKey)document.execCommand("insertLineBreak");else{SELI=+el.dataset.i;suaCauTruc("padd")}}
   else if(e.key==="Backspace"&&!extract(el).trim()){e.preventDefault();SELI=+el.dataset.i;
     const ds=[...pvEl.querySelectorAll(".page .p[data-i]")],truoc=ds[ds.indexOf(el)-1];
     suaCauTruc("pdel").then(()=>{const x=truoc&&paraOf(+truoc.dataset.i);if(!x)return;x.focus();const r=document.createRange();r.selectNodeContents(x);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)})}});
 $("#bEdit").onclick=()=>{SUA=!SUA;FIELDMODE=!SUA;closePop();$("#bEdit").classList.toggle("on",SUA);veEbar();
-  if(SUA)toast("Gõ thẳng vào tờ giấy. Enter: thêm dòng · Backspace ở dòng trống: xóa dòng",3600)};
+  if(SUA)toast("Gõ thẳng vào tờ giấy. Enter: thêm dòng · Shift+Enter: xuống dòng trong ô · Backspace ở dòng trống: xóa dòng",3600)};
 /* ---------- nhập trực tiếp: bấm vào dòng trên bản xem trước → ô nhập hiện ngay tại đó ---------- */
 function paraOf(i){return pvEl.querySelector('.p[data-i="'+i+'"]')}
 function renderPop(){
@@ -2094,10 +2093,10 @@ $("#bWide").onclick=()=>{const m=$("main");m.classList.toggle("wide");{const w=m
 function extract(el){let s="";const walk=n=>{for(const c of n.childNodes){if(c.dataset&&c.dataset.nox)continue;if(c.nodeType===3)s+=c.nodeValue;else if(c.nodeType===1){if(c.dataset&&c.dataset.tab)s+="\t";else if(c.tagName==="BR")s+="\n";else walk(c)}}};walk(el);return s.replace(/ /g," ")}
 pvEl.addEventListener("input",e=>{
   const el=e.target.closest(".p[data-i]");if(!el)return;
-  const txt=extract(el),base=el.dataset.t,i=+el.dataset.i,ed=S.edits[ACTIVE]=S.edits[ACTIVE]||{};
+  const txt=extract(el).replace(/\n$/,""),base=el.dataset.t,i=+el.dataset.i,ed=S.edits[ACTIVE]=S.edits[ACTIVE]||{};
   if(txt===base){delete ed[i];el.classList.remove("edited")}else{ed[i]={i,base,text:txt};el.classList.add("edited")}
   $("#nEd").textContent=Object.keys(ed).length;$("#bUndo").style.display=Object.keys(ed).length?"":"none";save_draft()});
-pvEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault()}});
+pvEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();if(!SUA&&e.target.closest(".p[data-i]"))document.execCommand("insertLineBreak")}});
 pvEl.addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text").replace(/\r?\n/g," ");e.preventDefault();document.execCommand("insertText",false,t)});
 $("#bUndo").onclick=()=>{if(!Object.keys(S.edits[ACTIVE]||{}).length)return toast("Chưa có chỗ nào sửa tay");S.edits[ACTIVE]={};save_draft();refreshPreview();toast("Đã bỏ các chỗ sửa tay của mẫu này")};
 $("#bZp").onclick=()=>zoom(1.1);$("#bZm").onclick=()=>zoom(1/1.1);

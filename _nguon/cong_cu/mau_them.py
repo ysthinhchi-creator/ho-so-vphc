@@ -473,7 +473,7 @@ def hide_blank(doc, heads=False):
                 continue
         for m in reversed(toks):
             before = engine.para_text(p)[:m.start()]
-            lb = re.search(r"(?:^|[;,]|^[-+*]\s*)\s*([^;,:\[\]]{1,40}:)\s*$", before)
+            lb = re.search(r"(?:^|[;,]|\.\s|^[-+*]\s*)\s*((?:(?!\.\s)[^;,:\[\]]){1,40}:)\s*$", before)
             a = lb.start(1) if lb else m.start()      # bỏ cả nhãn "Họ tên:" đứng ngay trước chỗ trống
             if not lb:                                 # bỏ chữ nối đứng ngay trước chỗ trống: "vào lúc", "ngày", "số", "đồng chí"…
                 cw = re.search(r"(?<!\S)(?:vào lúc|lúc|ngày|số|tại|địa chỉ|do|quy định tại|đồng chí|đ/c|cccd số)\s*$", before, re.I)
