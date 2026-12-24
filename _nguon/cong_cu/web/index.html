@@ -355,6 +355,13 @@ body.wizon .mask{z-index:80!important}
 .ttrow .bf{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .ttrow .bf .chip{margin:0;padding:3px 11px;border-radius:20px;border:1px solid #e3d4d0;background:#fff;color:#463733;font-weight:600;font-size:11.5px}
 .ttrow .bf .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ttprior{margin:8px 0;padding:8px 10px;border:1px solid #ecd9d5;border-radius:10px;background:#fffaf9}
+.ttsel{width:100%;max-width:100%;font:inherit;font-size:13px;padding:7px 8px;border:1px solid #d9c3be;border-radius:8px;margin-top:4px;background:#fff}
+.pk{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0;position:relative}
+.pk>input:not(.pknat),.pk>textarea{flex:1 1 110px;min-width:0;width:auto!important;max-width:none!important}
+.pkb{font:inherit;font-size:12px;font-weight:600;padding:7px 10px;border:1px solid #e3d4d0;border-radius:8px;background:#fff;color:#8a231e;cursor:pointer;white-space:nowrap}
+.pknat{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0}
+.pkpop{flex:1 0 100%;gap:6px;align-items:center}.pkpop select{font:inherit;font-size:15px;padding:6px;border:1px solid #d9c3be;border-radius:8px}
 .ttcard summary{cursor:pointer;font-weight:700;color:var(--acc);margin-top:6px}
 .ttck{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}
 .binfo{padding:6px 12px 7px 40px;font-size:12.5px;color:#8a231e;background:#fdf8f7;border-top:1px dashed #f7e4df}
@@ -569,8 +576,27 @@ const timeOk=v=>/^([01]?\d|2[0-3])[:hH.]([0-5]?\d)?$/.test(v);
 function liveTime(v){v=v.replace(/^(\d{1,2}):(?=[\sa-zA-Zà-ỹ.'])/,"$1");if(!/^[\d:]+$/.test(v))return v;const raw=v;v=v.replace(/\D/g,"");if(v.length<2)return v;if(+v.slice(0,2)>=24&&+v.slice(0,2)<=29)return raw;const a=+v.slice(0,2)<=23?[v.slice(0,2),v.slice(2)]:["0"+v[0],v.slice(1)];return a[0]+":"+a[1].slice(0,2)}
 function liveDate(v){if(!/^[\d\/]+$/.test(v))return v;if(/^\d\/|^\d{2}\/\d\//.test(v))return v;v=v.replace(/\D/g,"");return v.replace(/^(\d{2})(\d)/,"$1/$2").replace(/^(\d{2}\/\d{2})(\d)/,"$1/$2").slice(0,10)}
 function liveAttach(inp,t){inp.setAttribute("inputmode","numeric");inp.setAttribute("autocomplete","off");inp.maxLength=t==="date"?10:20;
-  inp.addEventListener("input",e=>{if(e.inputType&&e.inputType.startsWith("delete"))return;const v=t==="date"?liveDate(inp.value):liveTime(inp.value);if(v!==inp.value)inp.value=v});
+  inp.addEventListener("input",e=>{if(e.inputType&&e.inputType.startsWith("delete"))return;if(inp.selectionStart!=null&&inp.selectionStart<inp.value.length)return;const v=t==="date"?liveDate(inp.value):liveTime(inp.value);if(v!==inp.value)inp.value=v});
   inp.addEventListener("blur",()=>{const v=t==="date"?fmtDate(inp.value.trim()):fmtTime(inp.value.trim());if(v!==inp.value)inp.value=v})}
+
+/* nút chọn ngày (lịch của máy) / chọn giờ (hai danh sách giờ, phút 24h) đặt cạnh ô gõ tay */
+function pickWrap(inp,t,done){
+  const pad=n=>String(n).padStart(2,"0"),set=v=>{inp.value=v;done(v)};
+  const box=h("div",{class:"pk"},inp);
+  if(t==="date"){
+    const nat=h("input",{type:"date",class:"pknat",tabindex:"-1","aria-hidden":"true"});
+    nat.addEventListener("change",()=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(nat.value);if(m)set(m[3]+"/"+m[2]+"/"+m[1])});
+    box.append(h("button",{type:"button",class:"pkb",title:"Chọn ngày trên lịch",onclick:()=>{const m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(inp.value);nat.value=m?m[3]+"-"+m[2]+"-"+m[1]:"";try{nat.showPicker()}catch(e){nat.focus();nat.click()}}},"Chọn ngày"),nat);
+  }else{
+    const pop=h("div",{class:"pkpop",style:"display:none"});
+    const sel=(n,step,lb)=>{const x=h("select",{"aria-label":lb});x.append(h("option",{value:""},lb));for(let i=0;i<n;i+=step)x.append(h("option",{value:pad(i)},pad(i)));return x};
+    const gio=sel(24,1,"Giờ"),phut=sel(60,5,"Phút");
+    const ghi=()=>{if(gio.value)set(gio.value+":"+(phut.value||"00"))};
+    gio.onchange=ghi;phut.onchange=ghi;
+    pop.append(gio,h("b",{},":"),phut,h("button",{type:"button",class:"pkb",onclick:()=>{pop.style.display="none"}},"Xong"));
+    box.append(h("button",{type:"button",class:"pkb",title:"Chọn giờ, phút",onclick:()=>{const open=pop.style.display==="none";if(open){const m=/^(\d\d):(\d\d)$/.exec(inp.value);gio.value=m?m[1]:"";phut.value=m&&+m[2]%5===0?m[2]:""}pop.style.display=open?"flex":"none"}},"Chọn giờ"),pop);
+  }
+  return box}
 
 /* ---------- trạng thái ---------- */
 /* Tự lưu bản nháp ra đĩa (chỉ trên máy này) sau mỗi thay đổi ~1,2 giây, để tắt máy/mất điện giữa chừng không mất dữ liệu.
@@ -762,7 +788,7 @@ function composeBeh(){
     setVal("hinh_thuc_chinh",B.some(b=>b.fine)?"Phạt tiền":"",false);
     const prevL=S._hvLen||0;S._hvLen=B.length;
     for(let i=0;i<30;i++){const b=B[i];if(!b&&i>=prevL)continue;   /* từng hành vi riêng: điền vào các dòng "Hành vi 1, 2, 3…" của biên bản/quyết định */
-      setVal("hanh_vi_"+(i+1),b?b.hanh_vi.replace(/[.;]+$/,""):"",false);
+      setVal("hanh_vi_"+(i+1),b?b.hanh_vi.replace(/[.;]+$/,"")+(b.lan?" (lần vi phạm ngày "+b.lan+")":""):"",false);
       setVal("quy_dinh_"+(i+1),b?b.quy_dinh:"",false);
       setVal("gt_"+(i+1),b?(b.gt||""):"",false);
       setVal("khung_"+(i+1),khungText(b),false);
@@ -875,6 +901,7 @@ const addM=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
    Điểm d khoản 1 Điều 3: vi phạm nhiều lần thì phạt từng lần, trừ khi Chính phủ quy định là tình tiết tăng nặng.
    Không đủ dữ kiện thì hỏi, không tự suy đoán. */
 function taiPham(b){
+  if(b.prior)return taiPhamChon(b);
   const t=String(b.xm||"").toLowerCase(),tai=coRx(t,RX_TAI),lap=coRx(t,/nhiều lần/),chua=/chưa (bị )?(ra quyết định )?(xử phạt|xử lý)/.test(t);
   if(!tai&&!lap&&!chua&&!coRx(t,/(đã|từng)( từng)?( có)?( bị)? (vi phạm|lập biên bản)/))return null;
   const khac=/(hành vi|lỗi) khác|khác (với )?(hành vi|lỗi)|không cùng (một )?(hành vi|lỗi)/.test(t);
@@ -889,9 +916,9 @@ function taiPham(b){
     const d=toDate(b.prevVp)||toDate((t.match(RD)||[""])[0]),x={...r,nl:true,dVp:d};
     if(!d)return {...x,hoi:true,why:"cần ngày của lần vi phạm trước để kiểm tra thời hiệu"};
     if(nay<d)return {...x,hoi:true,why:"ngày lần vi phạm trước đang sau ngày vi phạm này, hãy kiểm tra lại"};
-    if(nay>addM(d,12))return {...x,why:"lần vi phạm ngày "+dmy(d)+" đã quá thời hiệu 01 năm nên không tính (lĩnh vực có thời hiệu 02 năm theo Điều 6 thì tự tích tình tiết)"};
+    const th=thoiHieu(b);if(nay>addM(d,12*th))return {...x,why:"lần vi phạm ngày "+dmy(d)+" đã quá thời hiệu 0"+th+" năm nên không tính (Điều 6)"};
     x.dem=true;
-    return b.nl?{...x,ok:true,why:"vi phạm nhiều lần, tính là tăng nặng theo quy định của nghị định"}
+    return nlOf(b)?{...x,ok:true,why:"vi phạm nhiều lần, tính là tăng nặng theo quy định của nghị định"}
       :{...x,why:"vi phạm nhiều lần cùng hành vi: xử phạt từng lần, chỉ tính tăng nặng nếu nghị định của lĩnh vực quy định như vậy (điểm d khoản 1 Điều 3 Luật XLVPHC)"}}
   const xong=t.match(new RegExp("(nộp (tiền )?phạt|nộp tiền|chấp hành xong|đã chấp hành|hết thời hiệu thi hành)[^\\d]{0,30}"+RD.source));
   const dXong=toDate(b.prevXong)||(xong?toDate(xong[3]):null);
@@ -901,6 +928,77 @@ function taiPham(b){
   if(dXong)return nay<=addM(dXong,n)?{...x,ok:true,why:"tái phạm, còn trong thời hạn "+han+" kể từ ngày "+dmy(dXong)+" (Điều 7)"}:{...x,why:"đã quá "+han+" kể từ ngày "+dmy(dXong)+" nên được coi là chưa bị xử phạt (Điều 7)"};
   if(dQd&&nay<=addM(dQd,n))return {...x,ok:true,why:"tái phạm, chưa quá "+han+" kể từ quyết định ngày "+dmy(dQd)+" nên chắc chắn còn trong thời hạn (Điều 7)"};
   return {...x,hoi:true,why:dQd?"đã quá "+han+" kể từ ngày quyết định, cần ngày chấp hành xong hoặc ngày hết thời hiệu thi hành":"cần ngày quyết định xử phạt trước và ngày chấp hành xong"}}
+/* theo lựa chọn bấm nút (ưu tiên hơn chữ gõ trong ô mô tả) */
+function ngayViPham(){const V=S.values;return toDate(V.kt_ngay)||toDate(V.lv_ngay)||toDate(V.vphc_ngay)||new Date()}
+function taiPhamChon(b){
+  const cung=b.prior==="this"?true:b.prior==="khac"?false:b.same1a,r={ok:false,cung,phat:b.daPhat};
+  if(b.prior==="khac")return {...r,why:"lỗi trước đây là hành vi khác nên không phải tái phạm hay vi phạm nhiều lần (khoản 5, 6 Điều 2 Luật XLVPHC)"};
+  if(cung===undefined)return {...r,why:"cần xác nhận lỗi đã chọn có phải cùng một hành vi, chỉ khác mức độ (khoản 1a Điều 8 NĐ 118/2021)"};
+  if(!cung)return {...r,why:"không phải cùng một hành vi nên không tính tái phạm, vi phạm nhiều lần"};
+  if(b.daPhat===undefined)return {...r,why:"chọn lần trước đã bị ra quyết định xử phạt hay chưa"};
+  const nay=ngayViPham();
+  if(!b.daPhat){const d=toDate(b.prevVp),th=thoiHieu(b),x={...r,nl:true,dVp:d};
+    if(!d)return {...x,hoi:true,why:"chọn ngày của lần vi phạm trước để kiểm tra thời hiệu"};
+    if(nay<d)return {...x,why:"ngày lần vi phạm trước đang sau ngày vi phạm này, hãy kiểm tra lại"};
+    if(nay>addM(d,12*th))return {...x,why:"lần vi phạm ngày "+dmy(d)+" đã quá thời hiệu 0"+th+" năm nên không tính (Điều 6)"};
+    x.dem=true;
+    return nlOf(b)?{...x,ok:true,why:"vi phạm nhiều lần, tính là tăng nặng theo quy định của nghị định"}
+      :{...x,why:"vi phạm nhiều lần: xử phạt từng lần, chỉ tính tăng nặng nếu nghị định quy định như vậy (điểm d khoản 1 Điều 3 Luật XLVPHC)"}}
+  const dQd=toDate(b.prevNgay),dXong=b.nop?toDate(b.prevXong):null,n=b.cc?6:12,han=b.cc?"06 tháng":"01 năm",x={...r,dQd,dXong};
+  if(dXong){if(dQd&&nay<dQd)return {...x,why:"lần vi phạm này trước ngày quyết định xử phạt cũ nên không phải tái phạm"};
+    return nay<=addM(dXong,n)?{...x,ok:true,why:"tái phạm, còn trong "+han+" kể từ ngày chấp hành xong "+dmy(dXong)+" (Điều 7)"}:{...x,why:"đã quá "+han+" kể từ ngày chấp hành xong "+dmy(dXong)+", được coi là chưa bị xử phạt (Điều 7)"}}
+  if(!dQd)return {...x,hoi:true,why:"chọn ngày quyết định xử phạt trước"};
+  if(nay<dQd)return {...x,why:"lần vi phạm này trước ngày quyết định xử phạt cũ nên không phải tái phạm"};
+  if(b.nop===undefined&&!b.cc)return {...x,hoi:true,why:"chọn đã nộp phạt hay chưa nộp phạt"};
+  if(b.nop===false){const het=addM(dQd,12+n);   /* hết thời hiệu thi hành (01 năm từ ngày ra quyết định, Điều 74) rồi mới tính 6 tháng/1 năm */
+    return nay<=het?{...x,ok:true,why:"tái phạm: chưa nộp phạt, tính từ ngày hết thời hiệu thi hành nên còn đến "+dmy(het)+" (Điều 7, Điều 74). Nếu có hoãn hoặc trốn tránh thi hành thì mốc này khác"}
+      :{...x,why:"chưa nộp phạt nhưng đã quá "+han+" kể từ ngày hết thời hiệu thi hành ("+dmy(het)+")"}}
+  if(nay<=addM(dQd,n))return {...x,ok:true,why:"tái phạm, chưa quá "+han+" kể từ quyết định ngày "+dmy(dQd)+" nên chắc chắn còn trong thời hạn (Điều 7)"};
+  return {...x,hoi:true,why:"chọn ngày đã nộp phạt để kết luận còn trong thời hạn hay không"}}
+/* câu mô tả tự viết từ các lựa chọn, dùng khi ô mô tả để trống */
+function moTaChon(b){
+  if(!b.prior||b.prior==="khac"||b.daPhat===undefined)return "";
+  const o=priorEntry(b),hv=o?"hành vi quy định tại "+o.quy_dinh.replace(/;\s*$/,""):"cùng hành vi này";
+  if(!b.daPhat)return toDate(b.prevVp)?"Ngày "+dmy(toDate(b.prevVp))+" đã thực hiện "+hv+" nhưng chưa bị xử phạt.":"";
+  const d=toDate(b.prevNgay);if(!d)return "";
+  const x=b.nop&&toDate(b.prevXong);
+  return "Ngày "+dmy(d)+" đã bị ra quyết định xử phạt ("+(b.cc?"cảnh cáo":"phạt tiền")+") đối với "+hv+(b.cc?"":b.nop?", đã nộp phạt"+(x?" ngày "+dmy(x):""):b.nop===false?", chưa nộp phạt":"")+"."}
+function khoiTruoc(b,tp,tinhLai){
+  const box=h("div",{class:"ttprior"}),ds=cungDieu(b);
+  const nut=(cau,val,chon,set)=>h("div",{class:"ttask"},h("span",{},cau),h("div",{class:"bf"},chon.map(([n,v])=>h("button",{type:"button",class:"chip"+(val===v?" on":""),onclick:()=>{set(val===v?undefined:v);tinhLai()}},n))));
+  const ngay=(k,lb)=>{const i=h("input",{type:"text",inputmode:"numeric",placeholder:"dd/mm/yyyy","aria-label":lb,value:b[k]||""});liveAttach(i,"date");
+    i.addEventListener("change",()=>{b[k]=fmtDate(i.value);tinhLai()});return h("label",{},lb,pickWrap(i,"date",v=>{b[k]=v;tinhLai()}))};
+  const sel=h("select",{class:"ttsel","aria-label":"Lỗi đã vi phạm trước đây"},
+    h("option",{value:""},"— Chưa từng vi phạm / không rõ —"),h("option",{value:"this"},"Đúng hành vi đang xử lý"),
+    ds.length?h("optgroup",{label:"Hành vi khác trong cùng Điều "+(libOf(b)||{}).dieu},ds.map(x=>h("option",{value:x.quy_dinh+"|"+x.hanh_vi},"Khoản "+x.khoan+(x.diem?" điểm "+x.diem:"")+": "+x.hanh_vi.slice(0,90)))):null,
+    h("option",{value:"khac"},"Lỗi thuộc điều luật khác"));
+  sel.value=b.prior||"";
+  sel.onchange=()=>{b.prior=sel.value||undefined;delete b.same1a;delete b.daPhat;delete b.nl;tinhLai()};
+  box.append(h("div",{class:"ttnote",style:"font-weight:700"},"Lỗi đã vi phạm trước đây (bấm chọn, không cần gõ)"),sel);
+  if(b.prior&&b.prior!=="this"&&b.prior!=="khac")box.append(nut("Hai lỗi có phải cùng một hành vi, chỉ khác mức độ, hậu quả?",b.same1a,[["Cùng hành vi",true],["Khác hành vi",false]],v=>b.same1a=v));
+  if(b.prior==="this"||(b.prior&&b.prior!=="khac"&&b.same1a)){
+    box.append(nut("Lần trước",b.daPhat,[["Đã có quyết định xử phạt",true],["Chưa bị xử phạt",false]],v=>b.daPhat=v));
+    if(b.daPhat===true){
+      box.append(h("div",{class:"ttdates"},ngay("prevNgay","Ngày quyết định xử phạt")));
+      box.append(nut("Hình thức đã phạt",!!b.cc,[["Phạt tiền",false],["Cảnh cáo",true]],v=>b.cc=!!v));
+      if(!b.cc){box.append(nut("Nộp phạt",b.nop,[["Đã nộp phạt",true],["Chưa nộp phạt",false]],v=>b.nop=v));
+        if(b.nop)box.append(h("div",{class:"ttdates"},ngay("prevXong","Ngày nộp phạt")))}
+      else{if(b.nop!==true)b.nop=true;box.append(h("div",{class:"ttdates"},ngay("prevXong","Ngày chấp hành xong")))}}
+    if(b.daPhat===false){
+      box.append(h("div",{class:"ttdates"},ngay("prevVp","Ngày vi phạm lần trước")));
+      box.append(nut("Thời hiệu xử phạt của lĩnh vực",thoiHieu(b),[["01 năm",1],["02 năm",2]],v=>b.th=v));
+      if(tp&&tp.dem){const tu=nlTheoND(b);
+        box.append(tu===null?nut("Nghị định xử lý vi phạm nhiều lần",!!b.nl,[["Phạt từng lần",false],["Quy định là tăng nặng",true]],v=>b.nl=!!v)
+          :h("div",{class:"ttnote"},tu?"Khoản 6 Điều 3 NĐ 282/2025: hành vi này phạt một lần, kèm tăng nặng “vi phạm nhiều lần” (khi các lần được phát hiện cùng lúc).":"Khoản 6 Điều 3 NĐ 282/2025: hành vi này phạt từng lần, không tính tăng nặng nhiều lần."));
+        if(!nlOf(b))box.append(h("button",{type:"button",class:"btn sm",onclick:()=>themLanTruoc(b)},"+ Thêm lần vi phạm trước thành mục phạt riêng"))}}}
+  return box}
+/* vi phạm nhiều lần, phạt từng lần: thêm một mục hành vi cho lần trước (không tính thêm tăng nặng “nhiều lần” — khoản 5 Điều 9) */
+function themLanTruoc(b){
+  const o=priorEntry(b),d=toDate(b.prevVp);if(!d)return;
+  const hv=o?o.hanh_vi:b.hanh_vi,qd=(o?o.quy_dinh:b.quy_dinh).replace(/;\s*$/,"");
+  if(S.behs.some(x=>x.lan===dmy(d)&&x.quy_dinh===qd&&x.hanh_vi===hv))return toast("Đã có mục cho lần vi phạm này");
+  S.behs.push({hanh_vi:hv,quy_dinh:qd,fine:(o?o.fine:b.fine)||null,fine_org:!!(o?o.fine_org:b.fine_org),gtF:!!(o?o.gt:b.gtF),tq:"ok",gt:"",amount:0,auto:true,xm:"",lan:dmy(d),canh_cao:!!(o?o.canh_cao:b.canh_cao),fine_note:"",luu_y_tq:""});
+  composeBeh();renderLeft();toast("Đã thêm mục phạt cho lần vi phạm ngày "+dmy(d),2600)}
 function ttDetect(b){const t=String(b.xm||"").toLowerCase(),out=new Set();
   TT_RX.forEach(([loai,i,rx])=>{if(coRx(t,rx))out.add((loai==="g"?TT_G:TT_T)[i])});
   const tp=taiPham(b);if(tp&&tp.ok)out.add(TT_T[1]);
@@ -920,7 +1018,7 @@ function putTinhTiet(){const B=S.behs||[],T=B.map(ttOf);
   const ghep=key=>{if(!co)return "";if(!T.some(t=>t[key].length))return "Không.";
     return B.length>1?"\n"+T.map((t,i)=>`- Hành vi ${i+1}: ${t[key].length?t[key].join("; "):"không có"};`).join("\n").replace(/;$/,"."):T[0][key].join("; ")+"."};
   put("tinh_tiet_giam_nhe",ghep("g"));put("tinh_tiet_tang_nang",ghep("t"));
-  const mt=B.map((b,i)=>String(b.xm||"").trim()?(B.length>1?`- Hành vi ${i+1}: `:"")+String(b.xm).trim().replace(/\s*\n\s*/g," "):"").filter(Boolean);
+  const mt=B.map((b,i)=>{const x=String(b.xm||"").trim()||moTaChon(b);return x?(B.length>1?`- Hành vi ${i+1}: `:"")+x.replace(/\s*\n\s*/g," "):""}).filter(Boolean);
   put("xm_tinh_tiet_khac",mt.length?(B.length>1?"\n":"")+mt.join("\n"):"")}
 /* giảm trừ một tăng nặng với một giảm nhẹ; còn từ 02 trở lên → tối thiểu/tối đa; còn 01 → nửa khung tương ứng (đề xuất điểm giữa nửa khung) */
 function ttCalc(lo,hi,net){const mid=(lo+hi)/2;
@@ -929,28 +1027,47 @@ function ttCalc(lo,hi,net){const mid=(lo+hi)/2;
   if(net===-1)return {v:(lo+mid)/2,range:[lo,mid],why:"còn 01 tình tiết giảm nhẹ: trên mức tối thiểu đến dưới mức trung bình"};
   if(net<=-2)return {v:lo,range:[lo,lo],why:"còn từ 02 tình tiết giảm nhẹ: áp dụng mức tối thiểu"};
   return {v:mid,range:[mid,mid],why:"không có hoặc đã giảm trừ hết tình tiết: mức trung bình của khung"}}
-const behRange=b=>{const k=orgK(),kk=b.fine_org?(k===2?1:0.5):k;return [toNum(b.fine.min)*kk,toNum(b.fine.max)*kk]};
+const rangeOf=(b,fine)=>{const k=orgK(),kk=b.fine_org?(k===2?1:0.5):k;return [toNum(fine.min)*kk,toNum(fine.max)*kk]};
+const libOf=b=>LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
+/* hành vi khác trong cùng điều của cùng văn bản */
+function cungDieu(b){const e=libOf(b);return e?LIB.filter(x=>x.doc&&e.doc&&x.doc.so===e.doc.so&&x.dieu===e.dieu&&x!==e):[]}
+const priorEntry=b=>b.prior&&b.prior!=="this"&&b.prior!=="khac"?cungDieu(b).find(x=>x.quy_dinh+"|"+x.hanh_vi===b.prior):null;
+/* khoản 1b Điều 8 NĐ 118/2021: vi phạm nhiều lần là tăng nặng và thuộc khoản 1a (cùng hành vi, khác mức độ) → áp khung cao nhất */
+/* khoản 6 Điều 3 NĐ 282/2025 (sửa bởi NĐ 347/2026): nhiều lần thì phạt từng lần, trừ các hành vi dưới đây (phạt một lần + tăng nặng); văn bản khác: người lập tự chọn */
+function nlTheoND(b){const e=libOf(b);if(!e||!e.doc||!String(e.doc.so).startsWith("282/"))return null;
+  const mot=x=>{const d=+x.dieu,k=String(x.khoan),m=x.diem||"";return d===32||d===33||d===36||(d===12&&k==="2"&&m==="c")||(d===15&&((k==="2"&&m==="e")||(k==="3"&&["p","q","t"].includes(m))||(k==="4"&&["d","đ"].includes(m))))};
+  const o=priorEntry(b);return mot(e)||!!(o&&mot(o))}
+const nlOf=b=>{const x=nlTheoND(b);return x===null?!!b.nl:x};
+function khungCao(b){const o=priorEntry(b);if(!o||!o.fine||!b.fine||!b.same1a||b.daPhat!==false||!nlOf(b))return null;return toNum(o.fine.max)>toNum(b.fine.max)?o:null}
+const behRange=b=>{const o=khungCao(b);return rangeOf(b,o?o.fine:b.fine)};
+/* thời hiệu xử phạt (Điều 6 Luật XLVPHC): 02 năm với sở hữu trí tuệ (NĐ 341/2025), lao động ngoài nước (NĐ 283/2026 Điều 49-53); còn lại 01 năm */
+function thoiHieu(b){if(b.th)return b.th;const e=libOf(b),so=e&&e.doc?String(e.doc.so):"";return so.startsWith("341/")||(so.startsWith("283/")&&+e.dieu>=49)?2:1}
 /* hình thức bổ sung: loại có thời hạn (tước giấy phép, đình chỉ) cũng theo mức trung bình, tăng nặng, giảm nhẹ của chính hành vi đó */
 function termOf(c,net){const m=c.match(/từ\s+(\d+)\s*(tháng|ngày)?\s*đến\s+(\d+)\s*(tháng|ngày)/i);if(!m||!/Tước|Đình chỉ/i.test(c))return null;
   const unit=m[4].toLowerCase(),f=unit==="tháng"?30:1,fu=(m[2]||unit).toLowerCase()==="tháng"?30:1,r=ttCalc(+m[1]*fu,+m[3]*f,net),d=Math.round(r.v);
   const txt=unit==="tháng"?(Math.floor(d/30)?String(Math.floor(d/30)).padStart(2,"0")+" tháng":"")+(d%30?" "+(d%30)+" ngày":""):d+" ngày";
   const head=c.match(/^(.*?)\s+(?:có thời hạn\s+)?từ\s+\d/i);const name=(head?head[1]:c).replace(/\s*(có thời hạn)?\s*$/i,"").trim();
   return {line:name+" trong thời hạn "+txt.trim(),khung:"từ "+m[1]+" "+(m[2]||unit)+" đến "+m[3]+" "+unit}}
-function behBoSung(b,e){const net=behNet(b);return pickClauses(e.bo_sung,e).map(c=>{const t=termOf(c,net);return t?t.line:c})}
+function behBoSung(b,e){const net=behNet(b),o=khungCao(b);
+  const dai=x=>Math.max(0,...pickClauses(x.bo_sung,x).map(c=>{const m=c.match(/đến\s+(\d+)\s*(tháng|ngày)/i);return m&&/Tước|Đình chỉ/i.test(c)?+m[1]*(m[2].toLowerCase()==="tháng"?30:1):0}));
+  if(o&&dai(o)>dai(e))e=o;return pickClauses(e.bo_sung,e).map(c=>{const t=termOf(c,net);return t?t.line:c})}
 function totText(){const B=S.behs||[],sum=B.reduce((s,b)=>s+(b.amount||0),0);return sum?["Tổng tiền phạt: ",h("b",{},vnd(sum))]:""}
 /* cùng một điều của một nghị định: nhắc khoản 1a, 1b Điều 8 và khoản 5 Điều 9 */
 function sameArticle(){const c={};for(const b of S.behs||[]){const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);if(!e||!e.doc)continue;const k=e.doc.so+"|"+e.dieu;c[k]=(c[k]||0)+1}
   return Object.values(c).some(n=>n>1)?"Có từ 2 hành vi cùng một Điều: đối chiếu khoản 1a, 1b Điều 8 NĐ 118/2021 (sửa bởi NĐ 68/2025). Nếu thuộc trường hợp vi phạm nhiều lần của cùng một hành vi thì phải áp khung cao nhất; đã phạt riêng từng lần thì không tính thêm tăng nặng “nhiều lần”.":""}
 function ttResult(b,i){
-  const out=h("div",{class:"ttres"}),T=ttOf(b),net=T.t.length-T.g.length,tp=taiPham(b),e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
+  const out=h("div",{class:"ttres"}),lai=()=>{b.them=(b.them||[]).filter(x=>x!==TT_T[1]);b.bo=(b.bo||[]).filter(x=>x!==TT_T[1]);if(b.fine)b.auto=true;composeBeh();behRefresh();save_draft()},T=ttOf(b),net=T.t.length-T.g.length,tp=taiPham(b),e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
   const chip=(x,cls,pre)=>h("span",{class:"ttchip "+cls},pre+x,h("button",{title:"Bỏ tình tiết này","aria-label":"Bỏ tình tiết",onclick:()=>ttSet(b,x,false)},ic("x")));
   out.append(h("div",{class:"ttchips"},T.t.map(x=>chip(x,"up","Tăng nặng: ")),T.g.map(x=>chip(x,"down","Giảm nhẹ: "))));
-  if(tp){out.append(h("div",{class:tp.ok?"ttnote":"ttnote warn"},tp.why+"."));
+  if(!b.lan)out.append(khoiTruoc(b,tp,lai));
+  if(tp)out.append(h("div",{class:tp.ok?"ttnote":"ttnote warn"},tp.why+"."));
+  const o1b=khungCao(b);if(o1b)out.append(h("div",{class:"ttnote warn"},"Áp khung cao nhất theo khoản 1b Điều 8 NĐ 118/2021: khung của "+o1b.quy_dinh.replace(/;\s*$/,"")+"."));
+  if(tp&&!b.prior){
     const tinhLai=()=>{b.them=(b.them||[]).filter(x=>x!==TT_T[1]);b.bo=(b.bo||[]).filter(x=>x!==TT_T[1]);if(b.fine)b.auto=true;composeBeh();behRefresh();save_draft()};
     const hoi=(cau,key,val,chon)=>out.append(h("div",{class:"ttask"},h("span",{},cau),h("div",{class:"bf"},chon.map(([n,v])=>h("button",{class:"chip"+(val===v?" on":""),onclick:()=>{b[key]=v;tinhLai()}},n)))));
     hoi("Lỗi trước đây có phải chính hành vi này: “"+String(b.hanh_vi).replace(/[.;]+$/,"")+"”?","cung",tp.cung,[["Đúng hành vi này",true],["Hành vi khác",false]]);
     if(tp.cung)hoi("Lần trước đã bị ra quyết định xử phạt chưa?","daPhat",tp.phat,[["Đã bị xử phạt",true],["Chưa bị xử phạt",false]]);
-    if(tp.dem)hoi("Nghị định của lĩnh vực này xử lý vi phạm nhiều lần thế nào?","nl",!!b.nl,[["Phạt từng lần",false],["Quy định là tăng nặng",true]]);
+    if(tp.dem&&nlTheoND(b)===null)hoi("Nghị định của lĩnh vực này xử lý vi phạm nhiều lần thế nào?","nl",!!b.nl,[["Phạt từng lần",false],["Quy định là tăng nặng",true]]);
     const inp=(k,lb,v)=>h("label",{},lb,h("input",{type:"text",inputmode:"numeric",placeholder:"dd/mm/yyyy",value:b[k]||dmy(v),onchange:ev=>{b[k]=ev.target.value;tinhLai()}}));
     if(tp.cung&&tp.nl&&(tp.hoi||b.prevVp))out.append(h("div",{class:"ttdates"},inp("prevVp","Ngày vi phạm lần trước",tp.dVp)));
     if(tp.cung&&tp.phat&&(tp.hoi||b.prevNgay||b.prevXong))out.append(h("div",{class:"ttdates"},inp("prevNgay","Ngày quyết định phạt trước",tp.dQd),inp("prevXong","Ngày chấp hành xong (hoặc hết thời hiệu thi hành)",tp.dXong)))}
@@ -1312,13 +1429,13 @@ function fieldEl(f,pop){
     inp.addEventListener("input",e=>{
       let v=e.target.value,done=false;
       const del=!!(e.inputType&&e.inputType.startsWith("delete"));
-      if(t==="date"){if(!del){const n=liveDate(v);if(n!==v){v=n;e.target.value=v}}
+      const cuoi=e.target.selectionStart==null||e.target.selectionStart>=v.length;
+      if(t==="date"){if(!del&&cuoi){const n=liveDate(v);if(n!==v){v=n;e.target.value=v}}
         done=/^\d{2}\/\d{2}\/\d{4}$/.test(v)&&dateOk(v)}
-      if(t==="time"){if(!del){const n=liveTime(v);if(n!==v){v=n;e.target.value=v}}
+      if(t==="time"){if(!del&&cuoi){const n=liveTime(v);if(n!==v){v=n;e.target.value=v}}
         done=/^\d{2}:\d{2}$/.test(v)&&timeOk(v)}
       inp.classList.toggle("bad",!!v&&done===false&&((t==="date"&&v.length>=10&&!dateOk(v))||(t==="time"&&/^\d{1,2}:\d{2}$/.test(v)&&!timeOk(v))));
-      setVal(k,v,true);
-      if(done&&e.inputType&&e.inputType.startsWith("insert"))setTimeout(()=>nextField(inp),80)});
+      setVal(k,v,true)});
     inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&(inp.tagName==="INPUT"||(oneLine&&!e.shiftKey)||e.ctrlKey||e.metaKey)){e.preventDefault();if(inp.tagName==="INPUT"||oneLine)nextField(inp)}});
     inp.addEventListener("blur",e=>{let v=e.target.value;
       if(t==="date"||t==="time"){const n=t==="date"?fmtDate(v,k):fmtTime(v,k);if(n!==v){e.target.value=v=n;setVal(k,n,true)}
@@ -1368,7 +1485,7 @@ function fieldEl(f,pop){
     same=h("button",{type:"button",class:"chip",style:"display:inline-flex;margin:3px 4px 0 0",title:"Chép nội dung dòng trên xuống dòng này, rồi sửa chỗ khác",onmousedown:e=>e.preventDefault(),onclick:()=>{const v=S.values[pk]||"";if(!v){toast("Dòng trên đang trống",1800);return}setVal(k,v,true);inp.value=v;if(inp.tagName==="TEXTAREA")autoh(inp);inp.focus()}},"＝ Như dòng trên")}
   if(inp.addEventListener)inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&inp.tagName==="INPUT"&&!e.shiftKey&&!e.ctrlKey&&inp.closest("#pop")){e.preventDefault();nextEmpty();return}
   if(e.key==="Enter"&&e.ctrlKey){e.preventDefault();if(inp.closest("#pop")){nextEmpty();return}const all=[...document.querySelectorAll("#left .f[data-key] textarea, #left .f[data-key] input[type=text], #left .f[data-key] input:not([type])")];const i=all.indexOf(inp);const nx=all.slice(i+1).find(x=>!x.value)||all.slice(0,i).find(x=>!x.value);if(nx){nx.scrollIntoView({block:"center"});nx.focus()}}});
-  const el=h("div",{class:"f","data-key":pop?null:k},h("label",{},f.label,pop?null:use,pop?null:star,delBtn(k,pop)),inp,sg,same,qc,chip,rc,f.note&&(f.note.length>=40)?h("div",{class:"hint"},f.note):null);
+  const el=h("div",{class:"f","data-key":pop?null:k},h("label",{},f.label,pop?null:use,pop?null:star,delBtn(k,pop)),(t==="date"||t==="time")?pickWrap(inp,t,v=>{setVal(k,v,true);inp.classList.remove("bad")}):inp,sg,same,qc,chip,rc,f.note&&(f.note.length>=40)?h("div",{class:"hint"},f.note):null);
   if(chip)setTimeout(refreshChips,0);
   if(k==="kt_ket_luan"&&!pop)el.append(klRow());
   return el;
@@ -1398,7 +1515,7 @@ function klForm(kind){
     const g=inp("hh:mm (có thể để trống)",V.kt_hen_gio,"time"),n=inp("dd/mm/yyyy (có thể để trống)",V.kt_hen_ngay,"date");
     modal(h("h2",{},"Mẫu A · Mời đại diện cơ sở lên Đội 3"),
       h("p",{class:"s"},"Địa điểm cố định: "+KL_ADDR+". Chỉ cần nhập thời gian hẹn (không nhập thì không ghi giờ/ngày)."),
-      lab("Giờ hẹn"),g,lab("Ngày hẹn"),n,
+      lab("Giờ hẹn"),pickWrap(g,"time",()=>{}),lab("Ngày hẹn"),pickWrap(n,"date",()=>{}),
       h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},"Huỷ"),h("button",{class:"btn pri",onclick:()=>{
         const gv=fmtTime(g.value.trim()),nv=fmtDate(n.value.trim());
         if(nv&&!dateOk(nv)){toast("Ngày hẹn chưa đúng");return}
