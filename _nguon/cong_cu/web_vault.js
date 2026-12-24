@@ -124,7 +124,12 @@ const CSS=`#va{position:fixed;inset:0;z-index:10001;background:radial-gradient(9
 #va .pw{position:relative}#va .pw input{padding-right:46px}#va .eye{position:absolute;right:2px;top:2px;width:40px;height:36px;border:0;background:none;color:#5b5f73;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#va .eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #va .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:14px 0 0}#va .chk input{margin-top:3px;accent-color:#ba0c2f}
 #va button.go{width:100%;height:43px;margin-top:20px;border:0;border-radius:8px;font:700 16px Inter,"Segoe UI",system-ui,sans-serif;color:#fff;background:#ba0c2f;cursor:pointer}
-#va button.go:hover{background:#a50b29}#va button.go:disabled{opacity:.55;cursor:default}
+#va button.go{box-shadow:0 4px 0 #6d0719,0 8px 16px #0003;transition:transform .08s,box-shadow .08s,background .15s}#va button.go:hover{background:#a50b29}
+#va button.go:active{transform:translateY(4px);box-shadow:0 0 0 #6d0719}
+#va button.go.phu{margin-top:14px;background:#fff;color:#ba0c2f;box-shadow:0 4px 0 #d9a3a8,0 8px 16px #0002}#va button.go.phu:active{box-shadow:0 0 0 #d9a3a8}
+#va button.sec{box-shadow:0 3px 0 #d9a3a8;transition:transform .08s,box-shadow .08s}#va button.sec:active{transform:translateY(3px);box-shadow:none}
+#va input[type=password],#va input[type=text]{box-shadow:inset 0 2px 4px #0000001a}
+#va .c{animation:vain .22s ease-out}@keyframes vain{from{opacity:0;transform:translateY(10px)}}#va button.go:disabled{opacity:.55;cursor:default}
 #va button.sec{border:1px solid #dee2e6;background:#fff;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:#ba0c2f;margin:4px 6px 0 0}
 #va a{color:#ba0c2f;cursor:pointer;font-weight:500}#va a:hover{text-decoration:underline}#va .lk{display:flex;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap}
 #va .err{color:#ba0c2f;font-size:13.5px;margin-top:10px;min-height:18px}#va .ok{color:#15803d;font-size:13.5px;margin-top:10px}
@@ -146,12 +151,12 @@ const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10
 const $=s=>ov.querySelector(s);
 const closeOv=()=>{if(ov){ov.remove();ov=null}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function busy(btn,on,txt){btn.disabled=on;if(txt!==undefined)btn.dataset.t=btn.dataset.t||btn.textContent,btn.textContent=on?txt:btn.dataset.t}
+function busy(btn,on,txt){btn.disabled=on;if(txt!==undefined)btn.dataset.t=btn.dataset.t||btn.textContent,btn.textContent=on?txt:btn.dataset.t;else if(!on&&btn.dataset.t)btn.textContent=btn.dataset.t}
 const setErr=(m,okk)=>{const e=$("#va-m");if(e){e.className=okk?"ok":"err";e.textContent=m||""}};
 function onEnter(sel,fn){ov.querySelectorAll(sel).forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")fn()}))}
 
 function showLogin(){return new Promise(res=>{
-  pane('<h2>Đăng nhập</h2><label>Tên đăng nhập<i>*</i></label><input id="va-em" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mã ngành, dạng xxx-xxx"><label>Mật khẩu<i>*</i></label><div class="pw"><input id="va-pw" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Nhập mật khẩu của bạn"><button type="button" class="eye" id="va-sh" title="Hiện / ẩn mật khẩu" aria-label="Hiện mật khẩu">'+EYE+'</button></div><button class="go" id="va-go">Đăng nhập</button><div id="va-m" class="err"></div><div class="lk"><a id="va-fg">Quên mật khẩu?</a><a id="va-hd">Hướng dẫn đăng nhập</a></div>');
+  pane('<h2>Đăng nhập</h2><label>Tên đăng nhập<i>*</i></label><input id="va-em" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mã ngành, dạng xxx-xxx"><label>Mật khẩu<i>*</i></label><div class="pw"><input id="va-pw" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Nhập mật khẩu của bạn"><button type="button" class="eye" id="va-sh" title="Hiện / ẩn mật khẩu" aria-label="Hiện mật khẩu">'+EYE+'</button></div><button class="go" id="va-go">Đăng nhập</button><button type="button" class="go phu" id="va-su">Tạo tài khoản</button><div id="va-m" class="err"></div><div class="lk"><a id="va-fg">Quên mật khẩu?</a><a id="va-hd">Hướng dẫn đăng nhập</a></div>');
   const go=async()=>{let em=$("#va-em").value.trim().toLowerCase().replace(/\s+/g,""),pw=$("#va-pw").value;if(!em||!pw)return setErr("Nhập tên đăng nhập và mật khẩu.");
     if(!em.includes("@")&&!MA_NGANH.test(em))return setErr("Tên đăng nhập là mã ngành dạng xxx-xxx. Tài khoản cũ: nhập đầy đủ địa chỉ email.");
     if(!em.includes("@"))em+="@"+(C.domain||"vphc.vn");   /* chỉ gõ tên → tự ghép đuôi của đơn vị */
@@ -162,9 +167,24 @@ function showLogin(){return new Promise(res=>{
   /* gõ liền 6 số → tự chèn gạch nối */
   $("#va-em").oninput=e=>{const x=e.target.value;if(/^\d{4,6}$/.test(x))e.target.value=x.slice(0,3)+"-"+x.slice(3)};
   $("#va-hd").onclick=()=>showGuide().then(()=>res(showLogin()));
+  $("#va-su").onclick=()=>showSignup().then(ok=>ok?res():res(showLogin()));
   $("#va-go").onclick=go;onEnter("#va-em,#va-pw",go);$("#va-fg").onclick=()=>showForgot().then(()=>res(showLogin()));$("#va-em").focus()})}
+/* trả về true khi tạo xong và đã đăng nhập luôn */
+function showSignup(){return new Promise(res=>{
+  pane('<h2>Tạo tài khoản</h2><label>Mã ngành<i>*</i></label><input id="va-em" type="text" autocomplete="off" inputmode="numeric" placeholder="Dạng xxx-xxx"><label>Mật khẩu<i>*</i></label><input id="va-p1" type="password" autocomplete="new-password" placeholder="Từ 8 ký tự, chữ đầu viết hoa, có số và @ #"><label>Nhập lại mật khẩu<i>*</i></label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Tạo tài khoản</button><div id="va-m" class="err"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div>');
+  $("#va-bk").onclick=()=>res(false);
+  $("#va-em").oninput=e=>{const x=e.target.value;if(/^\d{4,6}$/.test(x))e.target.value=x.slice(0,3)+"-"+x.slice(3)};
+  const go=async()=>{const m=$("#va-em").value.trim(),a=$("#va-p1").value,b=$("#va-p2").value;
+    if(!MA_NGANH.test(m))return setErr("Mã ngành có dạng xxx-xxx.");const loi=loiMatKhau(a);if(loi)return setErr(loi);if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
+    busy($("#va-go"),true,"Đang tạo…");setErr("");
+    try{const j=await authReq("/auth/v1/signup",{email:m+"@"+(C.domain||"vphc.vn"),password:a});
+      if(j.access_token){saveSess(mkSess(j));return res(true)}
+      if(j.identities&&!j.identities.length)throw new Error("Mã ngành này đã có tài khoản.");
+      setErr("Đã gửi yêu cầu. Chờ người quản trị duyệt rồi đăng nhập.",true)}
+    catch(e){const t=e.message||"";setErr(/already/i.test(t)?"Mã ngành này đã có tài khoản.":/cấp quyền|disabled/i.test(t)?"Máy chủ đang khóa việc tự tạo tài khoản. Người quản trị cần bật đăng ký hoặc tạo giúp bạn.":/email|confirm/i.test(t)?"Máy chủ đang bắt xác nhận qua thư. Người quản trị cần tắt \"Confirm email\". ("+t+")":t);busy($("#va-go"),false)}};
+  $("#va-go").onclick=go;onEnter("#va-em,#va-p1,#va-p2",go);$("#va-em").focus()})}
 function showGuide(){return new Promise(res=>{
-  pane('<h2>Hướng dẫn đăng nhập</h2><p><b>Tên đăng nhập</b> là mã ngành, dạng xxx-xxx.</p><p><b>Mật khẩu</b> ít nhất 8 ký tự, ký tự đầu là chữ viết hoa, có số và ký tự đặc biệt.</p><p>Đăng nhập xong, nhập tiếp <b>cụm khóa</b> để mở hồ sơ. Mật khẩu và cụm khóa không được lưu lại.</p><p>Chưa có tài khoản hoặc quên mật khẩu: báo người quản trị.</p><button class="go" id="va-go">Quay lại đăng nhập</button>');
+  pane('<h2>Hướng dẫn đăng nhập</h2><p><b>Tên đăng nhập</b> là mã ngành, dạng xxx-xxx.</p><p><b>Mật khẩu</b> ít nhất 8 ký tự, ký tự đầu là chữ viết hoa, có số và ký tự đặc biệt.</p><p>Đăng nhập xong, nhập tiếp <b>cụm khóa</b> để mở hồ sơ. Mật khẩu và cụm khóa không được lưu lại.</p><p>Chưa có tài khoản: bấm <b>Tạo tài khoản</b>. Quên mật khẩu: báo người quản trị.</p><button class="go" id="va-go">Quay lại đăng nhập</button>');
   $("#va-go").onclick=()=>res()})}
 function showForgot(){return new Promise(res=>{
   pane('<h2>Quên mật khẩu</h2><p>Tài khoản do người quản trị cấp <b>không có hộp thư</b> nên hệ thống không tự gửi được mật khẩu mới. Hãy báo tên đăng nhập của bạn cho người quản trị để được cấp lại mật khẩu. Nếu tài khoản của bạn dùng email thật, nhập email vào đây để nhận thư đặt lại.</p><label>Tên đăng nhập hoặc email</label><input id="va-em" type="text" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go" id="va-go">Gửi thư đặt lại</button><div id="va-m"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div><p class="hint" style="margin-top:12px">Lưu ý: đổi mật khẩu đăng nhập không làm mất hồ sơ, nhưng <b>cụm khóa</b> thì không cấp lại được — hãy giữ mã khôi phục đã được cấp khi tạo cụm khóa.</p>');

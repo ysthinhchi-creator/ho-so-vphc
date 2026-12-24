@@ -538,6 +538,27 @@ main{gap:8px;padding:0 8px 8px}
   main[data-v="in"] .tool{padding:2px 6px!important}main[data-v="in"] .tool .btn,main[data-v="in"] #ebar .btn{min-height:30px;padding:3px 8px}
   #ebar{padding:3px 6px}#mnav .btn,#mnav button{min-height:34px;padding-top:2px;padding-bottom:2px;flex-direction:row;gap:5px}
 }
+
+#pv .page.flow table{width:100%!important;table-layout:auto!important}#pv .page.flow td{width:auto!important;overflow-wrap:anywhere}
+/* ===== khối nổi, bấm lún ===== */
+html body :is(.btn,.hb,.tab,.mtab,.jobb,.fpb,.chip,.klc,.rb,.pnx,.seg button,#mnav button){
+  box-shadow:0 3px 0 #dba9ad,0 4px 8px #6d071914!important;transition:transform .09s ease,box-shadow .09s ease,background .18s,color .18s!important}
+html body :is(.btn,.hb,.tab,.mtab,.jobb,.fpb,.chip,.klc,.rb,.pnx,.seg button,#mnav button):hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 0 #dba9ad,0 7px 12px #6d071921!important}
+html body :is(.btn.pri,.hb.pri,.jobb.on,.seg button.on,#mnav button.wizb,#mnav button.xuat,#stages .mtab.cur,.jobfoot .go){box-shadow:0 3px 0 #63061a,0 5px 10px #0000002e!important}
+html body :is(.btn,.hb,.tab,.mtab,.jobb,.fpb,.chip,.klc,.rb,.pnx,.seg button,#mnav button,.jobfoot .go):active:not(:disabled){transform:translateY(3px)!important;box-shadow:0 0 0 #dba9ad,inset 0 2px 5px #0000002b!important}
+/* đang chọn: giữ lún */
+html body :is(.tab.on,.jobb.on,.seg button.on,#left .fpg .fpb.on,.btn.on,#stages .mtab.cur){transform:translateY(2px);box-shadow:0 1px 0 #63061a,inset 0 2px 5px #00000030!important}
+html body #left .fpg .fpb.on{box-shadow:inset 3px 0 0 #ba0c2f,inset 0 2px 5px #00000024,0 1px 0 #dba9ad!important}
+/* ô nhập lõm, thẻ nổi */
+html body :is(.f input,.f textarea,.f select,.ttsel,#caseTitle){box-shadow:inset 0 2px 4px #00000017,0 1px 0 #fff;transition:box-shadow .15s,transform .15s,border-color .15s}
+html body :is(.f input,.f textarea,.f select,.ttsel):focus{transform:translateY(-1px);box-shadow:0 0 0 3px #ba0c2f2e,0 5px 12px #6d071921}
+html body :is(.card,.impcard){box-shadow:0 3px 0 #efc3c3,0 6px 14px #6d071914}
+#tabs,.jobs,.tool,#ebar,#stages,#ribbon{padding-bottom:6px}#left .fpg{gap:7px}
+/* chuyển qua lại */
+@keyframes doi{from{opacity:0;transform:translateX(16px)}}
+#pv .page.doi{animation:doi .22s ease-out}
+#left,#right{animation:doi .22s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1961,8 +1982,9 @@ function drawPreview(){
   if(!p){pv.innerHTML='<div class="empty">Đang dựng bản xem trước…</div>';return}
   if(p.error){pv.innerHTML=`<div class="empty"><b>Không xem được biểu mẫu này</b><br>${p.error}</div>`;return}
   pv.innerHTML="<style>"+CSS+"</style>"+p.html;pvFam();try{pvHv()}catch(e){}
-  const pg=pv.querySelector(".page");if(pg){const w=+pg.dataset.w*96/72;ZOOM=ZOOM||1;const fit=Math.min(1.4,(pv.clientWidth-40)/w);pg.style.zoom=(pv._z||fit);
-    if(phone()&&!CATRANG){pg.style.width="auto";pg.style.padding="12px 10px";pg.style.zoom=(pv._z||.8)}}   /* điện thoại: chữ chảy theo bề ngang cho dễ đọc */
+  if(pv._code!==ACTIVE){pv._code=ACTIVE;const t=pv.querySelector(".page");if(t)t.classList.add("doi")}
+    const pg=pv.querySelector(".page");if(pg){const w=+pg.dataset.w*96/72;ZOOM=ZOOM||1;const fit=Math.min(1.4,(pv.clientWidth-40)/w);pg.style.zoom=(pv._z||fit);
+    if(phone()&&!CATRANG){pg.classList.add("flow");pg.style.width="auto";pg.style.padding="12px 10px";pg.style.zoom=(pv._z||.8)}}   /* điện thoại: chữ chảy theo bề ngang cho dễ đọc */
   pv.scrollTop=sc;drawRibbon();orphanRefresh();todoRefresh();drawStages();railRefresh();if(POP){if(paraOf(POP.i))placePop();else closePop()}
   if(LASTKEY&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#left"))locate(LASTKEY,true)}
 const pvEl=$("#pv");
