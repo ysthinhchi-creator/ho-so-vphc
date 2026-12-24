@@ -1015,6 +1015,9 @@ function autoFine(b){if(!b.auto||!b.fine)return;const [lo,hi]=behRange(b);b.amou
 function putTinhTiet(){const B=S.behs||[],T=B.map(ttOf);
   const put=(k,v)=>{if(!S.touched.includes(k))setVal(k,v,false)};
   const co=T.some(t=>t.g.length||t.t.length);
+  /* tình tiết tái phạm / nhiều lần: nêu rõ tại điểm, khoản, Điều, nghị định */
+  T.forEach((t,i)=>{const b=B[i],tp=taiPham(b),o=b.quy_dinh?String(b.quy_dinh).trim().replace(/[;.]+$/,""):"";
+    t.t=t.t.map(x=>x!==TT_T[1]||!o?x:(tp&&tp.ok?(tp.nl?"Vi phạm hành chính nhiều lần":"Tái phạm"):x)+" tại "+o)});
   const ghep=key=>{if(!co)return "";if(!T.some(t=>t[key].length))return "Không.";
     return B.length>1?"\n"+T.map((t,i)=>`- Hành vi ${i+1}: ${t[key].length?t[key].join("; "):"không có"};`).join("\n").replace(/;$/,"."):T[0][key].join("; ")+"."};
   put("tinh_tiet_giam_nhe",ghep("g"));put("tinh_tiet_tang_nang",ghep("t"));
