@@ -145,8 +145,8 @@ def para_html(p, idx, base_text, default_pt, with_edit=True, gen_text=None):
             out.append(seg_html(seg))
         klass = klass.replace(" tabs", "")
         return f'<div class="{klass}"{attrs} style="{";".join(css)}">{"".join(out)}</div>'
-    if a == "center":
-        css.append("justify-content:center")
+    if a in ("center", "right"):
+        css.append("justify-content:" + ("center" if a == "center" else "flex-end"))
     parts = []
     for n, seg in enumerate(segs):
         if n:

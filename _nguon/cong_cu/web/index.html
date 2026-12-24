@@ -543,6 +543,7 @@ main{gap:8px;padding:0 8px 8px}
 /* ===== gọn menu ===== */
 #bCheck,#bUndo{display:none!important}
 #left textarea{tab-size:4}
+#ebar .dd{min-width:42px;padding-left:10px!important;padding-right:10px!important;font-size:15px}#ebar .dd svg{display:block;margin:auto}
 .jsel{flex:none;font:600 13px/1.3 inherit;font-family:inherit;border:1px solid #e9c4c4;border-radius:8px;background:#fff;color:#ba0c2f;padding:6px 8px;box-shadow:0 3px 0 #dba9ad;cursor:pointer}
 .flist{max-height:52vh;overflow:auto}.fitem{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #f1d3d3;cursor:pointer;font-size:14px}.fitem input{width:18px;height:18px;accent-color:#ba0c2f}
 #qbar .qb{justify-content:flex-start}#qbar .qb .btn{flex:none!important;width:auto!important}
@@ -2066,13 +2067,54 @@ function veMauGoc(){
   S.edits[ACTIVE]={};SELI=null;save_draft();refreshPreview();toast("Đã về đúng mẫu gốc")}
 function hoanSua(){
   const ed=S.edits[ACTIVE]||{},ks=Object.keys(ed).filter(k=>ed[k].op);
-  if(!ks.length)return toast("Chưa có lần thêm, bớt nào");
-  const k=ks[ks.length-1],n=ed[k].n,lo=100000+n*1000;delete ed[k];
+  if(!ks.length)return toast("Chưa có lần thêm, bớt hay định dạng nào");
+  const n=ed[ks[ks.length-1]].n,lo=100000+n*1000;ks.filter(k=>ed[k].n===n).forEach(k=>delete ed[k]);
   for(const x of Object.keys(ed))if(!ed[x].op&&ed[x].i>=lo&&ed[x].i<lo+1000)delete ed[x];
   SELI=null;save_draft();refreshPreview()}
+/* ---------- thanh định dạng (đậm, nghiêng, gạch chân, cỡ chữ, căn lề) ---------- */
+let LSEL=[];
+function viTri(el,node,off){const r=document.createRange();r.selectNodeContents(el);r.setEnd(node,off);return extract(r.cloneContents()).length}
+function docChon(){
+  const g=getSelection();if(!g.rangeCount)return;const r=g.getRangeAt(0);if(!pvEl.contains(r.commonAncestorContainer))return;
+  const out=[];pvEl.querySelectorAll(".page .p[data-i]").forEach(el=>{if(!r.intersectsNode(el))return;
+    const s=el.contains(r.startContainer)?viTri(el,r.startContainer,r.startOffset):0,e=el.contains(r.endContainer)?viTri(el,r.endContainer,r.endOffset):extract(el).length;
+    out.push({i:+el.dataset.i,s,e,c:r.collapsed})});
+  if(out.length)LSEL=out}
+document.addEventListener("selectionchange",()=>{if(SUA)docChon()});
+/* các khúc chữ của một đoạn: vị trí + phần tử chứa (để biết đang đậm/nghiêng/cỡ nào) */
+function khuc(el){const out=[];let n=0;const walk=x=>{for(const c of x.childNodes){if(c.dataset&&c.dataset.nox)continue;
+  if(c.nodeType===3){out.push({a:n,b:n+=c.nodeValue.length,node:c})}else if(c.nodeType===1){if(c.dataset.tab||c.tagName==="BR")n++;else walk(c)}}};walk(el);return out}
+function chonLai(){const at=(x,pos)=>{const el=paraOf(x.i);if(!el)return null;const k=khuc(el).find(k=>pos>=k.a&&pos<=k.b);return k?[k.node,pos-k.a]:[el,el.childNodes.length]};
+  const d=LSEL[0],c=LSEL[LSEL.length-1];if(!d)return;const a=at(d,d.s),b=at(c,c.e),el=paraOf(d.i);if(!a||!b||!el)return;
+  el.focus({preventScroll:true});const r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]);const g=getSelection();g.removeAllRanges();g.addRange(r)}
+async function dinhDang(k,v){
+  const sel=LSEL.map(x=>({...x})).filter(x=>paraOf(x.i));if(!sel.length)return toast("Bôi đen chữ hoặc đặt con trỏ vào một dòng trước",2600);
+  const ed=S.edits[ACTIVE]=S.edits[ACTIVE]||{},n=Math.max(0,...Object.values(ed).map(x=>x.n||0))+1,ops=[];
+  const rong=sel.length===1&&sel[0].c;      /* chỉ đặt con trỏ → áp cho cả dòng */
+  const muc=[];
+  for(const x of sel){const el=paraOf(x.i),text=extract(el).replace(/\n$/,""),s=rong?0:x.s,e=rong?text.length:Math.min(x.e,text.length);
+    if(k==="al"){ops.push({op:"fmt",i:x.i,k,v,n});continue}
+    if(e<=s)continue;muc.push({i:x.i,s,t:text.slice(s,e),spans:khuc(el).filter(q=>q.b>s&&q.a<e).map(q=>q.node.parentElement)})}
+  if(k!=="al"){
+    if(!muc.length)return toast("Dòng này chưa có chữ",2200);
+    let val;
+    if(k==="sz"){const pg=pvEl.querySelector(".page"),sp=muc[0].spans[0],st=sp&&sp.closest("span[style*=font-size]");val=Math.max(8,Math.min(30,parseFloat(st?st.style.fontSize:pg.style.fontSize)+v))}
+    else val=muc.every(m=>m.spans.every(p=>p.closest("."+k)))?0:1;
+    muc.forEach(m=>ops.push({op:"fmt",i:m.i,k,v:val,s:m.s,t:m.t,n}))}
+  ops.forEach((o,j)=>ed["f"+n+"_"+j]=o);
+  save_draft();closePop();await refreshPreview();LSEL=sel;chonLai()}
+pvEl.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey)return;const k=e.key.toLowerCase();
+  if("biu".includes(k)&&k.length===1){e.preventDefault();if(SUA){docChon();dinhDang(k)}}
+  else if(SUA&&{l:0,e:1,r:2,j:3}[k]!==undefined){e.preventDefault();docChon();dinhDang("al",{l:0,e:1,r:2,j:3}[k])}});
 function veEbar(){const B=$("#ebar");B.innerHTML="";B.hidden=!SUA;if(!SUA)return;
   const b=(t,tip,f,c)=>h("button",{type:"button",class:"btn sm"+(c?" "+c:""),title:tip,onmousedown:e=>e.preventDefault(),onclick:f},t);
-  B.append(b("↶","Hoàn tác lần thêm, xóa gần nhất",hoanSua),b("+ Dòng","Thêm dòng (phím Enter)",()=>suaCauTruc("padd")),b("− Dòng","Xóa dòng đang chọn",()=>suaCauTruc("pdel")),
+  const nut=(html,tip,f)=>{const x=b("",tip,f,"dd");x.innerHTML=html;x.setAttribute("aria-label",tip);return x};
+  const le=ws=>'<svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="2">'+ws.map((w,j)=>'<path d="M'+w[0]+' '+(2+j*4)+'H'+w[1]+'"/>').join("")+'</svg>';
+  B.append(b("↶","Hoàn tác lần gần nhất",hoanSua),
+    nut("<b>B</b>","Đậm (Ctrl+B)",()=>dinhDang("b")),nut("<i>I</i>","Nghiêng (Ctrl+I)",()=>dinhDang("i")),nut("<u>U</u>","Gạch chân (Ctrl+U)",()=>dinhDang("u")),
+    nut("A−","Chữ nhỏ hơn",()=>dinhDang("sz",-1)),nut("A+","Chữ to hơn",()=>dinhDang("sz",1)),
+    nut(le([[1,17],[1,11],[1,17],[1,11]]),"Căn trái (Ctrl+L)",()=>dinhDang("al",0)),nut(le([[1,17],[4,14],[1,17],[4,14]]),"Căn giữa (Ctrl+E)",()=>dinhDang("al",1)),
+    nut(le([[1,17],[7,17],[1,17],[7,17]]),"Căn phải (Ctrl+R)",()=>dinhDang("al",2)),nut(le([[1,17],[1,17],[1,17],[1,17]]),"Căn đều hai bên (Ctrl+J)",()=>dinhDang("al",3)),b("+ Dòng","Thêm dòng (phím Enter)",()=>suaCauTruc("padd")),b("− Dòng","Xóa dòng đang chọn",()=>suaCauTruc("pdel")),
     b("⇥ Thụt","Thụt đầu dòng (phím Tab)",()=>{if(!pvEl.contains(document.activeElement))return toast("Đặt con trỏ vào chỗ cần thụt trước",2400);thut()}),
     b("+ Hàng","Thêm hàng bên dưới",()=>suaCauTruc("radd"),"tb"),b("− Hàng","Xóa hàng",()=>suaCauTruc("rdel"),"tb"),b("+ Cột","Thêm cột bên phải",()=>suaCauTruc("cadd"),"tb"),b("− Cột","Xóa cột",()=>suaCauTruc("cdel"),"tb"),
     b("Mẫu gốc","Bỏ hết chỗ đã sửa của biểu mẫu này",veMauGoc));trongBang()}

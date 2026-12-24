@@ -579,6 +579,48 @@ def apply_edits(doc, edits, ids=None):
     return n
 
 
+def apply_fmt(doc, ops, ids):
+    """Đậm, nghiêng, gạch chân, cỡ chữ, căn lề do người dùng chọn cho riêng hồ sơ này."""
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.shared import Pt
+    from docx.text.run import Run
+    from engine import W, paragraphs, para_text, run_text, _split_run
+    by = {ids[p._p]: p for p in paragraphs(doc) if p._p in ids}
+    for op in ops:
+        p, k, v = by.get(op.get("i")), op.get("k"), op.get("v")
+        if p is None:
+            continue
+        if k == "al":
+            p.alignment = WD_ALIGN_PARAGRAPH(int(v))
+            continue
+        text, t, s = para_text(p), op.get("t") or "", int(op.get("s") or 0)
+        if not t:
+            continue
+        if text[s:s + len(t)] != t:                       # chữ trong đoạn đã đổi → tìm lại chỗ gần nhất
+            at = [m.start() for m in re.finditer(re.escape(t), text)]
+            if not at:
+                continue
+            s = min(at, key=lambda x: abs(x - s))
+        e = s + len(t)
+        _split_run(p, s)
+        _split_run(p, e)
+        pos = 0
+        for r in p._p.findall(W + "r"):
+            a, b = pos, pos + len(run_text(r))
+            pos = b
+            if a < s or b > e or a == b:
+                continue
+            run = Run(r, p)
+            if k == "b":
+                run.bold = bool(v)
+            elif k == "i":
+                run.italic = bool(v)
+            elif k == "u":
+                run.underline = bool(v)
+            elif k == "sz":
+                run.font.size = Pt(max(6, min(36, float(v))))
+
+
 def layout_behaviours(doc, n):
     """Mẫu có sẵn 2 dòng 'Hành vi 1/2': với 1 hành vi thì bỏ dòng thừa và nhãn 'Hành vi 1:', với 3+ hành vi thì nhân thêm dòng."""
     import copy
@@ -1055,12 +1097,16 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
         choose_placeholders(doc, values["loai_vp"])
     from engine import paragraphs, para_text
     ids = {p._p: i for i, p in enumerate(paragraphs(doc))}          # mã đoạn cố định: sửa chữ vẫn đúng chỗ sau khi thêm/bớt
-    ops = [e for e in (edits or []) if e.get("op")]
+    ops = [e for e in (edits or []) if e.get("op") and e["op"] != "fmt"]
     if ops:
         apply_struct(doc, ops, ids)
         doc._pcache = None
     gen = {ids[p._p]: para_text(p) for p in paragraphs(doc) if p._p in ids}
     applied = apply_edits(doc, edits, ids) + len(ops)
+    fmts = [e for e in (edits or []) if e.get("op") == "fmt"]
+    if fmts:
+        apply_fmt(doc, fmts, ids)
+        applied += len(fmts)
     doc._ids = ids
     if split and not sdt:
         split_breaks(doc, had_br)
