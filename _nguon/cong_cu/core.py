@@ -385,21 +385,196 @@ def set_para_text(p, new):
     elif e < len(old):
         replace_span(p, s, s + 1, mid + old[s])
     else:
-        p.add_run(mid)
+        if p.runs:                      # đoạn mới thêm: gõ vào run rỗng để giữ phông, cỡ chữ
+            p.runs[-1].add_text(mid)
+        else:
+            p.add_run(mid)
         from engine import _TXT
         _TXT.pop(p._p, None)
 
 
-def apply_edits(doc, edits):
+def _clear_p(p_el):
+    """Xóa chữ của một đoạn chép ra, giữ định dạng đoạn và định dạng chữ đầu tiên."""
+    import copy
+    from engine import W
+    rpr = None
+    for r in p_el.iter(W + "r"):
+        if r.find(W + "t") is not None and r.find(W + "rPr") is not None:
+            rpr = copy.deepcopy(r.find(W + "rPr"))
+            break
+    for ch in list(p_el):
+        if ch.tag != W + "pPr":
+            p_el.remove(ch)
+    for s in p_el.findall(W + "pPr/" + W + "sectPr"):
+        s.getparent().remove(s)
+    r = p_el.makeelement(W + "r", {})
+    if rpr is not None:
+        r.append(rpr)
+    r.append(p_el.makeelement(W + "t", {}))
+    p_el.append(r)
+
+
+def _span(tc):
+    from engine import W
+    g = tc.find(W + "tcPr/" + W + "gridSpan")
+    return int(g.get(W + "val")) if g is not None else 1
+
+
+def _set_span(tc, n):
+    from engine import W
+    pr = tc.find(W + "tcPr")
+    g = pr.find(W + "gridSpan")
+    if n <= 1:
+        if g is not None:
+            pr.remove(g)
+        return
+    if g is None:
+        g = pr.makeelement(W + "gridSpan", {})
+        w = pr.find(W + "tcW")
+        pr.insert(list(pr).index(w) + 1 if w is not None else 0, g)
+    g.set(W + "val", str(n))
+
+
+def _cell_at(tr, col):
+    from engine import W
+    c = 0
+    for tc in tr.findall(W + "tc"):
+        if c <= col < c + _span(tc):
+            return tc
+        c += _span(tc)
+    return None
+
+
+def _fit_widths(tbl, total):
+    """Chia lại độ rộng cột cho vừa bề ngang cũ của bảng."""
+    from engine import W
+    cols = tbl.findall(W + "tblGrid/" + W + "gridCol")
+    ws = [int(c.get(W + "w") or 0) for c in cols]
+    if not sum(ws) or not total:
+        return
+    ws = [max(1, round(w * total / sum(ws))) for w in ws]
+    for c, w in zip(cols, ws):
+        c.set(W + "w", str(w))
+    for tr in tbl.findall(W + "tr"):
+        i = 0
+        for tc in tr.findall(W + "tc"):
+            n = _span(tc)
+            tcw = tc.find(W + "tcPr/" + W + "tcW")
+            if tcw is not None and tcw.get(W + "type") == "dxa":
+                tcw.set(W + "w", str(sum(ws[i:i + n])))
+            i += n
+
+
+def _drop(el):
+    """Bỏ một bảng; ô chứa nó vẫn phải còn ít nhất một đoạn."""
+    from engine import W
+    par = el.getparent()
+    par.remove(el)
+    if par.tag == W + "tc" and par.find(W + "p") is None:
+        par.append(par.makeelement(W + "p", {}))
+
+
+def apply_struct(doc, ops, ids):
+    """Thêm/bớt đoạn, hàng, cột CHỈ trên bản đang điền của hồ sơ (file mẫu gốc không bị sửa).
+    ids: {phần tử đoạn: mã đoạn}; đoạn mới nhận mã 100000 + số thao tác * 1000 + thứ tự."""
+    import copy
+    from engine import W, paragraphs, para_text
+    from docx.text.paragraph import Paragraph
+    for op in ops:
+        kind, pid = op.get("op"), op.get("i")
+        live = [p for p in paragraphs(doc) if p._p in ids]
+        hit = next((p for p in live if ids[p._p] == pid), None)
+        base = op.get("base") or ""
+        if base and (hit is None or para_text(hit) != base):      # dữ liệu đổi làm lệch vị trí → tìm lại theo nội dung
+            same = [p for p in live if para_text(p) == base]
+            if len(same) == 1:
+                hit = same[0]
+        if hit is None:
+            continue
+        el = hit._p
+        tc = next((a for a in el.iterancestors() if a.tag == W + "tc"), None)
+        new = []
+        if kind == "padd":
+            c = copy.deepcopy(el)
+            _clear_p(c)
+            el.addnext(c)
+            new = [c]
+        elif kind == "pdel":
+            par = el.getparent()
+            if el.find(W + "pPr/" + W + "sectPr") is not None or (par.tag == W + "tc" and len(par.findall(W + "p")) < 2):
+                _clear_p(el)
+            else:
+                par.remove(el)
+        elif tc is not None:
+            tr = tc.getparent()
+            tbl = tr.getparent()
+            if kind == "radd":
+                r = copy.deepcopy(tr)
+                for x in r.iter(W + "p"):
+                    _clear_p(x)
+                    new.append(x)
+                tr.addnext(r)
+            elif kind == "rdel":
+                if len(tbl.findall(W + "tr")) < 2:
+                    _drop(tbl)
+                else:
+                    tbl.remove(tr)
+            elif kind in ("cadd", "cdel"):
+                col = 0
+                for x in tr.findall(W + "tc"):
+                    if x is tc:
+                        break
+                    col += _span(x)
+                grid = tbl.find(W + "tblGrid")
+                cols = grid.findall(W + "gridCol") if grid is not None else []
+                if col >= len(cols):
+                    continue
+                if kind == "cdel" and len(cols) < 2:
+                    _drop(tbl)
+                else:
+                    total = sum(int(c.get(W + "w") or 0) for c in cols)
+                    for row in tbl.findall(W + "tr"):
+                        x = _cell_at(row, col)
+                        if x is None:
+                            continue
+                        if _span(x) > 1:
+                            _set_span(x, _span(x) + (1 if kind == "cadd" else -1))
+                        elif kind == "cadd":
+                            y = copy.deepcopy(x)
+                            ps = y.findall(W + "p")
+                            for z in list(y):
+                                if z.tag != W + "tcPr" and (not ps or z is not ps[0]):
+                                    y.remove(z)
+                            if not ps:
+                                y.append(y.makeelement(W + "p", {}))
+                            _clear_p(y.find(W + "p"))
+                            new.append(y.find(W + "p"))
+                            x.addnext(y)
+                        else:
+                            row.remove(x)
+                            if row.find(W + "tc") is None:
+                                tbl.remove(row)
+                    if kind == "cadd":
+                        cols[col].addnext(copy.deepcopy(cols[col]))
+                    else:
+                        grid.remove(cols[col])
+                    _fit_widths(tbl, total)
+        for k, x in enumerate(new[:1000]):
+            ids[x] = 100000 + int(op.get("n") or 0) * 1000 + k
+        doc._pcache = None
+
+
+def apply_edits(doc, edits, ids=None):
     from engine import paragraphs, para_text
     if not edits:
         return 0
     paras = paragraphs(doc)
+    by = {ids[p._p]: p for p in paras if p._p in ids} if ids is not None else dict(enumerate(paras))
     n = 0
     for ed in edits:
-        i = ed.get("i")
-        if isinstance(i, int) and 0 <= i < len(paras) and para_text(paras[i]) == ed.get("base"):
-            set_para_text(paras[i], ed.get("text", ""))
+        p = by.get(ed.get("i")) if not ed.get("op") else None
+        if p is not None and para_text(p) == ed.get("base"):
+            set_para_text(p, ed.get("text", ""))
             n += 1
     return n
 
@@ -878,11 +1053,17 @@ def build(code, raw, tdir, edits=None, strip=True, sdt=False, split=False):
         mau_them.hkd_swap(doc)                        # mẫu có sẵn: đổi nhãn sau khi đã điền (để quy tắc điền vẫn nhận ra nhãn gốc)
     if values.get("loai_vp") in ("Cá nhân", "Tổ chức"):
         choose_placeholders(doc, values["loai_vp"])
+    from engine import paragraphs, para_text
+    ids = {p._p: i for i, p in enumerate(paragraphs(doc))}          # mã đoạn cố định: sửa chữ vẫn đúng chỗ sau khi thêm/bớt
+    ops = [e for e in (edits or []) if e.get("op")]
+    if ops:
+        apply_struct(doc, ops, ids)
+        doc._pcache = None
+    gen = {ids[p._p]: para_text(p) for p in paragraphs(doc) if p._p in ids}
+    applied = apply_edits(doc, edits, ids) + len(ops)
+    doc._ids = ids
     if split and not sdt:
         split_breaks(doc, had_br)
-    from engine import paragraphs, para_text
-    gen = [para_text(p) for p in paragraphs(doc)]
-    applied = apply_edits(doc, edits)
     info = dict(file=t["file"], filled=filled, edits=applied, gen=gen)
     if sdt:
         from engine import finalize_sdt

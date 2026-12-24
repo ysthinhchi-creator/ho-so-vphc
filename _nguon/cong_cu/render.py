@@ -171,10 +171,10 @@ def _borders(tbl):
 def render_doc(doc, base_doc=None, with_edit=True, gen=None):
     """Trả về (html, số_chỗ_còn_thiếu, số_chỗ_đã_điền)."""
     paras = paragraphs(doc)
-    index = {p._p: i for i, p in enumerate(paras)}
+    index = getattr(doc, "_ids", None) or {p._p: i for i, p in enumerate(paras)}
     fkeys = getattr(doc, "_fk", {})
     base_txt = [para_text(p) for p in paragraphs(base_doc)] if base_doc is not None else None
-    if base_txt is not None and len(base_txt) != len(paras):
+    if base_txt is not None and len(base_txt) != sum(1 for v in index.values() if v < 100000) and not any(v >= 100000 for v in index.values()) and len(base_txt) != len(paras):
         base_txt = None
     st = doc.styles["Normal"].font.size
     default_pt = st.pt if st else 13.0
@@ -186,9 +186,11 @@ def render_doc(doc, base_doc=None, with_edit=True, gen=None):
             if ch.tag == W + "p":
                 i = index.get(ch)
                 p = Paragraph(ch, parent)
-                bt = base_txt[i] if (i is not None and base_txt is not None) else None
-                gt = gen[i] if (gen is not None and i is not None and i < len(gen)) else None
+                bt = base_txt[i] if (i is not None and base_txt is not None and i < len(base_txt)) else None
+                gt = gen.get(i) if (gen is not None and i is not None) else None
                 h = para_html(p, i, bt, default_pt, with_edit, gt)
+                if i is not None and i >= 100000:
+                    h = h.replace('<div class="p', '<div class="p new', 1)
                 ks = fkeys.get(ch)
                 if ks and i is not None:
                     h = h.replace(' data-i=', f' data-k="{" ".join(ks)}" data-i=', 1)
@@ -245,6 +247,7 @@ PAGE_CSS = """
 .p[contenteditable=true]:hover{background:#fdf7f5}
 .p[contenteditable=true]:focus{background:#fbf1ee;box-shadow:0 0 0 2px #f0b0ad}
 .p.edited{box-shadow:inset 3px 0 0 #e05851}
+.p.new{box-shadow:inset 3px 0 0 #e05851;background:#fff5f5;min-height:1.3em}
 table{border-collapse:collapse;table-layout:fixed;width:100%}
 td{vertical-align:top;padding:0 3px}
 table.bd td{border:1px solid #333;padding:2px 4px}
