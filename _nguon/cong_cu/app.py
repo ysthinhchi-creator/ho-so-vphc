@@ -26,7 +26,7 @@ HIST = DATA / "lich_su_ho_so"
 TRASH_DAYS = 30
 
 
-def _snapshot(name):
+def _snapshot(name, cach=0):
     src = CASES / (name + ".json")
     if not src.exists():
         return
@@ -34,7 +34,7 @@ def _snapshot(name):
     try:
         if HIST.glob(name + "__*.json"):
             last = max(HIST.glob(name + "__*.json"), key=lambda x: x.stat().st_mtime, default=None)
-            if last and last.read_bytes() == src.read_bytes():
+            if last and (last.read_bytes() == src.read_bytes() or time.time() - last.stat().st_mtime < cach):
                 return
     except Exception:
         pass
@@ -345,7 +345,7 @@ class H(BaseHTTPRequestHandler):
         cur = safe_name(d["file"]) if d.get("file") else None
         if cur and (CASES / (cur + ".json")).exists():       # hồ sơ đã lưu/đã mở: lưu đè đúng hồ sơ đó
             name = cur
-            _snapshot(name)                                  # giữ bản trước khi ghi đè (nhật ký thay đổi, tối đa 15 bản/hồ sơ)
+            _snapshot(name, 600 if d.get("auto") else 0)      # giữ bản trước khi ghi đè (nhật ký thay đổi, tối đa 15 bản/hồ sơ)
         else:                                                # hồ sơ mới: không bao giờ ghi đè hồ sơ khác trùng tên
             base = safe_name(d.get("name"))
             name, n = base, 2
