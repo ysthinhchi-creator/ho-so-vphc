@@ -266,6 +266,11 @@ def normalize(raw):
         doan = tb_violations(out, tc)
         if doan:
             out["tb_vipham"] = doan
+    # danh sách theo từng hành vi: bắt đầu ở dòng mới, không dính vào nhãn của mẫu
+    for k in ("tinh_tiet_giam_nhe", "tinh_tiet_tang_nang", "xm_tinh_tiet_khac", "phat_bo_sung_cu_the", "khac_phuc_cu_the"):
+        v = str(out.get(k) or "").strip()
+        if v.startswith("- Hành vi "):
+            out[k] = "\n" + v
     for key, base in mapping.SIGNERS:
         if not out.get(key) and out.get(base):
             out[key] = out[base]
