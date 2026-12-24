@@ -1,0 +1,30 @@
+BẢN WEB — Lập hồ sơ xử phạt VPHC
+================================
+
+Thư mục này là một "trang web tĩnh". Chạy hoàn toàn trong trình duyệt của người dùng (Chrome/Edge),
+KHÔNG gửi dữ liệu hồ sơ lên máy chủ. Hồ sơ, nháp, cài đặt lưu trong trình duyệt trên từng máy.
+
+ĐƯA LÊN LINK (chọn 1 cách, đều miễn phí)
+- Cloudflare Pages / Netlify: kéo-thả cả thư mục "Bản web" lên trang của họ -> có link dạng https://....
+- GitHub Pages: đưa thư mục lên một kho lưu trữ (repo) rồi bật Pages.
+  (Lưu ý: kho công khai thì ai biết link cũng mở được công cụ; hồ sơ thì không bao giờ nằm trên đó.)
+Cần địa chỉ https:// thì mới cài được như app và dùng khi mất mạng.
+
+NGƯỜI DÙNG
+1. Mở link bằng Chrome/Edge, chờ khoảng 10-20 giây lần đầu.
+2. Bấm biểu tượng "Cài đặt" ở thanh địa chỉ để có biểu tượng trên màn hình nền (không bắt buộc).
+3. Từ đó mở lên là dùng ngay, kể cả khi không có mạng.
+
+CẬP NHẬT (luật mới, sửa lỗi, mẫu biểu mới)
+1. Sửa trong thư mục "Công cụ đồng bộ" (hoặc nhờ Claude cập nhật luật/mẫu).
+2. Chạy:  python -X utf8 build_web.py "ghi chú: cập nhật NĐ ..."   (trong thư mục "Công cụ đồng bộ")
+3. Tải lại thư mục "Bản web" lên link (ghi đè).
+4. Mỗi máy tự phát hiện khi mở công cụ (và mỗi 30 phút) -> hiện thanh "Có bản mới: ghi chú" -> bấm "Cập nhật ngay".
+   Hồ sơ đang làm dở được lưu nháp tự động nên không mất.
+
+LƯU Ý
+- Hồ sơ lưu ở trình duyệt từng máy: xóa dữ liệu duyệt web/đổi trình duyệt/đổi máy sẽ không còn hồ sơ.
+  Muốn chuyển hồ sơ: xuất file .docx.
+- Không có "Mở bằng Word" đồng bộ và xuất PDF trong bản web (có trong bản cài trên máy).
+  Dùng nút "Xuất file" tải .docx hoặc .zip rồi mở bằng Word.
+- Cần Chrome/Edge bản mới (từ 2021 trở lên).
