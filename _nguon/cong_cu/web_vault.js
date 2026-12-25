@@ -121,7 +121,7 @@ const CSS=`#va{position:fixed;inset:0;z-index:10001;background:radial-gradient(9
 #va label{display:block;font-size:14px;margin:14px 0 6px;color:#1f1f29}#va label i{color:#e5484d;font-style:normal;margin-left:2px}
 #va input[type=password],#va input[type=text]{width:100%;height:40px;border:1px solid #dee2e6;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#272b41;outline:none;box-sizing:border-box}
 #va input:focus{border-color:#ba0c2f;box-shadow:0 0 0 3px #ba0c2f26}
-#va .pw{position:relative}#va .pw input{padding-right:46px}#va .eye{position:absolute;right:2px;top:2px;width:40px;height:36px;border:0;background:none;color:#5b5f73;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#va .eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#va input.kin{-webkit-text-security:disc}#va .pw{position:relative}#va .pw input{padding-right:46px}#va .eye{position:absolute;right:2px;top:2px;width:40px;height:36px;border:0;background:none;color:#5b5f73;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#va .eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #va .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:14px 0 0}#va .chk input{margin-top:3px;accent-color:#ba0c2f}
 #va button.go{width:100%;height:43px;margin-top:20px;border:0;border-radius:8px;font:700 16px Inter,"Segoe UI",system-ui,sans-serif;color:#fff;background:#ba0c2f;cursor:pointer}
 #va button.go{box-shadow:0 4px 0 #6d0719,0 8px 16px #0003;transition:transform .08s,box-shadow .08s,background .15s}#va button.go:hover{background:#a50b29}
@@ -144,7 +144,12 @@ const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2 58 11v20c
 let ov=null;
 function pane(html){if(!document.getElementById("va-css")){const s=document.createElement("style");s.id="va-css";s.textContent=CSS;document.head.append(s)}
   if(!ov){ov=document.createElement("div");ov.id="va";document.body.append(ov)}
-  ov.innerHTML='<div class="c"><div class="hd">'+LOGO+'<b>PHÒNG CSQLHC VỀ TTXH</b><span>Công cụ lập hồ sơ xử phạt vi phạm hành chính</span></div>'+html+'</div>';return ov}
+  ov.innerHTML='<div class="c"><div class="hd">'+LOGO+'<b>PHÒNG CSQLHC VỀ TTXH</b><span>Công cụ lập hồ sơ xử phạt vi phạm hành chính</span></div>'+html+'</div>';khongNho();return ov}
+/* không cho trình duyệt lưu/tự điền tên đăng nhập, mật khẩu: ô mật khẩu là ô chữ được che bằng CSS, tên ô đổi ngẫu nhiên */
+function khongNho(){const che=window.CSS&&window.CSS.supports&&window.CSS.supports("-webkit-text-security","disc");
+  ov.querySelectorAll("input:not([type=checkbox])").forEach(i=>{i.setAttribute("autocomplete","off");i.setAttribute("autocapitalize",i.getAttribute("autocapitalize")||"none");i.setAttribute("autocorrect","off");i.spellcheck=false;
+    i.name="f"+Math.random().toString(36).slice(2);i.setAttribute("data-lpignore","true");i.setAttribute("data-1p-ignore","");i.value="";
+    if(che&&i.type==="password"){i.type="text";i.classList.add("kin");i.addEventListener("input",()=>{if(/[^\x20-\x7e]/.test(i.value))setErr("Ô này đang có dấu tiếng Việt. Nếu mật khẩu hoặc cụm khóa của bạn không dấu, hãy chuyển bàn phím sang tiếng Anh rồi gõ lại.")})}})}
 /* tên đăng nhập là mã ngành dạng xxx-xxx; mật khẩu mới: từ 8 ký tự, chữ đầu viết hoa, có số và ký tự đặc biệt */
 const MA_NGANH=/^\d{3}-\d{3}$/;
 const loiMatKhau=p=>p.length<8?"Mật khẩu cần ít nhất 8 ký tự.":!/^\p{Lu}/u.test(p)?"Ký tự đầu tiên phải là chữ viết hoa.":!/\d/.test(p)?"Mật khẩu cần có ít nhất một chữ số.":!/[^\p{L}\p{N}\s]/u.test(p)?"Mật khẩu cần có ký tự đặc biệt, ví dụ @ hoặc #.":"";
@@ -164,7 +169,7 @@ function showLogin(){return new Promise(res=>{
     busy($("#va-go"),true,"Đang đăng nhập…");setErr("");
     try{const j=await authReq("/auth/v1/token?grant_type=password",{email:em,password:pw});saveSess(mkSess(j));res()}
     catch(e){setErr(e.message);busy($("#va-go"),false)}};
-  $("#va-sh").onclick=()=>{const p=$("#va-pw");p.type=p.type==="password"?"text":"password";$("#va-sh").setAttribute("aria-label",p.type==="text"?"Ẩn mật khẩu":"Hiện mật khẩu")};
+  $("#va-sh").onclick=()=>{const p=$("#va-pw");let an;if(p.type==="password"||p.classList.contains("kin")){if(p.type==="password")p.type="text";else{p.classList.remove("kin");p.dataset.k="1"}an=false}else{if(p.dataset.k)p.classList.add("kin");else p.type="password";an=true}$("#va-sh").setAttribute("aria-label",an?"Hiện mật khẩu":"Ẩn mật khẩu")};
   /* gõ liền 6 số → tự chèn gạch nối */
   $("#va-em").oninput=e=>{const x=e.target.value;if(/^\d{4,6}$/.test(x))e.target.value=x.slice(0,3)+"-"+x.slice(3)};
   $("#va-hd").onclick=()=>showGuide().then(()=>res(showLogin()));
