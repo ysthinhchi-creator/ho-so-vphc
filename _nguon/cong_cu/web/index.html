@@ -601,10 +601,12 @@ html body :is(.card,.impcard){border:1px solid #e9c2c6!important;border-radius:1
 #left,#right{animation:doi .22s ease-out}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ===== điện thoại: chọn biểu mẫu → điền ngay trên văn bản ===== */
-#mform{display:none}
+#mform,#mloai{display:none}
 @media(max-width:820px){
   #right #tabs,#right #stages,#right #stsub,#right .tool,#right #ribbon{display:none!important}
   #right #mform{display:flex;flex:none;align-items:center;gap:8px;margin:8px;justify-content:space-between;min-height:48px;font-size:16px;text-align:left}
+  #right #mloai{display:flex;flex:none;gap:6px;margin:0 8px 8px}
+  #mloai button{flex:1;min-height:40px}
   #mform b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #mform small{font-weight:600;color:#ba0c2f;white-space:nowrap}
   main[data-v="ds"] #right{display:none!important}
@@ -2784,8 +2786,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WIZ)wizClose()});
         h("span",{},(META.forms.indexOf(f)+1)+". "+f.name),p?h("small",{},p.todo?p.todo+" trống":"✓"):null)});
     modal(h("h2",{},"Chọn biểu mẫu để điền"),...ds,h("div",{class:"mf"},h("button",{class:"btn",onclick:()=>{closeModal();CATRANG=!CATRANG;pvEl._z=null;drawPreview()}},CATRANG?"Xem chữ dễ đọc":"Xem cả trang A4"),h("button",{class:"btn",onclick:closeModal},"Đóng")))};
   const title=h("button",{id:"mform",type:"button",class:"btn",onclick:chon});
-  $("#right").prepend(title);
+  const loaiBar=h("div",{id:"mloai",class:"seg sm"});
+  $("#right").prepend(title,loaiBar);
   window.mTitle=()=>{const f=META&&META.forms.find(x=>x.code===ACTIVE),p=PREV[ACTIVE];title.innerHTML="";
+    const loai=S.values.loai_vp||"Cá nhân";loaiBar.innerHTML="";loaiBar.append(...["Cá nhân","Tổ chức","Hộ kinh doanh"].map(x=>h("button",{type:"button",class:loai===x?"on":"",onclick:()=>{setVal("loai_vp",x,true);renderLeft();refreshPreview();window.mTitle()}},x)));
     title.append(h("b",{},f?f.name:"Chọn biểu mẫu"),h("small",{},p&&!p.error?(p.todo?p.todo+" ô trống":"✓ đủ"):""),h("span",{},"▾"))};
   const nut=(cls,icon,text,f)=>h("button",{type:"button",class:cls,onclick:f},ic(icon),h("span",cls==="xuat"?{class:"fl"}:{},text));
   nav=h("nav",{id:"mnav"},
