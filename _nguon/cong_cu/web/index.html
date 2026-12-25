@@ -600,6 +600,25 @@ html body :is(.card,.impcard){border:1px solid #e9c2c6!important;border-radius:1
 #pv .page.doi{animation:doi .22s ease-out}
 #left,#right{animation:doi .22s ease-out}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== điện thoại: chọn biểu mẫu → điền ngay trên văn bản ===== */
+#mform{display:none}
+@media(max-width:820px){
+  #right #tabs,#right #stages,#right #stsub,#right .tool,#right #ribbon{display:none!important}
+  #right #mform{display:flex;flex:none;align-items:center;gap:8px;margin:8px;justify-content:space-between;min-height:48px;font-size:16px;text-align:left}
+  #mform b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mform small{font-weight:600;color:#ba0c2f;white-space:nowrap}
+  main[data-v="ds"] #right{display:none!important}
+  main[data-v="ds"] #left{display:block!important}
+  main[data-v="pv"] #right{display:flex!important;flex-direction:column;min-height:0}
+  main[data-v="pv"] #pv{flex:1;min-height:0}
+  #right #ebar{order:5;border-top:1px solid #eec4c8;padding:8px 8px 12px!important}
+  #mnav{gap:6px!important;padding-left:6px!important;padding-right:6px!important}
+  #mnav button{flex:1 1 0!important;min-width:0;flex-direction:column!important;gap:2px!important;font-size:11.5px!important;padding:4px 2px!important;white-space:nowrap}
+  #pop{bottom:calc(72px + env(safe-area-inset-bottom))!important;max-height:50vh!important}
+  body.typing #pop{bottom:0!important}
+  body.picking #pv{padding-bottom:45vh}
+  html body #mnav button:not(.xuat):not(.wizb) .ic{color:#ba0c2f!important}
+}
 </style>
 </head>
 <body>
@@ -2001,7 +2020,7 @@ function drawTabs(){
       h("span",{},(META.forms.indexOf(f)+1)+". "+f.name),bg))});
   fpRefresh();
   const n=Object.values(S.edits[ACTIVE]||{}).length;$("#nEd").textContent=n;$("#bUndo").style.display=n?"":"none";
-  const st=document.querySelector("#qbar .st");if(st)st.innerHTML=qStatus();barState()}
+  const st=document.querySelector("#qbar .st");if(st)st.innerHTML=qStatus();barState();window.mTitle&&window.mTitle()}
 function prevEmpty(){const ps=[...pvEl.querySelectorAll(".page .p")].filter(p=>p.offsetHeight>0&&p.querySelector(".todo"));
   if(!ps.length){toast("Không còn ô trống ở mẫu này",2000);return}
   const cur=POP&&paraOf(POP.i),anchor=cur?cur.getBoundingClientRect().top:pvEl.getBoundingClientRect().bottom;
@@ -2035,7 +2054,7 @@ function drawPreview(){
   pv.innerHTML="<style>"+CSS+"</style>"+p.html;pvFam();try{pvHv()}catch(e){}
   if(pv._code!==ACTIVE){pv._code=ACTIVE;const t=pv.querySelector(".page");if(t)t.classList.add("doi")}
     const pg=pv.querySelector(".page");if(pg){const w=+pg.dataset.w*96/72;ZOOM=ZOOM||1;const fit=Math.min(1.4,(pv.clientWidth-40)/w);pg.style.zoom=(pv._z||fit);
-    if(phone()&&!CATRANG){pg.classList.add("flow");pg.style.width="auto";pg.style.padding="12px 10px";pg.style.zoom=(pv._z||.8)}}   /* điện thoại: chữ chảy theo bề ngang cho dễ đọc */
+    if(phone()&&!CATRANG){pg.classList.add("flow");pg.style.width="auto";pg.style.padding="12px 10px";pg.style.zoom=(pv._z||.95)}}   /* điện thoại: chữ chảy theo bề ngang cho dễ đọc */
   pv.scrollTop=sc;drawRibbon();orphanRefresh();todoRefresh();drawStages();railRefresh();if(POP){if(paraOf(POP.i))placePop();else closePop()}
   if(LASTKEY&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#left"))locate(LASTKEY,true)}
 const pvEl=$("#pv");
@@ -2114,7 +2133,7 @@ function veEbar(){const B=$("#ebar");B.innerHTML="";B.hidden=!SUA;if(!SUA)return
     nut("<b>B</b>","Đậm (Ctrl+B)",()=>dinhDang("b")),nut("<i>I</i>","Nghiêng (Ctrl+I)",()=>dinhDang("i")),nut("<u>U</u>","Gạch chân (Ctrl+U)",()=>dinhDang("u")),
     nut("A−","Chữ nhỏ hơn",()=>dinhDang("sz",-1)),nut("A+","Chữ to hơn",()=>dinhDang("sz",1)),
     nut(le([[1,17],[1,11],[1,17],[1,11]]),"Căn trái (Ctrl+L)",()=>dinhDang("al",0)),nut(le([[1,17],[4,14],[1,17],[4,14]]),"Căn giữa (Ctrl+E)",()=>dinhDang("al",1)),
-    nut(le([[1,17],[7,17],[1,17],[7,17]]),"Căn phải (Ctrl+R)",()=>dinhDang("al",2)),nut(le([[1,17],[1,17],[1,17],[1,17]]),"Căn đều hai bên (Ctrl+J)",()=>dinhDang("al",3)),b("+ Dòng","Thêm dòng (phím Enter)",()=>suaCauTruc("padd")),b("− Dòng","Xóa dòng đang chọn",()=>suaCauTruc("pdel")),
+    nut(le([[1,17],[7,17],[1,17],[7,17]]),"Căn phải (Ctrl+R)",()=>dinhDang("al",2)),nut(le([[1,17],[1,17],[1,17],[1,17]]),"Căn đều hai bên (Ctrl+J)",()=>dinhDang("al",3)),b("↵ Xuống dòng","Xuống dòng trong cùng ô (Shift+Enter)",()=>{if(!pvEl.contains(document.activeElement))return toast("Đặt con trỏ vào chỗ cần xuống dòng trước",2400);document.execCommand("insertLineBreak")}),b("+ Dòng","Thêm dòng (phím Enter)",()=>suaCauTruc("padd")),b("− Dòng","Xóa dòng đang chọn",()=>suaCauTruc("pdel")),
     b("⇥ Thụt","Thụt đầu dòng (phím Tab)",()=>{if(!pvEl.contains(document.activeElement))return toast("Đặt con trỏ vào chỗ cần thụt trước",2400);thut()}),
     b("+ Hàng","Thêm hàng bên dưới",()=>suaCauTruc("radd"),"tb"),b("− Hàng","Xóa hàng",()=>suaCauTruc("rdel"),"tb"),b("+ Cột","Thêm cột bên phải",()=>suaCauTruc("cadd"),"tb"),b("− Cột","Xóa cột",()=>suaCauTruc("cdel"),"tb"),
     b("Mẫu gốc","Bỏ hết chỗ đã sửa của biểu mẫu này",veMauGoc));trongBang()}
@@ -2127,7 +2146,7 @@ pvEl.addEventListener("keydown",e=>{
     const ds=[...pvEl.querySelectorAll(".page .p[data-i]")],truoc=ds[ds.indexOf(el)-1];
     suaCauTruc("pdel").then(()=>{const x=truoc&&paraOf(+truoc.dataset.i);if(!x)return;x.focus();const r=document.createRange();r.selectNodeContents(x);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)})}});
 $("#bEdit").onclick=()=>{SUA=!SUA;FIELDMODE=!SUA;closePop();$("#bEdit").classList.toggle("on",SUA);veEbar();
-  if(SUA)toast("Gõ thẳng vào tờ giấy. Enter: thêm dòng · Shift+Enter: xuống dòng trong ô · Backspace ở dòng trống: xóa dòng",3600)};
+  if(SUA)toast(phone()?"Chạm vào chữ để gõ. Enter: thêm dòng":"Gõ thẳng vào tờ giấy. Enter: thêm dòng · Shift+Enter: xuống dòng trong ô · Backspace ở dòng trống: xóa dòng",phone()?2000:3600)};
 /* ---------- nhập trực tiếp: bấm vào dòng trên bản xem trước → ô nhập hiện ngay tại đó ---------- */
 function paraOf(i){return pvEl.querySelector('.p[data-i="'+i+'"]')}
 function renderPop(){
@@ -2151,14 +2170,14 @@ function placePop(){
   let left=Math.min(Math.max(r.left,v.left+10),v.right-w-10),top=r.bottom+8;
   if(top+pop.offsetHeight>window.innerHeight-10)top=Math.max(v.top+10,r.top-pop.offsetHeight-8);
   pop.style.left=left+"px";pop.style.top=top+"px"}
-function openPop(el){POP={i:+el.dataset.i};pvEl.querySelectorAll(".p.sel").forEach(x=>x.classList.remove("sel"));renderPop();const f=$("#pop input,#pop textarea");if(f)f.focus()}
-function closePop(){POP=null;$("#pop").style.display="none";pvEl.querySelectorAll(".p.sel").forEach(x=>x.classList.remove("sel"))}
+function openPop(el){POP={i:+el.dataset.i};if(phone()){document.body.classList.add("picking");const i=POP.i;setTimeout(()=>{const p=paraOf(i);if(p&&POP)pvEl.scrollTop+=p.getBoundingClientRect().top-pvEl.getBoundingClientRect().top-12},60)}pvEl.querySelectorAll(".p.sel").forEach(x=>x.classList.remove("sel"));renderPop();const f=$("#pop input,#pop textarea");if(f)f.focus()}
+function closePop(){document.body.classList.remove("picking");POP=null;$("#pop").style.display="none";pvEl.querySelectorAll(".p.sel").forEach(x=>x.classList.remove("sel"))}
 pvEl.addEventListener("mousedown",e=>{
   if(!FIELDMODE)return;const el=e.target.closest(".p[data-k]");
   if(el){e.preventDefault();if(chiaDoi()){syncLeft(el,true);if($("#left .f.lflash"))return}openPop(el)}
   else if(e.target.closest("#pop")){}
   else if(e.target.closest(".p .todo")){closePop()}      /* chỗ trống chưa có ô nhập nhanh (dữ liệu riêng của biểu mẫu): cho gõ trực tiếp */
-  else{if(e.target.closest(".p"))e.preventDefault();closePop()}});
+  else{if(e.target.closest(".p")){e.preventDefault();if(phone())toast("Dòng này không có ô nhập sẵn. Bấm “Sửa chữ” để gõ thẳng.",2600)}closePop()}});
 pvEl.addEventListener("click",e=>{
   if(!FIELDMODE)return;const t=e.target.closest(".p .todo");if(!t||t.closest(".p[data-k]"))return;
   const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r)});
@@ -2743,18 +2762,33 @@ function wizGo(d){if(!WIZ)return;const n=WIZ.i+d;if(n<0)return;if(n>=WIZ.keys.le
 function wizClose(){WIZ=null;document.body.classList.remove("wizon");const w=$("#wiz");if(w)w.style.display="none";schedulePreview();renderLeft()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WIZ)wizClose()});
 
-/* ---------- điện thoại: mỗi lần chỉ hiện một khung (Nhập liệu / Xem trước), thanh chuyển ở đáy màn hình ---------- */
+/* ---------- điện thoại: chọn biểu mẫu → chạm vào dòng để điền; "Danh sách" cho hành vi vi phạm và các ô còn lại ---------- */
 (function(){
-  const m=$("main");
-  const setV=v=>{v="in";m.dataset.v=v;nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-    if(v==="pv"){pvEl._z=null;try{drawPreview()}catch(e){}}else{document.querySelectorAll("#left textarea").forEach(autoh)}};
-  const nav=h("nav",{id:"mnav"},
-    h("button",{class:"wizb",onclick:()=>nextEmpty()},ic("search"),h("span",{},"Ô trống tiếp")),
-    h("button",{class:"xuat",onclick:()=>$("#bExport").click()},ic("download"),h("span",{class:"fl"},"Xuất")));
-  document.body.append(nav);setV("in");
+  const m=$("main");let nav=null;
+  const setV=v=>{v=v==="ds"||v==="in"?"ds":"pv";if(!phone())v="in";m.dataset.v=v;closePop();
+    if(nav)nav.querySelector(".ds span:not(.ic)").textContent=v==="ds"?"Văn bản":"Danh sách";
+    if(v==="pv"){pvEl._z=null;try{drawPreview()}catch(e){}}else{if(SUA)$("#bEdit").click();document.querySelectorAll("#left textarea").forEach(autoh)}};
+  const chon=()=>{const ds=META.forms.map(f=>{const p=S.forms[f.code]&&PREV[f.code];
+      return h("button",{type:"button",class:"btn"+(f.code===ACTIVE&&S.forms[f.code]?" pri":""),style:"display:flex;justify-content:space-between;width:100%;margin:0 0 10px;text-align:left;gap:8px",
+        onclick:()=>{S.forms[f.code]=true;exclPair(f.code);ACTIVE=f.code;closeModal();save_draft();renderLeft();setV("pv");refreshPreview()}},
+        h("span",{},(META.forms.indexOf(f)+1)+". "+f.name),p?h("small",{},p.todo?p.todo+" trống":"✓"):null)});
+    modal(h("h2",{},"Chọn biểu mẫu để điền"),...ds,h("div",{class:"mf"},h("button",{class:"btn",onclick:()=>{closeModal();CATRANG=!CATRANG;pvEl._z=null;drawPreview()}},CATRANG?"Xem chữ dễ đọc":"Xem cả trang A4"),h("button",{class:"btn",onclick:closeModal},"Đóng")))};
+  const title=h("button",{id:"mform",type:"button",class:"btn",onclick:chon});
+  $("#right").prepend(title);
+  window.mTitle=()=>{const f=META&&META.forms.find(x=>x.code===ACTIVE),p=PREV[ACTIVE];title.innerHTML="";
+    title.append(h("b",{},f?f.name:"Chọn biểu mẫu"),h("small",{},p&&!p.error?(p.todo?p.todo+" ô trống":"✓ đủ"):""),h("span",{},"▾"))};
+  const nut=(cls,icon,text,f)=>h("button",{type:"button",class:cls,onclick:f},ic(icon),h("span",cls==="xuat"?{class:"fl"}:{},text));
+  nav=h("nav",{id:"mnav"},
+    nut("mau","file-word","Chọn mẫu",chon),
+    nut("ds","clipboard","Danh sách",()=>setV(m.dataset.v==="ds"?"pv":"ds")),
+    nut("sua","pen","Sửa chữ",()=>{if(m.dataset.v!=="pv")setV("pv");$("#bEdit").click();const x=nav.querySelector(".sua");x.classList.toggle("wizb",SUA);x.querySelector("span:not(.ic)").textContent=SUA?"Xong sửa":"Sửa chữ"}),
+    nut("tiep","search","Ô trống",()=>{if(m.dataset.v!=="pv")setV("pv");nextEmpty()}),
+    nut("xuat","download","Xuất",()=>$("#bExport").click()));
+  document.body.append(nav);setV("pv");
   const fab=h("button",{id:"fab","aria-label":"Xuất file",onclick:()=>$("#bExport").click()},ic("download"),h("span",{class:"fl"},"Xuất"));document.body.append(fab);
   document.addEventListener("focusin",e=>{if(e.target.matches("input,textarea,select"))document.body.classList.add("typing")});
   document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("input,textarea,select"))document.body.classList.remove("typing")},120));setTimeout(barState,0);
+  window.addEventListener("resize",()=>{if(phone()===(m.dataset.v==="in"))setV("pv")});
   window.__mobileView=setV;
 })();
 
