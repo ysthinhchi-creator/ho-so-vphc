@@ -15,11 +15,11 @@ const ITER=600000;
 /* ---------- thông báo lỗi tiếng Việt ---------- */
 function viMsg(j,st){
   const m=String((j&&(j.error_description||j.msg||j.message||j.error))||"");
-  if(/invalid login|invalid_credentials/i.test(m))return"Sai tên đăng nhập hoặc mật khẩu.";
+  if(/invalid login|invalid_credentials/i.test(m))return"Sai số hiệu hoặc mã PIN.";
   if(/not confirmed/i.test(m))return"Tài khoản chưa được xác nhận. Hãy liên hệ người quản trị.";
   if(/rate limit|too many|over_.*rate/i.test(m)||st===429)return"Thao tác quá nhiều lần. Hãy chờ vài phút rồi thử lại.";
-  if(/password.*(short|least|weak)|weak_password/i.test(m))return"Mật khẩu chưa đạt yêu cầu: từ 8 ký tự, chữ đầu viết hoa, có số và ký tự đặc biệt.";
-  if(/same.*password|different from the old/i.test(m))return"Mật khẩu mới phải khác mật khẩu cũ.";
+  if(/password.*(short|least|weak)|weak_password/i.test(m))return"Mã PIN chưa đạt: ít nhất 6 chữ số.";
+  if(/same.*password|different from the old/i.test(m))return"Mã PIN mới phải khác mã cũ.";
   if(/signups? .*disabled|not allowed/i.test(m))return"Chưa được cấp quyền. Hãy liên hệ người quản trị.";
   return m||("Lỗi máy chủ ("+st+")")}
 const netErr=e=>/Failed to fetch|NetworkError|Load failed/i.test(e&&e.message||"")?new Error("Không kết nối được máy chủ. Hãy kiểm tra mạng."):e;
@@ -150,9 +150,10 @@ function khongNho(){const che=window.CSS&&window.CSS.supports&&window.CSS.suppor
   ov.querySelectorAll("input:not([type=checkbox])").forEach(i=>{i.setAttribute("autocomplete","off");i.setAttribute("autocapitalize",i.getAttribute("autocapitalize")||"none");i.setAttribute("autocorrect","off");i.spellcheck=false;
     i.name="f"+Math.random().toString(36).slice(2);i.setAttribute("data-lpignore","true");i.setAttribute("data-1p-ignore","");i.value="";
     if(che&&i.type==="password"){i.type="text";i.classList.add("kin");i.addEventListener("input",()=>{if(/[^\x20-\x7e]/.test(i.value))setErr("Ô này đang có dấu tiếng Việt. Nếu mật khẩu hoặc cụm khóa của bạn không dấu, hãy chuyển bàn phím sang tiếng Anh rồi gõ lại.")})}})}
-/* tên đăng nhập là mã ngành dạng xxx-xxx; mật khẩu mới: từ 8 ký tự, chữ đầu viết hoa, có số và ký tự đặc biệt */
+/* tên đăng nhập là số hiệu 6 số (ghép thành xxx-xxx); mã PIN mới: ít nhất 6 chữ số, không trùng số hiệu */
 const MA_NGANH=/^\d{3}-\d{3}$/;
-const loiMatKhau=p=>p.length<8?"Mật khẩu cần ít nhất 8 ký tự.":!/^\p{Lu}/u.test(p)?"Ký tự đầu tiên phải là chữ viết hoa.":!/\d/.test(p)?"Mật khẩu cần có ít nhất một chữ số.":!/[^\p{L}\p{N}\s]/u.test(p)?"Mật khẩu cần có ký tự đặc biệt, ví dụ @ hoặc #.":"";
+const soHieu=()=>String(SESS&&SESS.email||"").split("@")[0].replace("-","");
+const loiPin=p=>!/^\d{6,}$/.test(p)?"Mã PIN mới gồm ít nhất 6 chữ số.":p===soHieu()?"Mã PIN mới không được trùng số hiệu.":/^(\d)\1+$/.test(p)?"Đừng dùng một chữ số lặp lại.":"";
 const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const $=s=>ov.querySelector(s);
 const closeOv=()=>{if(ov){ov.remove();ov=null}};
@@ -162,38 +163,23 @@ const setErr=(m,okk)=>{const e=$("#va-m");if(e){e.className=okk?"ok":"err";e.tex
 function onEnter(sel,fn){ov.querySelectorAll(sel).forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")fn()}))}
 
 function showLogin(){return new Promise(res=>{
-  pane('<h2>Đăng nhập</h2><label>Tên đăng nhập<i>*</i></label><input id="va-em" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mã ngành, dạng xxx-xxx"><label>Mật khẩu<i>*</i></label><div class="pw"><input id="va-pw" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Nhập mật khẩu của bạn"><button type="button" class="eye" id="va-sh" title="Hiện / ẩn mật khẩu" aria-label="Hiện mật khẩu">'+EYE+'</button></div><button class="go" id="va-go">Đăng nhập</button><button type="button" class="go phu" id="va-su">Tạo tài khoản</button><div id="va-m" class="err"></div><div class="lk"><a id="va-fg">Quên mật khẩu?</a><a id="va-hd">Hướng dẫn đăng nhập</a></div>');
-  const go=async()=>{let em=$("#va-em").value.trim().toLowerCase().replace(/\s+/g,""),pw=$("#va-pw").value;if(!em||!pw)return setErr("Nhập tên đăng nhập và mật khẩu.");
-    if(!em.includes("@")&&!MA_NGANH.test(em))return setErr("Tên đăng nhập là mã ngành dạng xxx-xxx. Tài khoản cũ: nhập đầy đủ địa chỉ email.");
+  pane('<h2>Đăng nhập</h2><label>Số hiệu<i>*</i></label><input id="va-em" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="VD: 288801"><label>Mã PIN<i>*</i></label><div class="pw"><input id="va-pw" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Nhập mã PIN"><button type="button" class="eye" id="va-sh" title="Hiện / ẩn mã PIN" aria-label="Hiện mã PIN">'+EYE+'</button></div><button class="go" id="va-go">Đăng nhập</button><p class="hint">Lần đầu đăng nhập: mã PIN là số hiệu của đồng chí, sau đó hệ thống yêu cầu đổi mã mới.</p><div id="va-m" class="err"></div><div class="lk"><a id="va-fg">Quên mã PIN?</a><a id="va-hd">Hướng dẫn đăng nhập</a></div>');
+  const go=async()=>{let em=$("#va-em").value.trim().toLowerCase().replace(/\s+/g,""),pw=$("#va-pw").value;if(!em||!pw)return setErr("Nhập số hiệu và mã PIN.");
+    if(!em.includes("@")&&!MA_NGANH.test(em))return setErr("Số hiệu gồm 6 chữ số. Tài khoản cũ: nhập đầy đủ địa chỉ email.");
     if(!em.includes("@"))em+="@"+(C.domain||"vphc.vn");   /* chỉ gõ tên → tự ghép đuôi của đơn vị */
     busy($("#va-go"),true,"Đang đăng nhập…");setErr("");
     try{const j=await authReq("/auth/v1/token?grant_type=password",{email:em,password:pw});saveSess(mkSess(j));res()}
     catch(e){setErr(e.message);busy($("#va-go"),false)}};
-  $("#va-sh").onclick=()=>{const p=$("#va-pw");let an;if(p.type==="password"||p.classList.contains("kin")){if(p.type==="password")p.type="text";else{p.classList.remove("kin");p.dataset.k="1"}an=false}else{if(p.dataset.k)p.classList.add("kin");else p.type="password";an=true}$("#va-sh").setAttribute("aria-label",an?"Hiện mật khẩu":"Ẩn mật khẩu")};
+  $("#va-sh").onclick=()=>{const p=$("#va-pw");let an;if(p.type==="password"||p.classList.contains("kin")){if(p.type==="password")p.type="text";else{p.classList.remove("kin");p.dataset.k="1"}an=false}else{if(p.dataset.k)p.classList.add("kin");else p.type="password";an=true}$("#va-sh").setAttribute("aria-label",an?"Hiện mã PIN":"Ẩn mã PIN")};
   /* gõ liền 6 số → tự chèn gạch nối */
   $("#va-em").oninput=e=>{const x=e.target.value;if(/^\d{4,6}$/.test(x))e.target.value=x.slice(0,3)+"-"+x.slice(3)};
   $("#va-hd").onclick=()=>showGuide().then(()=>res(showLogin()));
-  $("#va-su").onclick=()=>showSignup().then(ok=>ok?res():res(showLogin()));
   $("#va-go").onclick=go;onEnter("#va-em,#va-pw",go);$("#va-fg").onclick=()=>showForgot().then(()=>res(showLogin()));$("#va-em").focus()})}
-/* trả về true khi tạo xong và đã đăng nhập luôn */
-function showSignup(){return new Promise(res=>{
-  pane('<h2>Tạo tài khoản</h2><label>Mã ngành<i>*</i></label><input id="va-em" type="text" autocomplete="off" inputmode="numeric" placeholder="Dạng xxx-xxx"><label>Họ và tên<i>*</i></label><input id="va-ht" type="text" autocomplete="off" maxlength="80" placeholder="Để người quản trị duyệt"><label>Mật khẩu<i>*</i></label><input id="va-p1" type="password" autocomplete="new-password" placeholder="Từ 8 ký tự, chữ đầu viết hoa, có số và @ #"><label>Nhập lại mật khẩu<i>*</i></label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Tạo tài khoản</button><div id="va-m" class="err"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div>');
-  $("#va-bk").onclick=()=>res(false);
-  $("#va-em").oninput=e=>{const x=e.target.value;if(/^\d{4,6}$/.test(x))e.target.value=x.slice(0,3)+"-"+x.slice(3)};
-  const go=async()=>{const m=$("#va-em").value.trim(),a=$("#va-p1").value,b=$("#va-p2").value;
-    const ht=$("#va-ht").value.trim();if(!MA_NGANH.test(m))return setErr("Mã ngành có dạng xxx-xxx.");if(!ht)return setErr("Nhập họ và tên.");const loi=loiMatKhau(a);if(loi)return setErr(loi);if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
-    busy($("#va-go"),true,"Đang tạo…");setErr("");
-    try{const j=await authReq("/auth/v1/signup",{email:m+"@"+(C.domain||"vphc.vn"),password:a,data:{ho_ten:ht}});
-      if(j.access_token){saveSess(mkSess(j));return res(true)}
-      if(j.identities&&!j.identities.length)throw new Error("Mã ngành này đã có tài khoản.");
-      setErr("Đã gửi yêu cầu. Chờ người quản trị duyệt rồi đăng nhập.",true)}
-    catch(e){const t=e.message||"";setErr(/already/i.test(t)?"Mã ngành này đã có tài khoản.":/cấp quyền|disabled/i.test(t)?"Máy chủ đang khóa việc tự tạo tài khoản. Người quản trị cần bật đăng ký hoặc tạo giúp bạn.":/email|confirm/i.test(t)?"Máy chủ đang bắt xác nhận qua thư. Người quản trị cần tắt \"Confirm email\". ("+t+")":t);busy($("#va-go"),false)}};
-  $("#va-go").onclick=go;onEnter("#va-em,#va-ht,#va-p1,#va-p2",go);$("#va-em").focus()})}
 function showGuide(){return new Promise(res=>{
-  pane('<h2>Hướng dẫn đăng nhập</h2><p><b>Tên đăng nhập</b> là mã ngành, dạng xxx-xxx.</p><p><b>Mật khẩu</b> ít nhất 8 ký tự, ký tự đầu là chữ viết hoa, có số và ký tự đặc biệt.</p><p>Đăng nhập xong, nhập tiếp <b>cụm khóa</b> để mở hồ sơ. Mật khẩu và cụm khóa không được lưu lại.</p><p>Chưa có tài khoản: bấm <b>Tạo tài khoản</b>. Quên mật khẩu: báo người quản trị.</p><button class="go" id="va-go">Quay lại đăng nhập</button>');
+  pane('<h2>Hướng dẫn đăng nhập</h2><p><b>Số hiệu</b> gồm 6 chữ số.</p><p><b>Lần đầu</b>: mã PIN là số hiệu, sau đó phải đổi mã mới (ít nhất 6 chữ số).</p><p>Đăng nhập xong, nhập tiếp <b>cụm khóa</b> để mở hồ sơ. Mã PIN và cụm khóa không được lưu lại.</p><p>Chưa có tài khoản hoặc quên mã PIN: báo Quản trị viên.</p><button class="go" id="va-go">Quay lại đăng nhập</button>');
   $("#va-go").onclick=()=>res()})}
 function showForgot(){return new Promise(res=>{
-  pane('<h2>Quên mật khẩu</h2><p>Tài khoản do người quản trị cấp <b>không có hộp thư</b> nên hệ thống không tự gửi được mật khẩu mới. Hãy báo tên đăng nhập của bạn cho người quản trị để được cấp lại mật khẩu. Nếu tài khoản của bạn dùng email thật, nhập email vào đây để nhận thư đặt lại.</p><label>Tên đăng nhập hoặc email</label><input id="va-em" type="text" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go" id="va-go">Gửi thư đặt lại</button><div id="va-m"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div><p class="hint" style="margin-top:12px">Lưu ý: đổi mật khẩu đăng nhập không làm mất hồ sơ, nhưng <b>cụm khóa</b> thì không cấp lại được — hãy giữ mã khôi phục đã được cấp khi tạo cụm khóa.</p>');
+  pane('<h2>Quên mã PIN</h2><p>Báo <b>Quản trị viên</b> đặt lại; mã PIN sẽ về số hiệu của bạn. Riêng tài khoản cũ dùng email thật: nhập email vào đây để nhận thư đặt lại.</p><label>Email</label><input id="va-em" type="text" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go" id="va-go">Gửi thư đặt lại</button><div id="va-m"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div><p class="hint" style="margin-top:12px">Lưu ý: đổi mật khẩu đăng nhập không làm mất hồ sơ, nhưng <b>cụm khóa</b> thì không cấp lại được — hãy giữ mã khôi phục đã được cấp khi tạo cụm khóa.</p>');
   $("#va-bk").onclick=()=>res();
   $("#va-go").onclick=async()=>{let em=$("#va-em").value.trim().toLowerCase().replace(/\s+/g,"");if(!em)return setErr("Nhập tên đăng nhập hoặc email.");
     const dom="@"+(C.domain||"vphc.vn");if(!em.includes("@"))em+=dom;
@@ -201,10 +187,10 @@ function showForgot(){return new Promise(res=>{
     busy($("#va-go"),true,"Đang gửi…");
     try{await authReq("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email:em});setErr("Đã gửi (nếu email đúng). Hãy mở thư và bấm liên kết trong đó.",true)}catch(e){setErr(e.message)}busy($("#va-go"),false)}})}
 function showNewPass(title){return new Promise(res=>{
-  pane('<h2>'+esc(title)+'</h2><p>Ít nhất 8 ký tự, ký tự đầu là chữ viết hoa, có số và ký tự đặc biệt. (Khác với cụm khóa bảo vệ hồ sơ.)</p><label>Mật khẩu mới</label><input id="va-p1" type="password" autocomplete="new-password"><label>Nhập lại</label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Lưu mật khẩu</button><div id="va-m" class="err"></div>');
-  const go=async()=>{const a=$("#va-p1").value,b=$("#va-p2").value;const loi=loiMatKhau(a);if(loi)return setErr(loi);if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
+  pane('<h2>'+esc(title)+'</h2><p>Ít nhất 6 chữ số, không trùng số hiệu. (Khác với cụm khóa bảo vệ hồ sơ.)</p><label>Mã PIN mới</label><input id="va-p1" type="password" inputmode="numeric"><label>Nhập lại</label><input id="va-p2" type="password" inputmode="numeric"><button class="go" id="va-go">Lưu mã PIN</button><div id="va-m" class="err"></div><div class="lk"><a id="va-lo">Đăng xuất</a></div>');
+  const go=async()=>{const a=$("#va-p1").value,b=$("#va-p2").value;const loi=loiPin(a);if(loi)return setErr(loi);if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
     busy($("#va-go"),true,"Đang lưu…");try{await authReq("/auth/v1/user",{password:a},"PUT",await token());res()}catch(e){setErr(e.message);busy($("#va-go"),false)}};
-  $("#va-go").onclick=go;onEnter("#va-p1,#va-p2",go)})}
+  $("#va-go").onclick=go;$("#va-lo").onclick=()=>logout(true);onEnter("#va-p1,#va-p2",go);$("#va-p1").focus()})}
 function showSetup(){return new Promise(res=>{
   pane('<h2>Tạo cụm khóa bảo vệ hồ sơ</h2><p>Hồ sơ được mã hóa trên máy bạn bằng <b>cụm khóa</b> này trước khi gửi đi. Người quản trị hệ thống <b>không thể đọc</b> hồ sơ của bạn.</p><div class="warn">Nếu quên cả cụm khóa lẫn mã khôi phục thì <b>không ai lấy lại được hồ sơ</b>. Hãy chọn cụm khóa dễ nhớ nhưng khó đoán (từ 10 ký tự), khác mật khẩu đăng nhập.</div><label>Cụm khóa</label><input id="va-p1" type="password" autocomplete="new-password"><label>Nhập lại cụm khóa</label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Tạo và tiếp tục</button><div id="va-m" class="err"></div>');
   const go=async()=>{const a=$("#va-p1").value,b=$("#va-p2").value;if(a.length<10)return setErr("Cụm khóa cần tối thiểu 10 ký tự.");if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
@@ -245,21 +231,37 @@ function showRecover(info){return new Promise(res=>{
 /* ---------- duyệt tài khoản (cần chạy supabase_duyet.sql; chưa chạy thì bỏ qua bước này) ---------- */
 let QT=false;
 async function quyen(){
-  try{const r=await rest("GET","duyet?select=duyet,quan_tri&user_id=eq."+SESS.uid);return r&&r[0]||{duyet:false}}
+  try{const r=await rest("GET","duyet?select=*&user_id=eq."+SESS.uid);return r&&r[0]||{duyet:false}}
   catch(e){if(e.status===404)return null;throw e}}
 function showPending(lan){return new Promise(res=>{
-  pane('<h2>Chờ duyệt</h2><p>Tài khoản <b>'+esc(String(SESS.email||"").split("@")[0])+'</b> đã tạo nhưng chưa được người quản trị duyệt.</p><p>Hãy báo người quản trị, khi được duyệt thì bấm <b>Kiểm tra lại</b>.</p><button class="go" id="va-go">Kiểm tra lại</button><button type="button" class="go phu" id="va-lo">Đăng xuất</button><div id="va-m" class="err">'+(lan?"Vẫn chưa được duyệt.":"")+'</div>');
+  pane('<h2>Chờ duyệt</h2><p>Tài khoản <b>'+esc(String(SESS.email||"").split("@")[0])+'</b> đang bị khóa hoặc chưa được người quản trị duyệt.</p><p>Hãy báo người quản trị, khi được duyệt thì bấm <b>Kiểm tra lại</b>.</p><button class="go" id="va-go">Kiểm tra lại</button><button type="button" class="go phu" id="va-lo">Đăng xuất</button><div id="va-m" class="err">'+(lan?"Vẫn chưa được duyệt.":"")+'</div>');
   $("#va-go").onclick=()=>res();$("#va-lo").onclick=()=>logout(true)})}
-const dsTaiKhoan=()=>rest("GET","duyet?select=user_id,email,ho_ten,duyet,quan_tri,tao&order=duyet.asc,tao.desc");
-async function showDuyet(){
-  pane('<h2>Duyệt tài khoản</h2><p>Đang tải…</p>');
-  let ds;try{ds=await dsTaiKhoan()||[]}catch(e){pane('<h2>Duyệt tài khoản</h2><p>'+esc(e.message)+'</p><div class="lk"><a id="va-x">Đóng</a></div>');$("#va-x").onclick=closeOv;return}
-  const dong=u=>'<div class="tk'+(u.duyet?"":" cho")+'"><div><b>'+esc(u.email.split("@")[0])+'</b> '+esc(u.ho_ten)+'<small>'+(u.quan_tri?"Quản trị":u.duyet?"Đã duyệt":"Chờ duyệt")+' · '+esc(new Date(u.tao).toLocaleDateString("vi-VN"))+'</small></div>'+
-    (u.quan_tri?"":'<button class="sec" data-id="'+esc(u.user_id)+'" data-v="'+(u.duyet?0:1)+'">'+(u.duyet?"Khóa":"Duyệt")+'</button>')+'</div>';
-  pane('<h2>Duyệt tài khoản</h2><p>Đối chiếu đúng mã ngành và họ tên rồi mới duyệt.</p><div class="ds">'+(ds.map(dong).join("")||"Chưa có tài khoản nào.")+'</div><div id="va-m" class="err"></div><div class="lk"><a id="va-rl">Tải lại</a><a id="va-x">Đóng</a></div>');
-  $("#va-x").onclick=closeOv;$("#va-rl").onclick=showDuyet;
+const dsTaiKhoan=()=>rest("GET","duyet?select=*&order=duyet.asc,tao.desc");
+async function themNguoi(sh,hoTen){
+  const email=sh+"@"+(C.domain||"vphc.vn");let uid;
+  try{const j=await authReq("/auth/v1/signup",{email,password:sh.replace("-",""),data:{ho_ten:hoTen}});uid=j.user&&j.user.id||j.id}   /* không giữ phiên của người mới */
+  catch(e){throw /already/i.test(e.message)?new Error("Số hiệu này đã có tài khoản."):e}
+  if(!uid)throw new Error("Máy chủ không tạo được tài khoản.");
+  await rest("PATCH","duyet?user_id=eq."+encodeURIComponent(uid),{duyet:true,phai_doi:true},{Prefer:"return=minimal"})}
+async function showDuyet(thongBao){
+  const T="<h2>Quản trị người dùng</h2>";
+  pane(T+'<p>Đang tải…</p>');
+  let ds;try{ds=await dsTaiKhoan()||[]}catch(e){pane(T+'<p>'+esc(e.message)+'</p><div class="lk"><a id="va-x">Đóng</a></div>');$("#va-x").onclick=closeOv;return}
+  const sh=u=>u.email.split("@")[0];
+  const dong=u=>'<div class="tk'+(u.duyet?"":" cho")+'"><div><b>'+esc(sh(u))+'</b> '+esc(u.ho_ten)+'<small>'+(u.quan_tri?"Quản trị":!u.duyet?"Đang khóa / chờ duyệt":u.phai_doi?"Chưa đổi PIN":"Đang dùng")+'</small></div>'+
+    (u.quan_tri?"":'<span>'+(u.duyet&&MA_NGANH.test(sh(u))?'<button class="sec" data-pin="'+esc(u.user_id)+'" data-sh="'+esc(sh(u))+'">Đặt lại PIN</button>':"")+'<button class="sec" data-id="'+esc(u.user_id)+'" data-v="'+(u.duyet?0:1)+'">'+(u.duyet?"Khóa":"Duyệt")+'</button></span>')+'</div>';
+  pane(T+'<label>Số hiệu</label><input id="va-em" type="text" inputmode="numeric" placeholder="6 chữ số"><label>Họ và tên</label><input id="va-ht" type="text" maxlength="80"><button class="go" id="va-go">Thêm người</button><div id="va-m" class="err"></div><div class="ds">'+(ds.map(dong).join("")||"Chưa có tài khoản nào.")+'</div><div class="lk"><a id="va-rl">Tải lại</a><a id="va-x">Đóng</a></div>');
+  if(thongBao)setErr(thongBao,true);
+  $("#va-x").onclick=closeOv;$("#va-rl").onclick=()=>showDuyet();
+  $("#va-em").oninput=e=>{const x=e.target.value;if(/^\d{4,6}$/.test(x))e.target.value=x.slice(0,3)+"-"+x.slice(3)};
+  const them=async()=>{const m=$("#va-em").value.trim(),ht=$("#va-ht").value.trim();if(!MA_NGANH.test(m))return setErr("Số hiệu gồm 6 chữ số.");if(!ht)return setErr("Nhập họ và tên.");
+    busy($("#va-go"),true,"Đang thêm…");try{await themNguoi(m,ht);await showDuyet("Đã thêm "+m+". Mã PIN lần đầu: "+m.replace("-",""))}catch(e){setErr(e.message);busy($("#va-go"),false)}};
+  $("#va-go").onclick=them;onEnter("#va-em,#va-ht",them);
   ov.querySelectorAll("button[data-id]").forEach(b=>b.onclick=async()=>{b.disabled=true;
     try{await rest("PATCH","duyet?user_id=eq."+encodeURIComponent(b.dataset.id),{duyet:b.dataset.v==="1"},{Prefer:"return=minimal"});await showDuyet()}
+    catch(e){setErr(e.message);b.disabled=false}});
+  ov.querySelectorAll("button[data-pin]").forEach(b=>b.onclick=async()=>{const s=b.dataset.sh;if(!confirm("Đặt lại mã PIN của "+s+" về số hiệu?"))return;b.disabled=true;
+    try{await rest("POST","rpc/dat_lai_pin",{uid:b.dataset.pin});await showDuyet("Đã đặt lại. Mã PIN của "+s+": "+s.replace("-",""))}
     catch(e){setErr(e.message);b.disabled=false}})}
 
 /* ---------- tài khoản ---------- */
@@ -271,10 +273,10 @@ async function logout(skipConfirm){
   saveSess(null);DEK=null;items.clear();pend.clear();location.reload()}
 function accountModal(){
   if(document.getElementById("va"))return;
-  pane('<h2>Tài khoản</h2><p>'+esc(SESS.email||"")+'</p>'+(QT?'<button class="sec" id="va-a0">Duyệt tài khoản</button>':"")+'<button class="sec" id="va-a1">Đổi mật khẩu đăng nhập</button><button class="sec" id="va-a2">Đổi cụm khóa</button><button class="sec" id="va-a3">Tạo mã khôi phục mới</button><button class="sec" id="va-a4">Đăng xuất khỏi thiết bị này</button><div id="va-m"></div><div class="lk"><a id="va-x">Đóng</a></div>');
-  if(QT)$("#va-a0").onclick=showDuyet;
+  pane('<h2>Tài khoản</h2><p>'+esc(SESS.email||"")+'</p>'+(QT?'<button class="sec" id="va-a0">Quản trị người dùng</button>':"")+'<button class="sec" id="va-a1">Đổi mã PIN</button><button class="sec" id="va-a2">Đổi cụm khóa</button><button class="sec" id="va-a3">Tạo mã khôi phục mới</button><button class="sec" id="va-a4">Đăng xuất khỏi thiết bị này</button><div id="va-m"></div><div class="lk"><a id="va-x">Đóng</a></div>');
+  if(QT)$("#va-a0").onclick=()=>showDuyet();
   $("#va-x").onclick=closeOv;$("#va-a4").onclick=()=>{closeOv();logout()};
-  $("#va-a1").onclick=async()=>{await showNewPass("Đổi mật khẩu đăng nhập");closeOv()};
+  $("#va-a1").onclick=async()=>{await showNewPass("Đổi mã PIN");closeOv()};
   const withKey=async(title,fn)=>{ /* yêu cầu nhập lại cụm khóa hiện tại để lấy khóa gốc */
     const info=await fetchInfo();
     pane('<h2>'+title+'</h2><label>Cụm khóa hiện tại</label><input id="va-p0" type="password" autocomplete="off">'+fn.html+'<button class="go" id="va-go">'+fn.btn+'</button><div id="va-m" class="err"></div><div class="lk"><a id="va-x">Hủy</a></div>');
@@ -304,12 +306,12 @@ let gated=null;
 function gate(){return gated||(gated=(async()=>{
   const hs=parseHash();
   try{
-    if(hs&&hs.type&&SESS){await fillUser();if(hs.type==="recovery"||hs.type==="invite"||hs.type==="signup"){await showNewPass(hs.type==="recovery"?"Đặt mật khẩu mới":"Tạo mật khẩu của bạn")}}
+    if(hs&&hs.type&&SESS){await fillUser();if(hs.type==="recovery"||hs.type==="invite"||hs.type==="signup"){await showNewPass("Đặt mã PIN mới")}}
     for(;;){
       if(!SESS){await showLogin()}
       try{await token();if(!SESS.uid)await fillUser();break}catch(e){if(e.auth){saveSess(null);continue}throw e}}
     if(SESS.email==null||SESS.uid==null){saveSess(null);return gate()}
-    for(let lan=0;;lan++){const q=await quyen();if(!q){QT=false;break}if(q.duyet){QT=!!q.quan_tri;break}await showPending(lan)}
+    for(let lan=0;;){const q=await quyen();if(!q){QT=false;break}if(!q.duyet){await showPending(lan++);continue}if(q.phai_doi){await showNewPass("Đổi mã PIN lần đầu");continue}QT=!!q.quan_tri;break}
     /* nạp các thay đổi còn treo từ lần trước */
     try{const pp=JSON.parse(LS.getItem(pendKey())||"[]");for(const p of pp)pend.set(p.id,p)}catch(e){}
     let info=await fetchInfo();
@@ -319,7 +321,7 @@ function gate(){return gated||(gated=(async()=>{
     await loadAll();
     if(pend.size)flush();
     closeOv();
-    if(QT)dsTaiKhoan().then(ds=>{const n=(ds||[]).filter(u=>!u.duyet).length;if(n)status("Có "+n+" tài khoản chờ duyệt — bấm nút Tài khoản để duyệt",true)}).catch(()=>{});
+    if(QT)dsTaiKhoan().then(ds=>{const n=(ds||[]).filter(u=>!u.duyet).length;if(n)status("Có "+n+" tài khoản đang khóa / chờ duyệt",true)}).catch(()=>{});
     /* chuyển hồ sơ cũ lưu cục bộ (trước khi có tài khoản) vào tài khoản */
     const old=Object.keys(LS).filter(k=>k.startsWith("vphc_case:"));
     if(old.length&&confirm("Trên thiết bị này có "+old.length+" hồ sơ lưu cục bộ từ trước. Chuyển vào tài khoản "+SESS.email+" (mã hóa) không?")){
