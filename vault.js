@@ -136,6 +136,7 @@ const CSS=`#va{position:fixed;inset:0;z-index:10001;background:radial-gradient(9
 #va .code{font:700 19px/1.5 Consolas,monospace;background:#fff;border:1px dashed #ba0c2f;border-radius:8px;padding:14px;text-align:center;letter-spacing:1px;word-break:break-all;margin:10px 0;user-select:all}
 #va .warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:10px 12px;font-size:13px;color:#7a5a00;margin:10px 0}
 #va .hd{text-align:center;color:#ba0c2f;border-bottom:1px solid #ba0c2f;padding-bottom:14px;margin-bottom:16px}#va .hd svg{width:82px;height:82px;display:block;margin:0 auto 10px}#va .hd b{display:block;font-size:16px}#va .hd span{display:block;font-size:13.5px;margin-top:4px}
+#va .ds{max-height:46vh;overflow:auto}#va .tk{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:10px;padding:9px 12px;margin-bottom:8px}#va .tk.cho{border:1px solid #ba0c2f}#va .tk small{display:block;color:#6b6570;margin-top:2px}#va .tk button{flex:none}
 #va-stat{position:fixed;left:10px;bottom:10px;z-index:60;background:#291f1c;color:#fff;padding:7px 12px;border-radius:9px;font:13px Inter,"Segoe UI",system-ui,sans-serif;display:none;box-shadow:0 6px 18px #0005}
 #va-stat.err{background:#ba0c2f}
 @media(max-width:820px){#va-stat{bottom:70px}#va .hd svg{width:64px;height:64px}#va .c{padding-top:22px;padding-bottom:22px}}`;
@@ -171,18 +172,18 @@ function showLogin(){return new Promise(res=>{
   $("#va-go").onclick=go;onEnter("#va-em,#va-pw",go);$("#va-fg").onclick=()=>showForgot().then(()=>res(showLogin()));$("#va-em").focus()})}
 /* trả về true khi tạo xong và đã đăng nhập luôn */
 function showSignup(){return new Promise(res=>{
-  pane('<h2>Tạo tài khoản</h2><label>Mã ngành<i>*</i></label><input id="va-em" type="text" autocomplete="off" inputmode="numeric" placeholder="Dạng xxx-xxx"><label>Mật khẩu<i>*</i></label><input id="va-p1" type="password" autocomplete="new-password" placeholder="Từ 8 ký tự, chữ đầu viết hoa, có số và @ #"><label>Nhập lại mật khẩu<i>*</i></label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Tạo tài khoản</button><div id="va-m" class="err"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div>');
+  pane('<h2>Tạo tài khoản</h2><label>Mã ngành<i>*</i></label><input id="va-em" type="text" autocomplete="off" inputmode="numeric" placeholder="Dạng xxx-xxx"><label>Họ và tên<i>*</i></label><input id="va-ht" type="text" autocomplete="off" maxlength="80" placeholder="Để người quản trị duyệt"><label>Mật khẩu<i>*</i></label><input id="va-p1" type="password" autocomplete="new-password" placeholder="Từ 8 ký tự, chữ đầu viết hoa, có số và @ #"><label>Nhập lại mật khẩu<i>*</i></label><input id="va-p2" type="password" autocomplete="new-password"><button class="go" id="va-go">Tạo tài khoản</button><div id="va-m" class="err"></div><div class="lk"><a id="va-bk">Quay lại đăng nhập</a></div>');
   $("#va-bk").onclick=()=>res(false);
   $("#va-em").oninput=e=>{const x=e.target.value;if(/^\d{4,6}$/.test(x))e.target.value=x.slice(0,3)+"-"+x.slice(3)};
   const go=async()=>{const m=$("#va-em").value.trim(),a=$("#va-p1").value,b=$("#va-p2").value;
-    if(!MA_NGANH.test(m))return setErr("Mã ngành có dạng xxx-xxx.");const loi=loiMatKhau(a);if(loi)return setErr(loi);if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
+    const ht=$("#va-ht").value.trim();if(!MA_NGANH.test(m))return setErr("Mã ngành có dạng xxx-xxx.");if(!ht)return setErr("Nhập họ và tên.");const loi=loiMatKhau(a);if(loi)return setErr(loi);if(a!==b)return setErr("Hai lần nhập chưa giống nhau.");
     busy($("#va-go"),true,"Đang tạo…");setErr("");
-    try{const j=await authReq("/auth/v1/signup",{email:m+"@"+(C.domain||"vphc.vn"),password:a});
+    try{const j=await authReq("/auth/v1/signup",{email:m+"@"+(C.domain||"vphc.vn"),password:a,data:{ho_ten:ht}});
       if(j.access_token){saveSess(mkSess(j));return res(true)}
       if(j.identities&&!j.identities.length)throw new Error("Mã ngành này đã có tài khoản.");
       setErr("Đã gửi yêu cầu. Chờ người quản trị duyệt rồi đăng nhập.",true)}
     catch(e){const t=e.message||"";setErr(/already/i.test(t)?"Mã ngành này đã có tài khoản.":/cấp quyền|disabled/i.test(t)?"Máy chủ đang khóa việc tự tạo tài khoản. Người quản trị cần bật đăng ký hoặc tạo giúp bạn.":/email|confirm/i.test(t)?"Máy chủ đang bắt xác nhận qua thư. Người quản trị cần tắt \"Confirm email\". ("+t+")":t);busy($("#va-go"),false)}};
-  $("#va-go").onclick=go;onEnter("#va-em,#va-p1,#va-p2",go);$("#va-em").focus()})}
+  $("#va-go").onclick=go;onEnter("#va-em,#va-ht,#va-p1,#va-p2",go);$("#va-em").focus()})}
 function showGuide(){return new Promise(res=>{
   pane('<h2>Hướng dẫn đăng nhập</h2><p><b>Tên đăng nhập</b> là mã ngành, dạng xxx-xxx.</p><p><b>Mật khẩu</b> ít nhất 8 ký tự, ký tự đầu là chữ viết hoa, có số và ký tự đặc biệt.</p><p>Đăng nhập xong, nhập tiếp <b>cụm khóa</b> để mở hồ sơ. Mật khẩu và cụm khóa không được lưu lại.</p><p>Chưa có tài khoản: bấm <b>Tạo tài khoản</b>. Quên mật khẩu: báo người quản trị.</p><button class="go" id="va-go">Quay lại đăng nhập</button>');
   $("#va-go").onclick=()=>res()})}
@@ -236,6 +237,26 @@ function showRecover(info){return new Promise(res=>{
       DEK=await dekKey(raw,false);res(true)}
     catch(e){setErr(e.message);busy($("#va-go"),false)}}})}
 
+/* ---------- duyệt tài khoản (cần chạy supabase_duyet.sql; chưa chạy thì bỏ qua bước này) ---------- */
+let QT=false;
+async function quyen(){
+  try{const r=await rest("GET","duyet?select=duyet,quan_tri&user_id=eq."+SESS.uid);return r&&r[0]||{duyet:false}}
+  catch(e){if(e.status===404)return null;throw e}}
+function showPending(lan){return new Promise(res=>{
+  pane('<h2>Chờ duyệt</h2><p>Tài khoản <b>'+esc(String(SESS.email||"").split("@")[0])+'</b> đã tạo nhưng chưa được người quản trị duyệt.</p><p>Hãy báo người quản trị, khi được duyệt thì bấm <b>Kiểm tra lại</b>.</p><button class="go" id="va-go">Kiểm tra lại</button><button type="button" class="go phu" id="va-lo">Đăng xuất</button><div id="va-m" class="err">'+(lan?"Vẫn chưa được duyệt.":"")+'</div>');
+  $("#va-go").onclick=()=>res();$("#va-lo").onclick=()=>logout(true)})}
+const dsTaiKhoan=()=>rest("GET","duyet?select=user_id,email,ho_ten,duyet,quan_tri,tao&order=duyet.asc,tao.desc");
+async function showDuyet(){
+  pane('<h2>Duyệt tài khoản</h2><p>Đang tải…</p>');
+  let ds;try{ds=await dsTaiKhoan()||[]}catch(e){pane('<h2>Duyệt tài khoản</h2><p>'+esc(e.message)+'</p><div class="lk"><a id="va-x">Đóng</a></div>');$("#va-x").onclick=closeOv;return}
+  const dong=u=>'<div class="tk'+(u.duyet?"":" cho")+'"><div><b>'+esc(u.email.split("@")[0])+'</b> '+esc(u.ho_ten)+'<small>'+(u.quan_tri?"Quản trị":u.duyet?"Đã duyệt":"Chờ duyệt")+' · '+esc(new Date(u.tao).toLocaleDateString("vi-VN"))+'</small></div>'+
+    (u.quan_tri?"":'<button class="sec" data-id="'+esc(u.user_id)+'" data-v="'+(u.duyet?0:1)+'">'+(u.duyet?"Khóa":"Duyệt")+'</button>')+'</div>';
+  pane('<h2>Duyệt tài khoản</h2><p>Đối chiếu đúng mã ngành và họ tên rồi mới duyệt.</p><div class="ds">'+(ds.map(dong).join("")||"Chưa có tài khoản nào.")+'</div><div id="va-m" class="err"></div><div class="lk"><a id="va-rl">Tải lại</a><a id="va-x">Đóng</a></div>');
+  $("#va-x").onclick=closeOv;$("#va-rl").onclick=showDuyet;
+  ov.querySelectorAll("button[data-id]").forEach(b=>b.onclick=async()=>{b.disabled=true;
+    try{await rest("PATCH","duyet?user_id=eq."+encodeURIComponent(b.dataset.id),{duyet:b.dataset.v==="1"},{Prefer:"return=minimal"});await showDuyet()}
+    catch(e){setErr(e.message);b.disabled=false}})}
+
 /* ---------- tài khoản ---------- */
 async function logout(skipConfirm){
   if(pend.size&&!skipConfirm&&!confirm("Còn thay đổi chưa đồng bộ lên tài khoản. Đăng xuất bây giờ sẽ MẤT các thay đổi đó. Vẫn đăng xuất?"))return;
@@ -245,7 +266,8 @@ async function logout(skipConfirm){
   saveSess(null);DEK=null;items.clear();pend.clear();location.reload()}
 function accountModal(){
   if(document.getElementById("va"))return;
-  pane('<h2>Tài khoản</h2><p>'+esc(SESS.email||"")+'</p><button class="sec" id="va-a1">Đổi mật khẩu đăng nhập</button><button class="sec" id="va-a2">Đổi cụm khóa</button><button class="sec" id="va-a3">Tạo mã khôi phục mới</button><button class="sec" id="va-a4">Đăng xuất khỏi thiết bị này</button><div id="va-m"></div><div class="lk"><a id="va-x">Đóng</a></div>');
+  pane('<h2>Tài khoản</h2><p>'+esc(SESS.email||"")+'</p>'+(QT?'<button class="sec" id="va-a0">Duyệt tài khoản</button>':"")+'<button class="sec" id="va-a1">Đổi mật khẩu đăng nhập</button><button class="sec" id="va-a2">Đổi cụm khóa</button><button class="sec" id="va-a3">Tạo mã khôi phục mới</button><button class="sec" id="va-a4">Đăng xuất khỏi thiết bị này</button><div id="va-m"></div><div class="lk"><a id="va-x">Đóng</a></div>');
+  if(QT)$("#va-a0").onclick=showDuyet;
   $("#va-x").onclick=closeOv;$("#va-a4").onclick=()=>{closeOv();logout()};
   $("#va-a1").onclick=async()=>{await showNewPass("Đổi mật khẩu đăng nhập");closeOv()};
   const withKey=async(title,fn)=>{ /* yêu cầu nhập lại cụm khóa hiện tại để lấy khóa gốc */
@@ -282,6 +304,7 @@ function gate(){return gated||(gated=(async()=>{
       if(!SESS){await showLogin()}
       try{await token();if(!SESS.uid)await fillUser();break}catch(e){if(e.auth){saveSess(null);continue}throw e}}
     if(SESS.email==null||SESS.uid==null){saveSess(null);return gate()}
+    for(let lan=0;;lan++){const q=await quyen();if(!q){QT=false;break}if(q.duyet){QT=!!q.quan_tri;break}await showPending(lan)}
     /* nạp các thay đổi còn treo từ lần trước */
     try{const pp=JSON.parse(LS.getItem(pendKey())||"[]");for(const p of pp)pend.set(p.id,p)}catch(e){}
     let info=await fetchInfo();
@@ -291,6 +314,7 @@ function gate(){return gated||(gated=(async()=>{
     await loadAll();
     if(pend.size)flush();
     closeOv();
+    if(QT)dsTaiKhoan().then(ds=>{const n=(ds||[]).filter(u=>!u.duyet).length;if(n)status("Có "+n+" tài khoản chờ duyệt — bấm nút Tài khoản để duyệt",true)}).catch(()=>{});
     /* chuyển hồ sơ cũ lưu cục bộ (trước khi có tài khoản) vào tài khoản */
     const old=Object.keys(LS).filter(k=>k.startsWith("vphc_case:"));
     if(old.length&&confirm("Trên thiết bị này có "+old.length+" hồ sơ lưu cục bộ từ trước. Chuyển vào tài khoản "+SESS.email+" (mã hóa) không?")){

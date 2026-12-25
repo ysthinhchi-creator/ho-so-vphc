@@ -189,3 +189,11 @@ Ghi chú: dữ liệu chỉ hiện trong công cụ sau khi người dùng tắt
 - Đã rõ (đóng mục Cần người duyệt ngày 12/12): NĐ 283/2026 Điều 66 k3 (điểm e, g, h k2 Điều 7 và Điều 14) hiệu lực theo điều kiện; thư viện không nạp Điều 7 và Điều 14 nên không ảnh hưởng.
 - Cần người duyệt: NĐ 311/2026/NĐ-CP (sửa NĐ 189/2025, thẩm quyền xử phạt của CAND, theo nguồn web hiệu lực 26/9/2026): nên đối chiếu chức danh có thẩm quyền đang dùng trong biểu mẫu/công cụ.
 - Đề xuất nạp thêm: NĐ 401/2026 (công nghiệp công nghệ số) đã đến ngày hiệu lực 22/12/2026; NĐ 412/2026 (môi trường): theo nguồn web, CAND có thẩm quyền (Điều 77 k1 điểm d), cần đối chiếu bản gốc. Các mục khác giữ nguyên.
+
+## 25/12/2026 17:48 - Ngày lẻ, không tra cứu
+- Mục đã tra: ngày lẻ, không tra (không gọi Lawgical). Hạn mức 50 lượt/30 ngày đã hết, theo lần tra 24/12 mở lại lúc 09:54 ngày 07/01/2027.
+- Kiểm tra chất lượng: luat.load_all() chạy không in dòng "BỎ QUA"; không entry hanh_vi rỗng, không entry trùng hoàn toàn. Số hành vi: 106/2025: 162; 174/2026: 941; 282/2025: 529; 283/2026: 80; 330/2026: 561; 341/2025: 193; 87/2026: 528; 90/2026: 352 (tổng 3.346).
+- Ghi nhận: 282-2025-NĐ-CP.json có thời điểm sửa 24/12/2026 22:24 (sau mục nhật ký trước), số hành vi không đổi; lần chạy này không thực hiện thay đổi đó.
+- Tình trạng hiệu lực: không xác minh trong lần chạy này.
+- Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
+- Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục ngày 24/12; 106/2025 vẫn chưa xác minh từ 14/12).
