@@ -33,7 +33,7 @@ FORM_BY_FILENAME = [
 ALL = ("vphc", "xm", "lv", "qd2")
 
 # ------------------------------------------------------------------ THÔNG TIN CẦN NHẬP
-G9 = "9. Biên bản kiểm tra cơ sở (ĐK5a)"
+G9 = "9. Kiểm tra tại cơ sở"
 # (khoá, nhóm, tên hiển thị, kiểu, ghi chú/giá trị mặc định)
 # kiểu: text | date | time | choice:<a>|<b>
 FIELDS = [
