@@ -58,7 +58,7 @@ rep('it.ok&&it.path?h("button",{class:"btn sm",onclick:()=>api("/api/open",{path
 rep('h("a",{class:"btn sm",style:"text-decoration:none",href:"/download?path="+encodeURIComponent(it.path),download:true},"Tải")',
     'h("button",{class:"btn sm",onclick:()=>window.__dl(it.path)},"Tải")')
 rep('h("button",{class:"btn",onclick:openRoot},ic("folder")," Thư mục tổng"),h("button",{class:"btn pri",onclick:()=>openDir(r.folder)},ic("folder-open")," Mở thư mục hồ sơ này")',
-    'h("button",{class:"btn pri",onclick:()=>{const z=r.report.find(x=>x.code==="zip");if(z&&z.path)window.__dl(z.path)}},ic("folder-open")," Tải tất cả (.zip)")')
+    'window.__shareBtn&&window.__shareBtn(r.report),h("button",{class:"btn pri",onclick:()=>{const z=r.report.find(x=>x.code==="zip");if(z&&z.path)window.__dl(z.path)}},ic("folder-open")," Tải tất cả (.zip)")')
 rep("if(o.open)openDir(r.folder);", 'if(o.open){const z=r.report.find(x=>x.code==="zip");if(z&&z.path)window.__dl(z.path)}')
 rep('opt("open","Mở thư mục sau khi xuất","")', 'opt("open","Tự tải gói .zip về máy ngay","Các file cũng có nút Tải riêng trong bảng kết quả")')
 rep('opt("zip","Nén tất cả thành 1 file .zip","Tiện gửi cả bộ hồ sơ"),', "")
@@ -122,6 +122,10 @@ window.__openTrash=drop=>{if(drop)drop.classList.remove("show");
 function readDraft(){const d=jget("vphc_draft",null);if(!d)return null;if(Date.now()-d.when>3*864e5){DB.del("vphc_draft");return null}d.when_txt=hm(d.when)+" "+dmy(d.when);return d}
 const BLOBS=new Map();
 window.__dl=path=>{const b=BLOBS.get(path);if(!b)return alert("Không còn dữ liệu file này. Hãy xuất lại.");const a=document.createElement("a");a.href=URL.createObjectURL(b.blob);a.download=b.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+/* gửi thẳng file Word qua Zalo, thư… (chỉ hiện khi máy cho phép chia sẻ loại file này) */
+window.__shareBtn=report=>{try{const fs=report.filter(x=>x.ok&&x.path&&x.code!=="zip").map(x=>BLOBS.get(x.path)).filter(Boolean).map(b=>new File([b.blob],b.name,{type:b.blob.type}));
+  if(!fs.length||!navigator.canShare||!navigator.canShare({files:fs}))return null;
+  return h("button",{class:"btn pri",onclick:()=>navigator.share({files:fs}).catch(e=>{if(e.name!=="AbortError")alert("Không chia sẻ được, hãy dùng nút Tải.")})},"Chia sẻ (Zalo…)")}catch(e){return null}};
 /* --- hồ sơ ⇄ file (.vphc.json): tải về, sao lưu tất cả, mở lại --- */
 const dlBlob=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
 const say=(t,ms)=>{try{toast(t,ms)}catch(e){alert(t)}};

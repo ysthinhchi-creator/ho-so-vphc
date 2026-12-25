@@ -386,6 +386,11 @@ def backfill(raw):
     for key, val in raw.items():
         if not key.startswith("x_bien_ban_kiem_tra_thuong") or not str(val or "").strip():
             continue
+        if re.search(r"_dia_diem_kiem_tra$", key):            # địa điểm kiểm tra = địa chỉ cơ sở và nơi xảy ra vi phạm
+            dsts = ["dia_diem_vp"] + (["tc_diachi"] if raw.get("loai_vp") in ("Tổ chức", "Hộ kinh doanh") else [])
+            for d in dsts:
+                if not str(out.get(d) or "").strip():
+                    out[d] = val
         for pat, dst, is_time in BACKFILL:
             m = re.search(pat, key)
             if not m:
