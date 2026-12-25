@@ -1753,7 +1753,7 @@ function fieldEl(f,pop){
     META.fields.forEach(g=>{const gv=S.values[g.key];if(g.type===t&&g.key!==k&&gv&&!c.some(z=>z[1]===gv))c.push(["Như "+g.label.replace(/^(Ngày|Giờ)\s*/i,"").toLowerCase().slice(0,26),gv])});
     qc=h("div",{class:"qk"},c.slice(0,PREVT[k]?6:5).map(([l,v])=>h("button",{class:"chip",onmousedown:e=>e.preventDefault(),onclick:()=>{setVal(k,v,true);inp.value=v;qc.remove();nextField(inp)}},l+": "+v)))}
   let rc=null;
-  if(isRec(k)&&inp.addEventListener){rc=h("div",{class:"rcs"});
+  if(isRec(k)&&!KHOK.includes(k)&&inp.addEventListener){rc=h("div",{class:"rcs"});
     const pick=v=>{setVal(k,v,true);inp.value=v;if(inp.tagName==="TEXTAREA")autoh(inp);rc.innerHTML="";if(WIZ)wizGo(1);else{renderLeft();if(POP)renderPop()}};
     const drawRc=()=>{rc.innerHTML="";recMatches(k,inp.value,5).forEach((v,i)=>rc.append(h("button",{class:"chip",style:"display:inline-flex;margin:3px 4px 0 0;text-align:left;align-items:center",title:v+"\n(Alt+"+(i+1)+" để chọn nhanh)",onmousedown:e=>e.preventDefault(),onclick:()=>pick(v)},h("span",{style:"opacity:.55;font-size:11px;margin-right:5px"},String(i+1)),v.length>(f.long?90:40)?v.slice(0,f.long?88:38)+"…":v,sgTools(k,v,()=>drawRc()))));
       const cv=(inp.value||"").trim();if(cv.length>=2&&!((SET.recent||{})[recK(k)]||[]).includes(cv))rc.append(h("button",{class:"chip",style:"display:inline-flex;margin:3px 4px 0 0;border-style:dashed",title:"Lưu nội dung đang nhập làm gợi ý để dùng lần sau",onmousedown:e=>e.preventDefault(),onclick:()=>{if(recAdd(k,cv)){toast("Đã lưu gợi ý",1800);drawRc();refreshSgBtns()}}},"＋ Lưu làm gợi ý"))};
@@ -1762,7 +1762,7 @@ function fieldEl(f,pop){
       if(e.key==="Tab"&&!e.shiftKey&&inp.value&&inp.selectionStart===inp.value.length){const m=recMatches(k,inp.value).find(x=>fold(x).startsWith(fold(inp.value)));if(m){e.preventDefault();setVal(k,m,true);inp.value=m;if(inp.tagName==="TEXTAREA")autoh(inp);drawRc()}}});
     inp.addEventListener("blur",()=>{rc.innerHTML="";if(recNote(k,inp.value))recSave()})}
   let sg=null;
-  if(isRec(k)&&inp.addEventListener){
+  if(isRec(k)&&!KHOK.includes(k)&&inp.addEventListener){
     const list=h("div",{class:"sgl",style:"display:none"}),btn=h("button",{type:"button",class:"sgb","data-sgk":k,style:"display:none",onmousedown:e=>e.preventDefault()});
     const n0=()=>recMatches(k,"",5);
     const draw=()=>{list.innerHTML="";list.append(h("button",{type:"button",class:"sgi",style:"color:#b2271f;font-weight:600",onmousedown:e=>e.preventDefault(),onclick:()=>{const t=prompt("Thêm gợi ý mới (lưu để dùng lần sau):",(inp.value||"").trim());if(t&&recAdd(k,t)){toast("Đã thêm gợi ý",1800);draw();refreshSgBtns()}}},"＋ Thêm gợi ý mới"));
@@ -2072,7 +2072,17 @@ const dienBien=V=>{const p=[];if(V.kt_dichvu)p.push("cơ sở kinh doanh "+V.kt_
 const addMin15=(V,s)=>{const i=s.indexOf(":"),n=+s.slice(2,i),m=/(\d{1,2})\s*(?:giờ|h|:)\s*(\d{1,2})?/.exec(String(V[s.slice(i+1)]||""));if(!m)return "";const x=+m[1]*60+(+m[2]||0)+n;if(x>=1440)return "";return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
 const srcVal=src=>{const V=S.values;for(const s of src||[]){const org=(V.loai_vp||"Cá nhân")!=="Cá nhân";const v=s.startsWith("@+")?addMin15(V,s):s==="@diachi"?(org?(V.tc_diachi||V.cn_noio):(V.cn_noio||V.tc_diachi)):s==="@ten"?(org?(V.tc_ten||V.cn_hoten):(V.cn_hoten||V.tc_ten)):s==="@dienbien"?dienBien(V):V[s];if(v&&String(v).trim())return String(v).trim()}return ""};
 const hintOf=k=>{const f=META&&META.fields.find(x=>x.key===k);return f&&f.hint?[f.hint.replace(/^VD:\s*/,"")]:[]};
-const isRec=k=>REC_RE.test(k)||phFor(k).length>0||!!(META&&META.fields.some(f=>f.key===k&&(f.long||(/^x_/.test(k)&&f.type==='text'&&!/hoten|cccd|so_|_so$|sdt|ten_/.test(k)))));
+const isRec=k=>REC_RE.test(k)||phFor(k).length>0||!!(META&&META.fields.some(f=>f.key===k&&f.type!=="date"&&f.type!=="time"&&!String(f.type).startsWith("choice:")));
+/* ---- gợi ý lấy từ hồ sơ đã lưu: gom giá trị theo từng ô (các dòng đánh số dùng chung), hay dùng và mới dùng đứng trước ---- */
+const RIENG=/^(cn_(?!quoctich|nghenghiep|noicap)|tc_(?!noicap|chucdanh))|cccd|sdt|dien_thoai|msdn|ngaysinh|_so$|_so_|ten_nguoi|kt_daidien$|^ck_|^pd_(?!nghenghiep)|^cc_(?!nghenghiep)/;   /* thông tin riêng của một người/cơ sở: chỉ gợi ý khi đã gõ, tránh bấm nhầm của hồ sơ khác */
+let HS={};
+const hsKey=k=>recK(k).replace(/_\d+$/,"");
+function hsAdd(vals,when){for(const k in vals||{}){const v=String(vals[k]==null?"":vals[k]).trim();if(v.length<2||v.length>1500)continue;
+  const m=HS[hsKey(k)]=HS[hsKey(k)]||new Map(),x=m.get(v)||{n:0,t:0};x.n++;x.t=Math.max(x.t,when||0);m.set(v,x)}}
+const hsList=k=>[...(HS[hsKey(k)]||new Map())].sort((a,b)=>b[1].n-a[1].n||b[1].t-a[1].t).slice(0,60).map(z=>z[0]);
+async function hsBuild(){const cs=(SET.cases||[]).slice(0,150),moi={};const cu=HS;HS=moi;
+  for(let i=0;i<cs.length;i++){try{const r=await api("/api/load_case",{name:cs[i].name});hsAdd((r.state||{}).values,cs.length-i)}catch(e){}}
+  (SET.kho||[]).forEach(e=>hsAdd(e.v,0));if(!cs.length&&!(SET.kho||[]).length)HS=cu;try{refreshSgBtns()}catch(e){}}
 /* người ký trên báo cáo đề xuất: nhớ người đã dùng lần trước để gợi ý lại */
 const SIGN_RE=/^x_bao_cao\w*_(cap_bac_ho_ten_(doi_truong|pho_doi_truong_phu_trach|nguoi_phe_duyet)|chuc_danh_nguoi_phe_duyet)$/;
 function recNote(k,v){v=(v||"").trim();if(!(isRec(k)||SIGN_RE.test(k))||v.length<2||v.length>1500)return false;k=recK(k);
@@ -2083,7 +2093,7 @@ function recDel(k,v){k=recK(k);const R=SET.recent=SET.recent||{},H=SET.hidden=SE
 function recEdit(k,v){const nv=prompt("Sửa gợi ý (lưu lại để dùng các lần sau):",v);if(nv===null)return false;const t=nv.trim();if(!t||t===v)return false;recDel(k,v);const kk=recK(k),R=SET.recent,H=SET.hidden;H[kk]=(H[kk]||[]).filter(x=>x!==t);R[kk]=[t,...(R[kk]||[]).filter(x=>x!==t)].slice(0,30);api("/api/settings",{recent:R,hidden:H}).catch(()=>{});return true}
 function sgTools(k,v,redo){const mk=(t,tt,fn)=>h("span",{title:tt,style:"cursor:pointer;padding:0 6px;opacity:.55;font-weight:700",onmouseover:e=>e.target.style.opacity=1,onmouseout:e=>e.target.style.opacity=.55,onmousedown:e=>{e.preventDefault();e.stopPropagation()},onclick:e=>{e.preventDefault();e.stopPropagation();fn()}},t);
   return h("span",{style:"display:inline-flex;align-items:center;flex:none"},mk("✎","Sửa gợi ý này (lưu để dùng lần sau)",()=>{if(recEdit(k,v)){toast("Đã sửa gợi ý",2200);redo()}}),mk("×","Xóa gợi ý này (không hiện lại)",()=>{recDel(k,v);toast("Đã xóa gợi ý",2200);redo()}))}
-function recMatches(k,cur,lim){k=recK(k);const HID=(SET.hidden||{})[k]||[],a=[...((SET.recent||{})[k]||[]),...phFor(k),...(REC_SEED[k]||[]),...hintOf(k)].filter(x=>!HID.includes(x)),f=fold(cur||"");
+function recMatches(k,cur,lim){if(RIENG.test(k)&&String(cur||"").trim().length<2)return[];const tuHS=hsList(k);k=recK(k);const HID=(SET.hidden||{})[k]||[],a=[...((SET.recent||{})[k]||[]),...tuHS,...phFor(k),...(REC_SEED[k]||[]),...(REC_RE.test(k)||(META&&META.fields.some(f=>f.key===k&&f.long))?hintOf(k):[])].filter(x=>!HID.includes(x)),f=fold(cur||"");
   /* khớp linh hoạt: gõ đầu câu, gõ vài từ khóa ở bất kỳ vị trí (không cần đúng thứ tự), hoặc gần giống nội dung đã dùng */
   const tk=f.split(/\s+/).filter(Boolean),sc=x=>{const g=fold(x);if(!f)return 1;if(g.startsWith(f))return 3;if(g.includes(f))return 2;return tk.length>1&&tk.every(t=>g.includes(t))?1:0};
   return [...new Set(a)].filter(x=>x!==cur).map((x,i)=>[x,sc(x),i]).filter(z=>z[1]>0).sort((p,q)=>q[1]-p[1]||p[2]-q[2]).slice(0,lim||5).map(z=>z[0])}
@@ -2354,7 +2364,7 @@ async function saveCase(){
   await histBump();
   return saveCaseQuiet(true)}
 async function saveCaseQuiet(loud){
-  try{const name=caseName();const r=await api("/api/save_case",{name,auto:AUTO,file:S.caseFile||null,data:{title:name,state:S}});SET.cases=r.cases;S.caseFile=r.file;$("#caseTitle").value=name;S.title=name;save_draft();if(loud)toast("Đã lưu hồ sơ: "+name+(r.file!==name?"  (tệp: "+r.file+")":""));return true}
+  try{const name=caseName();const r=await api("/api/save_case",{name,auto:AUTO,file:S.caseFile||null,data:{title:name,state:S}});SET.cases=r.cases;S.caseFile=r.file;hsAdd(S.values,Date.now());$("#caseTitle").value=name;S.title=name;save_draft();if(loud)toast("Đã lưu hồ sơ: "+name+(r.file!==name?"  (tệp: "+r.file+")":""));return true}
   catch(e){err("Không lưu được: "+e.message);return false}}
 $("#bSave").onclick=saveCase;
 $("#bCheck").onclick=()=>checkAll();
@@ -2929,9 +2939,9 @@ window.addEventListener("unhandledrejection",e=>err((e.reason&&e.reason.message)
 $("#left").addEventListener("focusin",e=>{const f=e.target.closest&&e.target.closest(".f[data-key]");if(f)locate(f.dataset.key)});
 (async function(){
   try{
-    const m=await api("/api/meta");META=m.meta;SET=m.settings;CSS=m.css;OUTROOT=m.outRoot;SET.presets=SET.presets||[];window.__draft=m.draft;
+    const m=await api("/api/meta");META=m.meta;SET=m.settings;CSS=m.css;OUTROOT=m.outRoot;SET.presets=SET.presets||[];SET.cases=m.cases||[];window.__draft=m.draft;
   }catch(e){$("#pv").innerHTML='<div class="empty"><b>Không kết nối được máy chủ.</b><br>Hãy mở lại bằng file “MỞ CÔNG CỤ” và không đóng cửa sổ đen.</div>';return}
-  phLoad();
+  phLoad().then(hsBuild);
   api("/api/library").then(r=>{libLoad(r.docs);if(typeof LIBREADY==="function")LIBREADY()}).catch(e=>err("Không nạp được thư viện hành vi: "+e.message));
   if(META.forms.some(f=>f.status==="doc")){
     toast("Đang chuyển mẫu .doc cũ sang .docx bằng Word (khoảng 10–20 giây)…",30000);
