@@ -1,0 +1,982 @@
+{
+"van_ban": {
+"so": "131/2013/NĐ-CP",
+"loai": "Nghị định",
+"ngay": "16/10/2013",
+"co_quan": "Chính phủ",
+"hieu_luc": "Áp dụng cho vi phạm kết thúc trước ngày 15/02/2026",
+"ten": "quy định xử phạt vi phạm hành chính về quyền tác giả, quyền liên quan",
+"linh_vuc": "Quyền tác giả, quyền liên quan",
+"cu": true,
+"ma": "131/2013/NĐ-CP",
+"tu": "2013-12-15",
+"den": "2026-02-15",
+"thay": "341/2025/NĐ-CP",
+"cap_nhat": "26/12/2026",
+"pham_vi": "Hành vi thuộc thẩm quyền xử phạt của Công an nhân dân",
+"sua_doi": [
+"28/2017/NĐ-CP",
+"129/2021/NĐ-CP"
+]
+},
+"entries": [
+{
+"dieu": 4,
+"dieu_ten": "Hành vi vi phạm quy định về đăng ký",
+"khoan": "1",
+"fine": {
+"min": "2.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thu hồi Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan đối với hành vi quy định tại các khoản 1, 2 và 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với hành vi không nộp lại Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan khi cơ quan có thẩm quyền đã có quyết định hủy bỏ hiệu lực hoặc thu hồi.",
+"diem": "",
+"hanh_vi": "không nộp lại Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan khi cơ quan có thẩm quyền đã có quyết định hủy bỏ hiệu lực hoặc thu hồi.",
+"quy_dinh": "khoản 1 Điều 4 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 4,
+"dieu_ten": "Hành vi vi phạm quy định về đăng ký",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thu hồi Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan đối với hành vi quy định tại các khoản 1, 2 và 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi kê khai không trung thực các giấy tờ, tài liệu trong hồ sơ để được cấp Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan.",
+"diem": "",
+"hanh_vi": "kê khai không trung thực các giấy tờ, tài liệu trong hồ sơ để được cấp Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan.",
+"quy_dinh": "khoản 2 Điều 4 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 4,
+"dieu_ten": "Hành vi vi phạm quy định về đăng ký",
+"khoan": "3",
+"fine": {
+"min": "5.000.000",
+"max": "8.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc thu hồi Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan đối với hành vi quy định tại các khoản 1, 2 và 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 8.000.000 đồng đối với hành vi sử dụng Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan khi có quyết định hủy bỏ hiệu lực hoặc thu hồi của cơ quan có thẩm quyền.",
+"diem": "",
+"hanh_vi": "sử dụng Giấy chứng nhận đăng ký quyền tác giả, Giấy chứng nhận đăng ký quyền liên quan khi có quyết định hủy bỏ hiệu lực hoặc thu hồi của cơ quan có thẩm quyền.",
+"quy_dinh": "khoản 3 Điều 4 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 5,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức đại diện tập thể quyền tác giả, quyền liên quan",
+"khoan": "1",
+"fine": {
+"min": "500.000",
+"max": "1.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc hoàn trả cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan tiền nhuận bút, thù lao, quyền lợi vật chất thu được từ việc thực hiện hành vi quy định tại các khoản 2, 3, 4 và 5 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với hành vi không thực hiện chế độ báo cáo về hoạt động đại diện tập thể quyền tác giả, quyền liên quan cho cơ quan nhà nước có thẩm quyền theo quy định.",
+"diem": "",
+"hanh_vi": "không thực hiện chế độ báo cáo về hoạt động đại diện tập thể quyền tác giả, quyền liên quan cho cơ quan nhà nước có thẩm quyền theo quy định.",
+"quy_dinh": "khoản 1 Điều 5 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2,
+"fine_org": true
+},
+{
+"dieu": 5,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức đại diện tập thể quyền tác giả, quyền liên quan",
+"khoan": "2",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc hoàn trả cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan tiền nhuận bút, thù lao, quyền lợi vật chất thu được từ việc thực hiện hành vi quy định tại các khoản 2, 3, 4 và 5 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với hành vi hoạt động ngoài phạm vi hợp đồng ủy quyền bằng văn bản với chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan.",
+"diem": "",
+"hanh_vi": "hoạt động ngoài phạm vi hợp đồng ủy quyền bằng văn bản với chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan.",
+"quy_dinh": "khoản 2 Điều 5 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2,
+"fine_org": true
+},
+{
+"dieu": 5,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức đại diện tập thể quyền tác giả, quyền liên quan",
+"khoan": "3",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc hoàn trả cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan tiền nhuận bút, thù lao, quyền lợi vật chất thu được từ việc thực hiện hành vi quy định tại các khoản 2, 3, 4 và 5 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi thực hiện các hoạt động mà không có hợp đồng ủy quyền bằng văn bản với chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan.",
+"diem": "",
+"hanh_vi": "thực hiện các hoạt động mà không có hợp đồng ủy quyền bằng văn bản với chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan.",
+"quy_dinh": "khoản 3 Điều 5 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2,
+"fine_org": true
+},
+{
+"dieu": 5,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức đại diện tập thể quyền tác giả, quyền liên quan",
+"khoan": "4",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc hoàn trả cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan tiền nhuận bút, thù lao, quyền lợi vật chất thu được từ việc thực hiện hành vi quy định tại các khoản 2, 3, 4 và 5 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi hoạt động ngoài lĩnh vực đã được cơ quan nhà nước có thẩm quyền cho phép.",
+"diem": "",
+"hanh_vi": "hoạt động ngoài lĩnh vực đã được cơ quan nhà nước có thẩm quyền cho phép.",
+"quy_dinh": "khoản 4 Điều 5 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2,
+"fine_org": true
+},
+{
+"dieu": 5,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức đại diện tập thể quyền tác giả, quyền liên quan",
+"khoan": "5",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc hoàn trả cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan tiền nhuận bút, thù lao, quyền lợi vật chất thu được từ việc thực hiện hành vi quy định tại các khoản 2, 3, 4 và 5 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi mạo danh tổ chức đại diện tập thể quyền tác giả, quyền liên quan để hoạt động.",
+"diem": "",
+"hanh_vi": "mạo danh tổ chức đại diện tập thể quyền tác giả, quyền liên quan để hoạt động.",
+"quy_dinh": "khoản 5 Điều 5 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 6,
+"dieu_ten": "Hành vi vi phạm quy định về giám định quyền tác giả, quyền liên quan",
+"khoan": "1",
+"fine": {
+"min": "2.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tước quyền sử dụng Thẻ giám định viên, Giấy chứng nhận tổ chức giám định về quyền tác giả, quyền liên quan từ 1 tháng đến 3 tháng đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này.",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với hành vi thực hiện giám định về quyền tác giả, quyền liên quan trong trường hợp phải từ chối giám định theo quy định.",
+"diem": "",
+"hanh_vi": "thực hiện giám định về quyền tác giả, quyền liên quan trong trường hợp phải từ chối giám định theo quy định.",
+"quy_dinh": "khoản 1 Điều 6 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 6,
+"dieu_ten": "Hành vi vi phạm quy định về giám định quyền tác giả, quyền liên quan",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tước quyền sử dụng Thẻ giám định viên, Giấy chứng nhận tổ chức giám định về quyền tác giả, quyền liên quan từ 1 tháng đến 3 tháng đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này.",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi kết luận giám định sai sự thật để trục lợi.",
+"diem": "",
+"hanh_vi": "kết luận giám định sai sự thật để trục lợi.",
+"quy_dinh": "khoản 2 Điều 6 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 7,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức tư vấn, dịch vụ",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với hành vi không thực hiện chế độ báo cáo về hoạt động tư vấn, dịch vụ cho cơ quan nhà nước có thẩm quyền theo quy định.",
+"diem": "",
+"hanh_vi": "không thực hiện chế độ báo cáo về hoạt động tư vấn, dịch vụ cho cơ quan nhà nước có thẩm quyền theo quy định.",
+"quy_dinh": "khoản 1 Điều 7 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2,
+"fine_org": true
+},
+{
+"dieu": 7,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức tư vấn, dịch vụ",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không bảo đảm điều kiện của người đứng đầu tổ chức tư vấn, dịch vụ về quyền tác giả, quyền liên quan theo quy định.",
+"quy_dinh": "điểm a khoản 2 Điều 7 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 7,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức tư vấn, dịch vụ",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "sử dụng người tư vấn, dịch vụ về quyền tác giả, quyền liên quan không đủ điều kiện theo quy định.",
+"quy_dinh": "điểm b khoản 2 Điều 7 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2,
+"fine_org": true
+},
+{
+"dieu": 7,
+"dieu_ten": "Hành vi vi phạm quy định về hoạt động của tổ chức tư vấn, dịch vụ",
+"khoan": "3",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi mạo danh tổ chức tư vấn, dịch vụ để tiến hành các hoạt động tư vấn, dịch vụ về quyền tác giả, quyền liên quan.",
+"diem": "",
+"hanh_vi": "mạo danh tổ chức tư vấn, dịch vụ để tiến hành các hoạt động tư vấn, dịch vụ về quyền tác giả, quyền liên quan.",
+"quy_dinh": "khoản 3 Điều 7 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 8,
+"dieu_ten": "Hành vi vận chuyển, tàng trữ hàng hóa sao chép lậu",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này.",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi vận chuyển hàng hóa được sản xuất mà không được phép của chủ thể quyền tác giả, quyền liên quan.",
+"diem": "",
+"hanh_vi": "vận chuyển hàng hóa được sản xuất mà không được phép của chủ thể quyền tác giả, quyền liên quan.",
+"quy_dinh": "khoản 1 Điều 8 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 8,
+"dieu_ten": "Hành vi vận chuyển, tàng trữ hàng hóa sao chép lậu",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "",
+"bo_sung": "Tịch thu tang vật vi phạm đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này.",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi tàng trữ hàng hóa được sản xuất mà không được phép của chủ thể quyền tác giả, quyền liên quan.",
+"diem": "",
+"hanh_vi": "tàng trữ hàng hóa được sản xuất mà không được phép của chủ thể quyền tác giả, quyền liên quan.",
+"quy_dinh": "khoản 2 Điều 8 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 9,
+"dieu_ten": "Hành vi xâm phạm quyền đứng tên, đặt tên tác phẩm",
+"khoan": "1",
+"fine": {
+"min": "2.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc cải chính công khai trên phương tiện thông tin đại chúng thông tin sai lệch đối với hành vi quy định tại Khoản 1 Điều này; Buộc sửa lại đúng tên tác giả, tên tác phẩm trên bản sao tác phẩm, bản ghi âm, ghi hình, chương trình phát sóng có thông tin sai lệch về tên tác giả, tên tác phẩm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với hành vi sử dụng tác phẩm mà không nêu tên thật, bút danh tác giả, tên tác phẩm hoặc nêu không đúng tên thật hoặc bút danh tác giả, tên tác phẩm trên bản sao tác phẩm, bản ghi âm, ghi hình, chương trình phát sóng.",
+"diem": "",
+"hanh_vi": "sử dụng tác phẩm mà không nêu tên thật, bút danh tác giả, tên tác phẩm hoặc nêu không đúng tên thật hoặc bút danh tác giả, tên tác phẩm trên bản sao tác phẩm, bản ghi âm, ghi hình, chương trình phát sóng.",
+"quy_dinh": "khoản 1 Điều 9 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 10,
+"dieu_ten": "Hành vi xâm phạm quyền bảo vệ sự toàn vẹn của tác phẩm",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc cải chính công khai trên phương tiện thông tin đại chúng thông tin sai sự thật đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này; Buộc dỡ bỏ bản sao tác phẩm vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi tự ý sửa chữa, cắt xén tác phẩm gây phương hại đến danh dự và uy tín của tác giả.",
+"diem": "",
+"hanh_vi": "tự ý sửa chữa, cắt xén tác phẩm gây phương hại đến danh dự và uy tín của tác giả.",
+"quy_dinh": "khoản 1 Điều 10 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 10,
+"dieu_ten": "Hành vi xâm phạm quyền bảo vệ sự toàn vẹn của tác phẩm",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc cải chính công khai trên phương tiện thông tin đại chúng thông tin sai sự thật đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này; Buộc dỡ bỏ bản sao tác phẩm vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi xuyên tạc tác phẩm gây phương hại đến danh dự và uy tín của tác giả.",
+"diem": "",
+"hanh_vi": "xuyên tạc tác phẩm gây phương hại đến danh dự và uy tín của tác giả.",
+"quy_dinh": "khoản 2 Điều 10 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 11,
+"dieu_ten": "Hành vi xâm phạm quyền công bố tác phẩm",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc cải chính công khai trên phương tiện thông tin đại chúng đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi công bố tác phẩm mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"diem": "",
+"hanh_vi": "công bố tác phẩm mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"quy_dinh": "khoản 1 Điều 11 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 12,
+"dieu_ten": "Hành vi xâm phạm quyền làm tác phẩm phái sinh",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao tác phẩm vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi làm tác phẩm phái sinh mà không được phép của chủ sở hữu quyền tác giả.",
+"diem": "",
+"hanh_vi": "làm tác phẩm phái sinh mà không được phép của chủ sở hữu quyền tác giả.",
+"quy_dinh": "khoản 1 Điều 12 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 13,
+"dieu_ten": "Hành vi xâm phạm quyền cho phép biểu diễn tác phẩm trước công chúng",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình vi phạm đối với hành vi quy định tại Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi biểu diễn trực tiếp tác phẩm trước công chúng mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"diem": "",
+"hanh_vi": "biểu diễn trực tiếp tác phẩm trước công chúng mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"quy_dinh": "khoản 1 Điều 13 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 13,
+"dieu_ten": "Hành vi xâm phạm quyền cho phép biểu diễn tác phẩm trước công chúng",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình vi phạm đối với hành vi quy định tại Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi biểu diễn tác phẩm thông qua các chương trình ghi âm, ghi hình hoặc bất kỳ phương tiện kỹ thuật nào mà công chúng có thể tiếp cận được mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"diem": "",
+"hanh_vi": "biểu diễn tác phẩm thông qua các chương trình ghi âm, ghi hình hoặc bất kỳ phương tiện kỹ thuật nào mà công chúng có thể tiếp cận được mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"quy_dinh": "khoản 2 Điều 13 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 15,
+"dieu_ten": "Hành vi xâm phạm quyền phân phối tác phẩm",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao tác phẩm vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 30.000.000 đồng đối với hành vi phân phối tác phẩm mà không được phép của chủ sở hữu quyền tác giả.",
+"diem": "",
+"hanh_vi": "phân phối tác phẩm mà không được phép của chủ sở hữu quyền tác giả.",
+"quy_dinh": "khoản 1 Điều 15 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 16,
+"dieu_ten": "Hành vi xâm phạm quyền nhập khẩu bản gốc hoặc bản sao tác phẩm",
+"khoan": "1",
+"fine": {
+"min": "200.000.000",
+"max": "250.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tái xuất tang vật vi phạm đối với hành vi quy định tại khoản 1 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 200.000.000 đồng đến 250.000.000 đồng đối với hành vi nhập khẩu bản gốc hoặc bản sao tác phẩm mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"diem": "",
+"hanh_vi": "nhập khẩu bản gốc hoặc bản sao tác phẩm mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"quy_dinh": "khoản 1 Điều 16 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 17,
+"dieu_ten": "Hành vi xâm phạm quyền truyền đạt tác phẩm đến công chúng",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao tác phẩm vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 30.000.000 đồng đối với hành vi truyền đạt tác phẩm đến công chúng bằng phương tiện hữu tuyến, vô tuyến, mạng thông tin điện tử hoặc bất kỳ phương tiện kỹ thuật nào mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"diem": "",
+"hanh_vi": "truyền đạt tác phẩm đến công chúng bằng phương tiện hữu tuyến, vô tuyến, mạng thông tin điện tử hoặc bất kỳ phương tiện kỹ thuật nào mà không được phép của chủ sở hữu quyền tác giả theo quy định.",
+"quy_dinh": "khoản 1 Điều 17 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 18,
+"dieu_ten": "Hành vi xâm phạm quyền sao chép tác phẩm",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "35.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao tác phẩm vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 35.000.000 đồng đối với hành vi sao chép tác phẩm mà không được phép của chủ sở hữu quyền tác giả.",
+"diem": "",
+"hanh_vi": "sao chép tác phẩm mà không được phép của chủ sở hữu quyền tác giả.",
+"quy_dinh": "khoản 1 Điều 18 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 19,
+"dieu_ten": "Hành vi giả mạo chữ ký của tác giả trên tác phẩm",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi giả mạo chữ ký của tác giả trên tác phẩm.",
+"diem": "",
+"hanh_vi": "giả mạo chữ ký của tác giả trên tác phẩm.",
+"quy_dinh": "khoản 1 Điều 19 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 20,
+"dieu_ten": "Hành vi xâm phạm quyền áp dụng biện pháp công nghệ để tự bảo vệ quyền tác giả",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại khoản 2 Điều này; Buộc tái xuất tang vật vi phạm đối với hành vi nhập khẩu quy định tại khoản 3 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi cố ý xóa, thay đổi thông tin quản lý quyền dưới hình thức điện tử gắn với bản gốc hoặc bản sao tác phẩm.",
+"diem": "",
+"hanh_vi": "cố ý xóa, thay đổi thông tin quản lý quyền dưới hình thức điện tử gắn với bản gốc hoặc bản sao tác phẩm.",
+"quy_dinh": "khoản 1 Điều 20 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 20,
+"dieu_ten": "Hành vi xâm phạm quyền áp dụng biện pháp công nghệ để tự bảo vệ quyền tác giả",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại khoản 2 Điều này; Buộc tái xuất tang vật vi phạm đối với hành vi nhập khẩu quy định tại khoản 3 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi cố ý hủy bỏ hoặc làm vô hiệu các biện pháp kỹ thuật, công nghệ do chủ sở hữu quyền tác giả thực hiện để bảo vệ quyền tác giả đối với tác phẩm của mình.",
+"diem": "",
+"hanh_vi": "cố ý hủy bỏ hoặc làm vô hiệu các biện pháp kỹ thuật, công nghệ do chủ sở hữu quyền tác giả thực hiện để bảo vệ quyền tác giả đối với tác phẩm của mình.",
+"quy_dinh": "khoản 2 Điều 20 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 20,
+"dieu_ten": "Hành vi xâm phạm quyền áp dụng biện pháp công nghệ để tự bảo vệ quyền tác giả",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại khoản 2 Điều này; Buộc tái xuất tang vật vi phạm đối với hành vi nhập khẩu quy định tại khoản 3 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với hành vi sản xuất, lắp ráp, biến đổi, phân phối, nhập khẩu, xuất khẩu, bán hoặc cho thuê thiết bị hoặc hệ thống làm vô hiệu các biện pháp kỹ thuật, công nghệ do chủ sở hữu quyền tác giả thực hiện để bảo vệ quyền tác giả đối với tác phẩm của mình.",
+"diem": "",
+"hanh_vi": "sản xuất, lắp ráp, biến đổi, phân phối, nhập khẩu, xuất khẩu, bán hoặc cho thuê thiết bị hoặc hệ thống làm vô hiệu các biện pháp kỹ thuật, công nghệ do chủ sở hữu quyền tác giả thực hiện để bảo vệ quyền tác giả đối với tác phẩm của mình.",
+"quy_dinh": "khoản 3 Điều 20 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 21,
+"dieu_ten": "Hành vi xâm phạm quyền được giới thiệu tên của người biểu diễn",
+"khoan": "1",
+"fine": {
+"min": "2.000.000",
+"max": "3.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc cải chính công khai trên phương tiện thông tin đại chúng hoặc buộc sửa lại đúng tên người biểu diễn đối với hành vi quy định tại Khoản 1 Điều này; Buộc dỡ bỏ bản sao bản ghi âm, ghi hình vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với hành vi không nêu tên hoặc nêu không đúng tên người biểu diễn trên bản ghi âm, ghi hình, chương trình phát sóng.",
+"diem": "",
+"hanh_vi": "không nêu tên hoặc nêu không đúng tên người biểu diễn trên bản ghi âm, ghi hình, chương trình phát sóng.",
+"quy_dinh": "khoản 1 Điều 21 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 21,
+"dieu_ten": "Hành vi xâm phạm quyền được giới thiệu tên của người biểu diễn",
+"khoan": "2",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc cải chính công khai trên phương tiện thông tin đại chúng hoặc buộc sửa lại đúng tên người biểu diễn đối với hành vi quy định tại Khoản 1 Điều này; Buộc dỡ bỏ bản sao bản ghi âm, ghi hình vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi mạo danh người biểu diễn để biểu diễn tác phẩm.",
+"diem": "",
+"hanh_vi": "mạo danh người biểu diễn để biểu diễn tác phẩm.",
+"quy_dinh": "khoản 2 Điều 21 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 22,
+"dieu_ten": "Hành vi xâm phạm quyền bảo vệ sự toàn vẹn hình tượng biểu diễn",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc cải chính công khai trên phương tiện thông tin đại chúng đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này; Buộc dỡ bỏ bản sao cuộc biểu diễn vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi tự ý sửa chữa, cắt xén hình tượng biểu diễn gây phương hại đến danh dự và uy tín của người biểu diễn.",
+"diem": "",
+"hanh_vi": "tự ý sửa chữa, cắt xén hình tượng biểu diễn gây phương hại đến danh dự và uy tín của người biểu diễn.",
+"quy_dinh": "khoản 1 Điều 22 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 22,
+"dieu_ten": "Hành vi xâm phạm quyền bảo vệ sự toàn vẹn hình tượng biểu diễn",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc cải chính công khai trên phương tiện thông tin đại chúng đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này; Buộc dỡ bỏ bản sao cuộc biểu diễn vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 và Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi xuyên tạc hình tượng biểu diễn gây phương hại đến danh dự và uy tín của người biểu diễn.",
+"diem": "",
+"hanh_vi": "xuyên tạc hình tượng biểu diễn gây phương hại đến danh dự và uy tín của người biểu diễn.",
+"quy_dinh": "khoản 2 Điều 22 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 23,
+"dieu_ten": "Hành vi xâm phạm quyền định hình cuộc biểu diễn trực tiếp của người biểu diễn",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao cuộc biểu diễn vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi định hình cuộc biểu diễn trực tiếp trên bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của người biểu diễn.",
+"diem": "",
+"hanh_vi": "định hình cuộc biểu diễn trực tiếp trên bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của người biểu diễn.",
+"quy_dinh": "khoản 1 Điều 23 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 24,
+"dieu_ten": "Hành vi xâm phạm quyền sao chép cuộc biểu diễn",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "35.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc loại bỏ yếu tố vi phạm hoặc dỡ bỏ bản sao cuộc biểu diễn dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 35.000.000 đồng đối với hành vi sao chép cuộc biểu diễn đã được định hình trên bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của người biểu diễn.",
+"diem": "",
+"hanh_vi": "sao chép cuộc biểu diễn đã được định hình trên bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của người biểu diễn.",
+"quy_dinh": "khoản 1 Điều 24 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 25,
+"dieu_ten": "Hành vi xâm phạm quyền phát sóng hoặc truyền theo cách khác đến công chúng cuộc biểu diễn chưa được định hình",
+"khoan": "1",
+"fine": {
+"min": "20.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao cuộc biểu diễn vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 40.000.000 đồng đối với hành vi phát sóng hoặc truyền theo cách khác đến công chúng cuộc biểu diễn chưa được định hình mà không được phép của chủ sở hữu quyền của người biểu diễn, trừ trường hợp cuộc biểu diễn đó nhằm mục đích phát sóng.",
+"diem": "",
+"hanh_vi": "phát sóng hoặc truyền theo cách khác đến công chúng cuộc biểu diễn chưa được định hình mà không được phép của chủ sở hữu quyền của người biểu diễn, trừ trường hợp cuộc biểu diễn đó nhằm mục đích phát sóng.",
+"quy_dinh": "khoản 1 Điều 25 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 26,
+"dieu_ten": "Hành vi xâm phạm quyền phân phối đến công chúng bản gốc hoặc bản sao cuộc biểu diễn",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao cuộc biểu diễn dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 30.000.000 đồng đối với hành vi phân phối đến công chúng bản gốc hoặc bản sao cuộc biểu diễn mà không được phép của chủ sở hữu quyền của người biểu diễn.",
+"diem": "",
+"hanh_vi": "phân phối đến công chúng bản gốc hoặc bản sao cuộc biểu diễn mà không được phép của chủ sở hữu quyền của người biểu diễn.",
+"quy_dinh": "khoản 1 Điều 26 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 27,
+"dieu_ten": "Hành vi xâm phạm quyền sao chép bản ghi âm, ghi hình",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "35.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 35.000.000 đồng đối với hành vi sao chép bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của nhà sản xuất bản ghi âm, ghi hình.",
+"diem": "",
+"hanh_vi": "sao chép bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của nhà sản xuất bản ghi âm, ghi hình.",
+"quy_dinh": "khoản 1 Điều 27 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 28,
+"dieu_ten": "Hành vi xâm phạm quyền phân phối đến công chúng bản gốc hoặc bản sao bản ghi âm, ghi hình",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 30.000.000 đồng đối với hành vi phân phối đến công chúng bản gốc hoặc bản sao bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của nhà sản xuất bản ghi âm, ghi hình.",
+"diem": "",
+"hanh_vi": "phân phối đến công chúng bản gốc hoặc bản sao bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của nhà sản xuất bản ghi âm, ghi hình.",
+"quy_dinh": "khoản 1 Điều 28 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 29,
+"dieu_ten": "Hành vi sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số đối với hành vi quy định tại Khoản 2 và Khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại trong nhà hàng, cơ sở lưu trú du lịch, cửa hàng, siêu thị mà không trả tiền sử dụng cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan theo quy định.",
+"diem": "",
+"hanh_vi": "sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại trong nhà hàng, cơ sở lưu trú du lịch, cửa hàng, siêu thị mà không trả tiền sử dụng cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan theo quy định.",
+"quy_dinh": "khoản 1 Điều 29 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 29,
+"dieu_ten": "Hành vi sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số đối với hành vi quy định tại Khoản 2 và Khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại để phát sóng mà không trả tiền sử dụng cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan theo quy định.",
+"quy_dinh": "điểm a khoản 2 Điều 29 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 29,
+"dieu_ten": "Hành vi sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số đối với hành vi quy định tại Khoản 2 và Khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây:",
+"diem": "b",
+"hanh_vi": "sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại trong lĩnh vực hàng không, giao thông công cộng và các hoạt động kinh doanh thương mại khác mà không trả tiền sử dụng cho chủ sở hữu theo quy định.",
+"quy_dinh": "điểm b khoản 2 Điều 29 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 29,
+"dieu_ten": "Hành vi sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại",
+"khoan": "3",
+"fine": {
+"min": "15.000.000",
+"max": "25.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số đối với hành vi quy định tại Khoản 2 và Khoản 3 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 25.000.000 đồng đối với hành vi sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại trong cơ sở kinh doanh dịch vụ karaoke, dịch vụ bưu chính viễn thông, môi trường kỹ thuật số mà không trả tiền sử dụng cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan theo quy định.",
+"diem": "",
+"hanh_vi": "sử dụng bản ghi âm, ghi hình đã công bố nhằm mục đích thương mại trong cơ sở kinh doanh dịch vụ karaoke, dịch vụ bưu chính viễn thông, môi trường kỹ thuật số mà không trả tiền sử dụng cho chủ sở hữu quyền tác giả, chủ sở hữu quyền liên quan theo quy định.",
+"quy_dinh": "khoản 3 Điều 29 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 30,
+"dieu_ten": "Hành vi xâm phạm quyền phát sóng, tái phát sóng chương trình phát sóng",
+"khoan": "1",
+"fine": {
+"min": "70.000.000",
+"max": "100.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản định hình chương trình phát sóng vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 70.000.000 đồng đến 100.000.000 đồng đối với hành vi phát sóng, tái phát sóng chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"diem": "",
+"hanh_vi": "phát sóng, tái phát sóng chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"quy_dinh": "khoản 1 Điều 30 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 31,
+"dieu_ten": "Hành vi xâm phạm quyền phân phối đến công chúng chương trình phát sóng",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao chương trình phát sóng dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 30.000.000 đồng đối với hành vi phân phối đến công chúng bản sao chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"diem": "",
+"hanh_vi": "phân phối đến công chúng bản sao chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"quy_dinh": "khoản 1 Điều 31 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 32,
+"dieu_ten": "Hành vi xâm phạm quyền định hình chương trình phát sóng",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao chương trình phát sóng dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi định hình chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"diem": "",
+"hanh_vi": "định hình chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"quy_dinh": "khoản 1 Điều 32 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 33,
+"dieu_ten": "Hành vi xâm phạm quyền sao chép chương trình phát sóng",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "35.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao chương trình phát sóng dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại Khoản 1 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 15.000.000 đồng đến 35.000.000 đồng đối với hành vi sao chép bản định hình chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"diem": "",
+"hanh_vi": "sao chép bản định hình chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"quy_dinh": "khoản 1 Điều 33 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 34,
+"dieu_ten": "Hành vi trích ghép bản ghi âm, ghi hình, chương trình phát sóng",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình, chương trình phát sóng vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm quy định tại Khoản 1 và Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi trích ghép bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của nhà sản xuất bản ghi âm, ghi hình.",
+"diem": "",
+"hanh_vi": "trích ghép bản ghi âm, ghi hình mà không được phép của chủ sở hữu quyền của nhà sản xuất bản ghi âm, ghi hình.",
+"quy_dinh": "khoản 1 Điều 34 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 34,
+"dieu_ten": "Hành vi trích ghép bản ghi âm, ghi hình, chương trình phát sóng",
+"khoan": "2",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc dỡ bỏ bản sao bản ghi âm, ghi hình, chương trình phát sóng vi phạm dưới hình thức điện tử, trên môi trường mạng và kỹ thuật số hoặc buộc tiêu hủy tang vật vi phạm quy định tại Khoản 1 và Khoản 2 Điều này.",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với hành vi trích ghép chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"diem": "",
+"hanh_vi": "trích ghép chương trình phát sóng mà không được phép của chủ sở hữu quyền của tổ chức phát sóng.",
+"quy_dinh": "khoản 2 Điều 34 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 35,
+"dieu_ten": "Hành vi xâm phạm quyền áp dụng biện pháp công nghệ để tự bảo vệ quyền liên quan",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại khoản 2 và khoản 5 Điều này; Buộc tái xuất tang vật vi phạm đối với hành vi nhập khẩu quy định tại khoản 3 và khoản 4 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy. Chương III. THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi dỡ bỏ hoặc thay đổi thông tin quản lý quyền dưới hình thức điện tử mà không được phép của chủ sở hữu quyền liên quan.",
+"diem": "",
+"hanh_vi": "dỡ bỏ hoặc thay đổi thông tin quản lý quyền dưới hình thức điện tử mà không được phép của chủ sở hữu quyền liên quan.",
+"quy_dinh": "khoản 1 Điều 35 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 35,
+"dieu_ten": "Hành vi xâm phạm quyền áp dụng biện pháp công nghệ để tự bảo vệ quyền liên quan",
+"khoan": "2",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại khoản 2 và khoản 5 Điều này; Buộc tái xuất tang vật vi phạm đối với hành vi nhập khẩu quy định tại khoản 3 và khoản 4 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy. Chương III. THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi cố ý hủy bỏ hoặc làm vô hiệu các biện pháp kỹ thuật do chủ sở hữu quyền liên quan thực hiện để bảo vệ quyền liên quan của mình.",
+"diem": "",
+"hanh_vi": "cố ý hủy bỏ hoặc làm vô hiệu các biện pháp kỹ thuật do chủ sở hữu quyền liên quan thực hiện để bảo vệ quyền liên quan của mình.",
+"quy_dinh": "khoản 2 Điều 35 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 35,
+"dieu_ten": "Hành vi xâm phạm quyền áp dụng biện pháp công nghệ để tự bảo vệ quyền liên quan",
+"khoan": "3",
+"fine": {
+"min": "10.000.000",
+"max": "20.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại khoản 2 và khoản 5 Điều này; Buộc tái xuất tang vật vi phạm đối với hành vi nhập khẩu quy định tại khoản 3 và khoản 4 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy. Chương III. THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với hành vi phát sóng, phân phối, nhập khẩu để phân phối đến công chúng cuộc biểu diễn, bản sao cuộc biểu diễn đã được định hình hoặc bản ghi âm, ghi hình khi thông tin quản lý quyền dưới hình thức điện tử đã bị dỡ bỏ hoặc thay đổi mà không được phép của chủ sở hữu quyền liên quan.",
+"diem": "",
+"hanh_vi": "phát sóng, phân phối, nhập khẩu để phân phối đến công chúng cuộc biểu diễn, bản sao cuộc biểu diễn đã được định hình hoặc bản ghi âm, ghi hình khi thông tin quản lý quyền dưới hình thức điện tử đã bị dỡ bỏ hoặc thay đổi mà không được phép của chủ sở hữu quyền liên quan.",
+"quy_dinh": "khoản 3 Điều 35 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 35,
+"dieu_ten": "Hành vi xâm phạm quyền áp dụng biện pháp công nghệ để tự bảo vệ quyền liên quan",
+"khoan": "4",
+"fine": {
+"min": "20.000.000",
+"max": "30.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại khoản 2 và khoản 5 Điều này; Buộc tái xuất tang vật vi phạm đối với hành vi nhập khẩu quy định tại khoản 3 và khoản 4 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy. Chương III. THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với hành vi sản xuất, lắp ráp, biến đổi, phân phối, nhập khẩu, xuất khẩu, bán hoặc cho thuê thiết bị hoặc hệ thống giải mã trái phép tín hiệu vệ tinh mang chương trình được mã hóa.",
+"diem": "",
+"hanh_vi": "sản xuất, lắp ráp, biến đổi, phân phối, nhập khẩu, xuất khẩu, bán hoặc cho thuê thiết bị hoặc hệ thống giải mã trái phép tín hiệu vệ tinh mang chương trình được mã hóa.",
+"quy_dinh": "khoản 4 Điều 35 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+},
+{
+"dieu": 35,
+"dieu_ten": "Hành vi xâm phạm quyền áp dụng biện pháp công nghệ để tự bảo vệ quyền liên quan",
+"khoan": "5",
+"fine": {
+"min": "30.000.000",
+"max": "40.000.000"
+},
+"canh_cao": false,
+"khac_phuc": "Buộc tiêu hủy tang vật vi phạm đối với hành vi quy định tại khoản 2 và khoản 5 Điều này; Buộc tái xuất tang vật vi phạm đối với hành vi nhập khẩu quy định tại khoản 3 và khoản 4 Điều này. Trường hợp không áp dụng được biện pháp buộc tái xuất thì áp dụng biện pháp buộc tiêu hủy. Chương III. THẨM QUYỀN XỬ PHẠT VI PHẠM HÀNH CHÍNH",
+"bo_sung": "",
+"kcap": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi cố ý thu và phân phối tín hiệu vệ tinh mang chương trình được mã hóa mà không được phép của người phân phối hợp pháp.",
+"diem": "",
+"hanh_vi": "cố ý thu và phân phối tín hiệu vệ tinh mang chương trình được mã hóa mà không được phép của người phân phối hợp pháp.",
+"quy_dinh": "khoản 5 Điều 35 Nghị định số 131/2013/NĐ-CP ngày 16 tháng 10 năm 2013 của Chính phủ",
+"th": 2
+}
+]
+}

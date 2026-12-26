@@ -7,7 +7,7 @@
 "hieu_luc": "Còn hiệu lực",
 "ten": "Quy định xử phạt vi phạm hành chính trong lĩnh vực y tế",
 "pham_vi": "Hành vi thuộc thẩm quyền xử phạt của Công an nhân dân",
-"cap_nhat": "05/12/2026",
+"cap_nhat": "26/12/2026",
 "linh_vuc": "Y tế"
 },
 "entries": [
@@ -186,6 +186,19 @@
 "diem": "c",
 "hanh_vi": "cố ý làm lây lan tác nhân gây bệnh truyền nhiễm thuộc nhóm A.",
 "quy_dinh": "điểm c khoản 3 Điều 7 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 9,
+"dieu_ten": "Vi phạm quy định về sử dụng vắc xin, sinh phẩm y tế",
+"khoan": "1",
+"fine": null,
+"canh_cao": true,
+"khac_phuc": "Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm e và điểm g khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc tiêu hủy vắc xin đối với hành vi quy định tại khoản 6 Điều này.",
+"bo_sung": "Đình chỉ toàn bộ hoặc một phần hoạt động của cơ sở trong thời hạn từ 01 tháng đến 03 tháng đối với hành vi quy định tại các điểm a, b, c khoản 3, khoản 4, khoản 5 và khoản 6 Điều này; Tước quyền sử dụng giấy phép hoặc chứng chỉ hành nghề khám bệnh, chữa bệnh trong thời hạn từ 01 tháng đến 03 tháng đối với hành vi quy định tại các điểm a, b, c khoản 3; điểm a khoản 4 và các điểm c, d, đ khoản 5 Điều này.",
+"kcap": "Cảnh cáo đối với một trong các hành vi sau đây:",
+"diem": "a",
+"hanh_vi": "không thực hiện hoặc cản trở trẻ em, phụ nữ có thai sử dụng vắc xin, sinh phẩm y tế bắt buộc đối với bệnh truyền nhiễm thuộc chương trình tiêm chủng mở rộng.",
+"quy_dinh": "điểm a khoản 1 Điều 9 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
 },
 {
 "dieu": 9,
@@ -1566,6 +1579,147 @@
 {
 "dieu": 18,
 "dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": null,
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "a",
+"hanh_vi": "cơ sở có sử dụng lao động dưới 50 người.",
+"quy_dinh": "điểm a khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": {
+"min": "1.000.000",
+"max": "2.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "b",
+"hanh_vi": "cơ sở có sử dụng lao động từ 50 người đến dưới 100 người.",
+"quy_dinh": "điểm b khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": {
+"min": "2.000.000",
+"max": "3.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "c",
+"hanh_vi": "cơ sở có sử dụng lao động từ 100 người đến dưới 200 người.",
+"quy_dinh": "điểm c khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "d",
+"hanh_vi": "cơ sở có sử dụng lao động từ 200 người đến dưới 500 người.",
+"quy_dinh": "điểm d khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": {
+"min": "5.000.000",
+"max": "10.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "đ",
+"hanh_vi": "cơ sở có sử dụng lao động từ 500 người đến dưới 1.000 người.",
+"quy_dinh": "điểm đ khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": {
+"min": "10.000.000",
+"max": "15.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "e",
+"hanh_vi": "cơ sở có sử dụng lao động từ 1.000 người đến dưới 1.500 người.",
+"quy_dinh": "điểm e khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": {
+"min": "15.000.000",
+"max": "20.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "g",
+"hanh_vi": "cơ sở có sử dụng lao động từ 1.500 người đến dưới 2.000 người.",
+"quy_dinh": "điểm g khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": {
+"min": "20.000.000",
+"max": "25.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "h",
+"hanh_vi": "cơ sở có sử dụng lao động từ 2.000 người đến dưới 2.500 người.",
+"quy_dinh": "điểm h khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
+"khoan": "1",
+"fine": {
+"min": "25.000.000",
+"max": "30.000.000"
+},
+"canh_cao": true,
+"khac_phuc": "Buộc cải chính thông tin sai sự thật trên phương tiện thông tin đại chúng trên địa bàn đã đưa tin trước đó liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm a khoản 2 Điều này; Buộc hoàn trả số tiền đã thu không đúng quy định của pháp luật đối với hành vi quy định tại điểm b khoản 3 Điều này. Trường hợp không hoàn trả được cho đối tượng thì nộp vào ngân sách nhà nước theo quy định của pháp luật; Buộc xin lỗi trực tiếp người nhiễm HIV, thành viên gia đình người nhiễm HIV và cải chính thông tin công khai trên phương tiện thông tin đại chúng nơi người nhiễm HIV sinh sống liên tục trong 03 ngày theo quy định của pháp luật đối với hành vi quy định tại điểm c khoản 3 và khoản 4 Điều này, trừ trường hợp người nhiễm HIV không đồng ý xin lỗi công khai.",
+"bo_sung": "",
+"kcap": "Cảnh cáo hoặc phạt tiền đối với hành vi không tổ chức tuyên truyền, giáo dục các biện pháp phòng, chống HIV/AIDS theo yêu cầu của cơ quan có thẩm quyền theo một trong các mức sau đây:",
+"diem": "i",
+"hanh_vi": "cơ sở có sử dụng lao động từ 2.500 người trở lên.",
+"quy_dinh": "điểm i khoản 1 Điều 18 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 18,
+"dieu_ten": "Vi phạm quy định về thông tin, giáo dục, truyền thông trong phòng, chống HIV/AIDS",
 "khoan": "2",
 "fine": {
 "min": "5.000.000",
@@ -2154,6 +2308,19 @@
 "diem": "",
 "hanh_vi": "chứa chấp người khác sử dụng thuốc lá điện tử, thuốc lá nung nóng tại địa điểm thuộc quyền sở hữu hoặc quản lý của mình, trừ trường hợp người chứa chấp là ông, bà, cha, mẹ, con, cháu, anh chị em ruột, vợ hoặc chồng của người vi phạm.",
 "quy_dinh": "khoản 2 Điều 26 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
+},
+{
+"dieu": 30,
+"dieu_ten": "Vi phạm các quy định về uống rượu, bia và địa điểm không uống rượu, bia",
+"khoan": "1",
+"fine": null,
+"canh_cao": true,
+"khac_phuc": "",
+"bo_sung": "",
+"kcap": "Cảnh cáo đối với người từ đủ 16 tuổi nhưng chưa đủ 18 tuổi uống rượu, bia.",
+"diem": "",
+"hanh_vi": "người từ đủ 16 tuổi nhưng chưa đủ 18 tuổi uống rượu, bia.",
+"quy_dinh": "khoản 1 Điều 30 Nghị định số 90/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ"
 },
 {
 "dieu": 30,

@@ -43,7 +43,7 @@ import kiem_tham_quyen
 canh_bao = kiem_tham_quyen.canh_bao()
 if canh_bao["muc"]:
     print("CẦN ĐỐI CHIẾU:", "; ".join(m["noi_dung"] for m in canh_bao["muc"]))
-(OUT / "library.json").write_text(json.dumps(dict(docs=docs, superseded=list(luat.SUPERSEDED), canh_bao=canh_bao), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+(OUT / "library.json").write_text(json.dumps(dict(docs=docs, cu=luat.load_cu(), superseded=list(luat.SUPERSEDED), canh_bao=canh_bao), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 luat_date = {d["van_ban"]["so"]: d["van_ban"].get("cap_nhat", "") for d in docs}
 print("library.json:", sum(len(d["entries"]) for d in docs), "hành vi")
 
@@ -215,7 +215,7 @@ const API={
     if(V){await V.gate();if(first)V.bindUI();else await V.refresh()}
     if(mp)await mp;await resetSession();if(first){const s=getSet();for(const k in s)GOC[k]=ban(s[k])}const v=document.getElementById("vboot");if(v)v.remove();
     return {meta:JSON.parse(JSON.stringify(METAC.meta)),settings:getSet(),cases:listCases(),css:METAC.css,outRoot:"thư mục Tải xuống của trình duyệt",draft:readDraft()}},
-  library:async()=>{const l=await lib();return {docs:l.docs,canh_bao:l.canh_bao}},
+  library:async()=>{const l=await lib();return {docs:l.docs,cu:l.cu,canh_bao:l.canh_bao}},
   async phrases(d){const s=getSet();if(d&&d.reset){s.lib={};jset("vphc_settings",s)}const lb=s.lib||{};return {lib:lb,files:s.libn||0,phrases:Object.values(lb).reduce((a,v)=>a+v.length,0),folder:"",web:true}},
   async learn(d){const r=JSON.parse(await call("learn",JSON.stringify(d)));const s=getSet(),lb=s.lib||{},cnt={};
     for(const [c,t] of r.pairs){const a=lb[c]=lb[c]||[];const i=a.indexOf(t);if(i>=0)a.splice(i,1);a.unshift(t);if(a.length>14)a.length=14}

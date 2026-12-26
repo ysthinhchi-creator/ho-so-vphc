@@ -123,7 +123,7 @@ const API={
     if(V){await V.gate();if(first)V.bindUI();else await V.refresh()}
     if(mp)await mp;await resetSession();if(first){const s=getSet();for(const k in s)GOC[k]=ban(s[k])}const v=document.getElementById("vboot");if(v)v.remove();
     return {meta:JSON.parse(JSON.stringify(METAC.meta)),settings:getSet(),cases:listCases(),css:METAC.css,outRoot:"thư mục Tải xuống của trình duyệt",draft:readDraft()}},
-  library:async()=>{const l=await lib();return {docs:l.docs,canh_bao:l.canh_bao}},
+  library:async()=>{const l=await lib();return {docs:l.docs,cu:l.cu,canh_bao:l.canh_bao}},
   async phrases(d){const s=getSet();if(d&&d.reset){s.lib={};jset("vphc_settings",s)}const lb=s.lib||{};return {lib:lb,files:s.libn||0,phrases:Object.values(lb).reduce((a,v)=>a+v.length,0),folder:"",web:true}},
   async learn(d){const r=JSON.parse(await call("learn",JSON.stringify(d)));const s=getSet(),lb=s.lib||{},cnt={};
     for(const [c,t] of r.pairs){const a=lb[c]=lb[c]||[];const i=a.indexOf(t);if(i>=0)a.splice(i,1);a.unshift(t);if(a.length>14)a.length=14}
@@ -329,6 +329,9 @@ details.card[open]>.body{animation:fd .18s ease}@keyframes fd{from{opacity:0;tra
 .lres{max-height:290px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
 .lres:empty{display:none}
 .lhint{font-size:11.5px;color:var(--mut);padding:6px 10px;line-height:1.4}
+.lcu{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:4px 0 6px;padding:7px 10px;border-radius:9px;background:#fff6dc;border:1px solid #ecd9a0;font-size:12px;line-height:1.35;color:#5b4300}
+.lcu[hidden]{display:none}
+.lcu button{flex:none;border:0;background:none;color:var(--pri,#a4161a);font:inherit;font-weight:600;cursor:pointer;padding:6px 4px}
 .lchips{display:flex;gap:5px;flex-wrap:wrap;padding:2px 2px 6px}
 .lchip{font-size:11px;border:1px solid var(--line);border-radius:12px;padding:2px 9px;cursor:pointer;background:#fff;color:var(--mut);user-select:none}
 .lchip.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -1019,6 +1022,10 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("pagehide",flushDraft);
 var WORDLIVE=false,WQ={},WQT=null,WPOLL=false;
 function wordPush(){const q=WQ;WQ={};if(!Object.keys(q).length)return;api("/api/word_push",{values:q}).catch(()=>{})}
+/* đổi ngày vi phạm làm đổi luật áp dụng: tính lại hình thức bổ sung, khắc phục và làm mới phần tra cứu */
+let LUATT=null,LUATL=null;
+function doiNgayLuat(){const L=luatNgay(ngayKT({}));if(L===LUATL||!LIB.length)return;const dau=LUATL===null&&L===LIB;LUATL=L;if(dau)return;
+  if((S.behs||[]).length){composeBeh();behRefresh()}if(typeof libSearchRefresh==="function")libSearchRefresh()}
 function setVal(k,v,fromUser){
   undoPre();
   v=(v==null?"":String(v));
@@ -1026,6 +1033,7 @@ function setVal(k,v,fromUser){
   if(WORDLIVE&&!WPOLL){WQ[k]=v;clearTimeout(WQT);WQT=setTimeout(wordPush,700)}
   clearTimeout(chipT);chipT=setTimeout(refreshChips,120);
   inputsOf(k).forEach(e=>{if(e!==document.activeElement&&e.value!==v)e.value=v;if(e.tagName==="TEXTAREA")autoh(e);e.classList.remove("auto")});
+  if(k==="thoi_gian_vp"||k==="kt_ngay"){clearTimeout(LUATT);LUATT=setTimeout(doiNgayLuat,400)}
   if(fromUser){
     if(DATEKEYS.includes(k)){if(!S.touched.includes(k))S.touched.push(k);DATEKEYS.forEach(o=>{if(o!==k&&!S.touched.includes(o)){setVal(o,v);inputsOf(o).forEach(e=>e.classList.add("auto"))}})}
     if(k==="muc_phat"&&!S.touched.includes("muc_phat_chu")){const n=parseInt(v.replace(/\D/g,""));if(n){setVal("muc_phat_chu",numWords(n)+" đồng");inputsOf("muc_phat_chu").forEach(e=>e.classList.add("auto"))}else setVal("muc_phat_chu","")}
@@ -1058,13 +1066,25 @@ function newCase(){
   $("#caseTitle").value="";renderLeft();schedulePreview();save_draft()}
 
 /* ---------- thư viện hành vi vi phạm (tra cứu từ văn bản pháp luật) ---------- */
-let LIB=[],LIBDOCS=[],LIBQ="",LIBSEL=null,LIBF="";
+let LIB=[],LIBDOCS=[],LIBQ="",LIBSEL=null,LIBF="",CU=[],LUATMOI="";
 const NOLOW={test:s=>!/\p{Ll}/u.test(s)};
 const fold=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
 function LIBREADY(){const c=document.querySelector(".card .cnt");if(c&&/hành vi trong luật/.test(c.textContent))c.textContent=LIB.length+" hành vi trong luật";if(typeof libSearchRefresh==="function")libSearchRefresh()}
-function libLoad(docs){
+/* ---- luật áp dụng theo ngày: LIB là luật hiện hành, CU là luật cũ còn trong thời hiệu (mỗi văn bản có ngày bắt đầu "tu" và ngày hết áp dụng "den") ---- */
+const MOCNAY=so=>so==="106/2025/NĐ-CP"||so==="282/2025/NĐ-CP"?"2026-09-15":MOC[so.replace(/\/NĐ-CP$/,"")]||"";      /* ngày nội dung hiện hành bắt đầu áp dụng */
+const isoN=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function conHL(e,d){const t=isoN(d),v=e.doc;if(!v.cu)return t>=MOCNAY(v.so);return t>=(e.tu||v.tu)&&t<(e.den||v.den)}
+let LUATC=new Map();
+function luatNgay(d){if(!d||!CU.length)return LIB;const t=isoN(d);if(t>="2026-09-15"||t<"2020-01-01")return LIB;let L=LUATC.get(t);
+  if(!L){L=LIB.concat(CU).filter(e=>conHL(e,d));L.forEach(gapTim);if(LUATC.size>8)LUATC.clear();LUATC.set(t,L)}return L}
+const khoaMoi=()=>(S.caseFile||"")+"|"+((d=>d?isoN(d):"")(ngayKT({})));
+const luatTra=()=>LUATMOI&&LUATMOI===khoaMoi()?LIB:luatNgay(ngayKT({}));      /* danh sách đang tra trong thẻ Hành vi vi phạm */
+const vbTra=()=>[...new Set(luatTra().map(e=>e.doc))];
+const gapTim=e=>e._f||(e._f=fold(`dieu ${e.dieu} khoan ${e.khoan} diem ${e.diem} ${e.hanh_vi} ${e.dieu_ten} ${e.doc.linh_vuc||""}`));
+function libLoad(docs,cu){
+  CU=[];LUATC=new Map();(cu||[]).forEach(d=>d.entries.forEach(e=>{e.doc=d.van_ban;CU.push(e)}));
   LIBDOCS=docs;LIB=[];
-  docs.forEach(d=>d.entries.forEach(e=>{e.doc=d.van_ban;e._f=fold(`dieu ${e.dieu} khoan ${e.khoan} diem ${e.diem} ${e.hanh_vi} ${e.dieu_ten} ${d.van_ban.linh_vuc||""}`);LIB.push(e)}))}
+  docs.forEach(d=>d.entries.forEach(e=>{e.doc=d.van_ban;gapTim(e);LIB.push(e)}))}
 const lvShort=d=>(d.linh_vuc||"").split(",")[0]||("NĐ "+d.so.replace(/\/NĐ-CP$/,""));
 const yr=e=>+((e.doc.ngay||"").split("/")[2]||0);
 /* ---- tìm thông minh: (1) theo số điều/khoản/điểm/nghị định, (2) theo mô tả hành vi (khớp gần đúng, có từ đồng nghĩa) ---- */
@@ -1081,21 +1101,21 @@ function parseRef(qf){
     if(m=rest.match(/\s(?:khoan|k)\.?\s*(\d{1,2}[a-z]?)(?=\s)/)){ref.khoan=m[1];rest=rest.replace(m[0]," ")}
     if(m=rest.match(/\s(?:diem|d)\.?\s*([a-z])(?=\s)/)){ref.diem=m[1];rest=rest.replace(m[0]," ")}
   }
-  if(!ref.nd&&(m=rest.match(/\s(\d{2,4})(?=\s)/))&&LIBDOCS.some(d=>d.van_ban.so.startsWith(m[1]+"/"))){ref.nd=m[1];rest=rest.replace(m[0]," ")}
+  if(!ref.nd&&(m=rest.match(/\s(\d{2,4})(?=\s)/))&&vbTra().some(v=>v.so.startsWith(m[1]+"/"))){ref.nd=m[1];rest=rest.replace(m[0]," ")}
   if(ref.khoan&&!ref.diem&&(m=rest.match(/^\s*([a-z])\s*$/))){ref.diem=m[1];rest=" "}
   if(!ref.dieu&&!ref.nd)return null;
   if(!ref.dieu&&ref.nd&&rest.trim().replace(/\b(nghi|dinh|so|cua|nd)\b/g,"").trim()==="")return {ref,rest:""};
   return {ref,rest:rest.replace(/\b(nghi dinh|nd|so|cua|dieu|khoan|diem)\b/g," ").replace(/\s+/g," ").trim()}}
-let DF=null;
-function dfBuild(){DF=new Map();LIB.forEach(e=>{const s=new Set(e._f.split(/[^a-z0-9]+/).filter(w=>w.length>1));s.forEach(w=>DF.set(w,(DF.get(w)||0)+1))})}
+let DF=null,DFL=null;
+function dfBuild(){DF=new Map();DFL=luatTra();DFL.forEach(e=>{const s=new Set(e._f.split(/[^a-z0-9]+/).filter(w=>w.length>1));s.forEach(w=>DF.set(w,(DF.get(w)||0)+1))})}
 function libFuzzy(qf){
-  if(!DF)dfBuild();
+  if(!DF||DFL!==luatTra())dfBuild();
   let extra="";for(const k in SYN)if(qf.includes(k))extra+=" "+SYN[k];
   const base=qf.split(/\s+/).filter(w=>w.length>1&&!STOPW.has(w)),syn=extra.split(/\s+/).filter(w=>w.length>1&&!STOPW.has(w));
   const toks=[...new Set(base.concat(syn))];if(!toks.length)return[];
-  const N=LIB.length,idf=w=>Math.log(1+N/((DF.get(w)||0)+1));
+  const N=DFL.length,idf=w=>Math.log(1+N/((DF.get(w)||0)+1));
   const need=Math.max(base.length>2?2:1,Math.ceil(base.length*0.6));
-  return LIB.filter(e=>!LIBF||e.doc.so===LIBF).map(e=>{
+  return DFL.filter(e=>!LIBF||e.doc.so===LIBF).map(e=>{
     const words=e._f.split(/[^a-z0-9]+/);let s=0,hit=0;
     for(const w of toks){const ok=e._f.includes((w.length<=4?" ":"")+w);if(ok){hit++;s+=idf(w)*(base.includes(w)?1:0.7)}}
     const bh=base.filter(w=>e._f.includes((w.length<=4?" ":"")+w)).length;
@@ -1111,10 +1131,10 @@ function libFind(q){
   const qf=fold(q).replace(/[,;:]/g," ").replace(/\s+/g," ").trim();
   const pr=parseRef(qf);
   if(pr){
-    const r=pr.ref;let L=LIB.filter(e=>(!LIBF||e.doc.so===LIBF)&&(!r.nd||e.doc.so.startsWith(r.nd+"/"))&&(!r.y||e.doc.so.includes("/"+r.y+"/"))&&(!r.dieu||String(e.dieu)===r.dieu)&&(!r.khoan||String(e.khoan).toLowerCase()===r.khoan)&&(!r.diem||(e.diem||"")===r.diem));
+    const r=pr.ref;let L=luatTra().filter(e=>(!LIBF||e.doc.so===LIBF)&&(!r.nd||e.doc.so.startsWith(r.nd+"/"))&&(!r.y||e.doc.so.includes("/"+r.y+"/"))&&(!r.dieu||String(e.dieu)===r.dieu)&&(!r.khoan||String(e.khoan).toLowerCase()===r.khoan)&&(!r.diem||(e.diem||"")===r.diem));
     if(pr.rest){const t=pr.rest.split(/\s+/).filter(w=>w.length>1&&!STOPW.has(w));const L2=L.filter(e=>t.every(w=>e._f.includes(w)));if(L2.length)L=L2}
     LIBMODE="ref";LIBREF=[r.nd?"NĐ "+r.nd+(r.y?"/"+r.y:""):"",r.dieu?"Điều "+r.dieu:"",r.khoan?"khoản "+r.khoan:"",r.diem?"điểm "+r.diem:""].filter(Boolean).join(" ");
-    return L.sort((a,b)=>LIBDOCS.findIndex(d=>d.van_ban.so===a.doc.so)-LIBDOCS.findIndex(d=>d.van_ban.so===b.doc.so)||a.dieu-b.dieu||(parseInt(a.khoan)||0)-(parseInt(b.khoan)||0)||(a.diem||"").localeCompare(b.diem||""))}
+    const vb=vbTra();return L.sort((a,b)=>vb.indexOf(a.doc)-vb.indexOf(b.doc)||parseInt(a.dieu)-parseInt(b.dieu)||String(a.dieu).localeCompare(String(b.dieu))||(parseInt(a.khoan)||0)-(parseInt(b.khoan)||0)||(a.diem||"").localeCompare(b.diem||""))}
   const nt=qf.split(/\s+/).filter(w=>w.length>1&&!STOPW.has(w)).length;
   if(nt>=3){const f3=libFuzzy(qf);if(f3.length){LIBMODE=libFindStrict(q).length?"":"fuzzy";return f3}}   /* mô tả dài: xếp hạng theo độ trùng ý */
   const strict=libFindStrict(q);
@@ -1127,8 +1147,8 @@ function libFind(q){
 function libFindStrict(q){
   const t=fold(q).split(/\s+/).filter(Boolean);if(!t.length)return[];
   const phrase=t.join(" ");
-  return LIB.filter(e=>!LIBF||e.doc.so===LIBF).map(e=>{let s=fold(e.hanh_vi).includes(phrase)?10-Math.min(8,Math.floor(e.hanh_vi.length/60)):0;for(const w of t){const i=e._f.indexOf((w.length<=3&&!/^\d+$/.test(w)?" ":"")+w);if(i<0)return null;s+=/^\d+$/.test(w)?(e._f.includes("dieu "+w+" ")?5:0):(e.hanh_vi&&fold(e.hanh_vi).includes(w)?3:1)}return[s,e]}).filter(Boolean)
-    .sort((a,b)=>b[0]-a[0]||yr(b[1])-yr(a[1])||a[1].hanh_vi.length-b[1].hanh_vi.length||a[1].dieu-b[1].dieu||(+a[1].khoan)-(+b[1].khoan)||a[1].diem.localeCompare(b[1].diem)).map(x=>x[1])}
+  return luatTra().filter(e=>!LIBF||e.doc.so===LIBF).map(e=>{let s=fold(e.hanh_vi).includes(phrase)?10-Math.min(8,Math.floor(e.hanh_vi.length/60)):0;for(const w of t){const i=e._f.indexOf((w.length<=3&&!/^\d+$/.test(w)?" ":"")+w);if(i<0)return null;s+=/^\d+$/.test(w)?(e._f.includes("dieu "+w+" ")?5:0):(e.hanh_vi&&fold(e.hanh_vi).includes(w)?3:1)}return[s,e]}).filter(Boolean)
+    .sort((a,b)=>b[0]-a[0]||yr(b[1])-yr(a[1])||a[1].hanh_vi.length-b[1].hanh_vi.length||parseInt(a[1].dieu)-parseInt(b[1].dieu)||(+a[1].khoan)-(+b[1].khoan)||a[1].diem.localeCompare(b[1].diem)).map(x=>x[1])}
 const shortCite=x=>{const q=(x.quy_dinh||"").replace(/;\s*$/,"");const m=q.match(/^(.*?)\s+Nghị định số\s+(\S+)/);const p=m?m[1]:q;return p.replace(/^điểm /,"đ.").replace(/ khoản /," k.").replace(/ Điều /," Đ.")+(m?" · NĐ "+m[2].replace(/\/NĐ-CP$/,""):"")};
 const vnd=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" đồng";
 const toNum=s=>parseInt(String(s).replace(/\D/g,""))||0;
@@ -1153,7 +1173,7 @@ function applies(txt,e){
   while((m=r2.exec(txt))){if(spans.some(s=>m.index>=s[0]&&m.index<s[1]))continue;if(other(m.index+m[0].length))continue;any=true;if((m[1].match(/\d+/g)||[]).includes(kh))ok=true}
   return any?ok:true}
 function behFlags(b){
-  const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
+  const e=libOf(b);
   return e?{bs:applies(e.bo_sung,e),kp:applies(e.khac_phuc,e)}:{bs:true,kp:true}}      /* hành vi nhập tay: chưa rõ → giữ mục trong quyết định */
 /* ---- hình thức bổ sung / biện pháp khắc phục: mỗi mệnh đề là một mục bật/tắt được cho từng hành vi ----
    - "trừ trường hợp…" chỉ là lưu ý, không dùng để dò khoản, điểm;
@@ -1198,7 +1218,7 @@ const bsType=h=>{const m=h.match(/^(Tịch thu|Tước quyền sử dụng|Đìn
 function setBsKp(){
   const B=S.behs||[],fl=B.map(behFlags);
   /* gợi ý nội dung từ văn bản luật: có thì ghi rõ, không có thì ghi "Không có" */
-  const es=B.map(b=>LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi)),known=es.length&&es.every(Boolean);
+  const es=B.map(libOf),known=es.length&&es.every(Boolean);
   const put=(k,v)=>{if(!S.touched.includes(k))setVal(k,v,false)};
   const uniq=a=>[...new Set(a)];
   const bsB=known?es.map((e,i)=>behBoSung(B[i],e)):[],kpB=known?es.map((e,i)=>pickClauses(e.khac_phuc,e,B[i],"kp")):[];
@@ -1244,13 +1264,13 @@ function composeBeh(){
 function addBeh(src,e){
   S.behs=S.behs||[];
   const qd=(src.quy_dinh||"").replace(/;\s*$/,"");
-  if(!e)e=LIB.find(x=>x.quy_dinh===qd&&x.hanh_vi===src.hanh_vi);
+  if(!e)e=libOf({quy_dinh:qd,hanh_vi:src.hanh_vi});
   if(S.behs.some(b=>b.quy_dinh===qd&&b.hanh_vi===src.hanh_vi))return toast("Hành vi này đã có trong danh sách");
   const fine=(e&&e.fine)||src.fine||null;
   /* quyền giải trình (Điều 61 Luật XLVPHC): có hình thức tước quyền sử dụng giấy phép/đình chỉ hoạt động có thời hạn, hoặc mức tối đa khung phạt ≥ 15 triệu (cá nhân) / 30 triệu (tổ chức = 2 lần mức cá nhân) */
   const nb={hanh_vi:src.hanh_vi,quy_dinh:qd,fine,fine_org:!!(e&&e.fine_org),gtF:!!(e&&e.gt),tq:e?"ok":"ngoai",gt:""};
   const gt=e?gtCalc(nb):"";
-  S.behs.push({hanh_vi:src.hanh_vi,quy_dinh:qd,fine,fine_org:!!(e&&e.fine_org),gtF:!!(e&&e.gt),fine_note:(e&&e.fine_note)||"",luu_y_tq:(e&&e.luu_y_tq)||"",tq:e?"ok":"ngoai",canh_cao:!!(e&&e.canh_cao),amount:0,gt,auto:true,xm:""});
+  S.behs.push({hanh_vi:src.hanh_vi,quy_dinh:qd,fine,fine_org:!!(e&&e.fine_org),gtF:!!(e&&e.gt),fine_note:(e&&e.fine_note)||"",luu_y_tq:(e&&e.luu_y_tq)||"",tq:e?"ok":"ngoai",canh_cao:!!(e&&e.canh_cao),nhe:!!(e&&!e.doc.cu&&LUATMOI&&LUATMOI===khoaMoi()),amount:0,gt,auto:true,xm:""});
   LIBSEL=e||null;composeBeh();
   histSave({hanh_vi:src.hanh_vi,quy_dinh:qd+";",hinh_thuc_chinh:fine?"Phạt tiền":"",fine},false);
   renderLeft();toast(S.behs.length>1?`Đã thêm hành vi thứ ${S.behs.length}`:"Đã điền hành vi và quy định",2200)}
@@ -1273,7 +1293,7 @@ const TQ_WARN="Không có trong thư viện hành vi thuộc thẩm quyền xử
    Nguồn: điều "Thẩm quyền của Công an nhân dân" trong từng nghị định. Mặc định là mức cho CÁ NHÂN (tổ chức gấp 2);
    org:true = mức trong nghị định là mức cho TỔ CHỨC (cá nhân bằng một nửa): NĐ 174/2026 (khoản 4 Điều 4), NĐ 330/2026 (khoản 2 Điều 7).
    q: quyền áp dụng hình thức bổ sung — t tước giấy phép, d đình chỉ, x trục xuất. */
-const M=n=>n*1000000;
+const M=n=>n*1000000,TQ189="Điều 8, Điều 21 NĐ 189/2025";
 const AUTH={
   "106/2025":{ref:"khoản 5 Điều 31 NĐ 106/2025, sửa bởi NĐ 69/2026",q:["d","td"],f:()=>[40,50,"phòng cháy, chữa cháy"],
     cu:{truoc:"2026-04-20",ref:"khoản 4, 5 Điều 31 NĐ 106/2025, mức áp dụng trước 20/4/2026",q:["td","td"],f:()=>[10,25,"phòng cháy, chữa cháy"]}},
@@ -1283,25 +1303,41 @@ const AUTH={
   "90/2026":{ref:"khoản 5 Điều 106 NĐ 90/2026",q:["td","td"],f:d=>d>=96&&d<=102?[24,30,"dân số"]:d>=81&&d<=95?[60,75,"bảo hiểm y tế"]:d>=38&&d<=80?[80,100,"khám bệnh, chữa bệnh, dược, mỹ phẩm, thiết bị y tế"]:d>=5&&d<=37?[40,50,"y tế dự phòng, phòng, chống HIV/AIDS"]:null},
   "341/2025":{ref:"khoản 5 Điều 55 NĐ 341/2025",q:["t","t"],f:()=>[200,250,"quyền tác giả, quyền liên quan"]},
   "174/2026":{ref:"khoản 5 Điều 107 NĐ 174/2026",org:true,q:["td","tdx"],kp:/tái xuất|ra khỏi lãnh thổ|cải chính|loại bỏ yếu tố|tháo dỡ công trình/i,f:d=>(d>=7&&d<=16)||(d>=81&&d<=89)?[64,80,"bưu chính, giao dịch điện tử"]:(d>=17&&d<=80)||(d>=90&&d<=103)?[160,200,"viễn thông, tần số vô tuyến điện, công nghệ thông tin"]:null},
-  "330/2026":{ref:"khoản 3 Điều 72 NĐ 330/2026",org:true,q:["td","tdx"],f:d=>d>=39&&d<=71?[2400,3000,"bảo vệ dữ liệu cá nhân"]:[160,200,"an ninh mạng"]}
+  "330/2026":{ref:"khoản 3 Điều 72 NĐ 330/2026",org:true,q:["td","tdx"],f:d=>d>=39&&d<=71?[2400,3000,"bảo vệ dữ liệu cá nhân"]:[160,200,"an ninh mạng"]},
+  /* luật cũ: mức tiền theo Điều 8 NĐ 189/2025 (Trưởng phòng 80%, Giám đốc 100% mức tối đa của lĩnh vực; áp dụng cho nghị định cũ theo Điều 21 NĐ 189/2025) */
+  "38/2021":{ref:TQ189,q:["td","tdx"],f:d=>d>=33?[80,100,"quảng cáo"]:[40,50,"văn hóa"]},
+  "117/2020":{ref:TQ189,q:["td","tdx"],f:d=>d>=96?[24,30,"dân số"]:d>=80?[60,75,"bảo hiểm y tế"]:d>=38?[80,100,"khám bệnh, chữa bệnh, dược, mỹ phẩm, trang thiết bị y tế"]:[40,50,"y tế dự phòng, phòng, chống HIV/AIDS"]},
+  "12/2022":{ref:TQ189,q:["td","tdx"],f:d=>d>=42?[80,100,"người lao động đi làm việc ở nước ngoài"]:[60,75,"lao động, bảo hiểm xã hội"]},
+  "15/2020":{ref:TQ189,org:true,q:["td","tdx"],f:d=>d<=14||(d>=107&&d<=112)?[64,80,"bưu chính, giao dịch điện tử"]:[160,200,"viễn thông, tần số vô tuyến điện, công nghệ thông tin, an toàn thông tin mạng"]},
+  "131/2013":{ref:TQ189,q:["td","tdx"],f:()=>[200,250,"quyền tác giả, quyền liên quan"]}
 };
 const CAP_TEN=["Chưa xác định","Trưởng phòng CSQLHC về TTXH","Giám đốc Công an cấp tỉnh","Cấp trên Giám đốc Công an cấp tỉnh"];
 /* ---- chọn luật theo ngày vi phạm: ngày có hiệu lực của từng nghị định; vi phạm đã kết thúc trước ngày này thì áp dụng quy định cũ (điều khoản chuyển tiếp) ---- */
 const MOC={"106/2025":"2025-07-01","174/2026":"2026-07-01","282/2025":"2025-12-15","283/2026":"2026-09-10","330/2026":"2026-08-19","341/2025":"2026-02-15","87/2026":"2026-05-15","90/2026":"2026-05-15"};
-const MOCSD={"69/2026":"2026-04-20","347/2026":"2026-09-15"};
 function ngayKT(b){const V=S.values,x=toDate(b.lan);if(x)return x;const D=[...String(V.thoi_gian_vp||"").matchAll(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})|(\d{1,2}) tháng (\d{1,2}) năm (\d{4})/g)].map(m=>toDate(m[0])).filter(Boolean);
   return D.length?new Date(Math.max(...D)):toDate(V.kt_ngay)}
-function mocLuat(b){const d=ngayKT(b),q=String(b.quy_dinh||"");if(!d)return "";const e=libOf(b),so=Object.keys(MOC).find(k=>q.includes(k+"/NĐ-CP"));if(!so)return "";
-  const m=toDate(so==="282/2025"&&e&&+e.dieu===14?"2026-01-01":MOC[so]);
-  if(d<m)return "vi phạm kết thúc ngày "+dmy(d)+", trước khi NĐ "+so+" có hiệu lực ("+dmy(m)+"): phải áp dụng nghị định cũ, thư viện chưa có";
-  for(const k in MOCSD){const t=toDate(MOCSD[k]);if(q.includes(k+"/NĐ-CP")&&d<t)return "vi phạm kết thúc ngày "+dmy(d)+", trước khi NĐ "+k+" sửa điều khoản này ("+dmy(t)+"): phải áp dụng nội dung trước khi sửa"}
-  return ""}
+/* cùng điểm, khoản, điều, cùng nghị định nhưng là bản áp dụng đúng cho ngày vi phạm (trước hoặc sau khi sửa đổi) */
+function banDung(b){const d=ngayKT(b);if(!d||b.nhe)return null;const e=libOf(b);if(!e||conHL(e,d))return null;
+  const c=luatNgay(d).filter(x=>x.doc.so===e.doc.so&&String(x.dieu)===String(e.dieu)&&String(x.khoan)===String(e.khoan)&&(x.diem||"")===(e.diem||""));return c.length===1&&conHL(c[0],d)?c[0]:null}
+function mocLuat(b){const d=ngayKT(b),q=String(b.quy_dinh||"");if(!d||b.nhe)return "";const e=libOf(b),nd=x=>x.replace(/\/NĐ-CP$/,"");
+  if(e&&(conHL(e,d)||banDung(b)))return "";
+  const so=e?e.doc.so:(k=>k?k+"/NĐ-CP":"")(Object.keys(MOC).find(k=>q.includes(k+"/NĐ-CP")));if(!so)return "";
+  const v=e&&e.doc,dau="vi phạm kết thúc ngày "+dmy(d)+", ";
+  if(v&&v.cu)return isoN(d)>=(e.den||v.den)?dau+"NĐ "+nd(so)+" chỉ áp dụng cho vi phạm kết thúc trước ngày "+dmy(toDate(e.den||v.den))+(v.thay===so?": điều khoản này đã bị bãi bỏ":": phải tìm lại hành vi theo NĐ "+nd(v.thay)):dau+"điều khoản này chưa có hiệu lực vào ngày đó";
+  const m=toDate(so==="282/2025/NĐ-CP"&&e&&+e.dieu===14?"2026-01-01":MOC[nd(so)]);if(d>=m)return e&&!conHL(e,d)?dau+"điều khoản này chưa có vào ngày đó: phải chọn lại hành vi":"";
+  const c=[...new Set(luatNgay(d).filter(x=>x.doc.cu&&(x.doc.thay===so||(so==="330/2026/NĐ-CP"&&x.doc.so==="15/2020/NĐ-CP"))).map(x=>nd(x.doc.so)))];
+  return dau+"trước khi NĐ "+nd(so)+" có hiệu lực ("+dmy(m)+"): "+(c.length?"phải tìm lại hành vi theo NĐ "+c.join(", ")+", trừ khi luật mới không phạt hoặc phạt nhẹ hơn":"phải áp dụng quy định cũ, thư viện chưa có")}
 /* ---- hành vi đã lưu khác với luật hiện hành (khung phạt, cách tính cho tổ chức, quyền giải trình) ---- */
-function lechLuat(b){if(!LIB.length||b.tq==="ngoai"||mocLuat(b))return null;let e=libOf(b);if(!e){const c=LIB.filter(x=>x.quy_dinh===b.quy_dinh);if(c.length===1)e=c[0]}
+/* chỉ cho máy tự đổi khi lời văn gần như giữ nguyên; khác nhiều có thể đã là hành vi khác nên người lập phải đọc và chọn lại */
+function ganGiong(a,b){const w=s=>new Set(fold(s).split(/[^a-z0-9]+/).filter(Boolean)),A=w(a),B=w(b);let n=0;A.forEach(x=>{if(B.has(x))n++});return n/((A.size+B.size-n)||1)>=0.8}
+const doiKhac=(b,e)=>ganGiong(b.hanh_vi,e.hanh_vi)?null:{e:null,t:shortCite(e)+" ở thời điểm vi phạm có nội dung khác: “"+e.hanh_vi.replace(/[.;]+$/,"")+"”. Đọc kỹ rồi chọn lại hành vi"};
+function lechLuat(b){if(!LIB.length||b.tq==="ngoai")return null;const d=ngayKT(b),x=banDung(b);if(x)return doiKhac(b,x)||{e:x,t:"điều khoản này đã được sửa; vi phạm kết thúc ngày "+dmy(d)+" phải áp dụng nội dung có hiệu lực vào ngày đó"};
+  if(mocLuat(b))return null;let e=libOf(b);if(!e){const c=(b.nhe?LIB:luatNgay(d)).filter(x=>x.quy_dinh===b.quy_dinh);if(c.length===1)e=c[0]}
   if(!e)return {e:null,t:"điều khoản này không còn trong thư viện luật hiện hành, cần chọn lại"};
+  if(b.hanh_vi!==e.hanh_vi&&doiKhac(b,e))return doiKhac(b,e);
   const k=(f,o)=>f?rangeOf({fine_org:o},f).map(vnd).join(" – "):"không phạt tiền",c=k(b.fine,b.fine_org),m=k(e.fine,e.fine_org);
   if(c!==m)return {e,t:"khung phạt đang lưu "+c+", đúng là "+m};
-  if(b.hanh_vi!==e.hanh_vi)return {e,t:"nội dung hành vi đã được sửa đổi"};
+  if(b.hanh_vi!==e.hanh_vi)return doiKhac(b,e)||{e,t:"nội dung hành vi đã được sửa đổi"};
   if(b.gtF!==undefined&&!!b.gtF!==!!e.gt)return {e,t:"quyền giải trình tính theo dữ liệu cũ"};
   return null}
 /* kiểm một hồ sơ (kể cả hồ sơ không mở): mượn tạm S, chạy xong trả lại ngay */
@@ -1315,25 +1351,26 @@ function kiemHS(st){const giu={...S},doi=o=>{Object.keys(S).forEach(k=>delete S[
   finally{doi(giu)}
   return L}
 function suaTheoLuat(){let n=0;(S.behs||[]).forEach(b=>{const l=lechLuat(b);if(!l||!l.e)return;const e=l.e;
-    Object.assign(b,{hanh_vi:e.hanh_vi,fine:e.fine||null,fine_org:!!e.fine_org,gtF:!!e.gt,fine_note:e.fine_note||"",luu_y_tq:e.luu_y_tq||"",canh_cao:!!e.canh_cao});
+    Object.assign(b,{hanh_vi:e.hanh_vi,quy_dinh:e.quy_dinh.replace(/;\s*$/,""),fine:e.fine||null,fine_org:!!e.fine_org,gtF:!!e.gt,fine_note:e.fine_note||"",luu_y_tq:e.luu_y_tq||"",canh_cao:!!e.canh_cao});
     if(b.fine){const [lo,hi]=behRange(b);if(!b.amount||b.amount<lo||b.amount>hi)b.auto=true}else b.amount=0;n++});
   if(n){composeBeh();renderLeft();refreshPreview();save_draft();RA=RA.filter(x=>x.c.name!==S.caseFile);veChuong()}return n}
 /* mở hồ sơ cũ: báo ngay nếu lệch, sửa bằng một nút */
 function hoiSua(){if(!LIB.length||!(S.behs||[]).length)return;const L=kiemHS(S);if(!L.length)return;const co=L.some(x=>x.sua),ra=STT.indexOf(S.status)>=2;
   modal(h("h2",{},"Hồ sơ này cần xem lại"),h("div",{class:"nhl"},L.map(x=>h("div",{class:"nh "+(x.sua?"qua":"nay")},h("div",{class:"nhm"},h("span",{},x.t+"."))))),
     ra?h("p",{class:"s"},"Quyết định đã ban hành: sửa ở đây chỉ đổi dữ liệu và bản in, không thay cho việc sửa đổi, đính chính hoặc hủy quyết định."):null,
-    h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},co?"Để sau":"Đã hiểu"),co?h("button",{class:"btn pri",onclick:()=>{const cu=(S.behs||[]).reduce((s,b)=>s+(b.amount||0),0);suaTheoLuat();const moi=S.behs.reduce((s,b)=>s+(b.amount||0),0);closeModal();toast("Đã sửa theo luật hiện hành"+(cu!==moi?": "+vnd(cu)+" → "+vnd(moi):"")+". Bấm Lưu để giữ.",7000)}},"Sửa theo luật hiện hành"):null))}
+    h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},co?"Để sau":"Đã hiểu"),co?h("button",{class:"btn pri",onclick:()=>{const cu=(S.behs||[]).reduce((s,b)=>s+(b.amount||0),0);suaTheoLuat();const moi=S.behs.reduce((s,b)=>s+(b.amount||0),0);closeModal();toast("Đã sửa theo luật áp dụng"+(cu!==moi?": "+vnd(cu)+" → "+vnd(moi):"")+". Bấm Lưu để giữ.",7000)}},"Sửa theo luật áp dụng"):null))}
 function authOf(b){
   const e=libOf(b);if(!e||!e.doc)return null;
   const key=Object.keys(AUTH).find(k=>String(e.doc.so||"").startsWith(k));if(!key)return null;
   let a=AUTH[key];{const d=ngayKT(b);if(a.cu&&d&&d<toDate(a.cu.truoc))a=a.cu}
-  const r=a.f(+e.dieu);if(!r)return null;
+  const r=a.f(parseInt(e.dieu));if(!r)return null;
   const k=a.org?(orgK()===2?1:0.5):orgK();return {tp:M(r[0])*k,gd:M(r[1])*k,lv:r[2],ref:a.ref,q:a.q,kp:a.kp}}
 /* Điều 52 Luật XLVPHC: thẩm quyền xác định theo MỨC TỐI ĐA CỦA KHUNG từng hành vi (khoản 2) và theo từng hình thức, biện pháp áp dụng; một hành vi vượt thì chuyển cả vụ (điểm b khoản 4) */
 function thamQuyen(b){
   const a=authOf(b);if(!a)return {cap:0,ly:["chưa có dữ liệu thẩm quyền cho hành vi này, cần đối chiếu nghị định"],a:null};
   const ly=[],mx=b.fine?behRange(b)[1]:0;let cap=1;
-  if(mx>a.tp){cap=mx>a.gd?3:2;ly.push("khung phạt đến "+vnd(mx)+", vượt mức "+vnd(cap===3?a.gd:a.tp)+" của "+CAP_TEN[cap-1])}
+  {const e=libOf(b);if(e&&e.tq>1){cap=e.tq;ly.push((e.doc.tq_ref||"nghị định cũ")+" giao hành vi này cho "+CAP_TEN[cap])}}
+  if(mx>a.tp){const n=mx>a.gd?3:2;cap=Math.max(cap,n);ly.push("khung phạt đến "+vnd(mx)+", vượt mức "+vnd(n===3?a.gd:a.tp)+" của "+CAP_TEN[n-1])}
   const can=(rx,ma,ten)=>{if(bsCua(b).some(x=>x.on&&rx.test(x.text))&&!a.q[0].includes(ma)){const n=a.q[1].includes(ma)?2:3;if(n>cap)cap=n;ly.push(ten+" không thuộc thẩm quyền "+CAP_TEN[n-1])}};
   can(/tước quyền/i,"t","tước quyền sử dụng giấy phép");can(/^đình chỉ/i,"d","đình chỉ hoạt động");can(/trục xuất/i,"x","trục xuất");
   if(a.kp&&cap<2&&kpCua(b).some(x=>x.on&&a.kp.test(x.text))){cap=2;ly.push("biện pháp khắc phục này không thuộc thẩm quyền Trưởng phòng")}
@@ -1375,7 +1412,7 @@ function ketLuan(){
     o("Giải trình",gt?"Được giải trình":"Không",gt&&bb?"Văn bản: đến "+dmy(themNLV(bb,5)):null),
     o("Hạn ra quyết định",han?dmy(han.han):"Chưa có ngày",han?han.ghi:"Nhập ngày lập biên bản vi phạm"),
     ly.length?h("div",{class:"klg"},ly.map(x=>h("div",{},x.replace(/^./,c=>c.toUpperCase())+"."))):null,
-    lech?h("button",{type:"button",class:"klh",onclick:()=>{suaTheoLuat();toast("Đã sửa theo luật hiện hành",2500)}},"Sửa theo luật hiện hành"):null,
+    lech?h("button",{type:"button",class:"klh",onclick:()=>{suaTheoLuat();toast("Đã sửa theo luật áp dụng",2500)}},"Sửa theo luật áp dụng"):null,
     gt&&bb?h("label",{class:"klc2"},h("input",{type:"checkbox",checked:S.gtYeuCau===true,onchange:e=>{S.gtYeuCau=e.target.checked;save_draft();behRefresh()}}),"Có yêu cầu giải trình (hạn thành 01 tháng)"):null,
     cho?h("button",{type:"button",class:"klh",onclick:()=>{const x=document.querySelector(".md.hoi");if(x)x.scrollIntoView({block:"center",behavior:"smooth"})}},cho+" biện pháp có điều kiện cần bạn chọn"):null)}
 function behList(){
@@ -1539,20 +1576,20 @@ function ttCalc(lo,hi,net){const mid=(lo+hi)/2;
   if(net<=-2)return {v:lo,range:[lo,lo],why:"còn từ 02 tình tiết giảm nhẹ: áp dụng mức tối thiểu"};
   return {v:mid,range:[mid,mid],why:"không có hoặc đã giảm trừ hết tình tiết: mức trung bình của khung"}}
 const rangeOf=(b,fine)=>{const k=orgK(),kk=b.fine_org?(k===2?1:0.5):k;return [toNum(fine.min)*kk,toNum(fine.max)*kk]};
-const libOf=b=>LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
+const libOf=b=>{const k=x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi,L=b.nhe?LIB:luatNgay(ngayKT(b));return L.find(k)||(L!==LIB&&LIB.find(k))||CU.find(k)};
 /* hành vi khác trong cùng điều của cùng văn bản */
-function cungDieu(b){const e=libOf(b);return e?LIB.filter(x=>x.doc&&e.doc&&x.doc.so===e.doc.so&&x.dieu===e.dieu&&x!==e):[]}
+function cungDieu(b){const e=libOf(b);return e?(e.doc.cu?CU:LIB).filter(x=>x.doc===e.doc&&x.dieu===e.dieu&&x!==e):[]}
 const priorEntry=b=>b.prior&&b.prior!=="this"&&b.prior!=="khac"?cungDieu(b).find(x=>x.quy_dinh+"|"+x.hanh_vi===b.prior):null;
 /* khoản 1b Điều 8 NĐ 118/2021: vi phạm nhiều lần là tăng nặng và thuộc khoản 1a (cùng hành vi, khác mức độ) → áp khung cao nhất */
 /* khoản 6 Điều 3 NĐ 282/2025 (sửa bởi NĐ 347/2026): nhiều lần thì phạt từng lần, trừ các hành vi dưới đây (phạt một lần + tăng nặng); văn bản khác: người lập tự chọn */
 function nlTheoND(b){const e=libOf(b);if(!e||!e.doc||!String(e.doc.so).startsWith("282/"))return null;
-  const mot=x=>{const d=+x.dieu,k=String(x.khoan),m=x.diem||"";return d===32||d===33||d===36||(d===12&&k==="2"&&m==="c")||(d===15&&((k==="2"&&m==="e")||(k==="3"&&["p","q","t"].includes(m))||(k==="4"&&["d","đ"].includes(m))))};
+  const mot=x=>{const d=+x.dieu,k=String(x.khoan),m=x.diem||"";return d===32||d===33||d===36||(d===12&&k==="2"&&m==="c")||(d===15&&((k==="2"&&(m==="e"||m==="i"))||(k==="3"&&["p","q","t"].includes(m))||(k==="4"&&["d","đ"].includes(m))))};
   const o=priorEntry(b);return mot(e)||!!(o&&mot(o))}
 const nlOf=b=>{const x=nlTheoND(b);return x===null?!!b.nl:x};
 function khungCao(b){const o=priorEntry(b);if(!o||!o.fine||!b.fine||!b.same1a||b.daPhat!==false||!nlOf(b))return null;return toNum(o.fine.max)>toNum(b.fine.max)?o:null}
 const behRange=b=>{const o=khungCao(b);return rangeOf(b,o?o.fine:b.fine)};
 /* thời hiệu xử phạt (Điều 6 Luật XLVPHC): 02 năm với sở hữu trí tuệ (NĐ 341/2025), lao động ngoài nước (NĐ 283/2026 Điều 49-53); còn lại 01 năm */
-function thoiHieu(b){if(b.th)return b.th;const e=libOf(b),so=e&&e.doc?String(e.doc.so):"";return so.startsWith("341/")||(so.startsWith("283/")&&+e.dieu>=49)?2:1}
+function thoiHieu(b){if(b.th)return b.th;const e=libOf(b),so=e&&e.doc?String(e.doc.so):"";if(e&&e.th)return e.th;return so.startsWith("341/")||(so.startsWith("283/")&&+e.dieu>=49)?2:1}
 /* hình thức bổ sung: loại có thời hạn (tước giấy phép, đình chỉ) cũng theo mức trung bình, tăng nặng, giảm nhẹ của chính hành vi đó */
 function termOf(c,net){if(!/Tước|Đình chỉ/i.test(c))return null;const kh=[];
   const line=c.replace(/(?:\s+(?:có|trong)\s+thời hạn)?\s+từ\s+(\d+)\s*(tháng|ngày)?\s*đến\s+(\d+)\s*(tháng|ngày)/gi,(m,a,u1,b,u2)=>{
@@ -1562,7 +1599,7 @@ function termOf(c,net){if(!/Tước|Đình chỉ/i.test(c))return null;const kh=
   return kh.length?{line,khung:kh.join("; ")}:null}
 function behBoSung(b,e){const net=behNet(b);return [...new Set(bsCua(b).filter(x=>x.on).map(x=>{const t=termOf(x.text,net);return t?t.line:x.text}))]}
 /* cùng một điều của một nghị định: nhắc khoản 1a, 1b Điều 8 và khoản 5 Điều 9 */
-function sameArticle(){const c={};for(const b of S.behs||[]){const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);if(!e||!e.doc)continue;const k=e.doc.so+"|"+e.dieu;c[k]=(c[k]||0)+1}
+function sameArticle(){const c={};for(const b of S.behs||[]){const e=libOf(b);if(!e||!e.doc)continue;const k=e.doc.so+"|"+e.dieu;c[k]=(c[k]||0)+1}
   return Object.values(c).some(n=>n>1)?"Có từ 2 hành vi cùng một Điều: đối chiếu khoản 1a, 1b Điều 8 NĐ 118/2021 (sửa bởi NĐ 68/2025). Nếu thuộc trường hợp vi phạm nhiều lần của cùng một hành vi thì phải áp khung cao nhất; đã phạt riêng từng lần thì không tính thêm tăng nặng “nhiều lần”.":""}
 /* tên ngắn để bấm nhanh; bản in vẫn dùng nguyên văn */
 const TT_NHANH=[["t",1,"Tái phạm"],["g",1,"Thành thật khai báo"],["g",0,"Tự khắc phục"],["g",9,"Vi phạm lần đầu"]];
@@ -1636,7 +1673,7 @@ function behRefresh(){(S.behs||[]).forEach((b,i)=>{const res=document.getElement
 function pairsPanel(){
   const B=S.behs||[];if(!B.length)return null;const P=SET.pairs||{},sc={};
   for(const b of B)for(const [q,n] of Object.entries(P[b.quy_dinh]||{}))if(!B.some(x=>x.quy_dinh===q))sc[q]=(sc[q]||0)+n;
-  const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([q])=>LIB.find(x=>x.quy_dinh.replace(/;\s*$/,"")===q||x.quy_dinh===q)).filter(Boolean);
+  const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([q])=>luatTra().find(x=>x.quy_dinh.replace(/;\s*$/,"")===q||x.quy_dinh===q)).filter(Boolean);
   if(!top.length)return null;
   return h("div",{class:"binfo"},h("b",{},"Thường đi kèm hành vi này (từ các hồ sơ bạn đã lập)"),
     top.map(e=>h("div",{class:"hc",style:"margin-top:6px",title:e.hanh_vi,onclick:()=>libUse(e)},h("div",{class:"hm"},h("div",{class:"hq"},shortCite(e)),h("div",{class:"hv"},e.hanh_vi.replace(/[.;]+$/,""))),h("div",{class:"hr"},h("span",{class:"hadd"},ic("plus"))))))}
@@ -1655,6 +1692,10 @@ function histList(q){
         h("button",{class:"hdel",title:"Xoá khỏi danh sách hay dùng",onclick:ev=>{ev.stopPropagation();histDelete(x)}},ic("x")))))});
   if(all.length>4)box.append(h("button",{class:"hmore",onclick:()=>{HMORE=!HMORE;renderLeft()}},HMORE?"Thu gọn":`Xem thêm ${Math.min(all.length,30)-4} hành vi`));
   return box}
+/* thanh báo đang tra luật nào: chỉ hiện khi ngày vi phạm rơi vào thời gian luật cũ */
+function luatCuBar(lai){const d=ngayKT({}),L=luatNgay(d),o=h("div",{class:"lcu"});if(L===LIB){o.hidden=true;return o}
+  const moi=luatTra()===LIB,doi=()=>{LUATMOI=moi?"":khoaMoi();o.replaceWith(luatCuBar(lai));lai()};
+  o.append(h("span",{},moi?"Đang tra luật hiện hành. Chỉ chọn ở đây khi luật mới phạt nhẹ hơn.":"Vi phạm kết thúc "+dmy(d)+": đang tra luật áp dụng cho ngày đó."),h("button",{type:"button",onclick:doi},moi?"Về luật cũ":"Tra luật hiện hành"));return o}
 function libCard(){
   const box=h("div",{class:"body"}),res=h("div",{class:"lres"}),sel=h("div",{class:"lsel"}),mid=h("div",{});
   const inp=h("input",{type:"search",class:"lsearch",placeholder:"Tra hành vi: mô tả (đánh bài ăn tiền…) hoặc điều khoản (đ15 k2 c)",value:LIBQ});
@@ -1672,14 +1713,14 @@ function libCard(){
     r.slice(0,40).forEach(e=>{const on=chosen(e.hanh_vi,e.quy_dinh);res.append(h("div",{class:"lit"+(on?" on":""),onclick:()=>{if(!on)libUse(e)}},
       h("b",{},(e.diem?"Điểm "+e.diem+" · ":"")+"Khoản "+e.khoan+" · Điều "+e.dieu+(on?"  ✓ đã chọn":"")),
       h("span",{class:"lt"},e.hanh_vi),
-      h("small",{},(LIBDOCS.length>1?"NĐ "+e.doc.so.replace(/\/NĐ-CP$/,"")+" · "+lvShort(e.doc)+" · ":"")+e.dieu_ten+(e.fine?" · phạt "+e.fine.min+" – "+e.fine.max+" đ"+(e.fine_note?" (gấp 02 lần…)":""):(e.fine_note?" · "+e.fine_note.slice(0,90):"")))))})};
+      h("small",{},(LIBDOCS.length>1?"NĐ "+e.doc.so.replace(/\/NĐ-CP$/,"")+(e.doc.cu?" (luật cũ)":"")+" · "+lvShort(e.doc)+" · ":"")+e.dieu_ten+(e.fine?" · phạt "+e.fine.min+" – "+e.fine.max+" đ"+(e.fine_note?" (gấp 02 lần…)":""):(e.fine_note?" · "+e.fine_note.slice(0,90):"")))))})};
   let dt;inp.addEventListener("input",()=>{clearTimeout(dt);dt=setTimeout(draw,inp.value.trim()?130:0)});
-  window.libSearchRefresh=()=>{if(inp.isConnected)draw()};
-  const chips=h("div",{class:"lchips"});
+  window.libSearchRefresh=()=>{if(!inp.isConnected)return;veChip();const o=box.querySelector(".lcu");if(o)o.replaceWith(luatCuBar(()=>{veChip();draw()}));draw()};
+  const chips=h("div",{class:"lchips"});let veChip=()=>{};
   if(LIBDOCS.length>1){
     const mk=(so,label)=>{const c=h("span",{class:"lchip"+(LIBF===so?" on":""),onclick:()=>{LIBF=so;[...chips.children].forEach(x=>x.classList.toggle("on",x===c));draw()}},label);return c};
-    chips.append(mk("","Tất cả lĩnh vực"));LIBDOCS.forEach(d=>chips.append(mk(d.van_ban.so,lvShort(d.van_ban))))}
-  box.append(h("div",{class:"f"},inp));if(LIBDOCS.length>1)box.append(chips);const bl=behList();if(bl){box.append(bl);const pp=pairsPanel();if(pp)box.append(pp)}box.append(mid,res,sel);draw();
+    veChip=()=>{const vb=vbTra();if(LIBF&&!vb.some(v=>v.so===LIBF))LIBF="";chips.replaceChildren(mk("","Tất cả lĩnh vực"),...vb.map(v=>mk(v.so,lvShort(v))))}}
+  box.append(h("div",{class:"f"},inp));if(LIBDOCS.length>1)box.append(chips);const bl=behList();if(bl){box.append(bl);const pp=pairsPanel();if(pp)box.append(pp)}box.append(luatCuBar(()=>{veChip();draw()}),mid,res,sel);veChip();draw();
   const setCol=()=>{const c=!inp.value.trim()&&document.activeElement!==inp;box.classList.toggle("lcol",c)};
   inp.addEventListener("focus",setCol);inp.addEventListener("input",setCol);inp.addEventListener("blur",()=>setTimeout(setCol,200));res.addEventListener("mousedown",()=>{});setCol();
   return h("div",{class:"card"},h("h3",{},ic("book"),"Hành vi vi phạm",h("span",{class:"cnt"},LIB.length+" hành vi trong luật")),hvBar(),box)}
@@ -3056,12 +3097,13 @@ $("#bView").onclick=e=>{const w=$("main").classList.contains("wide"),ne=+($("#nE
 /* ---------- nguồn pháp lý của từng hành vi + kiểm tra chéo ---------- */
 const SUPERSEDED=["144/2021/NĐ-CP","73/2010/NĐ-CP","167/2013/NĐ-CP"];
 const LAW_TH="Điều 6 Luật Xử lý vi phạm hành chính (Văn bản hợp nhất số 171/2026/VBHN-LQ-VPQH, xác thực 30/09/2026)";
-const docOf=b=>{const m=/(\d{1,3}\/\d{4}\/NĐ-CP)/.exec(String(b.quy_dinh||"").replace(/\s+/g,""));return m?{so:m[1],doc:(LIBDOCS.find(d=>d.van_ban.so===m[1])||{}).van_ban||null}:null};
+const docOf=b=>{const e=libOf(b);if(e)return {so:e.doc.so,doc:e.doc};const m=/(\d{1,3}\/\d{4}\/NĐ-CP)/.exec(String(b.quy_dinh||"").replace(/\s+/g,""));return m?{so:m[1],doc:(LIBDOCS.find(d=>d.van_ban.so===m[1])||{}).van_ban||null}:null};
 const daysSince=s=>{const d=pdate(s);return d?Math.round((Date.now()-d)/864e5):null};
 function legalSrc(b){
   const o=docOf(b);if(!o)return [];const out=[];
   if(SUPERSEDED.includes(o.so)){out.push(h("div",{class:"lsrc w"},h("b",{},"Văn bản đã hết hiệu lực: "),"Nghị định "+o.so+" không còn dùng làm căn cứ. Chọn lại hành vi theo văn bản đang có hiệu lực."));return out}
   const v=o.doc;if(!v)return out;
+  if(v.cu){out.push(h("div",{class:"lsrc"},h("b",{},"Căn cứ: "),"Nghị định "+v.so+" ("+v.ngay+") · luật cũ, "+v.hieu_luc.replace(/^./,c=>c.toLowerCase())+"."));return out}
   const stale=daysSince(v.cap_nhat),partial=v.hieu_luc&&!/^Còn hiệu lực/i.test(v.hieu_luc);
   out.push(h("div",{class:"lsrc"+(partial?" w":"")},h("b",{},"Căn cứ: "),"Nghị định "+v.so+" ("+v.ngay+") · "+v.hieu_luc+(v.cap_nhat?" · dữ liệu đối chiếu ngày "+v.cap_nhat:""),
     partial&&(v.sua_doi||[]).length?h("div",{},"Đã sửa đổi bởi: "+v.sua_doi.join("; ")+". Hãy đối chiếu điều khoản này có nằm trong phần bị sửa đổi không."):"",
@@ -3070,7 +3112,7 @@ function legalSrc(b){
 function legalIssues(){
   const V=S.values,out=[],B=S.behs||[],has=k=>String(V[k]||"").trim();
   B.forEach((b,i)=>{const o=docOf(b),n="Hành vi "+(i+1)+": ";
-    if(o&&SUPERSEDED.includes(o.so))out.push({k:null,t:n+"Nghị định "+o.so+" đã hết hiệu lực, không dùng làm căn cứ xử phạt"});
+    if(o&&!(o.doc&&o.doc.cu)&&SUPERSEDED.includes(o.so))out.push({k:null,t:n+"Nghị định "+o.so+" đã hết hiệu lực, không dùng làm căn cứ xử phạt"});
     {const l=lechLuat(b),m=mocLuat(b);if(l)out.push({k:null,t:n+l.t});if(m)out.push({k:"thoi_gian_vp",t:n+m})}
     {const n0=choChon(b).length;if(n0)out.push({k:null,t:n+"còn "+n0+" biện pháp có điều kiện chưa chọn áp dụng hay không"})}
     if(b.fine&&b.amount){const [lo,hi]=behRange(b),r=ttCalc(lo,hi,behNet(b));if(b.amount>=lo&&b.amount<=hi&&(b.amount<r.range[0]-1||b.amount>r.range[1]+1))out.push({k:null,t:n+"mức phạt "+vnd(b.amount)+" lệch với tình tiết ("+r.why+")"});
@@ -3274,7 +3316,7 @@ $("#left").addEventListener("focusin",e=>{const f=e.target.closest&&e.target.clo
     const m=await api("/api/meta");META=m.meta;SET=m.settings;CSS=m.css;OUTROOT=m.outRoot;SET.presets=SET.presets||[];SET.cases=m.cases||[];window.__draft=m.draft;
   }catch(e){$("#pv").innerHTML='<div class="empty"><b>Không kết nối được máy chủ.</b><br>Hãy mở lại bằng file “MỞ CÔNG CỤ” và không đóng cửa sổ đen.</div>';return}
   phLoad().then(hsBuild);
-  api("/api/library").then(r=>{libLoad(r.docs);CANHBAO=r.canh_bao||{muc:[]};veChuong();setTimeout(()=>{if((S.behs||[]).length)behRefresh();raHoSo()},3500);if(typeof LIBREADY==="function")LIBREADY()}).catch(e=>err("Không nạp được thư viện hành vi: "+e.message));
+  api("/api/library").then(r=>{libLoad(r.docs,r.cu);CANHBAO=r.canh_bao||{muc:[]};veChuong();setTimeout(()=>{if((S.behs||[]).length)behRefresh();raHoSo()},3500);if(typeof LIBREADY==="function")LIBREADY()}).catch(e=>err("Không nạp được thư viện hành vi: "+e.message));
   if(META.forms.some(f=>f.status==="doc")){
     toast("Đang chuyển mẫu .doc cũ sang .docx bằng Word (khoảng 10–20 giây)…",30000);
     try{const r=await api("/api/convert",{});const bad=r.results.filter(x=>!x.ok);

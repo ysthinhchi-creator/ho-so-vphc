@@ -10,8 +10,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DIR = HERE / "data" / "luat"
 SUPERSEDED = ("144/2021/NĐ-CP", "73/2010/NĐ-CP", "167/2013/NĐ-CP")     # đã được thay thế - không dùng làm căn cứ
-MONEY = re.compile(r"từ\s*([\d.]+)\s*đồng\s*đến\s*([\d.]+)\s*đồng", re.I)
-LEAD = re.compile(r"^(?:Phạt cảnh cáo hoặc phạt tiền|Phạt cảnh cáo|Phạt tiền|Phạt)[^:]*?đối với\s+", re.I)
+MONEY = re.compile(r"(?:từ|phạt tiền)\s*([\d.]+)\s*đồng\s*đến\s*([\d.]+)\s*đồng", re.I)
+LEAD = re.compile(r"^(?:(?:Phạt )?[Cc]ảnh cáo hoặc phạt tiền|(?:Phạt )?[Cc]ảnh cáo|Phạt tiền|Phạt)[^:]*?đối với\s+", re.I)
 
 
 def meta_of(text):
@@ -73,15 +73,17 @@ def parse(text, lo=None, hi=None):
     # gom theo Điều
     arts, cur = [], None
     for l in lines:
-        h = re.match(r"^Điều\s+(\d+)\.\s*(.+)$", l)
+        h = re.match(r"^Điều\s+(\d+[a-z]?)\.\s*(.+)$", l)
         if h:
-            cur = dict(n=int(h.group(1)), title=h.group(2).strip(), lines=[])
+            cur = dict(n=int(h.group(1)) if h.group(1).isdigit() else h.group(1),       # 'Điều 10a' (điều bổ sung) giữ dạng chữ
+                       title=h.group(2).strip(), lines=[])
             arts.append(cur)
         elif cur is not None and l.strip():
             cur["lines"].append(l.strip())
     entries = []
     for a in arts:
-        if (lo and a["n"] < lo) or (hi and a["n"] > hi):
+        so_dieu = int(re.match(r"\d+", str(a["n"])).group(0))
+        if (lo and so_dieu < lo) or (hi and so_dieu > hi):
             continue
         # khoản
         khoans, k = [], None
@@ -103,11 +105,11 @@ def parse(text, lo=None, hi=None):
             " ".join([k["text"].split(":", 1)[-1].strip()] + [d["text"] for d in k["diems"]]).strip()
             for k in khoans if re.match(r"^Hình thức xử phạt bổ sung", k["text"], re.I))
         for k in khoans:
-            if not re.match(r"^Phạt", k["text"]):
+            if not re.match(r"^(?:Phạt|Cảnh cáo)", k["text"]):
                 continue
             mm = MONEY.search(k["text"])
             fine = dict(min=mm.group(1), max=mm.group(2)) if mm else None
-            canh_cao = bool(re.match(r"^Phạt cảnh cáo", k["text"], re.I))
+            canh_cao = bool(re.match(r"^(?:Phạt )?cảnh cáo", k["text"], re.I))
             base = dict(dieu=a["n"], dieu_ten=a["title"], khoan=k["n"], fine=fine, canh_cao=canh_cao,
                         khac_phuc=" ".join(remedy), bo_sung=bosung, kcap=k["text"][:400])
             nested = (not mm) and k["diems"] and any(MONEY.search(d["text"]) for d in k["diems"])
@@ -285,6 +287,23 @@ _HEAD = re.compile(r"\s+(?:Chương\s+[IVXL]+|Mục\s+\d+)\.?\s+(?=[A-ZÀ-ỸĐ]
 def clean_clause(s):
     """Bỏ tiêu đề Chương/Mục kế tiếp bị dính vào cuối phần bổ sung, khắc phục của Điều (nếu không sẽ in ra quyết định)."""
     return re.sub(r"(^|;\s+)Biện pháp khắc phục hậu quả\s+(?=Buộc)", r"\1", _HEAD.sub("", s or "").strip())
+
+
+def load_cu():
+    """Luật cũ (data/luat/cu/): chỉ dùng cho vi phạm đã kết thúc trước ngày văn bản mới có hiệu lực; mỗi văn bản có 'tu', 'den' (không gồm ngày 'den')."""
+    res = []
+    for p in sorted((DIR / "cu").glob("*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if not d["van_ban"].get("den"):
+                continue
+            for e in d["entries"]:
+                e["bo_sung"], e["khac_phuc"] = clean_clause(e.get("bo_sung")), clean_clause(e.get("khac_phuc"))
+                e["gt"] = covered(e.get("bo_sung"), e.get("khoan"), e.get("diem")) or bool(e.get("gt_force"))
+            res.append(d)
+        except Exception as x:
+            print(f"[luat] không đọc được {p.name}: {x}")
+    return res
 
 
 def load_all():

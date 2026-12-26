@@ -100,17 +100,29 @@ def double_fines(entries):
             e["fine_note"] = "Gấp 02 lần mức tiền phạt quy định tại " + m.group(1) + f" Điều {e['dieu']}"
 
 
-def build(name):
+def tao(name, fn=None):
+    """Văn bản nguồn + bản vá → dữ liệu hành vi (chưa ghi file)."""
     text = (NGUON / f"{name}.txt").read_text(encoding="utf-8")
     so = luat.meta_of(text)["so"]
     touched = {}
-    fn = patches.PATCHES.get(so)
+    fn = fn or patches.PATCHES.get(so)
     if fn:
         doc = patchlib.Doc(text)
         fn(doc)
         text, touched = doc.text(), doc.touched
     data = luat.apply_scope(luat.parse(text), text)
-    es = data["entries"]
+    chuan(data["entries"], so, touched)
+    org = ORG_BASE.get(so)             # phần có mức phạt quy định cho TỔ CHỨC (cá nhân = 1/2)
+    if org:
+        pred = org(text)
+        for e in data["entries"]:
+            if pred(e):
+                e["fine_org"] = True
+    return so, data, touched
+
+
+def chuan(es, so, touched):
+    """Gắn trích dẫn văn bản sửa đổi, tính khung 'gấp hai lần', ghi chú thẩm quyền, quyền giải trình."""
     for e in es:
         cite = touched.get((e["dieu"], str(e["khoan"]), e.get("diem") or None)) or touched.get((e["dieu"], str(e["khoan"]), None))
         if cite:
@@ -118,12 +130,6 @@ def build(name):
         e["hanh_vi"] = re.sub(r"\bĐiều này\b", f"Điều {e['dieu']}", e["hanh_vi"])
         e["hanh_vi"] = re.sub(r"\bkhoản này\b", f"khoản {e['khoan']} Điều {e['dieu']}", e["hanh_vi"])
     double_fines(es)
-    org = ORG_BASE.get(so)             # phần có mức phạt quy định cho TỔ CHỨC (cá nhân = 1/2)
-    if org:
-        pred = org(text)
-        for e in es:
-            if pred(e):
-                e["fine_org"] = True
     for e in es:
         note = LUU_Y_TQ.get(so, {}).get((e["dieu"], str(e["khoan"])))
         if note:
@@ -133,6 +139,11 @@ def build(name):
             mx = re.search(r"tối đa không quá\s+([\d.]+)\s*đồng", e["kcap"])       # phạt theo tỷ lệ % nhưng có mức trần
             if (mx and num(mx.group(1)) >= 15_000_000) or re.search(r"doanh thu|lần khoản thu", e["kcap"]):
                 e["gt_force"] = True      # mức phạt có thể từ 15 triệu đồng trở lên → có quyền giải trình (Điều 61 Luật XLVPHC)
+
+
+def build(name):
+    so, data, touched = tao(name)
+    es = data["entries"]
     if so in patches.SUA_DOI:
         data["van_ban"]["sua_doi"] = patches.SUA_DOI[so]
     data["van_ban"]["cap_nhat"] = date.today().strftime("%d/%m/%Y")

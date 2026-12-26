@@ -7,15 +7,17 @@ C347 = "Nghị định số 347/2026/NĐ-CP ngày 08 tháng 9 năm 2026 của Ch
 C238 = "Nghị định số 238/2026/NĐ-CP ngày 26 tháng 6 năm 2026 của Chính phủ"
 
 
-def patch_106(d):
+def patch_106(d, c347=True):
     """NĐ 106/2025/NĐ-CP (PCCC & CNCH) ← NĐ 69/2026/NĐ-CP (hiệu lực 20/4/2026) và NĐ 347/2026/NĐ-CP (Điều 32, hiệu lực 15/9/2026)."""
     d.replace_khoan(6, "4", ["4. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi tổ chức, cá nhân sử dụng đối tượng quy định tại các điểm c, d, đ, e và điểm g khoản 1 Điều 45 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ nhưng chưa có văn bản thông báo kết quả huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ."], C69)
     d.replace_diem(10, "1", "a", "Không xuất trình hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ phục vụ kiểm tra, thanh tra về phòng cháy, chữa cháy;", C69)
     d.replace_diem(10, "2", "a", "Không bố trí người có thẩm quyền làm việc với người có thẩm quyền kiểm tra, thanh tra sau khi đã nhận được thông báo kiểm tra, quyết định thanh tra về phòng cháy, chữa cháy;", C69)
     d.replace_diem(17, "1", "a", "Mua bảo hiểm cháy, nổ bắt buộc không đủ đối tượng bảo hiểm cháy, nổ bắt buộc hoặc không đúng mức phí bảo hiểm cháy, nổ bắt buộc theo quy định đối với cơ sở phải mua bảo hiểm cháy, nổ bắt buộc;", C69)
     d.add_khoan(17, "5", ["5. Biện pháp khắc phục hậu quả:", "Buộc mua bảo hiểm cháy, nổ bắt buộc theo quy định đối với hành vi vi phạm tại điểm a khoản 1 Điều này."], after="4")
-    d.replace_khoan(18, "3", ["3. Phạt tiền từ 30.000.000 đồng đến 50.000.000 đồng đối với hành vi đưa công trình, hạng mục công trình, phương tiện giao thông đã được thẩm duyệt thiết kế hoặc thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chủ đầu tư, chủ sở hữu công trình, chủ phương tiện giao thông chưa hoàn thành việc tổ chức nghiệm thu về phòng cháy và chữa cháy theo quy định."], C347)
-    d.replace_khoan(18, "4", ["4. Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với hành vi đưa công trình, hạng mục công trình, phương tiện giao thông thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành."], C347)
+    if c347:
+        d.replace_khoan(18, "3", ["3. Phạt tiền từ 30.000.000 đồng đến 50.000.000 đồng đối với hành vi đưa công trình, hạng mục công trình, phương tiện giao thông đã được thẩm duyệt thiết kế hoặc thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chủ đầu tư, chủ sở hữu công trình, chủ phương tiện giao thông chưa hoàn thành việc tổ chức nghiệm thu về phòng cháy và chữa cháy theo quy định."], C347)
+    if c347:
+        d.replace_khoan(18, "4", ["4. Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với hành vi đưa công trình, hạng mục công trình, phương tiện giao thông thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành."], C347)
     d.replace_khoan(18, "6", ["6. Hình thức xử phạt bổ sung:",
                               "a) Đình chỉ hoạt động từ 01 tháng đến 06 tháng đối với hành vi vi phạm quy định tại khoản 3 Điều này;",
                               "b) Đình chỉ hoạt động từ 03 tháng đến 12 tháng đối với hành vi vi phạm quy định tại khoản 4 Điều này."])

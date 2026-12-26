@@ -7,7 +7,7 @@
 "hieu_luc": "Còn hiệu lực",
 "ten": "Quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân",
 "pham_vi": "Hành vi thuộc thẩm quyền xử phạt của Công an nhân dân",
-"cap_nhat": "05/12/2026",
+"cap_nhat": "26/12/2026",
 "linh_vuc": "An ninh mạng, bảo vệ dữ liệu cá nhân"
 },
 "entries": [
@@ -6575,9 +6575,9 @@
 "diem": "a",
 "hanh_vi": "cung cấp, chia sẻ, trao đổi nhằm thu tài sản hoặc lợi ích khác không thuộc các trường hợp quy định tại khoản 1 Điều 17 Luật Bảo vệ dữ liệu cá nhân.",
 "quy_dinh": "điểm a khoản 1 Điều 53 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền từ 02 lần đến tối đa bằng 10 lần khoản thu đối với một trong các hành vi mua, bán trái phép dữ liệu cá nhân sau:",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 53,
@@ -6591,9 +6591,9 @@
 "diem": "b",
 "hanh_vi": "chuyển giao dữ liệu cá nhân có thu phí hoặc lợi ích vật chất khác không có thỏa thuận về việc chuyển giao dữ liệu cá nhân.",
 "quy_dinh": "điểm b khoản 1 Điều 53 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền từ 02 lần đến tối đa bằng 10 lần khoản thu đối với một trong các hành vi mua, bán trái phép dữ liệu cá nhân sau:",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 53,
@@ -6607,9 +6607,9 @@
 "diem": "c",
 "hanh_vi": "chuyển giao dữ liệu cá nhân có thu phí hoặc lợi ích vật chất khác mà thỏa thuận về việc chuyển giao dữ liệu cá nhân không xác định mục đích chuyển giao dữ liệu cá nhân hoặc không thực hiện theo đúng mục đích trong thỏa thuận chuyển giao dữ liệu cá nhân.",
 "quy_dinh": "điểm c khoản 1 Điều 53 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền từ 02 lần đến tối đa bằng 10 lần khoản thu đối với một trong các hành vi mua, bán trái phép dữ liệu cá nhân sau:",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 53,
@@ -6623,9 +6623,9 @@
 "diem": "d",
 "hanh_vi": "chuyển giao dữ liệu cá nhân có thu phí hoặc lợi ích vật chất khác mà không thiết lập hệ thống kỹ thuật, cơ chế minh bạch để chủ thể dữ liệu cá nhân đồng ý chính xác, rõ ràng theo từng lần chuyển giao, trên cơ sở được biết chính xác mục đích chuyển giao, tổ chức, cá nhân tiếp nhận và xử lý dữ liệu cá nhân.",
 "quy_dinh": "điểm d khoản 1 Điều 53 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền từ 02 lần đến tối đa bằng 10 lần khoản thu đối với một trong các hành vi mua, bán trái phép dữ liệu cá nhân sau:",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 53,
@@ -6639,9 +6639,9 @@
 "diem": "đ",
 "hanh_vi": "chuyển giao dữ liệu cá nhân có thu phí hoặc lợi ích vật chất khác mà xử lý dữ liệu cá nhân không đúng cho mục đích chuyển giao được chủ thể dữ liệu cá nhân đồng ý, phù hợp với ngành, nghề đăng ký kinh doanh.",
 "quy_dinh": "điểm đ khoản 1 Điều 53 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền từ 02 lần đến tối đa bằng 10 lần khoản thu đối với một trong các hành vi mua, bán trái phép dữ liệu cá nhân sau:",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 53,
@@ -6655,9 +6655,9 @@
 "diem": "e",
 "hanh_vi": "chuyển giao dữ liệu cá nhân có thu phí hoặc lợi ích vật chất khác mà không khử nhận dạng dữ liệu cá nhân khi giao dịch trên sàn dữ liệu.",
 "quy_dinh": "điểm e khoản 1 Điều 53 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền từ 02 lần đến tối đa bằng 10 lần khoản thu đối với một trong các hành vi mua, bán trái phép dữ liệu cá nhân sau:",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 54,
@@ -7147,9 +7147,9 @@
 "diem": "a",
 "hanh_vi": "dẫn đến lộ, mất dữ liệu cá nhân của từ 10.000 đến dưới 100.000 chủ thể dữ liệu cá nhân là công dân Việt Nam.",
 "quy_dinh": "điểm a khoản 3 Điều 56 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền theo tỷ lệ phần trăm tổng doanh thu năm tài chính liền trước tại thị trường Việt Nam đối với tổ chức thực hiện chuyển dữ liệu cá nhân xuyên biên giới mà không lập hồ sơ đánh giá tác động, che giấu hoặc khai báo",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 56,
@@ -7163,9 +7163,9 @@
 "diem": "b",
 "hanh_vi": "dẫn đến lộ, mất dữ liệu cá nhân của từ 100.000 đến dưới 1.000.000 chủ thể dữ liệu cá nhân là công dân Việt Nam.",
 "quy_dinh": "điểm b khoản 3 Điều 56 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền theo tỷ lệ phần trăm tổng doanh thu năm tài chính liền trước tại thị trường Việt Nam đối với tổ chức thực hiện chuyển dữ liệu cá nhân xuyên biên giới mà không lập hồ sơ đánh giá tác động, che giấu hoặc khai báo",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 56,
@@ -7179,9 +7179,9 @@
 "diem": "c",
 "hanh_vi": "dẫn đến lộ, mất dữ liệu cá nhân của từ 1.000.000 chủ thể dữ liệu cá nhân là công dân Việt Nam trở lên, hoặc hành vi chuyển dữ liệu cá nhân xuyên biên giới sau khi có quyết định yêu cầu ngừng chuyển của cơ quan chuyên trách bảo vệ dữ liệu cá nhân gây tổn hại đến quốc phòng, an ninh quốc gia.",
 "quy_dinh": "điểm c khoản 3 Điều 56 Nghị định số 330/2026/NĐ-CP ngày 19 tháng 8 năm 2026 của Chính phủ",
-"fine_org": true,
 "fine_note": "Phạt tiền theo tỷ lệ phần trăm tổng doanh thu năm tài chính liền trước tại thị trường Việt Nam đối với tổ chức thực hiện chuyển dữ liệu cá nhân xuyên biên giới mà không lập hồ sơ đánh giá tác động, che giấu hoặc khai báo",
-"gt_force": true
+"gt_force": true,
+"fine_org": true
 },
 {
 "dieu": 57,

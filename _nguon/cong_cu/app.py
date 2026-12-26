@@ -181,10 +181,10 @@ class H(BaseHTTPRequestHandler):
                 self._send(200, dict(meta=m, settings=load_settings(), cases=list_cases(), css=render.PAGE_CSS,
                                      outRoot=str(OUT_ROOT), draft=read_draft()))
             elif u.path == "/api/library":
-                sig = tuple((p.name, p.stat().st_mtime_ns) for p in sorted(luat.DIR.glob("*.json")) + [x for x in (kiem_tham_quyen.GHI, kiem_tham_quyen.MOC) if x.exists()])
+                sig = tuple((p.name, p.stat().st_mtime_ns) for p in sorted(luat.DIR.glob("*.json")) + sorted((luat.DIR / "cu").glob("*.json")) + [x for x in (kiem_tham_quyen.GHI, kiem_tham_quyen.MOC) if x.exists()])
                 if _LIB.get("sig") != sig:
                     _LIB["sig"] = sig
-                    _LIB["gz"] = _gz(json.dumps(dict(docs=luat.load_all(), canh_bao=kiem_tham_quyen.canh_bao()), ensure_ascii=False).encode("utf-8"))
+                    _LIB["gz"] = _gz(json.dumps(dict(docs=luat.load_all(), cu=luat.load_cu(), canh_bao=kiem_tham_quyen.canh_bao()), ensure_ascii=False).encode("utf-8"))
                 self._send(200, _LIB["gz"], extra={"Content-Encoding": "gzip"})
             elif u.path == "/download":
                 p = Path(unquote(parse_qs(u.query)["path"][0]))
