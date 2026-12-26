@@ -39,7 +39,11 @@ print("pack.zip:", n, "mẫu")
 # ---------------------------------------------------------------- 2. thư viện luật (tĩnh)
 import luat
 docs = luat.load_all()
-(OUT / "library.json").write_text(json.dumps(dict(docs=docs, superseded=list(luat.SUPERSEDED)), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+import kiem_tham_quyen
+canh_bao = kiem_tham_quyen.canh_bao()
+if canh_bao["muc"]:
+    print("CẦN ĐỐI CHIẾU:", "; ".join(m["noi_dung"] for m in canh_bao["muc"]))
+(OUT / "library.json").write_text(json.dumps(dict(docs=docs, superseded=list(luat.SUPERSEDED), canh_bao=canh_bao), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 luat_date = {d["van_ban"]["so"]: d["van_ban"].get("cap_nhat", "") for d in docs}
 print("library.json:", sum(len(d["entries"]) for d in docs), "hành vi")
 
@@ -113,6 +117,26 @@ const goiBan=async L=>{L=L.sort((a,b)=>b.ts-a.ts);const z=await nen(JSON.stringi
 let verQ=Promise.resolve();
 const giuBan=(name,data,tu,cach)=>verQ=verQ.then(async()=>{if(!data||!data.state)return;const v=DB.get(VK+name);if(cach&&v&&Date.now()-(v.moi||0)<cach)return;
   const L=await docBan(v);if(L.some(x=>JSON.stringify(x.data.state)===JSON.stringify(data.state)))return;L.push({ts:Date.now(),luc:data._when||Date.now(),tu:tu||"",data});jset(VK+name,await goiBan(L))}).catch(()=>{});
+/* --- dữ liệu gợi ý (kho đối tượng, tổ, địa bàn, gõ tắt, lịch sử nhập…): gộp thay đổi của hai thiết bị, không để máy lưu sau đè máy lưu trước ---
+   g = bản gốc chung, x = bản kia, y = bản này. Mục nào một bên xóa và bên kia không đổi thì coi là đã xóa. */
+const GOC={},ban=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v)),bang=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const khoaMuc=(k,o)=>o===null||typeof o!=="object"?JSON.stringify(o):k==="kho"?o.t+"|"+o.id:k==="history"?(o.quy_dinh||"")+"|"+(o.hanh_vi||""):"name" in o?String(o.name).trim().toLowerCase():JSON.stringify(o);
+function gop3(k,g,x,y){
+  if(x===undefined||bang(x,y)||bang(x,g))return y;if(y===undefined||bang(y,g))return x;
+  if(Array.isArray(x)&&Array.isArray(y)){const m=L=>new Map((Array.isArray(L)?L:[]).map(o=>[khoaMuc(k,o),o])),G=m(g),X=m(x),Y=m(y),ra=[];
+    for(const [i,o] of Y){if(!X.has(i)){if(!G.has(i)||!bang(G.get(i),o))ra.push(o)}else ra.push(G.has(i)&&bang(G.get(i),o)?X.get(i):o)}
+    for(const [i,o] of X)if(!Y.has(i)&&(!G.has(i)||!bang(G.get(i),o)))ra.push(o);
+    return ra}
+  if(x&&y&&typeof x==="object"&&typeof y==="object"&&!Array.isArray(x)&&!Array.isArray(y)){const o={},G=g&&typeof g==="object"?g:{};
+    for(const i of new Set([...Object.keys(y),...Object.keys(x)])){const coX=i in x,coY=i in y,coG=i in G;
+      if(coX&&coY)o[i]=k==="counters"&&typeof x[i]==="number"&&typeof y[i]==="number"?Math.max(x[i],y[i]):gop3(k,G[i],x[i],y[i]);
+      else{const v=coX?x[i]:y[i];if(!coG||!bang(G[i],v))o[i]=v}}
+    return o}
+  return y}
+/* trang đang mở nhận phần vừa gộp, trừ mục mà người dùng đang sửa dở */
+function capTrang(s){if(!window.__setDoc)return;for(const k in s){if(k in GOC&&!bang(s[k],GOC[k])&&bang(window.__setDoc(k),GOC[k])){window.__setGhi(k,ban(s[k]));GOC[k]=ban(s[k])}else if(!(k in GOC)&&window.__setDoc(k)===undefined){window.__setGhi(k,ban(s[k]));GOC[k]=ban(s[k])}}}
+if(V)V.gopCaiDat=(xa,gan,goc)=>{const o={};for(const k of new Set([...Object.keys(gan||{}),...Object.keys(xa||{})])){const v=gop3(k,(goc||{})[k],(xa||{})[k],(gan||{})[k]);if(v!==undefined)o[k]=v}return o};
+if(V)V.coCaiDat=()=>{try{capTrang(getSet())}catch(e){}};
 /* hai thiết bị cùng sửa một hồ sơ: bản của thiết bị kia được giữ thành bản cũ, không mất */
 if(V)V.xungDot=async(k,xa,gan)=>{
   if(k.startsWith(VK)){const A=await docBan(xa),B=await docBan(gan),L=[...B];A.forEach(x=>{if(!L.some(y=>y.ts===x.ts))L.push(x)});return goiBan(L)}
@@ -189,9 +213,9 @@ const API={
   hello:async()=>({app:"vphc"}),
   async meta(){const first=!METAC;const mp=first?rf("meta.json").then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>call("meta","")).then(r=>{METAC=JSON.parse(r)}):null;
     if(V){await V.gate();if(first)V.bindUI();else await V.refresh()}
-    if(mp)await mp;await resetSession();const v=document.getElementById("vboot");if(v)v.remove();
+    if(mp)await mp;await resetSession();if(first){const s=getSet();for(const k in s)GOC[k]=ban(s[k])}const v=document.getElementById("vboot");if(v)v.remove();
     return {meta:JSON.parse(JSON.stringify(METAC.meta)),settings:getSet(),cases:listCases(),css:METAC.css,outRoot:"thư mục Tải xuống của trình duyệt",draft:readDraft()}},
-  library:async()=>{const l=await lib();return {docs:l.docs}},
+  library:async()=>{const l=await lib();return {docs:l.docs,canh_bao:l.canh_bao}},
   async phrases(d){const s=getSet();if(d&&d.reset){s.lib={};jset("vphc_settings",s)}const lb=s.lib||{};return {lib:lb,files:s.libn||0,phrases:Object.values(lb).reduce((a,v)=>a+v.length,0),folder:"",web:true}},
   async learn(d){const r=JSON.parse(await call("learn",JSON.stringify(d)));const s=getSet(),lb=s.lib||{},cnt={};
     for(const [c,t] of r.pairs){const a=lb[c]=lb[c]||[];const i=a.indexOf(t);if(i>=0)a.splice(i,1);a.unshift(t);if(a.length>14)a.length=14}
@@ -216,7 +240,7 @@ const API={
   async case_versions(d){await verQ;const L=await docBan(DB.get(VK+safe(d.name)));return {items:L.map(x=>({file:String(x.ts),ts:x.luc||x.ts,tu:x.tu||""}))}},
   async restore_version(d){await verQ;const n=safe(d.name),x=(await docBan(DB.get(VK+n))).find(y=>String(y.ts)===String(d.file));if(!x)throw new Error("Không tìm thấy bản cũ");
     giuBan(n,DB.get(CK+n));await verQ;jset(CK+n,Object.assign({},x.data,{_when:Date.now()}));return {name:n,cases:listCases()}},
-  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads","lib","hidden","abbr","diaban"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
+  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads","lib","hidden","abbr","diaban","nghi"])if(k in d){const m=k in GOC?gop3(k,GOC[k],s[k],d[k]):d[k];s[k]=ban(m);GOC[k]=ban(d[k])}jset("vphc_settings",s);capTrang(s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
   async clear_draft(){DB.del("vphc_draft");return {ok:true}},
   open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),

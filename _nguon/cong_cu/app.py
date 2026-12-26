@@ -11,6 +11,7 @@ if sys.stdout and hasattr(sys.stdout, "buffer"):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
 import core, render, luat, thuvien
+import kiem_tham_quyen
 
 TEMPLATES = Path(os.environ["VPHC_TEMPLATES"]) if os.environ.get("VPHC_TEMPLATES") else HERE.parent / "biểu mẫu mới chuẩn"
 OUT_ROOT = Path(os.environ["VPHC_OUT"]) if os.environ.get("VPHC_OUT") else HERE.parent / "Hồ sơ đã lập"
@@ -180,10 +181,10 @@ class H(BaseHTTPRequestHandler):
                 self._send(200, dict(meta=m, settings=load_settings(), cases=list_cases(), css=render.PAGE_CSS,
                                      outRoot=str(OUT_ROOT), draft=read_draft()))
             elif u.path == "/api/library":
-                sig = tuple((p.name, p.stat().st_mtime_ns) for p in sorted(luat.DIR.glob("*.json")))
+                sig = tuple((p.name, p.stat().st_mtime_ns) for p in sorted(luat.DIR.glob("*.json")) + [x for x in (kiem_tham_quyen.GHI, kiem_tham_quyen.MOC) if x.exists()])
                 if _LIB.get("sig") != sig:
                     _LIB["sig"] = sig
-                    _LIB["gz"] = _gz(json.dumps(dict(docs=luat.load_all()), ensure_ascii=False).encode("utf-8"))
+                    _LIB["gz"] = _gz(json.dumps(dict(docs=luat.load_all(), canh_bao=kiem_tham_quyen.canh_bao()), ensure_ascii=False).encode("utf-8"))
                 self._send(200, _LIB["gz"], extra={"Content-Encoding": "gzip"})
             elif u.path == "/download":
                 p = Path(unquote(parse_qs(u.query)["path"][0]))
@@ -445,7 +446,7 @@ class H(BaseHTTPRequestHandler):
     def api_settings(self, d):
         with SLOCK:
             s = load_settings()
-            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "hidden", "pairs", "naming", "kho", "to", "hide_heads", "lib", "abbr", "diaban")})
+            s.update({k: v for k, v in d.items() if k in ("defaults", "presets", "history", "recent", "hidden", "pairs", "naming", "kho", "to", "hide_heads", "lib", "abbr", "diaban", "nghi")})
             save_settings(s)
         return s
 

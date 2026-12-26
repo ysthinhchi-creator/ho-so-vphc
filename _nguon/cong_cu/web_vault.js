@@ -65,21 +65,21 @@ const kindOf=k=>k==="vphc_settings"?"settings":k==="vphc_draft"?"draft":/^vphc_(
 const items=new Map();            /* khoá logic → {id,kind,val,upd} */
 let pend=new Map();               /* id → {op,id,kind,blob} đã mã hóa, chờ đẩy lên */
 const pendKey=()=>"vphc_pend:"+(SESS&&SESS.uid);
-const savePend=()=>{try{pend.size?LS.setItem(pendKey(),JSON.stringify([...pend.values()])):LS.removeItem(pendKey())}catch(e){}};
+const savePend=()=>{try{pend.size?LS.setItem(pendKey(),JSON.stringify([...pend.values()].map(({goc,gop,...p})=>p)))   /* goc là bản chưa mã hóa: chỉ giữ trong bộ nhớ */:LS.removeItem(pendKey())}catch(e){}};
 let chain=Promise.resolve(),timer=null,retryT=null,bad=false;
 function status(t,err){let el=document.getElementById("va-stat");if(!el){el=document.createElement("div");el.id="va-stat";document.body.append(el)}
   el.textContent=t||"";el.className=err?"err":"";el.style.display=t?"block":"none";clearTimeout(status.t);if(t&&!err)status.t=setTimeout(()=>{el.style.display="none"},2200)}
 function queue(it,del){
   chain=chain.then(async()=>{try{
     if(del)pend.set(it.id,{op:"del",id:it.id,kind:it.kind});
-    else pend.set(it.id,{op:"put",id:it.id,kind:it.kind,base:it.upd||null,blob:await enc({k:it.k,v:it.val})});
+    else pend.set(it.id,{op:"put",id:it.id,kind:it.kind,base:it.upd||null,goc:it.kind==="settings"?JSON.stringify(it.val):undefined,blob:await enc({k:it.k,v:it.val})});
     savePend();schedule(it.kind==="draft"?1500:150)}catch(e){}})}
 function schedule(ms){clearTimeout(timer);timer=setTimeout(flush,ms)}
 const timId=id=>[...items.values()].find(i=>i.id===id);
 /* đẩy một mục. Hồ sơ chỉ ghi đè khi máy chủ vẫn đang giữ đúng bản mà thiết bị này đã đọc; nếu thiết bị khác vừa sửa thì giữ lại bản đó trước */
 async function day(p,keep){
   const tra={Prefer:"return=representation"},ghi=r=>{const it=timId(p.id);if(it&&r&&r[0])it.upd=r[0].updated_at;return !!(r&&r[0])};
-  const base=p.kind==="case"&&((timId(p.id)||{}).upd||p.base);
+  const base=p.kind!=="draft"&&((timId(p.id)||{}).upd||p.base);
   if(!base)return ghi(await rest("POST","vault?on_conflict=id&select=updated_at",{id:p.id,kind:p.kind,blob:p.blob},{Prefer:"resolution=merge-duplicates,return=representation"},keep));
   const sua=(b,u)=>rest("PATCH","vault?select=updated_at&id=eq."+p.id+"&updated_at=eq."+encodeURIComponent(u),{blob:b},tra,keep);
   if(ghi(await sua(p.blob,base)))return;
@@ -87,6 +87,11 @@ async function day(p,keep){
     const xa=(await rest("GET","vault?select=blob,updated_at&id=eq."+p.id)||[])[0];
     if(!xa)return ghi(await rest("POST","vault?on_conflict=id&select=updated_at",{id:p.id,kind:p.kind,blob:p.blob},{Prefer:"resolution=merge-duplicates,return=representation"}));   /* thiết bị khác đã xóa hẳn */
     let blob=p.blob;
+    if(xa.blob!==p.blob&&p.kind==="settings"&&API.gopCaiDat){   /* cài đặt, dữ liệu gợi ý: gộp chứ không đè */
+      const a=await dec(xa.blob),g=await dec(p.blob),it=timId(p.id),goc=it&&it.goc?JSON.parse(it.goc):null,moi=API.gopCaiDat(a.v,g.v,goc);p.gop=true;blob=await enc({k:g.k,v:moi});
+      if(it){const sau=pend.get(p.id)!==p;it.val=sau?API.gopCaiDat(moi,it.val,g.v):JSON.parse(JSON.stringify(moi));if(sau)queue(it)}
+      if(ghi(await sua(blob,xa.updated_at))){if(it)it.goc=JSON.stringify(moi);if(API.coCaiDat)API.coCaiDat();return}
+      if(it)it.goc=JSON.stringify(a.v);p.blob=blob;continue}
     if(xa.blob!==p.blob&&API.xungDot){const a=await dec(xa.blob),g=await dec(p.blob),moi=await API.xungDot(a.k,a.v,g.v);if(moi){blob=await enc({k:g.k,v:moi});const it=timId(p.id);if(it)it.val=moi}}
     if(ghi(await sua(blob,xa.updated_at)))return}
   throw new Error("Hồ sơ đang được sửa ở thiết bị khác")}
@@ -97,7 +102,7 @@ async function flush1(keep){
   const batch=[...pend.values()];
   try{
     for(const p of batch){
-      if(p.op==="put")await day(p,keep&&p.blob.length<50000);
+      if(p.op==="put"){await day(p,keep&&p.blob.length<50000);if(p.kind==="settings"&&p.goc){const it=timId(p.id);if(it&&!p.gop)it.goc=p.goc}}
       else await rest("DELETE","vault?id=eq."+p.id,undefined,{Prefer:"return=minimal"},keep);
       if(pend.get(p.id)===p||(pend.get(p.id)&&pend.get(p.id).blob===p.blob))pend.delete(p.id);
     }
@@ -117,7 +122,7 @@ const DB={
 async function loadAll(){
   const rows=await rest("GET","vault?select=id,kind,blob,updated_at&kind=neq.keyinfo&order=updated_at.desc");
   items.clear();let bad=0;
-  for(const r of rows||[]){try{const o=await dec(r.blob);items.set(o.k,{k:o.k,kind:r.kind,id:r.id,val:o.v,upd:r.updated_at})}catch(e){bad++}}
+  for(const r of rows||[]){try{const o=await dec(r.blob);items.set(o.k,{k:o.k,kind:r.kind,id:r.id,val:o.v,upd:r.updated_at,goc:r.kind==="settings"?JSON.stringify(o.v):undefined})}catch(e){bad++}}
   if(bad)status(bad+" mục không giải mã được (khóa không khớp)",true)}
 let lastRef=0;
 async function refreshData(){
@@ -128,7 +133,7 @@ async function refreshData(){
     const have=new Map([...items.values()].map(i=>[i.id,i.upd]));
     const need=(list||[]).filter(r=>!pend.has(r.id)&&have.get(r.id)!==r.updated_at).map(r=>r.id);
     if(need.length){const rows=await rest("GET","vault?select=id,kind,blob,updated_at&id=in.("+need.join(",")+")");
-      for(const r of rows||[]){try{const o=await dec(r.blob);for(const [k,it] of [...items])if(it.id===r.id&&k!==o.k)items.delete(k);items.set(o.k,{k:o.k,kind:r.kind,id:r.id,val:o.v,upd:r.updated_at})}catch(e){}}}
+      for(const r of rows||[]){try{const o=await dec(r.blob);for(const [k,it] of [...items])if(it.id===r.id&&k!==o.k)items.delete(k);items.set(o.k,{k:o.k,kind:r.kind,id:r.id,val:o.v,upd:r.updated_at,goc:r.kind==="settings"?JSON.stringify(o.v):undefined});if(r.kind==="settings"&&API.coCaiDat)API.coCaiDat()}catch(e){}}}
   }catch(e){}}
 
 /* ---------- giao diện đăng nhập ---------- */

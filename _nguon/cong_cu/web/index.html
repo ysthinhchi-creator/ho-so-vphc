@@ -658,6 +658,7 @@ html body :is(.card,.impcard){border:1px solid #e9c2c6!important;border-radius:1
 .moc{display:flex;justify-content:space-between;gap:6px}.moc button{border:0;background:none;font:600 12px/1.25 inherit;font-family:inherit;color:#3a1017;cursor:pointer;padding:2px 4px;border-radius:6px;text-align:center}.moc button:first-child{text-align:left}.moc button:last-child{text-align:right}.moc small{display:block;font-weight:400;color:var(--mut)}.moc button:hover,.moc button.on{background:#fdecee;color:#ba0c2f}
 .tts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tt1{border:1px solid #dcc9cb;background:#fff;border-radius:16px;padding:5px 11px;font:600 12px/1.3 inherit;font-family:inherit;color:#4d4650;cursor:pointer;text-align:left}.tt1:hover{border-color:#ba0c2f}
 .tt1.up.on{background:#fde0de;border-color:#c0392b;color:#8f1710}.tt1.down.on{background:#def2e4;border-color:#2c8a4d;color:#175c2e}.tt1.mo{border-style:dashed;border-color:#ba0c2f}.tt1.khac{border-color:transparent;color:#ba0c2f}
+@media(max-width:820px){html body #qbar,html body #left .card:has(.behs)>:not(.body):not(h3){display:none!important}}
 html body .ttask .chip.on{background:#ba0c2f!important;color:#fff!important;border-color:#8f0d1f!important}
 .mdk{margin-top:11px}.mdk>b{display:block;font-size:12.5px;margin-bottom:3px}.mdk .ko{color:var(--mut);font-size:12px}
 .md{display:flex;gap:8px;align-items:flex-start;padding:5px 7px;margin:0 -7px;border-radius:8px;cursor:pointer;font-size:12.5px;line-height:1.4;color:var(--mut)}.md input{margin:2px 0 0;accent-color:#ba0c2f;flex:none}.md.on{color:var(--ink)}.md:hover{background:#fdf3f4}.md.hoi{background:#fff8e8}.md small{display:block;color:#8a5a14;font-size:11.5px}
@@ -1110,7 +1111,8 @@ const TQ_WARN="Không có trong thư viện hành vi thuộc thẩm quyền xử
    q: quyền áp dụng hình thức bổ sung — t tước giấy phép, d đình chỉ, x trục xuất. */
 const M=n=>n*1000000;
 const AUTH={
-  "106/2025":{ref:"khoản 5 Điều 31 NĐ 106/2025, sửa bởi NĐ 69/2026",q:["d","td"],f:()=>[40,50,"phòng cháy, chữa cháy"]},
+  "106/2025":{ref:"khoản 5 Điều 31 NĐ 106/2025, sửa bởi NĐ 69/2026",q:["d","td"],f:()=>[40,50,"phòng cháy, chữa cháy"],
+    cu:{truoc:"2026-04-20",ref:"khoản 4, 5 Điều 31 NĐ 106/2025, mức áp dụng trước 20/4/2026",q:["td","td"],f:()=>[10,25,"phòng cháy, chữa cháy"]}},
   "282/2025":{ref:"khoản 5 Điều 55 NĐ 282/2025",q:["td","tdx"],f:d=>d>=37&&d<=53?[24,30,"phòng, chống bạo lực gia đình"]:d>=30&&d<=36?[60,75,"phòng, chống tệ nạn xã hội"]:d>=8&&d<=29?[32,40,"an ninh, trật tự, an toàn xã hội"]:null},
   "283/2026":{ref:"khoản 5 Điều 58 NĐ 283/2026",q:["d","dx"],f:d=>d>=49&&d<=53?[80,100,"người lao động đi làm việc ở nước ngoài"]:d>=8&&d<=48?[60,75,"lao động, bảo hiểm xã hội"]:null},
   "87/2026":{ref:"khoản 5 Điều 86 NĐ 87/2026",q:["td","td"],f:d=>d>=49&&d<=81?[80,100,"quảng cáo"]:d>=11&&d<=48?[40,50,"văn hóa"]:null},
@@ -1120,10 +1122,48 @@ const AUTH={
   "330/2026":{ref:"khoản 3 Điều 72 NĐ 330/2026",org:true,q:["td","tdx"],f:d=>d>=39&&d<=71?[2400,3000,"bảo vệ dữ liệu cá nhân"]:[160,200,"an ninh mạng"]}
 };
 const CAP_TEN=["Chưa xác định","Trưởng phòng CSQLHC về TTXH","Giám đốc Công an cấp tỉnh","Cấp trên Giám đốc Công an cấp tỉnh"];
+/* ---- chọn luật theo ngày vi phạm: ngày có hiệu lực của từng nghị định; vi phạm đã kết thúc trước ngày này thì áp dụng quy định cũ (điều khoản chuyển tiếp) ---- */
+const MOC={"106/2025":"2025-07-01","174/2026":"2026-07-01","282/2025":"2025-12-15","283/2026":"2026-09-10","330/2026":"2026-08-19","341/2025":"2026-02-15","87/2026":"2026-05-15","90/2026":"2026-05-15"};
+const MOCSD={"69/2026":"2026-04-20","347/2026":"2026-09-15"};
+function ngayKT(b){const V=S.values,x=toDate(b.lan);if(x)return x;const D=[...String(V.thoi_gian_vp||"").matchAll(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})|(\d{1,2}) tháng (\d{1,2}) năm (\d{4})/g)].map(m=>toDate(m[0])).filter(Boolean);
+  return D.length?new Date(Math.max(...D)):toDate(V.kt_ngay)}
+function mocLuat(b){const d=ngayKT(b),q=String(b.quy_dinh||"");if(!d)return "";const e=libOf(b),so=Object.keys(MOC).find(k=>q.includes(k+"/NĐ-CP"));if(!so)return "";
+  const m=toDate(so==="282/2025"&&e&&+e.dieu===14?"2026-01-01":MOC[so]);
+  if(d<m)return "vi phạm kết thúc ngày "+dmy(d)+", trước khi NĐ "+so+" có hiệu lực ("+dmy(m)+"): phải áp dụng nghị định cũ, thư viện chưa có";
+  for(const k in MOCSD){const t=toDate(MOCSD[k]);if(q.includes(k+"/NĐ-CP")&&d<t)return "vi phạm kết thúc ngày "+dmy(d)+", trước khi NĐ "+k+" sửa điều khoản này ("+dmy(t)+"): phải áp dụng nội dung trước khi sửa"}
+  return ""}
+/* ---- hành vi đã lưu khác với luật hiện hành (khung phạt, cách tính cho tổ chức, quyền giải trình) ---- */
+function lechLuat(b){if(!LIB.length||b.tq==="ngoai"||mocLuat(b))return null;let e=libOf(b);if(!e){const c=LIB.filter(x=>x.quy_dinh===b.quy_dinh);if(c.length===1)e=c[0]}
+  if(!e)return {e:null,t:"điều khoản này không còn trong thư viện luật hiện hành, cần chọn lại"};
+  const k=(f,o)=>f?rangeOf({fine_org:o},f).map(vnd).join(" – "):"không phạt tiền",c=k(b.fine,b.fine_org),m=k(e.fine,e.fine_org);
+  if(c!==m)return {e,t:"khung phạt đang lưu "+c+", đúng là "+m};
+  if(b.hanh_vi!==e.hanh_vi)return {e,t:"nội dung hành vi đã được sửa đổi"};
+  if(b.gtF!==undefined&&!!b.gtF!==!!e.gt)return {e,t:"quyền giải trình tính theo dữ liệu cũ"};
+  return null}
+/* kiểm một hồ sơ (kể cả hồ sơ không mở): mượn tạm S, chạy xong trả lại ngay */
+function kiemHS(st){const giu={...S},doi=o=>{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o)},L=[];
+  try{doi({...st,values:st.values||{},behs:st.behs||[]});
+    S.behs.forEach((b,i)=>{const n=S.behs.length>1?"Hành vi "+(i+1)+": ":"",l=lechLuat(b),m=mocLuat(b),hoa=t=>n?t:t.replace(/^./,c=>c.toUpperCase());if(l)L.push({i,sua:!!l.e,t:hoa(n+l.t)});
+      else if(b.fine&&b.amount){const [lo,hi]=behRange(b);if(b.amount<lo||b.amount>hi)L.push({i,t:hoa(n+"tiền phạt "+vnd(b.amount)+" ngoài khung "+vnd(lo)+" – "+vnd(hi))})}
+      if(m)L.push({i,t:hoa(n+m)})});
+    const c=S.behs.length?thamCaVu():{cap:0},ky=fold((S.values.qd_thamquyen||"")+" "+(S.values.nguoi_ky_chucvu||""));
+    if(c.cap>1&&/truong phong/.test(ky)&&!/giam doc/.test(ky))L.push({t:"Người ký là Trưởng phòng nhưng thẩm quyền thuộc "+CAP_TEN[c.cap]})}
+  finally{doi(giu)}
+  return L}
+function suaTheoLuat(){let n=0;(S.behs||[]).forEach(b=>{const l=lechLuat(b);if(!l||!l.e)return;const e=l.e;
+    Object.assign(b,{hanh_vi:e.hanh_vi,fine:e.fine||null,fine_org:!!e.fine_org,gtF:!!e.gt,fine_note:e.fine_note||"",luu_y_tq:e.luu_y_tq||"",canh_cao:!!e.canh_cao});
+    if(b.fine){const [lo,hi]=behRange(b);if(!b.amount||b.amount<lo||b.amount>hi)b.auto=true}else b.amount=0;n++});
+  if(n){composeBeh();renderLeft();refreshPreview();save_draft();RA=RA.filter(x=>x.c.name!==S.caseFile);veChuong()}return n}
+/* mở hồ sơ cũ: báo ngay nếu lệch, sửa bằng một nút */
+function hoiSua(){if(!LIB.length||!(S.behs||[]).length)return;const L=kiemHS(S);if(!L.length)return;const co=L.some(x=>x.sua),ra=STT.indexOf(S.status)>=2;
+  modal(h("h2",{},"Hồ sơ này cần xem lại"),h("div",{class:"nhl"},L.map(x=>h("div",{class:"nh "+(x.sua?"qua":"nay")},h("div",{class:"nhm"},h("span",{},x.t+"."))))),
+    ra?h("p",{class:"s"},"Quyết định đã ban hành: sửa ở đây chỉ đổi dữ liệu và bản in, không thay cho việc sửa đổi, đính chính hoặc hủy quyết định."):null,
+    h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},co?"Để sau":"Đã hiểu"),co?h("button",{class:"btn pri",onclick:()=>{const cu=(S.behs||[]).reduce((s,b)=>s+(b.amount||0),0);suaTheoLuat();const moi=S.behs.reduce((s,b)=>s+(b.amount||0),0);closeModal();toast("Đã sửa theo luật hiện hành"+(cu!==moi?": "+vnd(cu)+" → "+vnd(moi):"")+". Bấm Lưu để giữ.",7000)}},"Sửa theo luật hiện hành"):null))}
 function authOf(b){
   const e=libOf(b);if(!e||!e.doc)return null;
   const key=Object.keys(AUTH).find(k=>String(e.doc.so||"").startsWith(k));if(!key)return null;
-  const a=AUTH[key],r=a.f(+e.dieu);if(!r)return null;
+  let a=AUTH[key];{const d=ngayKT(b);if(a.cu&&d&&d<toDate(a.cu.truoc))a=a.cu}
+  const r=a.f(+e.dieu);if(!r)return null;
   const k=a.org?(orgK()===2?1:0.5):orgK();return {tp:M(r[0])*k,gd:M(r[1])*k,lv:r[2],ref:a.ref,q:a.q,kp:a.kp}}
 /* Điều 52 Luật XLVPHC: thẩm quyền xác định theo MỨC TỐI ĐA CỦA KHUNG từng hành vi (khoản 2) và theo từng hình thức, biện pháp áp dụng; một hành vi vượt thì chuyển cả vụ (điểm b khoản 4) */
 function thamQuyen(b){
@@ -1138,8 +1178,22 @@ function thamCaVu(){const T=(S.behs||[]).map(thamQuyen);return {cap:Math.max(0,.
 function authCheck(b){const t=thamQuyen(b);if(!t.a)return null;
   if(t.cap===1)return {level:"ok",text:"Trong thẩm quyền "+CAP_TEN[1]+" (đến "+vnd(t.a.tp)+", "+t.a.ref+")."};
   return {level:"over",text:t.ly.join("; ")+". "+(t.cap===2?"Chuyển Giám đốc Công an cấp tỉnh ra quyết định":"Chuyển người có thẩm quyền cao hơn")+" cho cả vụ (khoản 2, điểm b khoản 4 Điều 52 Luật XLVPHC; "+t.a.ref+")."}}
-/* ---- thời hạn ---- (ngày làm việc: chỉ bỏ thứ bảy, chủ nhật; chưa trừ ngày lễ, Tết nên luôn nhắc sớm hơn hoặc bằng hạn thật) */
-const themNLV=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);const w=x.getDay();if(w&&w!==6)n--}return x};
+/* ---- thời hạn ---- (ngày làm việc: bỏ thứ bảy, chủ nhật và ngày nghỉ lễ, Tết của công chức; người dùng sửa được danh sách từng năm) */
+/* 2026: nghỉ hoán đổi 02/01 (làm bù 10/01), 31/8 (làm bù 22/8); 24/11 theo văn bản 10065/VPCP-KGVX. 2027: Tết và 02/9 theo thông báo của Bộ Nội vụ; Giỗ Tổ 10/3 âm lịch, 01/5 trùng thứ bảy nghỉ bù 03/5 */
+const NGHI0={2026:["01/01","02/01","16/02","17/02","18/02","19/02","20/02","27/04","30/04","01/05","31/08","01/09","02/09","24/11"],
+  2027:["01/01","04/02","05/02","08/02","09/02","10/02","16/04","30/04","03/05","02/09","03/09","24/11"]};
+const LAMBU=["10/01/2026","22/08/2026"];
+const nghiNam=y=>((SET&&SET.nghi)||{})[y]||NGHI0[y]||null;
+const laNghi=d=>{const t=dmy(d),w=d.getDay();if((!w||w===6)&&!LAMBU.includes(t))return true;return (nghiNam(d.getFullYear())||[]).includes(t.slice(0,5))};
+const themNLV=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);if(!laNghi(x))n--}return x};
+function nghiSua(){const y0=new Date().getFullYear(),nam=[y0,y0+1],o={};
+  modal(h("h2",{},"Ngày nghỉ lễ, Tết"),h("p",{class:"s"},"Ngày nghỉ rơi vào thứ hai đến thứ sáu, dạng ngày/tháng, cách nhau dấu phẩy. Các ngày này không tính vào hạn theo ngày làm việc."),
+    ...nam.map(y=>{const t=o[y]=h("textarea",{rows:3,style:"width:100%;font:inherit;padding:8px;border:1px solid #dfd6d4;border-radius:8px;box-sizing:border-box"});t.value=(nghiNam(y)||[]).join(", ");return h("div",{class:"f"},h("label",{},"Năm "+y+(nghiNam(y)?"":" (chưa có)")),t)}),
+    h("div",{class:"mf"},h("button",{class:"btn",onclick:()=>{SET.nghi={};api("/api/settings",{nghi:{}}).catch(()=>{});closeModal();moNhac();toast("Đã về danh sách có sẵn",2000)}},"Về mặc định"),
+      h("button",{class:"btn pri",onclick:()=>{const m=Object.assign({},SET.nghi||{});for(const y of nam){const L=o[y].value.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean),r=[];
+        for(const x of L){const k=x.match(/^(\d{1,2})[\/.\-](\d{1,2})$/),d=k&&new Date(y,k[2]-1,+k[1]);if(!d||d.getMonth()!==k[2]-1)return err("Ngày không đúng: "+x+" ("+y+")");r.push(dmy(d).slice(0,5))}
+        if(r.length&&r.join()!==(NGHI0[y]||[]).join())m[y]=r;else delete m[y]}
+        SET.nghi=m;api("/api/settings",{nghi:m}).catch(()=>{});closeModal();moNhac();renderLeft();toast("Đã lưu ngày nghỉ",2000)}},"Lưu")))}
 const themNgay=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const homNay=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const conNgay=d=>Math.round((d-homNay())/864e5);
@@ -1150,13 +1204,14 @@ function ketLuan(){
   const B=S.behs||[],V=S.values,sum=B.reduce((s,b)=>s+(b.amount||0),0),c=thamCaVu(),gt=B.some(b=>b.gt==="co"),bb=toDate(V.vphc_ngay),cho=B.reduce((s,b)=>s+choChon(b).length,0);
   const o=(ten,gia,phu,cls)=>h("div",{class:"klo "+(cls||"")},h("small",{},ten),h("b",{},gia),phu?h("span",{},phu):null);
   const han=bb?hanRaQD(bb,c.cap,coXacMinh()):null;
-  const ly=[];if(c.cap>1)c.T.forEach((t,i)=>{if(t.cap>1)ly.push((B.length>1?"Hành vi "+(i+1)+": ":"")+t.ly.join("; "))});
+  const ly=[],lech=B.some(b=>{const l=lechLuat(b);return l&&l.e});B.forEach((b,i)=>{const n=B.length>1?"Hành vi "+(i+1)+": ":"",l=lechLuat(b),m=mocLuat(b);if(l)ly.push(n+l.t);if(m)ly.push(n+m)});if(c.cap>1)c.T.forEach((t,i)=>{if(t.cap>1)ly.push((B.length>1?"Hành vi "+(i+1)+": ":"")+t.ly.join("; "))});
   return h("div",{class:"kl"},
     o("Tổng tiền phạt",sum?vnd(sum):"Chưa có",B.length>1?B.length+" hành vi, cộng thành một quyết định":null,"to"),
     o("Người ra quyết định",CAP_TEN[c.cap],c.cap>1?(B.length>1?"Chuyển cả vụ, Điều 52":"Theo Điều 52"):c.thieu?"Có hành vi chưa rõ thẩm quyền":null,c.cap===1&&!c.thieu?"tot":c.cap===3?"xau":"nhac"),
     o("Giải trình",gt?"Được giải trình":"Không",gt&&bb?"Văn bản: đến "+dmy(themNLV(bb,5)):null),
     o("Hạn ra quyết định",han?dmy(han.han):"Chưa có ngày",han?han.ghi:"Nhập ngày lập biên bản vi phạm"),
-    ly.length?h("div",{class:"klg"},ly.map(x=>h("div",{},x+"."))):null,
+    ly.length?h("div",{class:"klg"},ly.map(x=>h("div",{},x.replace(/^./,c=>c.toUpperCase())+"."))):null,
+    lech?h("button",{type:"button",class:"klh",onclick:()=>{suaTheoLuat();toast("Đã sửa theo luật hiện hành",2500)}},"Sửa theo luật hiện hành"):null,
     gt&&bb?h("label",{class:"klc2"},h("input",{type:"checkbox",checked:S.gtYeuCau===true,onchange:e=>{S.gtYeuCau=e.target.checked;save_draft();behRefresh()}}),"Có yêu cầu giải trình (hạn thành 01 tháng)"):null,
     cho?h("button",{type:"button",class:"klh",onclick:()=>{const x=document.querySelector(".md.hoi");if(x)x.scrollIntoView({block:"center",behavior:"smooth"})}},cho+" biện pháp có điều kiện cần bạn chọn"):null)}
 function behList(){
@@ -2150,7 +2205,7 @@ function ask(title,label,def){return new Promise(res=>{
   const inp=h("input",{type:"text",style:"width:100%;padding:9px 11px;border:1px solid #dfd6d4;border-radius:8px;font:inherit"});inp.value=def||"";
   modal(h("h2",{},title),h("p",{class:"s",style:"white-space:pre-line"},label),inp,h("div",{class:"mf"},h("button",{class:"btn",onclick:()=>{closeModal();res(null)}},"Huỷ"),h("button",{class:"btn pri",onclick:()=>{closeModal();res(inp.value.trim())}},"OK")));
   setTimeout(()=>inp.focus(),50);inp.addEventListener("keydown",e=>{if(e.key==="Enter"){closeModal();res(inp.value.trim())}})})}
-function modal(...c){const m=$("#modal");m.innerHTML="";m.append(...c);$("#mask").classList.add("show")}
+function modal(...c){const m=$("#modal");m.innerHTML="";m.append(...c.flat().filter(x=>x!=null&&x!==false));$("#mask").classList.add("show")}
 function closeModal(){$("#mask").classList.remove("show")}
 $("#mask").addEventListener("mousedown",e=>{if(e.target.id==="mask")closeModal()});
 
@@ -2418,7 +2473,7 @@ $("#bNew").onclick=async()=>{
 async function openCase(c,d){
   if(hasWork()&&S.caseFile!==c.name){await saveCaseQuiet(false)}      /* đang làm dở thì tự lưu trước khi chuyển sang hồ sơ khác */
   const r=await api("/api/load_case",{name:c.name});undoReset();delete S.status;delete S.giao;delete S.gtYeuCau;Object.assign(S,r.state);S.edits=S.edits||{};S.caseFile=c.name;
-  $("#caseTitle").value=r.title||c.title||"";S.title=$("#caseTitle").value;ASK=asSig();d.classList.remove("show");renderLeft();refreshPreview();save_draft();toast("Đã mở: "+c.title)}
+  $("#caseTitle").value=r.title||c.title||"";S.title=$("#caseTitle").value;ASK=asSig();d.classList.remove("show");renderLeft();refreshPreview();save_draft();toast("Đã mở: "+c.title);hoiSua()}
 /* ---- chỉ báo trạng thái lưu ---- */
 function syncInd(){const el=$("#sync");if(!el)return;const V=window.VPHC_VAULT;let t,c;
   if(V&&V.sync){const s=V.sync();if(!s.online||s.bad){t="Chưa lưu lên máy chủ";c="#f2994a"}else if(s.pending){t="Đang lưu…";c="#f2c94c"}else{t="Đã lưu lên máy chủ";c="#6fcf97"}}
@@ -2529,15 +2584,28 @@ function viecCua(c){
   return null}
 function nhacDS(){return (SET.cases||[]).map(c=>{const v=viecCua(c);return v?Object.assign(v,{c,con:conNgay(v.han)}):null}).filter(x=>x&&x.con>=-30&&x.con<=3).sort((a,b)=>a.con-b.con)}
 const conTxt=n=>n<0?"Quá "+(-n)+" ngày":n===0?"Hôm nay":"Còn "+n+" ngày";
-function veChuong(){const b=$("#bNhac");if(!b)return;let n=0;try{n=nhacDS().length}catch(e){}const x=$("#nhacN");x.textContent=n;x.style.display=n?"inline-block":"none";b.classList.toggle("co",!!n)}
+function veChuong(){const b=$("#bNhac");if(!b)return;let n=0;try{n=nhacDS().length+RA.length+cbMoi().length}catch(e){}const x=$("#nhacN");x.textContent=n;x.style.display=n?"inline-block":"none";b.classList.toggle("co",!!n)}
 function moNhac(){const L=nhacDS();
   modal(h("h2",{},"Việc sắp đến hạn"),
     L.length?h("div",{class:"nhl"},L.map(x=>h("div",{class:"nh "+(x.con<0?"qua":x.con===0?"nay":"")},h("b",{class:"nhc"},conTxt(x.con)),
       h("div",{class:"nhm"},h("b",{},x.viec),h("span",{},x.c.title),h("small",{},"Hạn "+dmy(x.han)+" · "+x.can)),
       h("button",{class:"btn sm",onclick:()=>{closeModal();openCase(x.c,$("#caseDrop"))}},"Mở"),
       h("button",{class:"btn sm pri",title:"Chuyển sang: "+STT[x.ke],onclick:async()=>{try{if(await setStatus(x.c,STT[x.ke])!==false){veChuong();moNhac()}}catch(e){err(e.message)}}},"Đã làm")))):h("p",{class:"s"},"Không có việc nào đến hạn trong 3 ngày tới."),
-    h("p",{class:"s"},"Tính theo ngày làm việc thứ hai đến thứ sáu, chưa trừ ngày lễ, Tết. Chỉ nhắc hồ sơ đã lưu."),
+    RA.length?h("div",{class:"nhl"},h("b",{},"Hồ sơ cần xem lại"),RA.map(x=>h("div",{class:"nh qua"},h("div",{class:"nhm"},h("b",{},x.c.title),h("span",{},x.L[0].t),x.L.length>1?h("small",{},"và "+(x.L.length-1)+" điểm khác"):null),h("button",{class:"btn sm",onclick:()=>{closeModal();openCase(x.c,$("#caseDrop"))}},"Mở")))):null,
+    cbMoi().length?h("div",{class:"nhl"},h("b",{},"Luật có thay đổi cần đối chiếu"),cbMoi().map(x=>h("div",{class:"nh nay"},h("div",{class:"nhm"},h("span",{},x.noi_dung),x.link&&/^https:/.test(x.link)?h("a",{href:x.link,target:"_blank",rel:"noopener"},"Xem văn bản"):null),h("button",{class:"btn sm",onclick:()=>{try{localStorage.setItem("vphc_cb",JSON.stringify([...cbXem(),x.id].slice(-60)))}catch(e){}veChuong();moNhac()}},"Đã xem")))):null,
+    h("p",{class:"s"},"Đã trừ thứ bảy, chủ nhật và ngày nghỉ lễ, Tết"+(nghiNam(new Date().getFullYear()+1)?"":" (chưa có lịch nghỉ năm "+(new Date().getFullYear()+1)+")")+". Chỉ nhắc hồ sơ đã lưu. ",h("a",{href:"#",onclick:e=>{e.preventDefault();nghiSua()}},"Sửa ngày nghỉ")),
     h("div",{class:"mf"},h("button",{class:"btn",onclick:()=>openLog()},"Sổ theo dõi"),h("button",{class:"btn pri",onclick:closeModal},"Đóng")))}
+/* ---- cảnh báo thay đổi luật + rà hồ sơ đã lưu ---- */
+/* bản web gọi khi thiết bị khác vừa thêm dữ liệu gợi ý */
+window.__setDoc=k=>SET[k];window.__setGhi=(k,v)=>{SET[k]=v};
+let RA=[],CANHBAO={muc:[]};
+const cbXem=()=>{try{return JSON.parse(localStorage.getItem("vphc_cb")||"[]")}catch(e){return[]}};
+const cbMoi=()=>{const x=cbXem();return (CANHBAO.muc||[]).filter(m=>!x.includes(m.id))};
+/* so từng hồ sơ đã lưu với luật hiện tại; chỉ đọc, không sửa gì */
+async function raHoSo(){if(!LIB.length)return;const L=[];
+  for(const c of (SET.cases||[]).filter(c=>c.nbeh!==0).slice(0,300)){try{const r=await api("/api/load_case",{name:c.name}),k=kiemHS(r.state);if(k.length)L.push({c,L:k})}catch(e){}}
+  RA=L;veChuong();
+  try{const k="vphc_ra",t=L.map(x=>x.c.name).sort().join("|");if(L.length&&localStorage.getItem(k)!==t&&!$("#mask").classList.contains("show")){localStorage.setItem(k,t);moNhac()}}catch(e){}}
 function nhacDauNgay(){veChuong();try{const k="vphc_nhac",t=dmy(new Date());if(localStorage.getItem(k)===t)return;if(nhacDS().some(x=>x.con<=0)&&!$("#mask").classList.contains("show")){localStorage.setItem(k,t);moNhac()}}catch(e){}}
 /* ---- dùng chung trong đội: chỉ gửi khi người dùng bấm; hồ sơ không bao giờ được gửi ---- */
 const DC_LOAI=[["to","Tổ công tác"],["diaban","Kho địa bàn"],["abbr","Gõ tắt"]];
@@ -2801,7 +2869,7 @@ async function installApp(){
     h("p",{class:"s"},"Sau khi cài, công cụ mở như một ứng dụng riêng, vào nhanh và dùng được cả khi không có mạng."),
     h("div",{class:"mf"},h("button",{class:"btn pri",onclick:closeModal},"Đã hiểu")))}
 $("#bMore").onclick=e=>{const web=!!(PHINFO&&PHINFO.web);
-  popMenu(e.currentTarget,[innerWidth>1000?null:["plus","Hồ sơ mới",()=>$("#bNew").click()],innerWidth>1000?null:["folder-open","Mở hồ sơ (tìm theo tên, ngày, trạng thái)…",()=>$("#bOpen").click()],
+  popMenu(e.currentTarget,[innerWidth>820||$("#tUndo").classList.contains("dis")?null:["undo","Hoàn tác thao tác vừa rồi",()=>undo()],innerWidth>1000?null:["plus","Hồ sơ mới",()=>$("#bNew").click()],innerWidth>1000?null:["folder-open","Mở hồ sơ (tìm theo tên, ngày, trạng thái)…",()=>$("#bOpen").click()],
     ["clipboard","Sổ theo dõi, báo cáo",()=>openLog()],innerWidth>1000?null:["bell","Việc sắp đến hạn",()=>moNhac()],
     [null,"Bộ hồ sơ theo ngành nghề…",kitsOpen],["clipboard","Nhập nhiều hồ sơ từ Excel",xlOpen],
     /* hai chế độ thử nghiệm không còn mời bật; chỉ hiện nút quay về nếu máy đang bật sẵn */
@@ -2839,7 +2907,7 @@ function legalIssues(){
   const V=S.values,out=[],B=S.behs||[],has=k=>String(V[k]||"").trim();
   B.forEach((b,i)=>{const o=docOf(b),n="Hành vi "+(i+1)+": ";
     if(o&&SUPERSEDED.includes(o.so))out.push({k:null,t:n+"Nghị định "+o.so+" đã hết hiệu lực, không dùng làm căn cứ xử phạt"});
-    else if(o&&o.doc&&!/^Còn hiệu lực/i.test(o.doc.hieu_luc||"")&&(o.doc.sua_doi||[]).length)out.push({k:null,t:n+"Nghị định "+o.so+" "+o.doc.hieu_luc.toLowerCase()+" (sửa đổi bởi "+o.doc.sua_doi.map(x=>x.split(" ")[0]).join(", ")+") — đối chiếu điều khoản đã dẫn"});
+    {const l=lechLuat(b),m=mocLuat(b);if(l)out.push({k:null,t:n+l.t});if(m)out.push({k:"thoi_gian_vp",t:n+m})}
     {const n0=choChon(b).length;if(n0)out.push({k:null,t:n+"còn "+n0+" biện pháp có điều kiện chưa chọn áp dụng hay không"})}
     if(b.fine&&b.amount){const [lo,hi]=behRange(b),r=ttCalc(lo,hi,behNet(b));if(b.amount>=lo&&b.amount<=hi&&(b.amount<r.range[0]-1||b.amount>r.range[1]+1))out.push({k:null,t:n+"mức phạt "+vnd(b.amount)+" lệch với tình tiết ("+r.why+")"});
       if(b.amount<lo||b.amount>hi)out.push({k:null,t:n+"mức phạt "+vnd(b.amount)+" nằm ngoài khung "+vnd(lo)+" – "+vnd(hi)})}});
@@ -3042,7 +3110,7 @@ $("#left").addEventListener("focusin",e=>{const f=e.target.closest&&e.target.clo
     const m=await api("/api/meta");META=m.meta;SET=m.settings;CSS=m.css;OUTROOT=m.outRoot;SET.presets=SET.presets||[];SET.cases=m.cases||[];window.__draft=m.draft;
   }catch(e){$("#pv").innerHTML='<div class="empty"><b>Không kết nối được máy chủ.</b><br>Hãy mở lại bằng file “MỞ CÔNG CỤ” và không đóng cửa sổ đen.</div>';return}
   phLoad().then(hsBuild);
-  api("/api/library").then(r=>{libLoad(r.docs);if(typeof LIBREADY==="function")LIBREADY()}).catch(e=>err("Không nạp được thư viện hành vi: "+e.message));
+  api("/api/library").then(r=>{libLoad(r.docs);CANHBAO=r.canh_bao||{muc:[]};veChuong();setTimeout(()=>{if((S.behs||[]).length)behRefresh();raHoSo()},3500);if(typeof LIBREADY==="function")LIBREADY()}).catch(e=>err("Không nạp được thư viện hành vi: "+e.message));
   if(META.forms.some(f=>f.status==="doc")){
     toast("Đang chuyển mẫu .doc cũ sang .docx bằng Word (khoảng 10–20 giây)…",30000);
     try{const r=await api("/api/convert",{});const bad=r.results.filter(x=>!x.ok);
