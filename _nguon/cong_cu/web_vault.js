@@ -161,7 +161,7 @@ const CSS=`#va{position:fixed;inset:0;z-index:10001;background:radial-gradient(9
 #va .ds{max-height:46vh;overflow:auto}#va .tk{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:10px;padding:9px 12px;margin-bottom:8px}#va .tk.cho{border:1px solid #ba0c2f}#va .tk small{display:block;color:#6b6570;margin-top:2px}#va .tk button{flex:none}
 #va-stat{position:fixed;left:10px;bottom:10px;z-index:60;background:#291f1c;color:#fff;padding:7px 12px;border-radius:9px;font:13px Inter,"Segoe UI",system-ui,sans-serif;display:none;box-shadow:0 6px 18px #0005}
 #va-stat.err{background:#ba0c2f}
-@media(max-width:820px){#va-stat{bottom:70px}#va .hd svg{width:64px;height:64px}#va .c{padding-top:22px;padding-bottom:22px}}`;
+@media(max-width:820px){#va-stat{bottom:calc(86px + env(safe-area-inset-bottom))}#va .hd svg{width:64px;height:64px}#va .c{padding-top:22px;padding-bottom:22px}}`;
 const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2 58 11v20c0 17-11 28-26 33C17 59 6 48 6 31V11z" fill="#f5c542"/><path d="M32 7 53 14.5V31c0 13-8 22-21 27C19 53 11 44 11 31V14.5z" fill="#8e1b1b"/><path d="M32 15 35.9 24 45.7 25 38.3 31.5 40.5 41.1 32 36.1 23.5 41.1 25.7 31.5 18.3 25 28.1 24z" fill="#f5c542"/><path d="M19 46q7-4 13 1 6-5 13-1" stroke="#f5c542" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
 let ov=null;
 function pane(html){if(!document.getElementById("va-css")){const s=document.createElement("style");s.id="va-css";s.textContent=CSS;document.head.append(s)}
