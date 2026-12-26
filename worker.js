@@ -12,7 +12,7 @@ const ready=(async()=>{
   say("Nạp biểu mẫu…");
   const pack=await (await fetch("pack.zip")).arrayBuffer();
   py.unpackArchive(pack,"zip",{extractDir:"/"});
-  py.runPython("import sys\nsys.path.insert(0,'/app')\nimport webapi");
+  py.runPython("import sys\nsys.path.insert(0,'/app')\nimport webapi\nwebapi.meta('')");
   say("Sẵn sàng");
 })();
 onmessage=async e=>{

@@ -2174,7 +2174,10 @@
 "dieu": 26,
 "dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
 "khoan": "1",
-"fine": null,
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
 "canh_cao": false,
 "khac_phuc": "",
 "bo_sung": "",
@@ -2188,7 +2191,10 @@
 "dieu": 26,
 "dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
 "khoan": "1",
-"fine": null,
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
 "canh_cao": false,
 "khac_phuc": "",
 "bo_sung": "",
@@ -2202,7 +2208,10 @@
 "dieu": 26,
 "dieu_ten": "Vi phạm quy định về xây dựng, phê duyệt và thực tập phương án chữa cháy, cứu nạn, cứu hộ",
 "khoan": "1",
-"fine": null,
+"fine": {
+"min": "3.000.000",
+"max": "5.000.000"
+},
 "canh_cao": false,
 "khac_phuc": "",
 "bo_sung": "",

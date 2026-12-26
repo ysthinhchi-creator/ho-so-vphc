@@ -102,7 +102,8 @@ def list_cases():
                             when=time.strftime("%d/%m/%Y %H:%M", time.localtime(p.stat().st_mtime)),
                             status=stt.get("status", ""), tien=sum((b.get("amount") or 0) for b in (stt.get("behs") or [])),
                             ngay=v.get("qd_ngay") or v.get("vphc_ngay") or "", so_bb=v.get("vphc_so", ""), so_qd=v.get("qd_so", ""),
-                            hv=[(b.get("quy_dinh") or "") for b in (stt.get("behs") or [])], ts=int(p.stat().st_mtime * 1000)))
+                            hv=[(b.get("quy_dinh") or "") for b in (stt.get("behs") or [])],
+                            vphc_ngay=v.get("vphc_ngay", ""), qd_ngay=v.get("qd_ngay", ""), giao=stt.get("giao", ""), cap=stt.get("cap") or 0, gtyc=bool(stt.get("gtYeuCau")), ts=int(p.stat().st_mtime * 1000)))
         except Exception:
             pass
     return out

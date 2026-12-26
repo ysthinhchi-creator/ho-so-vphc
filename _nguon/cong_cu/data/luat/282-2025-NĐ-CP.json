@@ -8327,7 +8327,10 @@
 "dieu": 50,
 "dieu_ten": "Vi phạm quy định về tiết lộ, phát tán thông tin về người bị bạo lực gia đình, người báo tin, tố giác hành vi bạo lực gia đình và không công khai bảng giá dịch vụ trợ giúp phòng, chống bạo lực gia đình có thu phí theo quy định của pháp luật",
 "khoan": "2",
-"fine": null,
+"fine": {
+"min": "4.000.000",
+"max": "6.000.000"
+},
 "canh_cao": false,
 "khac_phuc": "",
 "bo_sung": "",

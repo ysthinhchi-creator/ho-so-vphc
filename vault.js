@@ -59,7 +59,7 @@ let DEK=null;
 const enc=async o=>{const iv=rnd(12);return b64(iv)+"."+b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},DEK,te.encode(JSON.stringify(o))))};
 const dec=async s=>{const [i,c]=s.split(".");return JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(i)},DEK,unb64(c))))};
 async function detId(kind){const h=new Uint8Array(await crypto.subtle.digest("SHA-256",te.encode(SESS.uid+":"+kind)));const x=[...h.slice(0,16)].map(b=>b.toString(16).padStart(2,"0")).join("");return x.slice(0,8)+"-"+x.slice(8,12)+"-"+x.slice(12,16)+"-"+x.slice(16,20)+"-"+x.slice(20,32)}
-const kindOf=k=>k==="vphc_settings"?"settings":k==="vphc_draft"?"draft":k.startsWith("vphc_case:")?"case":null;
+const kindOf=k=>k==="vphc_settings"?"settings":k==="vphc_draft"?"draft":/^vphc_(case|ver):/.test(k)?"case":null;
 
 /* ---------- kho dữ liệu trong bộ nhớ + đồng bộ ---------- */
 const items=new Map();            /* khoá logic → {id,kind,val,upd} */
@@ -72,19 +72,36 @@ function status(t,err){let el=document.getElementById("va-stat");if(!el){el=docu
 function queue(it,del){
   chain=chain.then(async()=>{try{
     if(del)pend.set(it.id,{op:"del",id:it.id,kind:it.kind});
-    else pend.set(it.id,{op:"put",id:it.id,kind:it.kind,blob:await enc({k:it.k,v:it.val})});
+    else pend.set(it.id,{op:"put",id:it.id,kind:it.kind,base:it.upd||null,blob:await enc({k:it.k,v:it.val})});
     savePend();schedule(it.kind==="draft"?1500:150)}catch(e){}})}
 function schedule(ms){clearTimeout(timer);timer=setTimeout(flush,ms)}
-async function flush(keep){
+const timId=id=>[...items.values()].find(i=>i.id===id);
+/* đẩy một mục. Hồ sơ chỉ ghi đè khi máy chủ vẫn đang giữ đúng bản mà thiết bị này đã đọc; nếu thiết bị khác vừa sửa thì giữ lại bản đó trước */
+async function day(p,keep){
+  const tra={Prefer:"return=representation"},ghi=r=>{const it=timId(p.id);if(it&&r&&r[0])it.upd=r[0].updated_at;return !!(r&&r[0])};
+  const base=p.kind==="case"&&((timId(p.id)||{}).upd||p.base);
+  if(!base)return ghi(await rest("POST","vault?on_conflict=id&select=updated_at",{id:p.id,kind:p.kind,blob:p.blob},{Prefer:"resolution=merge-duplicates,return=representation"},keep));
+  const sua=(b,u)=>rest("PATCH","vault?select=updated_at&id=eq."+p.id+"&updated_at=eq."+encodeURIComponent(u),{blob:b},tra,keep);
+  if(ghi(await sua(p.blob,base)))return;
+  for(let lan=0;lan<3;lan++){
+    const xa=(await rest("GET","vault?select=blob,updated_at&id=eq."+p.id)||[])[0];
+    if(!xa)return ghi(await rest("POST","vault?on_conflict=id&select=updated_at",{id:p.id,kind:p.kind,blob:p.blob},{Prefer:"resolution=merge-duplicates,return=representation"}));   /* thiết bị khác đã xóa hẳn */
+    let blob=p.blob;
+    if(xa.blob!==p.blob&&API.xungDot){const a=await dec(xa.blob),g=await dec(p.blob),moi=await API.xungDot(a.k,a.v,g.v);if(moi){blob=await enc({k:g.k,v:moi});const it=timId(p.id);if(it)it.val=moi}}
+    if(ghi(await sua(blob,xa.updated_at)))return}
+  throw new Error("Hồ sơ đang được sửa ở thiết bị khác")}
+async function flush(keep){return dangDay||(dangDay=flush1(keep).then(xong=>{dangDay=null;if(xong&&pend.size)schedule(300)}))}
+let dangDay=null;
+async function flush1(keep){
   if(!pend.size||!SESS||!DEK)return;
   const batch=[...pend.values()];
   try{
     for(const p of batch){
-      if(p.op==="put")await rest("POST","vault?on_conflict=id",{id:p.id,kind:p.kind,blob:p.blob},{Prefer:"resolution=merge-duplicates,return=minimal"},keep&&p.blob.length<50000);
+      if(p.op==="put")await day(p,keep&&p.blob.length<50000);
       else await rest("DELETE","vault?id=eq."+p.id,undefined,{Prefer:"return=minimal"},keep);
       if(pend.get(p.id)===p||(pend.get(p.id)&&pend.get(p.id).blob===p.blob))pend.delete(p.id);
     }
-    savePend();bad=false;status(pend.size?"":"Đã lưu vào tài khoản");
+    savePend();bad=false;status(pend.size?"":"Đã lưu vào tài khoản");return true;
   }catch(e){
     if(e.auth){status("Phiên đăng nhập hết hạn — hãy tải lại trang và đăng nhập lại",true);return}
     bad=true;status("Chưa đồng bộ được (mất mạng?) — sẽ tự thử lại",true);clearTimeout(retryT);retryT=setTimeout(()=>flush(),15000)}}
@@ -319,6 +336,8 @@ function gate(){return gated||(gated=(async()=>{
     if(info&&!DEK)await showUnlock(info);
     pane('<h2>Đang tải hồ sơ…</h2><p>Giải mã dữ liệu của bạn trên thiết bị này.</p>');
     await loadAll();
+    for(const p of pend.values()){if(p.op==="del"){for(const [k,it] of [...items])if(it.id===p.id)items.delete(k);continue}   /* thay đổi chưa kịp gửi lần trước: hiện ngay bản đó */
+      try{const o=await dec(p.blob);items.set(o.k,{k:o.k,kind:p.kind,id:p.id,val:o.v,upd:p.base||undefined})}catch(e){}}
     if(pend.size)flush();
     closeOv();
     if(QT)dsTaiKhoan().then(ds=>{const n=(ds||[]).filter(u=>!u.duyet).length;if(n)status("Có "+n+" tài khoản đang khóa / chờ duyệt",true)}).catch(()=>{});
@@ -331,5 +350,8 @@ function gate(){return gated||(gated=(async()=>{
 function bindUI(){const b=document.getElementById("bQuit");if(!b)return;b.title="Tài khoản: "+(SESS&&SESS.email||"");b.onclick=accountModal}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshData();else flush(true)});
 addEventListener("pagehide",()=>flush(true));
-window.VPHC_VAULT={DB,gate,refresh:refreshData,flush:()=>flush(),sync:()=>({pending:pend.size,bad,online:navigator.onLine!==false}),bindUI,logout:()=>logout(),account:accountModal};
+/* phần dùng chung của đội: bảng riêng, chỉ tổ công tác, địa bàn, gõ tắt (không mã hóa đầu cuối để cả đội đọc được) */
+const chung=async()=>Object.fromEntries((await rest("GET","dung_chung?select=loai,data,updated_at")||[]).map(r=>[r.loai,r]));
+const guiChung=(loai,data)=>rest("POST","dung_chung?on_conflict=loai",{loai,data},{Prefer:"resolution=merge-duplicates,return=minimal"});
+const API=window.VPHC_VAULT={chung,guiChung,DB,gate,refresh:refreshData,flush:()=>flush(),sync:()=>({pending:pend.size,bad,online:navigator.onLine!==false}),bindUI,logout:()=>logout(),account:accountModal};
 })();

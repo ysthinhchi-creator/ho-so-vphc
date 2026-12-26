@@ -48,7 +48,21 @@ LUU_Y_TQ = {"341/2025/NĐ-CP": {
 }}
 
 
-ORG_BASE = {"330/2026/NĐ-CP": _muc6, "174/2026/NĐ-CP": _nd174, "341/2025/NĐ-CP": _nd341}
+def _nd87(text):                     # NĐ 87/2026 Điều 6 khoản 2: các khoản, Điều có mức phạt quy định cho tổ chức
+    khoan = {15: {"2", "5", "6", "7"}, 16: {"4", "5", "6", "7"}, 33: {"1", "2", "3", "4"}, 34: {"1", "2", "3", "4"}, 35: {"1", "2", "3", "4"}}
+    diem = {(33, "5"): "b", (34, "5"): "b", (35, "5"): "a"}
+    return lambda e: (e["dieu"] in (57, 58, 59) or str(e["khoan"]) in khoan.get(e["dieu"], ())
+                      or diem.get((e["dieu"], str(e["khoan"]))) == (e.get("diem") or "-"))
+
+
+def _nd283(text):                    # NĐ 283/2026 Điều 7 khoản 1: các khoản, Điều có mức phạt quy định cho tổ chức
+    khoan = {10: {"3"}, 19: {"3", "4", "5", "6"}, 36: {"2", "4"}, 37: {"1"}, 38: {"1", "5", "6", "7", "8"}, 42: {"3"}, 48: {"6", "11"},
+             50: set("12345678"), 52: set("123456"), 53: {"4"}}
+    return lambda e: e["dieu"] in (8, 9, 49) or str(e["khoan"]) in khoan.get(e["dieu"], ())
+
+
+ORG_BASE = {"330/2026/NĐ-CP": _muc6, "174/2026/NĐ-CP": _nd174, "341/2025/NĐ-CP": _nd341,
+            "87/2026/NĐ-CP": _nd87, "283/2026/NĐ-CP": _nd283}
 
 
 def section_range(text, muc):

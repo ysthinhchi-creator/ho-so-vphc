@@ -43,6 +43,14 @@ docs = luat.load_all()
 luat_date = {d["van_ban"]["so"]: d["van_ban"].get("cap_nhat", "") for d in docs}
 print("library.json:", sum(len(d["entries"]) for d in docs), "hành vi")
 
+# danh mục biểu mẫu, ô nhập dựng sẵn: mở lên là thấy ngay giao diện, không phải chờ Python
+import core, render
+_tpl = core.scan_templates(TPL)
+_m = core.meta()
+for _f in _m["forms"]:
+    _f["status"], _f["file"] = _tpl[_f["code"]]["status"], _tpl[_f["code"]]["file"]
+w("meta.json", json.dumps(dict(meta=_m, css=render.PAGE_CSS), ensure_ascii=False))
+
 # ---------------------------------------------------------------- 3. giao diện
 html = (HERE / "web" / "index.html").read_text(encoding="utf-8")
 
@@ -54,6 +62,7 @@ def rep(old, new, count=1):
     html = html.replace(old, new)
 
 
+rep('</span> Đang dựng bản xem trước…</div>', '</span> <span id="pv-cho">Đang mở bộ dựng văn bản… Bạn có thể nhập liệu ngay.</span></div>')
 rep('it.ok&&it.path?h("button",{class:"btn sm",onclick:()=>api("/api/open",{path:it.path})},"Mở"):null,', "null,")
 rep('h("a",{class:"btn sm",style:"text-decoration:none",href:"/download?path="+encodeURIComponent(it.path),download:true},"Tải")',
     'h("button",{class:"btn sm",onclick:()=>window.__dl(it.path)},"Tải")')
@@ -95,20 +104,33 @@ const hm=t=>{const d=new Date(t);return p2(d.getHours())+":"+p2(d.getMinutes())}
 const SEED={defaults:{dia_danh:"Thành phố Hồ Chí Minh",cn_quoctich:"Việt Nam",qd_hieu_luc:"ngày ký",han_nop_phat:"10",ma_co_quan:"0090000918",so_tk_nsnn:"7111.0.1053629",ma_chuong:"009",ma_tieu_muc:"4278"},presets:[],history:[],counters:{}};
 const getSet=()=>jget("vphc_settings",null)||JSON.parse(JSON.stringify(SEED));
 const safe=s=>(String(s||"").replace(/[\\/:*?"<>|]+/g," ").replace(/^[ .]+|[ .]+$/g,"")).slice(0,80)||"Hồ sơ mới";
-const CK="vphc_case:";
+const CK="vphc_case:",VK="vphc_ver:";
+/* --- bản cũ của từng hồ sơ: nén lại, giữ tối đa 10 bản --- */
+const nen=async s=>{if(!window.CompressionStream)return null;const u=new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b)};
+const giaiNen=async z=>{const b=atob(z),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text()};
+const docBan=async v=>!v?[]:v.z?JSON.parse(await giaiNen(v.z)):(v.l||[]);
+const goiBan=async L=>{L=L.sort((a,b)=>b.ts-a.ts);const z=await nen(JSON.stringify(L.slice(0,10)));return z?{z,moi:L[0]?L[0].ts:0}:{l:L.slice(0,3),moi:L[0]?L[0].ts:0}};
+let verQ=Promise.resolve();
+const giuBan=(name,data,tu,cach)=>verQ=verQ.then(async()=>{if(!data||!data.state)return;const v=DB.get(VK+name);if(cach&&v&&Date.now()-(v.moi||0)<cach)return;
+  const L=await docBan(v);if(L.some(x=>JSON.stringify(x.data.state)===JSON.stringify(data.state)))return;L.push({ts:Date.now(),luc:data._when||Date.now(),tu:tu||"",data});jset(VK+name,await goiBan(L))}).catch(()=>{});
+/* hai thiết bị cùng sửa một hồ sơ: bản của thiết bị kia được giữ thành bản cũ, không mất */
+if(V)V.xungDot=async(k,xa,gan)=>{
+  if(k.startsWith(VK)){const A=await docBan(xa),B=await docBan(gan),L=[...B];A.forEach(x=>{if(!L.some(y=>y.ts===x.ts))L.push(x)});return goiBan(L)}
+  if(k.startsWith(CK)&&xa&&xa.state&&JSON.stringify(xa.state)!==JSON.stringify(gan&&gan.state)){await giuBan(k.slice(CK.length),xa,"thiết bị khác");say("Hồ sơ “"+(xa.title||"")+"” vừa được sửa ở thiết bị khác. Bản đó đã giữ trong ⋯ › Công cụ khác › Lịch sử thay đổi.",9000)}};
 const caseKeys=()=>DB.keys(CK);
 function listCases(){
   return caseKeys().map(k=>{const d=jget(k,null);if(!d||d._del)return null;const v=(d.state||{}).values||{};const org=v.loai_vp==="Tổ chức"||v.loai_vp==="Hộ kinh doanh";
     const sub=[org?v.tc_ten:v.cn_hoten,org?v.cn_hoten:v.tc_ten].filter(Boolean).join(" · ");
     const st=d.state||{};
     return {name:k.slice(CK.length),title:d.title||k.slice(CK.length),sub,loai:v.loai_vp||"",nbeh:(st.behs||[]).length,when:dmy(d._when||0)+" "+hm(d._when||0),_t:d._when||0,
-      status:st.status||"",tien:(st.behs||[]).reduce((s,b)=>s+(b.amount||0),0),ngay:v.qd_ngay||v.vphc_ngay||"",so_bb:v.vphc_so||"",so_qd:v.qd_so||"",hv:(st.behs||[]).map(b=>b.quy_dinh||""),ts:d._when||0}})
+      status:st.status||"",tien:(st.behs||[]).reduce((s,b)=>s+(b.amount||0),0),ngay:v.qd_ngay||v.vphc_ngay||"",so_bb:v.vphc_so||"",so_qd:v.qd_so||"",hv:(st.behs||[]).map(b=>b.quy_dinh||""),vphc_ngay:v.vphc_ngay||"",qd_ngay:v.qd_ngay||"",giao:st.giao||"",cap:st.cap||0,gtyc:!!st.gtYeuCau,ts:d._when||0}})
     .filter(Boolean).sort((a,b)=>b._t-a._t).map(({_t,...r})=>r)}
 /* --- thùng rác: xóa hồ sơ chỉ ĐÁNH DẤU (_del), giữ 30 ngày rồi mới xóa hẳn --- */
 const TRASH_MS=30*864e5;
 function listTrash(){return caseKeys().map(k=>{const d=jget(k,null);if(!d||!d._del)return null;const v=(d.state||{}).values||{};
   return {name:k.slice(CK.length),title:d.title||k.slice(CK.length),sub:v.cn_hoten||v.tc_ten||"",del:d._del}}).filter(Boolean).sort((a,b)=>b.del-a.del)}
-function purgeTrash(){for(const k of caseKeys()){const d=jget(k,null);if(d&&d._del&&Date.now()-d._del>TRASH_MS)DB.del(k)}}
+function purgeTrash(){for(const k of caseKeys()){const d=jget(k,null);if(d&&d._del&&Date.now()-d._del>TRASH_MS)xoaHan(k)}}
+const xoaHan=k=>{DB.del(k);DB.del(VK+k.slice(CK.length))};
 window.__trashCount=()=>listTrash().length;
 setTimeout(()=>{try{purgeTrash()}catch(e){}},4000);   /* sau khi dữ liệu tài khoản đã nạp */
 window.__openTrash=drop=>{if(drop)drop.classList.remove("show");
@@ -116,7 +138,7 @@ window.__openTrash=drop=>{if(drop)drop.classList.remove("show");
     return h("div",{style:"display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #f1e6e3"},
       h("div",{style:"flex:1;min-width:0"},h("b",{},c.title),c.sub&&c.sub!==c.title?h("small",{style:"display:block;color:#7f7471"},c.sub):null,h("small",{style:"display:block;color:#7f7471"},"Xóa "+dmy(c.del)+" · còn "+left+" ngày")),
       h("button",{class:"btn sm",onclick:()=>{const d=jget(CK+c.name,null);if(d){delete d._del;jset(CK+c.name,d)}say("Đã khôi phục: "+c.title);draw()}},"Khôi phục"),
-      h("button",{class:"btn sm",style:"color:#b3261e",onclick:()=>{if(confirm("Xóa vĩnh viễn '"+c.title+"'? Không thể khôi phục.")){DB.del(CK+c.name);draw()}}},"Xóa hẳn"))}):[h("div",{style:"padding:16px 0;color:#7f7471"},"Thùng rác trống.")];
+      h("button",{class:"btn sm",style:"color:#b3261e",onclick:()=>{if(confirm("Xóa vĩnh viễn '"+c.title+"'? Không thể khôi phục.")){xoaHan(CK+c.name);draw()}}},"Xóa hẳn"))}):[h("div",{style:"padding:16px 0;color:#7f7471"},"Thùng rác trống.")];
     modal(h("h2",{},"Thùng rác"),h("p",{class:"s"},"Hồ sơ đã xóa được giữ 30 ngày rồi tự xóa hẳn."),h("div",{style:"max-height:50vh;overflow:auto"},...rows),h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},"Đóng")))};
   draw()};
 function readDraft(){const d=jget("vphc_draft",null);if(!d)return null;if(Date.now()-d.when>3*864e5){DB.del("vphc_draft");return null}d.when_txt=hm(d.when)+" "+dmy(d.when);return d}
@@ -153,7 +175,7 @@ const worker=new Worker("worker.js");let seq=0;const pend=new Map();
 const boot=()=>{const d=document.createElement("div");d.id="vboot";d.innerHTML='<b style="font-size:18px">Đang chuẩn bị công cụ…</b><span id="vbs">Khởi động</span><small>Lần đầu cần khoảng 10–20 giây để nạp bộ xử lý. Các lần sau mở rất nhanh và dùng được cả khi không có mạng.</small>';document.body.append(d)};
 if(document.body)boot();else document.addEventListener("DOMContentLoaded",boot);
 worker.onmessage=e=>{const m=e.data;
-  if(m.status){const s=document.getElementById("vbs");if(s)s.textContent=m.status;return}
+  if(m.status){const s=document.getElementById("vbs");if(s)s.textContent=m.status;const p=document.getElementById("pv-cho");if(p)p.textContent=m.status==="Sẵn sàng"?"Đang dựng bản xem trước…":m.status+" Bạn có thể nhập liệu ngay.";return}
   const p=pend.get(m.id);if(!p)return;pend.delete(m.id);m.ok?p.res(m.res):p.rej(new Error(m.error))};
 const call=(fn,arg)=>new Promise((res,rej)=>{const id=++seq;pend.set(id,{res,rej});worker.postMessage({id,fn,arg})});
 let LIBP=null;const lib=()=>LIBP||(LIBP=rf("library.json").then(r=>r.json()));
@@ -165,7 +187,7 @@ async function resetSession(){if(SESSION)return;SESSION=true;const s=getSet();le
 const nofile={ok:false,error:"Bản web không có chức năng mở bằng Word. Hãy xuất file .docx (nút Xuất file) rồi mở bằng Word."};
 const API={
   hello:async()=>({app:"vphc"}),
-  async meta(){const first=!METAC;const mp=first?call("meta","").then(r=>{METAC=JSON.parse(r)}):null;
+  async meta(){const first=!METAC;const mp=first?rf("meta.json").then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>call("meta","")).then(r=>{METAC=JSON.parse(r)}):null;
     if(V){await V.gate();if(first)V.bindUI();else await V.refresh()}
     if(mp)await mp;await resetSession();const v=document.getElementById("vboot");if(v)v.remove();
     return {meta:JSON.parse(JSON.stringify(METAC.meta)),settings:getSet(),cases:listCases(),css:METAC.css,outRoot:"thư mục Tải xuống của trình duyệt",draft:readDraft()}},
@@ -184,16 +206,17 @@ const API={
       if(m){let c=s.counters[code]||{};const n=parseInt(m[1],10);if(c.year!==year||n>(c.last||0))s.counters[code]={year,last:n}}}
     jset("vphc_settings",s);return {folder:r.folder,report:r.report}},
   async save_case(d){const cur=d.file?safe(d.file):null;let name;
-    if(cur&&DB.get(CK+cur)!==undefined)name=cur;else{const base=safe(d.name);name=base;let n=2;while(DB.get(CK+name)!==undefined)name=base+" ("+(n++)+")"}
+    if(cur&&DB.get(CK+cur)!==undefined){name=cur;giuBan(name,DB.get(CK+cur),"",d.auto?6e5:0)}else{const base=safe(d.name);name=base;let n=2;while(DB.get(CK+name)!==undefined)name=base+" ("+(n++)+")"}
     d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
   async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
   async delete_case(d){const k=CK+safe(d.name),r=jget(k,null);if(r){r._del=Date.now();jset(k,r)}return {cases:listCases()}},
   async list_trash(){return {items:listTrash().map(c=>({file:c.name,name:c.name,title:c.title,sub:c.sub,del_:c.del}))}},
   async restore_trash(d){const k=CK+safe(d.file),r=jget(k,null);if(r){delete r._del;jset(k,r)}return {name:safe(d.file),cases:listCases()}},
-  async purge_trash(d){DB.del(CK+safe(d.file));return {ok:true}},
-  async case_versions(){return {items:[]}},
-  async restore_version(){throw new Error("Bản web chưa lưu lịch sử phiên bản")},
-  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads","lib"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
+  async purge_trash(d){xoaHan(CK+safe(d.file));return {ok:true}},
+  async case_versions(d){await verQ;const L=await docBan(DB.get(VK+safe(d.name)));return {items:L.map(x=>({file:String(x.ts),ts:x.luc||x.ts,tu:x.tu||""}))}},
+  async restore_version(d){await verQ;const n=safe(d.name),x=(await docBan(DB.get(VK+n))).find(y=>String(y.ts)===String(d.file));if(!x)throw new Error("Không tìm thấy bản cũ");
+    giuBan(n,DB.get(CK+n));await verQ;jset(CK+n,Object.assign({},x.data,{_when:Date.now()}));return {name:n,cases:listCases()}},
+  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads","lib","hidden","abbr","diaban"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
   async clear_draft(){DB.del("vphc_draft");return {ok:true}},
   open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),
@@ -283,7 +306,7 @@ const ready=(async()=>{
   say("Nạp biểu mẫu…");
   const pack=await (await fetch("pack.zip")).arrayBuffer();
   py.unpackArchive(pack,"zip",{extractDir:"/"});
-  py.runPython("import sys\nsys.path.insert(0,'/app')\nimport webapi");
+  py.runPython("import sys\nsys.path.insert(0,'/app')\nimport webapi\nwebapi.meta('')");
   say("Sẵn sàng");
 })();
 onmessage=async e=>{

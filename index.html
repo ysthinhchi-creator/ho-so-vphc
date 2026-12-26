@@ -16,20 +16,33 @@ const hm=t=>{const d=new Date(t);return p2(d.getHours())+":"+p2(d.getMinutes())}
 const SEED={defaults:{dia_danh:"Thành phố Hồ Chí Minh",cn_quoctich:"Việt Nam",qd_hieu_luc:"ngày ký",han_nop_phat:"10",ma_co_quan:"0090000918",so_tk_nsnn:"7111.0.1053629",ma_chuong:"009",ma_tieu_muc:"4278"},presets:[],history:[],counters:{}};
 const getSet=()=>jget("vphc_settings",null)||JSON.parse(JSON.stringify(SEED));
 const safe=s=>(String(s||"").replace(/[\\/:*?"<>|]+/g," ").replace(/^[ .]+|[ .]+$/g,"")).slice(0,80)||"Hồ sơ mới";
-const CK="vphc_case:";
+const CK="vphc_case:",VK="vphc_ver:";
+/* --- bản cũ của từng hồ sơ: nén lại, giữ tối đa 10 bản --- */
+const nen=async s=>{if(!window.CompressionStream)return null;const u=new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b)};
+const giaiNen=async z=>{const b=atob(z),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text()};
+const docBan=async v=>!v?[]:v.z?JSON.parse(await giaiNen(v.z)):(v.l||[]);
+const goiBan=async L=>{L=L.sort((a,b)=>b.ts-a.ts);const z=await nen(JSON.stringify(L.slice(0,10)));return z?{z,moi:L[0]?L[0].ts:0}:{l:L.slice(0,3),moi:L[0]?L[0].ts:0}};
+let verQ=Promise.resolve();
+const giuBan=(name,data,tu,cach)=>verQ=verQ.then(async()=>{if(!data||!data.state)return;const v=DB.get(VK+name);if(cach&&v&&Date.now()-(v.moi||0)<cach)return;
+  const L=await docBan(v);if(L.some(x=>JSON.stringify(x.data.state)===JSON.stringify(data.state)))return;L.push({ts:Date.now(),luc:data._when||Date.now(),tu:tu||"",data});jset(VK+name,await goiBan(L))}).catch(()=>{});
+/* hai thiết bị cùng sửa một hồ sơ: bản của thiết bị kia được giữ thành bản cũ, không mất */
+if(V)V.xungDot=async(k,xa,gan)=>{
+  if(k.startsWith(VK)){const A=await docBan(xa),B=await docBan(gan),L=[...B];A.forEach(x=>{if(!L.some(y=>y.ts===x.ts))L.push(x)});return goiBan(L)}
+  if(k.startsWith(CK)&&xa&&xa.state&&JSON.stringify(xa.state)!==JSON.stringify(gan&&gan.state)){await giuBan(k.slice(CK.length),xa,"thiết bị khác");say("Hồ sơ “"+(xa.title||"")+"” vừa được sửa ở thiết bị khác. Bản đó đã giữ trong ⋯ › Công cụ khác › Lịch sử thay đổi.",9000)}};
 const caseKeys=()=>DB.keys(CK);
 function listCases(){
   return caseKeys().map(k=>{const d=jget(k,null);if(!d||d._del)return null;const v=(d.state||{}).values||{};const org=v.loai_vp==="Tổ chức"||v.loai_vp==="Hộ kinh doanh";
     const sub=[org?v.tc_ten:v.cn_hoten,org?v.cn_hoten:v.tc_ten].filter(Boolean).join(" · ");
     const st=d.state||{};
     return {name:k.slice(CK.length),title:d.title||k.slice(CK.length),sub,loai:v.loai_vp||"",nbeh:(st.behs||[]).length,when:dmy(d._when||0)+" "+hm(d._when||0),_t:d._when||0,
-      status:st.status||"",tien:(st.behs||[]).reduce((s,b)=>s+(b.amount||0),0),ngay:v.qd_ngay||v.vphc_ngay||"",so_bb:v.vphc_so||"",so_qd:v.qd_so||"",hv:(st.behs||[]).map(b=>b.quy_dinh||""),ts:d._when||0}})
+      status:st.status||"",tien:(st.behs||[]).reduce((s,b)=>s+(b.amount||0),0),ngay:v.qd_ngay||v.vphc_ngay||"",so_bb:v.vphc_so||"",so_qd:v.qd_so||"",hv:(st.behs||[]).map(b=>b.quy_dinh||""),vphc_ngay:v.vphc_ngay||"",qd_ngay:v.qd_ngay||"",giao:st.giao||"",cap:st.cap||0,gtyc:!!st.gtYeuCau,ts:d._when||0}})
     .filter(Boolean).sort((a,b)=>b._t-a._t).map(({_t,...r})=>r)}
 /* --- thùng rác: xóa hồ sơ chỉ ĐÁNH DẤU (_del), giữ 30 ngày rồi mới xóa hẳn --- */
 const TRASH_MS=30*864e5;
 function listTrash(){return caseKeys().map(k=>{const d=jget(k,null);if(!d||!d._del)return null;const v=(d.state||{}).values||{};
   return {name:k.slice(CK.length),title:d.title||k.slice(CK.length),sub:v.cn_hoten||v.tc_ten||"",del:d._del}}).filter(Boolean).sort((a,b)=>b.del-a.del)}
-function purgeTrash(){for(const k of caseKeys()){const d=jget(k,null);if(d&&d._del&&Date.now()-d._del>TRASH_MS)DB.del(k)}}
+function purgeTrash(){for(const k of caseKeys()){const d=jget(k,null);if(d&&d._del&&Date.now()-d._del>TRASH_MS)xoaHan(k)}}
+const xoaHan=k=>{DB.del(k);DB.del(VK+k.slice(CK.length))};
 window.__trashCount=()=>listTrash().length;
 setTimeout(()=>{try{purgeTrash()}catch(e){}},4000);   /* sau khi dữ liệu tài khoản đã nạp */
 window.__openTrash=drop=>{if(drop)drop.classList.remove("show");
@@ -37,7 +50,7 @@ window.__openTrash=drop=>{if(drop)drop.classList.remove("show");
     return h("div",{style:"display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #f1e6e3"},
       h("div",{style:"flex:1;min-width:0"},h("b",{},c.title),c.sub&&c.sub!==c.title?h("small",{style:"display:block;color:#7f7471"},c.sub):null,h("small",{style:"display:block;color:#7f7471"},"Xóa "+dmy(c.del)+" · còn "+left+" ngày")),
       h("button",{class:"btn sm",onclick:()=>{const d=jget(CK+c.name,null);if(d){delete d._del;jset(CK+c.name,d)}say("Đã khôi phục: "+c.title);draw()}},"Khôi phục"),
-      h("button",{class:"btn sm",style:"color:#b3261e",onclick:()=>{if(confirm("Xóa vĩnh viễn '"+c.title+"'? Không thể khôi phục.")){DB.del(CK+c.name);draw()}}},"Xóa hẳn"))}):[h("div",{style:"padding:16px 0;color:#7f7471"},"Thùng rác trống.")];
+      h("button",{class:"btn sm",style:"color:#b3261e",onclick:()=>{if(confirm("Xóa vĩnh viễn '"+c.title+"'? Không thể khôi phục.")){xoaHan(CK+c.name);draw()}}},"Xóa hẳn"))}):[h("div",{style:"padding:16px 0;color:#7f7471"},"Thùng rác trống.")];
     modal(h("h2",{},"Thùng rác"),h("p",{class:"s"},"Hồ sơ đã xóa được giữ 30 ngày rồi tự xóa hẳn."),h("div",{style:"max-height:50vh;overflow:auto"},...rows),h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},"Đóng")))};
   draw()};
 function readDraft(){const d=jget("vphc_draft",null);if(!d)return null;if(Date.now()-d.when>3*864e5){DB.del("vphc_draft");return null}d.when_txt=hm(d.when)+" "+dmy(d.when);return d}
@@ -74,7 +87,7 @@ const worker=new Worker("worker.js");let seq=0;const pend=new Map();
 const boot=()=>{const d=document.createElement("div");d.id="vboot";d.innerHTML='<b style="font-size:18px">Đang chuẩn bị công cụ…</b><span id="vbs">Khởi động</span><small>Lần đầu cần khoảng 10–20 giây để nạp bộ xử lý. Các lần sau mở rất nhanh và dùng được cả khi không có mạng.</small>';document.body.append(d)};
 if(document.body)boot();else document.addEventListener("DOMContentLoaded",boot);
 worker.onmessage=e=>{const m=e.data;
-  if(m.status){const s=document.getElementById("vbs");if(s)s.textContent=m.status;return}
+  if(m.status){const s=document.getElementById("vbs");if(s)s.textContent=m.status;const p=document.getElementById("pv-cho");if(p)p.textContent=m.status==="Sẵn sàng"?"Đang dựng bản xem trước…":m.status+" Bạn có thể nhập liệu ngay.";return}
   const p=pend.get(m.id);if(!p)return;pend.delete(m.id);m.ok?p.res(m.res):p.rej(new Error(m.error))};
 const call=(fn,arg)=>new Promise((res,rej)=>{const id=++seq;pend.set(id,{res,rej});worker.postMessage({id,fn,arg})});
 let LIBP=null;const lib=()=>LIBP||(LIBP=rf("library.json").then(r=>r.json()));
@@ -86,7 +99,7 @@ async function resetSession(){if(SESSION)return;SESSION=true;const s=getSet();le
 const nofile={ok:false,error:"Bản web không có chức năng mở bằng Word. Hãy xuất file .docx (nút Xuất file) rồi mở bằng Word."};
 const API={
   hello:async()=>({app:"vphc"}),
-  async meta(){const first=!METAC;const mp=first?call("meta","").then(r=>{METAC=JSON.parse(r)}):null;
+  async meta(){const first=!METAC;const mp=first?rf("meta.json").then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>call("meta","")).then(r=>{METAC=JSON.parse(r)}):null;
     if(V){await V.gate();if(first)V.bindUI();else await V.refresh()}
     if(mp)await mp;await resetSession();const v=document.getElementById("vboot");if(v)v.remove();
     return {meta:JSON.parse(JSON.stringify(METAC.meta)),settings:getSet(),cases:listCases(),css:METAC.css,outRoot:"thư mục Tải xuống của trình duyệt",draft:readDraft()}},
@@ -105,16 +118,17 @@ const API={
       if(m){let c=s.counters[code]||{};const n=parseInt(m[1],10);if(c.year!==year||n>(c.last||0))s.counters[code]={year,last:n}}}
     jset("vphc_settings",s);return {folder:r.folder,report:r.report}},
   async save_case(d){const cur=d.file?safe(d.file):null;let name;
-    if(cur&&DB.get(CK+cur)!==undefined)name=cur;else{const base=safe(d.name);name=base;let n=2;while(DB.get(CK+name)!==undefined)name=base+" ("+(n++)+")"}
+    if(cur&&DB.get(CK+cur)!==undefined){name=cur;giuBan(name,DB.get(CK+cur),"",d.auto?6e5:0)}else{const base=safe(d.name);name=base;let n=2;while(DB.get(CK+name)!==undefined)name=base+" ("+(n++)+")"}
     d.data.title=d.name||name;d.data._when=Date.now();jset(CK+name,d.data);return {name,file:name,cases:listCases()}},
   async load_case(d){const r=jget(CK+safe(d.name),null);if(!r)throw new Error("Không tìm thấy hồ sơ");return r},
   async delete_case(d){const k=CK+safe(d.name),r=jget(k,null);if(r){r._del=Date.now();jset(k,r)}return {cases:listCases()}},
   async list_trash(){return {items:listTrash().map(c=>({file:c.name,name:c.name,title:c.title,sub:c.sub,del_:c.del}))}},
   async restore_trash(d){const k=CK+safe(d.file),r=jget(k,null);if(r){delete r._del;jset(k,r)}return {name:safe(d.file),cases:listCases()}},
-  async purge_trash(d){DB.del(CK+safe(d.file));return {ok:true}},
-  async case_versions(){return {items:[]}},
-  async restore_version(){throw new Error("Bản web chưa lưu lịch sử phiên bản")},
-  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads","lib"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
+  async purge_trash(d){xoaHan(CK+safe(d.file));return {ok:true}},
+  async case_versions(d){await verQ;const L=await docBan(DB.get(VK+safe(d.name)));return {items:L.map(x=>({file:String(x.ts),ts:x.luc||x.ts,tu:x.tu||""}))}},
+  async restore_version(d){await verQ;const n=safe(d.name),x=(await docBan(DB.get(VK+n))).find(y=>String(y.ts)===String(d.file));if(!x)throw new Error("Không tìm thấy bản cũ");
+    giuBan(n,DB.get(CK+n));await verQ;jset(CK+n,Object.assign({},x.data,{_when:Date.now()}));return {name:n,cases:listCases()}},
+  async settings(d){const s=getSet();for(const k of ["defaults","presets","history","recent","pairs","naming","kho","to","hide_heads","lib","hidden","abbr","diaban"])if(k in d)s[k]=d[k];jset("vphc_settings",s);return s},
   async save_draft(d){jset("vphc_draft",{when:Date.now(),title:d.title||"",state:d.state});return {ok:true}},
   async clear_draft(){DB.del("vphc_draft");return {ok:true}},
   open:async()=>({ok:true}),open_root:async()=>({ok:true,path:"thư mục Tải xuống"}),quit:async()=>({ok:true}),
@@ -770,9 +784,67 @@ html body :is(.card,.impcard){border:1px solid #e9c2c6!important;border-radius:1
   html body #mnav button:not(.xuat):not(.wizb) .ic{color:#ba0c2f!important}
 }
 </style>
+<style id="lay26">
+/* ===== bảng phân tích vi phạm ===== */
+.kl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ecc9cd;border:1px solid #ecc9cd;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.klo{background:#fff;padding:9px 11px;min-width:0}.klo small{display:block;color:var(--mut);font-size:11.5px}.klo b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}.klo span{display:block;color:var(--mut);font-size:11.5px;line-height:1.35}
+.klo.to b{font-size:17px;color:#ba0c2f}.klo.tot b{color:#15713c}.klo.nhac{background:#fff8e8}.klo.nhac b{color:#8a4b00}.klo.xau{background:#fdeaea}.klo.xau b{color:#a01313}
+.klg,.klc2,.klh{grid-column:1/-1;background:#fff8e8;padding:8px 11px;font-size:12px;line-height:1.45;color:#6d3d00}.klc2{display:flex;gap:7px;align-items:center;background:#fff;color:var(--ink);cursor:pointer}
+.klh{border:0;text-align:left;font:600 12.5px/1.4 inherit;font-family:inherit;cursor:pointer}.klh:hover{background:#ffefc9}
+.behs .ttcard{background:#fff;border:1px solid #ecc9cd;border-radius:12px;padding:10px 11px 11px;margin-bottom:12px}
+.hvh{display:flex;gap:9px;align-items:flex-start}.hvh .bn{flex:none;width:22px;height:22px;border-radius:50%;background:#ba0c2f;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.hvh .ldel{position:static!important;flex:none;width:26px;height:26px;border:0;border-radius:6px;background:none;color:#a5485a;cursor:pointer;padding:0}.hvh .ldel:hover{background:#fdecee;color:#ba0c2f}
+.hvt{flex:1;min-width:0;cursor:pointer}.hvc{display:block;font-weight:700;color:#ba0c2f;font-size:12.5px}.hvn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.4}.hvt.mo .hvn{display:block}
+.tien{margin-top:10px}.tien .t1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tien .ttamt{width:128px;font-size:16px;padding:7px 9px}.dx{font-style:normal;font-size:11.5px;color:#15713c;background:#e7f5ec;border-radius:6px;padding:3px 7px}
+.dxb{border:0;background:none;color:#ba0c2f;font:600 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:3px 0}
+.ttkeo{-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:8px 0 0;background:linear-gradient(90deg,#f0d9db var(--a),#e0808d var(--a),#e0808d var(--b),#f0d9db var(--b)) center/100% 7px no-repeat;cursor:pointer}
+.ttkeo::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#ba0c2f;border:3px solid #fff;box-shadow:0 1px 4px #0006}.ttkeo::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#ba0c2f;border:3px solid #fff}.ttkeo::-moz-range-track{background:none}
+.moc{display:flex;justify-content:space-between;gap:6px}.moc button{border:0;background:none;font:600 12px/1.25 inherit;font-family:inherit;color:#3a1017;cursor:pointer;padding:2px 4px;border-radius:6px;text-align:center}.moc button:first-child{text-align:left}.moc button:last-child{text-align:right}.moc small{display:block;font-weight:400;color:var(--mut)}.moc button:hover,.moc button.on{background:#fdecee;color:#ba0c2f}
+.tts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tt1{border:1px solid #dcc9cb;background:#fff;border-radius:16px;padding:5px 11px;font:600 12px/1.3 inherit;font-family:inherit;color:#4d4650;cursor:pointer;text-align:left}.tt1:hover{border-color:#ba0c2f}
+.tt1.up.on{background:#fde0de;border-color:#c0392b;color:#8f1710}.tt1.down.on{background:#def2e4;border-color:#2c8a4d;color:#175c2e}.tt1.mo{border-style:dashed;border-color:#ba0c2f}.tt1.khac{border-color:transparent;color:#ba0c2f}
+html body .ttask .chip.on{background:#ba0c2f!important;color:#fff!important;border-color:#8f0d1f!important}
+.mdk{margin-top:11px}.mdk>b{display:block;font-size:12.5px;margin-bottom:3px}.mdk .ko{color:var(--mut);font-size:12px}
+.md{display:flex;gap:8px;align-items:flex-start;padding:5px 7px;margin:0 -7px;border-radius:8px;cursor:pointer;font-size:12.5px;line-height:1.4;color:var(--mut)}.md input{margin:2px 0 0;accent-color:#ba0c2f;flex:none}.md.on{color:var(--ink)}.md:hover{background:#fdf3f4}.md.hoi{background:#fff8e8}.md small{display:block;color:#8a5a14;font-size:11.5px}
+.ttc,.ttm{margin-top:9px}.ttc summary,.ttm summary{font-size:12px!important;font-weight:600!important}
+/* ===== nhắc hạn ===== */
+#bNhac{position:relative}#bNhac .nb,#hbN{background:#f5c542;color:#4a1d00;border-radius:9px;padding:0 6px;font-size:11px;line-height:17px;margin-left:5px;font-weight:700}
+.nhl{display:grid;gap:8px;max-height:52vh;overflow:auto;margin:10px 0}.nh{display:flex;gap:10px;align-items:center;border:1px solid #ecd9db;border-radius:10px;padding:9px 11px}.nhc{flex:none;width:82px;font-size:13px;color:#8a4b00}.nh.qua .nhc{color:#b01010}.nh.qua{background:#fff3f3}.nh.nay{background:#fff8e8}.nhm{flex:1;min-width:0}.nhm>*{display:block}.nhm span{font-size:13px}.nhm small{color:var(--mut);font-size:11.5px}
+@media(max-width:600px){.nh{flex-wrap:wrap}.nhm{flex:1 1 60%}}
+#tUndo{display:none}
+@media(max-width:1000px){#bNhac:not(.co){display:none!important}}
+/* ===== bố cục laptop ===== */
+@media(min-width:1001px){
+  :root{--sau:3px}
+  html body header{height:54px!important;gap:8px!important;padding:0 14px!important}
+  html body header .logo small{display:none}html body header .logo>div{font-size:14px;white-space:nowrap}
+  header .title{flex:0 1 330px;min-width:150px}#caseTitle{width:100%}
+  html body header .hb{min-height:34px;padding:6px 11px!important;display:inline-flex!important;align-items:center;gap:6px;flex:none}
+  header .hb .lb{display:inline!important}
+  html body header :is(#bRoot,#bQuit){display:none!important}
+  main.slim{--lw:clamp(330px,29vw,420px)}
+  main.slim #left{padding:0 10px 30px;scrollbar-gutter:stable}
+  main.slim #left .card{border:0!important;box-shadow:none!important;background:#fff;margin-bottom:12px}
+  main.slim #left .card>h3{display:none}
+  html body header #bCheck{display:inline-flex!important}
+  main.slim #left .card:has(.lsearch){background:none}main.slim #left .card:has(.lsearch)>.body{padding:0!important}
+  main.slim #left .card:has(.behs)>:not(.body):not(h3){display:none!important}
+  .lt{position:sticky;top:0;z-index:6;display:flex;gap:4px;padding:10px 0;background:#ffe2e2}
+  .lt button{flex:1;border:0;border-radius:9px;background:#fff8;font:600 13.5px inherit;font-family:inherit;color:#6d2a35;padding:10px 6px;cursor:pointer}.lt button:hover{background:#fffc}
+  .lt button.on{background:#ba0c2f;color:#fff}.lt i{font-style:normal;font-size:11.5px;border-radius:9px;padding:1px 7px;margin-left:6px;background:#f5c542;color:#4a1d00}.lt i.du{background:#dff3e6;color:#175c2e}
+  html body main #stages{padding:8px 12px 10px!important;gap:7px!important}
+  html body main :is(#stages,#right .tool,#ribbon) .btn{min-height:32px!important;padding:4px 11px!important}
+  html body main #right .tool{padding:0 12px 9px!important;gap:7px!important;border-bottom:1px solid #f1d3d3;flex-wrap:nowrap;justify-content:flex-start}
+  html body main #right .tool #ribbon{padding:0!important;margin:0!important;border:0!important;background:none!important;flex:0 1 auto;min-width:0;overflow:visible}
+  #tUndo{display:inline-flex}#tUndo.dis{opacity:.45;pointer-events:none}
+  .tool .legend{order:9}
+}
+@media(min-width:1001px) and (max-width:1500px){html body header .hb#bNhac .lb{display:none!important}}
+@media(min-width:1001px) and (max-width:1240px){.tool .legend,.sync .t{display:none}html body header .hb#bNew .lb,html body header .hb#bCheck .lb{display:none!important}header .title{min-width:110px}}
+@media(min-width:1001px) and (max-width:1180px){html body header .logo>div{display:none}}
+</style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8f0d1f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hồ sơ VPHC"><link rel="apple-touch-icon" href="icon-192.png"><style>#bWord,#bRoot{display:none!important}#vboot{position:fixed;inset:0;background:#8f0d1ff2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:9999;font:15px Segoe UI,system-ui,sans-serif;text-align:center;padding:20px}#vboot small{opacity:.75;max-width:420px}#vupd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#7a1616;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 8px 26px #0006;display:none;gap:12px;align-items:center;z-index:9998;font:14px Segoe UI,system-ui,sans-serif}#vupd button{background:#f2c94c;color:#7a1616;border:0;border-radius:7px;padding:6px 12px;font-weight:700;cursor:pointer}</style></head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a1.8 1.8 0 0 1 1.8-1.8H9l2 2.4h8.2A1.8 1.8 0 0 1 21 9.4v8.8a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 18.2z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 18.2V7a1.8 1.8 0 0 1 1.8-1.8H9l2 2.4h6.2A1.8 1.8 0 0 1 19 9.4V11 M3.2 18.6 5.7 12.4a1.8 1.8 0 0 1 1.7-1.2H21l-2.4 6.6a2 2 0 0 1-1.9 1.4H5a1.8 1.8 0 0 1-1.8-.6z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11.5L20 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8 4v5h7V4 M8 20v-6h8v6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M6.6 6.9a7.8 7.8 0 1 0 10.8 0"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12.2a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 20.3a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M5.5 20.5V5.2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.3 M14.5 10h3a1 1 0 0 1 1 1v9.5 M3.5 20.5h17 M9 8h2.5M9 11.5h2.5M9 15h2.5"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 3 19 6v5.4c0 4.4-3 7.7-7 9.6-4-1.9-7-5.2-7-9.6V6z M9 12.2l2.2 2.2 3.8-4.2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z M2.8 20a6.2 6.2 0 0 1 12.4 0 M16 4.4a3.6 3.6 0 0 1 0 6.6 M18.2 14.2A6.2 6.2 0 0 1 21.2 20"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4h6v3H9z M7.5 5.5H6.2a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1.3 M8.5 12h7M8.5 16h5"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4 9h16.5M3.5 15h16.5"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9M5 7h14 M5 7l-3 7a3.2 3.2 0 0 0 6 0z M19 7l-3 7a3.2 3.2 0 0 0 6 0z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.6 13.4M21 3l-6.4 18-4-7.6L3 9.4z"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5.5 4l13 6-5.8 2-2 5.8z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.5 19.5 5.4 15 16.2 4.2a2.1 2.1 0 0 1 3 3L8.4 18z M14.4 6l3.2 3.2"/></symbol><symbol id="i-file-word" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v5h5 M9 13h6M9 17h6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol><symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M7 7l5 5 5-5M7 13l5 5 5-5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.4 5.4 1.9-5.4 1.9L11 18.1l-1.9-5.4L3.7 10.8l5.4-1.9z M18.5 15.5l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20.5 20.5 16 16"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10 11v5M14 11v5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-3.6L4 9.5M4 5v4.5h4.5M4 13a8 8 0 0 0 14.5 3.6L20 14.5M20 19v-4.5h-4.5"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 21.5 19.5h-19z M12 10v4.5M12 17.2v.1"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M14.8 9.2c-.5-.8-1.4-1.2-2.8-1.2-1.7 0-2.7.8-2.7 2 0 3 5.6 1.2 5.6 4.2 0 1.2-1 2-2.9 2-1.5 0-2.5-.5-3.1-1.4M12 6.8V8M12 16v1.2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.8 1.1-5.9L3.5 9.8l5.9-.8z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4z M4 7.5l8 4 8-4 M12 11.5v9"/></symbol><symbol id="i-gavel" viewBox="0 0 24 24"><path d="M13.5 3.5l7 7M10.5 6.5l7 7M16 6l-6 6M11 11l-7.5 7.5 2 2L13 13 M12 21h9"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M9 17v-3M12 17V9M15 17v-5"/></symbol><symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 10v4h3l8 4.5v-13L7 10z M18 9.5a4 4 0 0 1 0 5 M8 14.5l1.5 5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18.2h5M10.3 21h3.4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.2 1.1 2.2h5c0-1 .4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 21h4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a1.8 1.8 0 0 1 1.8-1.8H9l2 2.4h8.2A1.8 1.8 0 0 1 21 9.4v8.8a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 18.2z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 18.2V7a1.8 1.8 0 0 1 1.8-1.8H9l2 2.4h6.2A1.8 1.8 0 0 1 19 9.4V11 M3.2 18.6 5.7 12.4a1.8 1.8 0 0 1 1.7-1.2H21l-2.4 6.6a2 2 0 0 1-1.9 1.4H5a1.8 1.8 0 0 1-1.8-.6z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11.5L20 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8 4v5h7V4 M8 20v-6h8v6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M6.6 6.9a7.8 7.8 0 1 0 10.8 0"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12.2a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 20.3a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M5.5 20.5V5.2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.3 M14.5 10h3a1 1 0 0 1 1 1v9.5 M3.5 20.5h17 M9 8h2.5M9 11.5h2.5M9 15h2.5"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 3 19 6v5.4c0 4.4-3 7.7-7 9.6-4-1.9-7-5.2-7-9.6V6z M9 12.2l2.2 2.2 3.8-4.2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z M2.8 20a6.2 6.2 0 0 1 12.4 0 M16 4.4a3.6 3.6 0 0 1 0 6.6 M18.2 14.2A6.2 6.2 0 0 1 21.2 20"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4h6v3H9z M7.5 5.5H6.2a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1.3 M8.5 12h7M8.5 16h5"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4 9h16.5M3.5 15h16.5"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9M5 7h14 M5 7l-3 7a3.2 3.2 0 0 0 6 0z M19 7l-3 7a3.2 3.2 0 0 0 6 0z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.6 13.4M21 3l-6.4 18-4-7.6L3 9.4z"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5.5 4l13 6-5.8 2-2 5.8z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.5 19.5 5.4 15 16.2 4.2a2.1 2.1 0 0 1 3 3L8.4 18z M14.4 6l3.2 3.2"/></symbol><symbol id="i-file-word" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v5h5 M9 13h6M9 17h6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol><symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M7 7l5 5 5-5M7 13l5 5 5-5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.4 5.4 1.9-5.4 1.9L11 18.1l-1.9-5.4L3.7 10.8l5.4-1.9z M18.5 15.5l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20.5 20.5 16 16"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10 11v5M14 11v5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-3.6L4 9.5M4 5v4.5h4.5M4 13a8 8 0 0 0 14.5 3.6L20 14.5M20 19v-4.5h-4.5"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 21.5 19.5h-19z M12 10v4.5M12 17.2v.1"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M14.8 9.2c-.5-.8-1.4-1.2-2.8-1.2-1.7 0-2.7.8-2.7 2 0 3 5.6 1.2 5.6 4.2 0 1.2-1 2-2.9 2-1.5 0-2.5-.5-3.1-1.4M12 6.8V8M12 16v1.2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.8 1.1-5.9L3.5 9.8l5.9-.8z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4z M4 7.5l8 4 8-4 M12 11.5v9"/></symbol><symbol id="i-gavel" viewBox="0 0 24 24"><path d="M13.5 3.5l7 7M10.5 6.5l7 7M16 6l-6 6M11 11l-7.5 7.5 2 2L13 13 M12 21h9"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M9 17v-3M12 17V9M15 17v-5"/></symbol><symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 10v4h3l8 4.5v-13L7 10z M18 9.5a4 4 0 0 1 0 5 M8 14.5l1.5 5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18.2h5M10.3 21h3.4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.2 1.1 2.2h5c0-1 .4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol></svg>
 <header>
   <div class="logo">
     <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2 58 11v20c0 17-11 28-26 33C17 59 6 48 6 31V11z" fill="#f5c542"/><path d="M32 7 53 14.5V31c0 13-8 22-21 27C19 53 11 44 11 31V14.5z" fill="#8e1b1b"/><path d="M32 15 35.9 24 45.7 25 38.3 31.5 40.5 41.1 32 36.1 23.5 41.1 25.7 31.5 18.3 25 28.1 24z" fill="#f5c542"/><path d="M19 46q7-4 13 1 6-5 13-1" stroke="#f5c542" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
@@ -782,6 +854,7 @@ html body :is(.card,.impcard){border:1px solid #e9c2c6!important;border-radius:1
   <div class="sp"></div>
   <button class="hb sec" id="bNew"><span class="ic"><svg aria-hidden="true"><use href="#i-plus"/></svg></span><span class="lb"> Hồ sơ mới</span></button>
   <button class="hb sec" id="bOpen"><span class="ic"><svg aria-hidden="true"><use href="#i-folder-open"/></svg></span><span class="lb"> Mở hồ sơ ▾</span></button>
+  <button class="hb" id="bNhac" title="Việc sắp đến hạn theo Luật Xử lý vi phạm hành chính" aria-label="Việc sắp đến hạn"><span class="ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><span class="lb"> Nhắc hạn</span><span class="nb" id="nhacN" style="display:none"></span></button>
   <button class="hb" id="bCheck" title="Kiểm tra cả bộ hồ sơ: thiếu thông tin, giờ giấc, ngày tháng giữa các biểu mẫu, thời hạn pháp luật"><span class="ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="lb"> Kiểm tra</span><span class="nb" id="hbN" style="display:none"></span></button>
   <button class="hb" id="bSave"><span class="ic"><svg aria-hidden="true"><use href="#i-save"/></svg></span><span class="lb"> Lưu</span></button>
   <button class="hb pri" id="bExport"><span class="ic"><svg aria-hidden="true"><use href="#i-download"/></svg></span><span class="lb"> Xuất file</span></button>
@@ -798,6 +871,7 @@ html body :is(.card,.impcard){border:1px solid #e9c2c6!important;border-radius:1
     <div id="stages"></div>
     <div id="stsub"></div>
     <div class="tool">
+      <button class="btn sm dis" id="tUndo" title="Hoàn tác (Ctrl+Z khi không đang gõ trong ô)" aria-label="Hoàn tác"><span class="ic"><svg aria-hidden="true"><use href="#i-undo"/></svg></span></button>
       <div class="legend"><span><i style="background:#d9f2e3"></i>Đã điền</span><span><i style="background:#fff1d6"></i>Còn trống</span><span><i style="background:#e05851;width:3px"></i>Sửa tay</span></div>
       <span id="busy" style="display:none;font-size:12px;color:#d72f26"><span class="ic"><svg aria-hidden="true"><use href="#i-refresh"/></svg></span> Đang cập nhật…</span>
       <div class="sp"></div>
@@ -958,7 +1032,7 @@ document.addEventListener("mouseup",e=>{const t=e.target;if(t&&t.tagName==="TEXT
   sp.addEventListener("dblclick",()=>{main.style.removeProperty("--lw");try{localStorage.removeItem(KEY)}catch(e){}document.querySelectorAll("#left textarea").forEach(autoh);const pv=$("#pv");if(pv){pv._z=null;if(typeof drawPreview==="function")drawPreview()}})})();
 function newCase(){
   undoReset();
-  S.values={};S.edits={};S.touched=[];S.title="";S.behs=[];S.more={};LIBSEL=null;
+  S.values={};S.edits={};S.touched=[];S.title="";S.behs=[];S.more={};LIBSEL=null;LIBQ="";delete S.status;delete S.giao;delete S.gtYeuCau;
   S.values.loai_vp="Cá nhân";      /* mọi thứ khác để trống: phiên mới bắt đầu từ đầu */
   $("#caseTitle").value="";renderLeft();schedulePreview();save_draft()}
 
@@ -1060,11 +1134,45 @@ function applies(txt,e){
 function behFlags(b){
   const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
   return e?{bs:applies(e.bo_sung,e),kp:applies(e.khac_phuc,e)}:{bs:true,kp:true}}      /* hành vi nhập tay: chưa rõ → giữ mục trong quyết định */
-/* tách văn bản của Điều thành từng hình thức/biện pháp; chỉ giữ cái áp dụng đúng khoản, điểm của hành vi */
-function pickClauses(txt,e){
-  if(!txt)return [];const foreign=!/^\s*(việt nam)?\s*$/i.test(S.values.cn_quoctich||"");
-  return txt.split(/;\s+(?=[A-ZĐ])/).map(c=>c.trim().replace(/[.;]+$/,"")).filter(c=>c&&applies(c,e)&&(foreign||!/trục xuất/i.test(c)))
-    .map(c=>{const m=c.match(/^(.*?)\s+(?:đối với\s+(?:hành vi|các hành vi)|quy định tại)\b/i);return (m?m[1]:c).replace(/[,\s]+$/,"")})}
+/* ---- hình thức bổ sung / biện pháp khắc phục: mỗi mệnh đề là một mục bật/tắt được cho từng hành vi ----
+   - "trừ trường hợp…" chỉ là lưu ý, không dùng để dò khoản, điểm;
+   - "trường hợp tái phạm" chỉ bật khi hành vi được kết luận là tái phạm;
+   - mục có điều kiện khác (đã phát sinh lợi bất hợp pháp, tang vật đã tiêu thụ, số lượng…) và trục xuất: người lập phải chọn. */
+function tachTru(c){const m=/(^|[\s,(])trừ\s+(?!và khắc phục)/i.exec(c);if(!m||/loại$/i.test(c.slice(0,m.index)))return [c,""];
+  const r=c.slice(m.index+m[1].length),n=r.search(/\s+đối với (?:các )?hành vi|\s+khi có hành vi/i);
+  return [(c.slice(0,m.index)+(n>0?r.slice(n):"")).replace(/[\s,(]+$/,""),(n>0?r.slice(0,n):r).replace(/[\s,;.)]+$/,"")]}
+const DK_RX=/[,\s]*(?:trong\s+)?trường hợp\s+(?!(?:hành vi vi phạm\s+)?quy định tại|có quy định|có liên quan|tái phạm)(.+?)(?=\s+đối với (?:các )?hành vi|\s+và hành vi quy định|$)/i;
+const clKey=(loai,c)=>loai+"|"+c.slice(0,40)+"|"+c.length+"|"+c.slice(-24);
+function gonMenh(c){
+  if(/hình thức xử phạt trục xuất/i.test(c))return "Trục xuất";
+  const m=c.match(/^(.*?)\s+(?:đối với\s+(?:hành vi|các hành vi)|quy định tại|tại\s+(?:các\s+)?(?:khoản|điểm)\s+[\da-zđ](?=[\s,]))(?=[\s,]|$)/i);
+  return (m?m[1]:c).replace(/[,;.\s]+$/,"").replace(/\s+(?:và vi phạm|với hành vi)$/i,"").replace(/\s+(?:đối với|khi|do|tại|trong trường hợp)(?:\s+(?:có\s+)?(?:các\s+)?(?:hành vi|vi phạm)(?:\s+vi phạm)?(?:\s+hành chính)?)?$/i,"").replace(/[,;.\s]+$/,"").replace(/ hành vi$/i," hành vi vi phạm")}
+function menhDe(txt,e,b,loai){
+  if(!txt)return [];const foreign=!/^\s*(việt nam)?\s*$/i.test(S.values.cn_quoctich||""),cl=(b&&b.cl)||{};
+  const tp=b?taiPham(b):null,tai=!!(tp&&tp.ok&&!tp.nl),out=[];
+  for(const c0 of txt.split(/;\s+(?=[A-ZĐ])/).map(c=>c.trim().replace(/[.;]+$/,"")).filter(Boolean)){
+    if(NOLOW.test(c0))continue;
+    let [c,tru]=tachTru(c0),kieu="",dk="",m;
+    if(m=c.match(/[,;\s]*trường hợp tái phạm thì\s+(?:đình chỉ|tước)[^,;]*?(từ\s.+)$/i)){c=c.slice(0,m.index);if(tai)c=c.replace(/từ\s+\d+\s*(?:tháng|ngày)?\s*đến\s+\d+\s*(?:tháng|ngày)/i,m[1])}
+    else if(m=c.match(/[,\s]*(?:trong\s+)?trường hợp tái phạm/i)){kieu="tai";dk="chỉ áp dụng khi tái phạm";c=c.slice(0,m.index)+c.slice(m.index+m[0].length)}
+    let doc=c;
+    if(!kieu&&(m=c.match(/[,;\s]*(?:trong\s+)?(trường hợp\s.+?\sthì\s.+)$/i))){tru=[tru,m[1].replace(/\s+(?:vi phạm\s+)?quy định tại (?:các )?(?:khoản|điểm).*?Điều này/i,"")].filter(Boolean).join("; ");c=c.slice(0,m.index)}
+    else if(!kieu&&(m=c.match(DK_RX)||c.match(/[,\s]*mà\s+(vi phạm về cùng một hành vi.+)$/i))){kieu="dk";dk="chỉ áp dụng khi "+m[1].replace(/[.;\s]+$/,"");doc=c.slice(0,m.index)+c.slice(m.index+m[0].length);
+      if(/^(phát sinh|đã |số |vi phạm)/i.test(m[1]))c=doc}
+    if(!applies(doc,e))continue;
+    if(/trục xuất/i.test(c)){if(!foreign)continue;kieu="tx";dk="cân nhắc tính chất, mức độ; chỉ Giám đốc Công an cấp tỉnh trở lên quyết định"}
+    const key=clKey(loai,c0),chon=key in cl;
+    out.push({key,text:gonMenh(c),kieu,dk,tru,chon,on:chon?!!cl[key]:kieu==="tai"?tai:!kieu,hoi:!chon&&(kieu==="dk"||kieu==="tx")})}
+  return out}
+const pickClauses=(txt,e,b,loai)=>[...new Set(menhDe(txt,e,b,loai||"x").filter(x=>x.on).map(x=>x.text))];
+/* điều luật dùng để lấy hình thức bổ sung (khoản 1b Điều 8 NĐ 118/2021 có thể đổi sang khung cao hơn) */
+function nguonBs(b,e){const o=khungCao(b);if(!o)return e;
+  const dai=x=>Math.max(0,...pickClauses(x.bo_sung,x,b,"bs").map(c=>{const m=c.match(/đến\s+(\d+)\s*(tháng|ngày)/i);return m&&/Tước|Đình chỉ/i.test(c)?+m[1]*(m[2].toLowerCase()==="tháng"?30:1):0}));
+  return dai(o)>dai(e)?o:e}
+const bsCua=b=>{const e=libOf(b);return e?menhDe(nguonBs(b,e).bo_sung,nguonBs(b,e),b,"bs"):[]};
+const kpCua=b=>{const e=libOf(b);return e?menhDe(e.khac_phuc,e,b,"kp"):[]};
+const choChon=b=>[...bsCua(b),...kpCua(b)].filter(x=>x.hoi);
+function chonMenh(b,x,on){b.cl=b.cl||{};b.cl[x.key]=on;S.touched=S.touched.filter(k=>!/^(co_bo_sung|co_khac_phuc|phat_bo_sung|phat_bo_sung_cu_the|khac_phuc|khac_phuc_cu_the)$/.test(k));composeBeh();behRefresh();save_draft()}
 const bsType=h=>{const m=h.match(/^(Tịch thu|Tước quyền sử dụng|Đình chỉ hoạt động|Trục xuất)/i);return /trục xuất/i.test(h)?"Trục xuất":m?m[1]+(/^Tước/i.test(m[1])?" giấy phép, chứng chỉ hành nghề":/^Tịch/i.test(m[1])?" tang vật, phương tiện vi phạm hành chính":""):h};
 function setBsKp(){
   const B=S.behs||[],fl=B.map(behFlags);
@@ -1072,7 +1180,7 @@ function setBsKp(){
   const es=B.map(b=>LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi)),known=es.length&&es.every(Boolean);
   const put=(k,v)=>{if(!S.touched.includes(k))setVal(k,v,false)};
   const uniq=a=>[...new Set(a)];
-  const bsB=known?es.map((e,i)=>behBoSung(B[i],e)):[],kpB=known?es.map(e=>pickClauses(e.khac_phuc,e)):[];
+  const bsB=known?es.map((e,i)=>behBoSung(B[i],e)):[],kpB=known?es.map((e,i)=>pickClauses(e.khac_phuc,e,B[i],"kp")):[];
   const bs=uniq(bsB.flat()),kp=uniq(kpB.flat());
   const theoHV=ls=>B.length>1?"\n"+ls.map((l,i)=>l.length?`- Hành vi ${i+1}: ${l.join("; ")};`:"").filter(Boolean).join("\n").replace(/;$/,"."):ls[0].join("; ")+".";
   put("co_bo_sung",!fl.length?"":known?(bs.length?"Có":"Không"):(fl.some(f=>f.bs)?"Có":"Không"));
@@ -1140,57 +1248,69 @@ function fineBoth(f,org){
   const r=a=>vnd(a[0]).replace(" đồng","")+" – "+vnd(a[1]);
   return {ca:r(ca),to:r(to)}}
 const TQ_WARN="Không có trong thư viện hành vi thuộc thẩm quyền xử phạt của Công an nhân dân (văn bản không giao thẩm quyền cho Công an hoặc hành vi nhập tay/đã lưu từ trước). Hãy đối chiếu điều khoản về thẩm quyền; nếu không thuộc thẩm quyền, chuyển cơ quan có thẩm quyền xử lý.";
-function behInfo(x){   /* khối chú thích dưới hành vi: mức phạt + cảnh báo thẩm quyền */
-  const out=[];
-  if(x.fine){const b=fineBoth(x.fine,x.fine_org);
-    out.push(h("div",{class:"binfo fine"},"Mức phạt: ",h("b",{},"Cá nhân "+b.ca),"  ·  ",h("b",{},"Tổ chức "+b.to),(x.canh_cao?"  ·  có thể phạt cảnh cáo":""),(x.fine_note?h("div",{class:"bnote"},"ⓘ "+x.fine_note):"")))}
-  else if(x.fine_note)out.push(h("div",{class:"binfo fine"},"Mức phạt: "+x.fine_note+" — văn bản không có khung số tiền cụ thể, hãy tự nhập mức phạt."));
-  else if(x.canh_cao)out.push(h("div",{class:"binfo fine"},"Hành vi này chỉ phạt cảnh cáo."));
-  if(x.luu_y_tq)out.push(h("div",{class:"bwarn"},"Lưu ý thẩm quyền: "+x.luu_y_tq));
-  if(x.tq==="ngoai")out.push(h("div",{class:"bwarn"},TQ_WARN));
-  legalSrc(x).forEach(n=>out.push(n));
-  return out}
-/* ---- thẩm quyền phạt tiền của Trưởng phòng Cảnh sát QLHC về TTXH, Công an cấp tỉnh (mức cho cá nhân; tổ chức gấp 2 lần) ----
-   Nguồn: điều "Thẩm quyền của Công an nhân dân" trong từng nghị định (khoản nêu "Trưởng phòng Công an cấp tỉnh gồm: …Trưởng phòng Cảnh sát QLHC về TTXH…"). */
+/* ---- thẩm quyền phạt tiền của Công an cấp tỉnh: [Trưởng phòng CSQLHC về TTXH, Giám đốc Công an cấp tỉnh], đơn vị triệu đồng ----
+   Nguồn: điều "Thẩm quyền của Công an nhân dân" trong từng nghị định. Mặc định là mức cho CÁ NHÂN (tổ chức gấp 2);
+   org:true = mức trong nghị định là mức cho TỔ CHỨC (cá nhân bằng một nửa): NĐ 174/2026 (khoản 4 Điều 4), NĐ 330/2026 (khoản 2 Điều 7).
+   q: quyền áp dụng hình thức bổ sung — t tước giấy phép, d đình chỉ, x trục xuất. */
 const M=n=>n*1000000;
 const AUTH={
-  "106/2025":{ref:"khoản 4 Điều 31 NĐ 106/2025",f:()=>[M(10),"phòng cháy, chữa cháy"]},
-  "282/2025":{ref:"khoản 5 Điều 55 NĐ 282/2025",f:d=>d>=37&&d<=53?[M(24),"phòng, chống bạo lực gia đình"]:d>=30&&d<=36?[M(60),"phòng, chống tệ nạn xã hội"]:d>=8&&d<=29?[M(32),"an ninh, trật tự, an toàn xã hội"]:null},
-  "283/2026":{ref:"khoản 5 Điều 58 NĐ 283/2026",f:d=>d>=49&&d<=53?[M(80),"người lao động Việt Nam đi làm việc ở nước ngoài"]:d>=8&&d<=48?[M(60),"lao động, bảo hiểm xã hội"]:null},
-  "87/2026":{ref:"khoản 5 Điều 86 NĐ 87/2026",f:d=>d>=49&&d<=81?[M(80),"quảng cáo"]:d>=11&&d<=48?[M(40),"văn hóa"]:null},
-  "90/2026":{ref:"khoản 5 Điều 106 NĐ 90/2026",f:d=>d>=96&&d<=102?[M(24),"dân số"]:d>=81&&d<=95?[M(60),"bảo hiểm y tế"]:d>=38&&d<=80?[M(80),"khám bệnh, chữa bệnh, dược, mỹ phẩm, thiết bị y tế"]:d>=5&&d<=37?[M(40),"y tế dự phòng, phòng, chống HIV/AIDS"]:null},
-  "341/2025":{ref:"khoản 5 Điều 55 NĐ 341/2025",f:()=>[M(200),"quyền tác giả, quyền liên quan"]},
-  "174/2026":{ref:"khoản 5 Điều 107 NĐ 174/2026",f:d=>(d>=7&&d<=16)||(d>=81&&d<=89)?[M(64),"bưu chính, giao dịch điện tử"]:(d>=17&&d<=80)||(d>=90&&d<=103)?[M(160),"viễn thông, tần số vô tuyến điện, công nghệ thông tin"]:null},
-  "330/2026":{ref:"Điều 72 NĐ 330/2026",none:true}
+  "106/2025":{ref:"khoản 5 Điều 31 NĐ 106/2025, sửa bởi NĐ 69/2026",q:["d","td"],f:()=>[40,50,"phòng cháy, chữa cháy"]},
+  "282/2025":{ref:"khoản 5 Điều 55 NĐ 282/2025",q:["td","tdx"],f:d=>d>=37&&d<=53?[24,30,"phòng, chống bạo lực gia đình"]:d>=30&&d<=36?[60,75,"phòng, chống tệ nạn xã hội"]:d>=8&&d<=29?[32,40,"an ninh, trật tự, an toàn xã hội"]:null},
+  "283/2026":{ref:"khoản 5 Điều 58 NĐ 283/2026",q:["d","dx"],f:d=>d>=49&&d<=53?[80,100,"người lao động đi làm việc ở nước ngoài"]:d>=8&&d<=48?[60,75,"lao động, bảo hiểm xã hội"]:null},
+  "87/2026":{ref:"khoản 5 Điều 86 NĐ 87/2026",q:["td","td"],f:d=>d>=49&&d<=81?[80,100,"quảng cáo"]:d>=11&&d<=48?[40,50,"văn hóa"]:null},
+  "90/2026":{ref:"khoản 5 Điều 106 NĐ 90/2026",q:["td","td"],f:d=>d>=96&&d<=102?[24,30,"dân số"]:d>=81&&d<=95?[60,75,"bảo hiểm y tế"]:d>=38&&d<=80?[80,100,"khám bệnh, chữa bệnh, dược, mỹ phẩm, thiết bị y tế"]:d>=5&&d<=37?[40,50,"y tế dự phòng, phòng, chống HIV/AIDS"]:null},
+  "341/2025":{ref:"khoản 5 Điều 55 NĐ 341/2025",q:["t","t"],f:()=>[200,250,"quyền tác giả, quyền liên quan"]},
+  "174/2026":{ref:"khoản 5 Điều 107 NĐ 174/2026",org:true,q:["td","tdx"],kp:/tái xuất|ra khỏi lãnh thổ|cải chính|loại bỏ yếu tố|tháo dỡ công trình/i,f:d=>(d>=7&&d<=16)||(d>=81&&d<=89)?[64,80,"bưu chính, giao dịch điện tử"]:(d>=17&&d<=80)||(d>=90&&d<=103)?[160,200,"viễn thông, tần số vô tuyến điện, công nghệ thông tin"]:null},
+  "330/2026":{ref:"khoản 3 Điều 72 NĐ 330/2026",org:true,q:["td","tdx"],f:d=>d>=39&&d<=71?[2400,3000,"bảo vệ dữ liệu cá nhân"]:[160,200,"an ninh mạng"]}
 };
+const CAP_TEN=["Chưa xác định","Trưởng phòng CSQLHC về TTXH","Giám đốc Công an cấp tỉnh","Cấp trên Giám đốc Công an cấp tỉnh"];
 function authOf(b){
-  const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);if(!e||!e.doc)return null;
+  const e=libOf(b);if(!e||!e.doc)return null;
   const key=Object.keys(AUTH).find(k=>String(e.doc.so||"").startsWith(k));if(!key)return null;
-  const a=AUTH[key];if(a.none)return {none:true,ref:a.ref};
-  const r=a.f(+e.dieu);if(!r)return null;
-  const mult=orgK()===2?2:1;return {cap:r[0]*mult,lv:r[1],ref:a.ref,org:mult===2}}
-function authCheck(b){   /* trả về {level:"over"|"maybe"|"none", text} hoặc null */
-  const a=authOf(b);if(!a)return null;
-  if(a.none)return {level:"none",text:"Trưởng phòng Cảnh sát QLHC về TTXH không có tên trong điều thẩm quyền của nghị định này ("+a.ref+") — cần chuyển người có thẩm quyền."};
-  const kk=b.fine_org?(orgK()===2?1:0.5):orgK(),mx=b.fine?toNum(b.fine.max)*kk:0,pre="Thẩm quyền Trưởng phòng CSQLHC về TTXH (lĩnh vực "+a.lv+", "+a.ref+"): phạt tiền đến "+vnd(a.cap)+(a.org?" (tổ chức)":"")+". ";
-  if(b.amount&&b.amount>a.cap)return {level:"over",text:pre+"Mức phạt đã chọn "+vnd(b.amount)+" VƯỢT thẩm quyền — phải chuyển cấp có thẩm quyền cao hơn xử phạt."};
-  if(mx>a.cap)return {level:"maybe",text:pre+"Khung phạt của hành vi tối đa "+vnd(mx)+", cao hơn thẩm quyền; cần đối chiếu Điều 52 Luật Xử lý vi phạm hành chính (cách xác định thẩm quyền theo khung phạt) trước khi xử phạt."};
-  return {level:"ok",text:pre+"Mức phạt trong thẩm quyền."}}
+  const a=AUTH[key],r=a.f(+e.dieu);if(!r)return null;
+  const k=a.org?(orgK()===2?1:0.5):orgK();return {tp:M(r[0])*k,gd:M(r[1])*k,lv:r[2],ref:a.ref,q:a.q,kp:a.kp}}
+/* Điều 52 Luật XLVPHC: thẩm quyền xác định theo MỨC TỐI ĐA CỦA KHUNG từng hành vi (khoản 2) và theo từng hình thức, biện pháp áp dụng; một hành vi vượt thì chuyển cả vụ (điểm b khoản 4) */
+function thamQuyen(b){
+  const a=authOf(b);if(!a)return {cap:0,ly:["chưa có dữ liệu thẩm quyền cho hành vi này, cần đối chiếu nghị định"],a:null};
+  const ly=[],mx=b.fine?behRange(b)[1]:0;let cap=1;
+  if(mx>a.tp){cap=mx>a.gd?3:2;ly.push("khung phạt đến "+vnd(mx)+", vượt mức "+vnd(cap===3?a.gd:a.tp)+" của "+CAP_TEN[cap-1])}
+  const can=(rx,ma,ten)=>{if(bsCua(b).some(x=>x.on&&rx.test(x.text))&&!a.q[0].includes(ma)){const n=a.q[1].includes(ma)?2:3;if(n>cap)cap=n;ly.push(ten+" không thuộc thẩm quyền "+CAP_TEN[n-1])}};
+  can(/tước quyền/i,"t","tước quyền sử dụng giấy phép");can(/^đình chỉ/i,"d","đình chỉ hoạt động");can(/trục xuất/i,"x","trục xuất");
+  if(a.kp&&cap<2&&kpCua(b).some(x=>x.on&&a.kp.test(x.text))){cap=2;ly.push("biện pháp khắc phục này không thuộc thẩm quyền Trưởng phòng")}
+  return {cap,ly,a,mx}}
+function thamCaVu(){const T=(S.behs||[]).map(thamQuyen);return {cap:Math.max(0,...T.map(t=>t.cap)),thieu:T.some(t=>!t.cap),T}}
+function authCheck(b){const t=thamQuyen(b);if(!t.a)return null;
+  if(t.cap===1)return {level:"ok",text:"Trong thẩm quyền "+CAP_TEN[1]+" (đến "+vnd(t.a.tp)+", "+t.a.ref+")."};
+  return {level:"over",text:t.ly.join("; ")+". "+(t.cap===2?"Chuyển Giám đốc Công an cấp tỉnh ra quyết định":"Chuyển người có thẩm quyền cao hơn")+" cho cả vụ (khoản 2, điểm b khoản 4 Điều 52 Luật XLVPHC; "+t.a.ref+")."}}
+/* ---- thời hạn ---- (ngày làm việc: chỉ bỏ thứ bảy, chủ nhật; chưa trừ ngày lễ, Tết nên luôn nhắc sớm hơn hoặc bằng hạn thật) */
+const themNLV=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);const w=x.getDay();if(w&&w!==6)n--}return x};
+const themNgay=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const homNay=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const conNgay=d=>Math.round((d-homNay())/864e5);
+function hanRaQD(bb,cap,dai){return dai?{han:addM(bb,1),ghi:"01 tháng, có giải trình hoặc phải xác minh"}:cap>1?{han:themNLV(bb,10),ghi:"10 ngày làm việc, phải chuyển cấp có thẩm quyền"}:{han:themNLV(bb,7),ghi:"07 ngày làm việc từ ngày lập biên bản"}}
+const coXacMinh=()=>!!(S.forms.xm&&String(S.values.xm_so||"").trim())||S.gtYeuCau===true;
+/* ---- bảng phân tích ---- */
+function ketLuan(){
+  const B=S.behs||[],V=S.values,sum=B.reduce((s,b)=>s+(b.amount||0),0),c=thamCaVu(),gt=B.some(b=>b.gt==="co"),bb=toDate(V.vphc_ngay),cho=B.reduce((s,b)=>s+choChon(b).length,0);
+  const o=(ten,gia,phu,cls)=>h("div",{class:"klo "+(cls||"")},h("small",{},ten),h("b",{},gia),phu?h("span",{},phu):null);
+  const han=bb?hanRaQD(bb,c.cap,coXacMinh()):null;
+  const ly=[];if(c.cap>1)c.T.forEach((t,i)=>{if(t.cap>1)ly.push((B.length>1?"Hành vi "+(i+1)+": ":"")+t.ly.join("; "))});
+  return h("div",{class:"kl"},
+    o("Tổng tiền phạt",sum?vnd(sum):"Chưa có",B.length>1?B.length+" hành vi, cộng thành một quyết định":null,"to"),
+    o("Người ra quyết định",CAP_TEN[c.cap],c.cap>1?(B.length>1?"Chuyển cả vụ, Điều 52":"Theo Điều 52"):c.thieu?"Có hành vi chưa rõ thẩm quyền":null,c.cap===1&&!c.thieu?"tot":c.cap===3?"xau":"nhac"),
+    o("Giải trình",gt?"Được giải trình":"Không",gt&&bb?"Văn bản: đến "+dmy(themNLV(bb,5)):null),
+    o("Hạn ra quyết định",han?dmy(han.han):"Chưa có ngày",han?han.ghi:"Nhập ngày lập biên bản vi phạm"),
+    ly.length?h("div",{class:"klg"},ly.map(x=>h("div",{},x+"."))):null,
+    gt&&bb?h("label",{class:"klc2"},h("input",{type:"checkbox",checked:S.gtYeuCau===true,onchange:e=>{S.gtYeuCau=e.target.checked;save_draft();behRefresh()}}),"Có yêu cầu giải trình (hạn thành 01 tháng)"):null,
+    cho?h("button",{type:"button",class:"klh",onclick:()=>{const x=document.querySelector(".md.hoi");if(x)x.scrollIntoView({block:"center",behavior:"smooth"})}},cho+" biện pháp có điều kiện cần bạn chọn"):null)}
 function behList(){
-  const B=S.behs||[];if(!B.length)return null;const k=orgK();
-  const box=h("div",{class:"behs"},h("div",{class:"bh"},ic("check"),"Hành vi đã chọn ",h("span",{class:"cnt"},B.length),
-    h("small",{},B.length>1?"được ghép thành (1), (2)… trong biểu mẫu":"tìm thêm bên trên để thêm hành vi thứ 2…")));
-  B.forEach((b,i)=>{
-    const row=h("div",{class:"beh"},h("div",{class:"bn"},i+1),
-      h("div",{class:"bm"},h("div",{class:"bc"},shortCite({quy_dinh:b.quy_dinh}),...(b.gt?[h("span",{style:"margin-left:8px;font-weight:600;color:"+(b.gt==="co"?"#b45309":"#7b7270"),title:"Điều 61 Luật Xử lý vi phạm hành chính"},b.gt==="co"?ic("scale"):null,b.gt==="co"?" Được giải trình":"Không được giải trình")]:[])),h("div",{class:"bt",title:b.hanh_vi},b.hanh_vi.replace(/[.;]+$/,""))),
-      h("button",{class:"ldel",title:"Bỏ hành vi này",onclick:()=>removeBeh(i)},ic("x")));
-    box.append(row);behInfo(b).forEach(n=>box.append(n));
-    box.append(ttCard(b,i))});
+  const B=S.behs||[];if(!B.length)return null;
+  const box=h("div",{class:"behs pt"},h("div",{id:"kl"},ketLuan()));
+  B.forEach((b,i)=>box.append(ttCard(b,i)));
   const nhom=sameArticle();if(nhom)box.append(h("div",{class:"bwarn"},nhom));
-  box.append(h("div",{class:"btot",id:"beh-tot"},totText()));
-  const yn=(k,lb)=>h("div",{class:"yn"},h("span",{},lb),h("div",{class:"seg sm"},["Có","Không"].map(o=>h("button",{class:S.values[k]===o?"on":"",onclick:()=>{if(!S.touched.includes(k))S.touched.push(k);setVal(k,o,false);renderLeft()}},o))));
-  box.append(h("div",{class:"binfo"},h("b",{},"Quyết định xử phạt: chỉ in mục nào chọn “Có”"),yn("co_bo_sung","Hình thức xử phạt bổ sung"),yn("co_khac_phuc","Biện pháp khắc phục hậu quả"),
-    h("div",{class:"bnote"},"Tự xác định theo hành vi đã chọn; bạn có thể đổi lại nếu thấy không đúng.")));
+  /* hành vi nhập tay: không có dữ liệu luật nên người lập tự chọn mục in ra */
+  if(B.some(b=>!libOf(b))){const yn=(k,lb)=>h("div",{class:"yn"},h("span",{},lb),h("div",{class:"seg sm"},["Có","Không"].map(o=>h("button",{class:S.values[k]===o?"on":"",onclick:()=>{if(!S.touched.includes(k))S.touched.push(k);setVal(k,o,false);renderLeft()}},o))));
+    box.append(h("div",{class:"binfo"},yn("co_bo_sung","In mục phạt bổ sung"),yn("co_khac_phuc","In mục khắc phục hậu quả")))}
   return box}
 /* ---- tình tiết giảm nhẹ / tăng nặng RIÊNG TỪNG HÀNH VI (Điều 9, 10, khoản 4 Điều 23 Luật XLVPHC; Điều 9 NĐ 118/2021 sửa bởi NĐ 68/2025) ---- */
 const TT_G=["Đã ngăn chặn, làm giảm bớt tác hại của vi phạm hành chính hoặc tự nguyện khắc phục hậu quả, bồi thường thiệt hại","Đã tự nguyện khai báo, thành thật hối lỗi; tích cực giúp đỡ cơ quan chức năng phát hiện, xử lý vi phạm","Vi phạm trong tình trạng bị kích động về tinh thần do hành vi trái pháp luật của người khác; vượt quá giới hạn phòng vệ chính đáng hoặc yêu cầu của tình thế cấp thiết","Vi phạm do bị ép buộc hoặc bị lệ thuộc về vật chất, tinh thần","Người vi phạm là phụ nữ mang thai, người già yếu, người có bệnh hoặc khuyết tật làm hạn chế khả năng nhận thức, điều khiển hành vi","Vi phạm vì hoàn cảnh đặc biệt khó khăn không do mình gây ra","Vi phạm do trình độ lạc hậu","Cá nhân, tổ chức vi phạm có thành tích xuất sắc trong sản xuất, chiến đấu, học tập hoặc công tác","Người vi phạm là người có công với cách mạng hoặc là cha đẻ, mẹ đẻ, vợ, chồng, con đẻ, con nuôi của liệt sĩ, người có công nuôi liệt sĩ","Vi phạm lần đầu mà hành vi vi phạm có mức tối đa của khung tiền phạt đến 5.000.000 đồng đối với cá nhân hoặc đến 10.000.000 đồng đối với tổ chức","Vi phạm trong trường hợp thực hiện nhiệm vụ, giải pháp đổi mới, sáng tạo, vì lợi ích chung"];
@@ -1208,7 +1328,7 @@ const DRX=/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/;
 function toDate(x){if(x&&typeof x==="object")x=x.full||"";x=String(x||"");let m=x.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return new Date(+m[1],m[2]-1,+m[3]);
   m=x.match(DRX)||x.match(/(\d{1,2}) tháng (\d{1,2}) năm (\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null}
 const dmy=d=>d?String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear():"";
-const addM=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
+const addM=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth()+n,d.getDate());return x.getDate()===d.getDate()?x:new Date(x.getFullYear(),x.getMonth(),0)};
 /* Luật XLVPHC — khoản 5 Điều 2: tái phạm = đã bị ra quyết định xử phạt, chưa hết thời hạn được coi là chưa bị xử phạt (Điều 7) mà lại thực hiện ĐÚNG hành vi đó.
    Khoản 6 Điều 2: vi phạm nhiều lần = đã thực hiện đúng hành vi đó, chưa bị xử lý, chưa hết thời hiệu (Điều 6).
    Điểm d khoản 1 Điều 3: vi phạm nhiều lần thì phạt từng lần, trừ khi Chính phủ quy định là tình tiết tăng nặng.
@@ -1359,62 +1479,84 @@ const behRange=b=>{const o=khungCao(b);return rangeOf(b,o?o.fine:b.fine)};
 /* thời hiệu xử phạt (Điều 6 Luật XLVPHC): 02 năm với sở hữu trí tuệ (NĐ 341/2025), lao động ngoài nước (NĐ 283/2026 Điều 49-53); còn lại 01 năm */
 function thoiHieu(b){if(b.th)return b.th;const e=libOf(b),so=e&&e.doc?String(e.doc.so):"";return so.startsWith("341/")||(so.startsWith("283/")&&+e.dieu>=49)?2:1}
 /* hình thức bổ sung: loại có thời hạn (tước giấy phép, đình chỉ) cũng theo mức trung bình, tăng nặng, giảm nhẹ của chính hành vi đó */
-function termOf(c,net){const m=c.match(/từ\s+(\d+)\s*(tháng|ngày)?\s*đến\s+(\d+)\s*(tháng|ngày)/i);if(!m||!/Tước|Đình chỉ/i.test(c))return null;
-  const unit=m[4].toLowerCase(),f=unit==="tháng"?30:1,fu=(m[2]||unit).toLowerCase()==="tháng"?30:1,r=ttCalc(+m[1]*fu,+m[3]*f,net),d=Math.round(r.v);
-  const txt=unit==="tháng"?(Math.floor(d/30)?String(Math.floor(d/30)).padStart(2,"0")+" tháng":"")+(d%30?" "+(d%30)+" ngày":""):d+" ngày";
-  const head=c.match(/^(.*?)\s+(?:có thời hạn\s+)?từ\s+\d/i);const name=(head?head[1]:c).replace(/\s*(có thời hạn)?\s*$/i,"").trim();
-  return {line:name+" trong thời hạn "+txt.trim(),khung:"từ "+m[1]+" "+(m[2]||unit)+" đến "+m[3]+" "+unit}}
-function behBoSung(b,e){const net=behNet(b),o=khungCao(b);
-  const dai=x=>Math.max(0,...pickClauses(x.bo_sung,x).map(c=>{const m=c.match(/đến\s+(\d+)\s*(tháng|ngày)/i);return m&&/Tước|Đình chỉ/i.test(c)?+m[1]*(m[2].toLowerCase()==="tháng"?30:1):0}));
-  if(o&&dai(o)>dai(e))e=o;return pickClauses(e.bo_sung,e).map(c=>{const t=termOf(c,net);return t?t.line:c})}
-function totText(){const B=S.behs||[],sum=B.reduce((s,b)=>s+(b.amount||0),0);return sum?["Tổng tiền phạt: ",h("b",{},vnd(sum))]:""}
+function termOf(c,net){if(!/Tước|Đình chỉ/i.test(c))return null;const kh=[];
+  const line=c.replace(/(?:\s+(?:có|trong)\s+thời hạn)?\s+từ\s+(\d+)\s*(tháng|ngày)?\s*đến\s+(\d+)\s*(tháng|ngày)/gi,(m,a,u1,b,u2)=>{
+    const unit=u2.toLowerCase(),f=unit==="tháng"?30:1,fu=(u1||unit).toLowerCase()==="tháng"?30:1,d=Math.round(ttCalc(+a*fu,+b*f,net).v);
+    kh.push("từ "+a+" "+(u1||unit)+" đến "+b+" "+unit);
+    return " trong thời hạn "+(unit==="tháng"?[Math.floor(d/30)?String(Math.floor(d/30)).padStart(2,"0")+" tháng":"",d%30?(d%30)+" ngày":""].filter(Boolean).join(" "):d+" ngày")});
+  return kh.length?{line,khung:kh.join("; ")}:null}
+function behBoSung(b,e){const net=behNet(b);return [...new Set(bsCua(b).filter(x=>x.on).map(x=>{const t=termOf(x.text,net);return t?t.line:x.text}))]}
 /* cùng một điều của một nghị định: nhắc khoản 1a, 1b Điều 8 và khoản 5 Điều 9 */
 function sameArticle(){const c={};for(const b of S.behs||[]){const e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);if(!e||!e.doc)continue;const k=e.doc.so+"|"+e.dieu;c[k]=(c[k]||0)+1}
   return Object.values(c).some(n=>n>1)?"Có từ 2 hành vi cùng một Điều: đối chiếu khoản 1a, 1b Điều 8 NĐ 118/2021 (sửa bởi NĐ 68/2025). Nếu thuộc trường hợp vi phạm nhiều lần của cùng một hành vi thì phải áp khung cao nhất; đã phạt riêng từng lần thì không tính thêm tăng nặng “nhiều lần”.":""}
+/* tên ngắn để bấm nhanh; bản in vẫn dùng nguyên văn */
+const TT_NHANH=[["t",1,"Tái phạm"],["g",1,"Thành thật khai báo"],["g",0,"Tự khắc phục"],["g",9,"Vi phạm lần đầu"]];
+const TT_NGAN={};TT_NHANH.forEach(([l,i,n])=>TT_NGAN[(l==="g"?TT_G:TT_T)[i]]=n);
+const tenNgan=x=>TT_NGAN[x]||(x.length>46?x.slice(0,44).replace(/\s+\S*$/,"")+"…":x);
+function mdRow(b,x,line){return h("label",{class:"md"+(x.on?" on":"")+(x.hoi?" hoi":""),title:line},h("input",{type:"checkbox",checked:x.on,onchange:ev=>chonMenh(b,x,ev.target.checked)}),
+  h("span",{},line,x.dk?h("small",{},x.dk.replace(/^./,c=>c.toUpperCase())+"."):null,x.tru?h("small",{},x.tru.replace(/^./,c=>c.toUpperCase())+"."):null))}
 function ttResult(b,i){
-  const out=h("div",{class:"ttres"}),lai=()=>{b.them=(b.them||[]).filter(x=>x!==TT_T[1]);b.bo=(b.bo||[]).filter(x=>x!==TT_T[1]);if(b.fine)b.auto=true;composeBeh();behRefresh();save_draft()},T=ttOf(b),net=T.t.length-T.g.length,tp=taiPham(b),e=LIB.find(x=>x.quy_dinh===b.quy_dinh&&x.hanh_vi===b.hanh_vi);
-  const chip=(x,cls,pre)=>h("span",{class:"ttchip "+cls},pre+x,h("button",{title:"Bỏ tình tiết này","aria-label":"Bỏ tình tiết",onclick:()=>ttSet(b,x,false)},ic("x")));
-  out.append(h("div",{class:"ttchips"},T.t.map(x=>chip(x,"up","Tăng nặng: ")),T.g.map(x=>chip(x,"down","Giảm nhẹ: "))));
-  if(!b.lan)out.append(khoiTruoc(b,tp,lai));
-  if(tp)out.append(h("div",{class:tp.ok?"ttnote":"ttnote warn"},tp.why+"."));
+  const out=h("div",{class:"ttres"}),lai=()=>{b.them=(b.them||[]).filter(x=>x!==TT_T[1]);b.bo=(b.bo||[]).filter(x=>x!==TT_T[1]);if(b.fine)b.auto=true;composeBeh();behRefresh();save_draft()},T=ttOf(b),net=T.t.length-T.g.length,tp=taiPham(b),e=libOf(b),tq=thamQuyen(b);
+  /* 1. tiền phạt: kéo trong khung, vùng đậm là phần được chọn theo tình tiết */
+  if(b.fine){const [lo,hi]=behRange(b),r=ttCalc(lo,hi,net),w=Math.max(1,hi-lo),pc=v=>Math.max(0,Math.min(100,100*(v-lo)/w)),buoc=Math.max(1000,Math.pow(10,Math.max(3,Math.floor(Math.log10(w))-1))/2);
+    const o=h("input",{type:"text",inputmode:"numeric",class:"ttamt","aria-label":"Mức phạt hành vi "+(i+1),value:b.amount?vnd(b.amount).replace(" đồng",""):"",onchange:ev=>setAmount(i,toNum(ev.target.value))});
+    const k=h("input",{type:"range",class:"ttkeo","aria-label":"Kéo để chọn mức phạt hành vi "+(i+1),min:lo,max:hi,step:buoc,style:`--a:${pc(r.range[0])}%;--b:${pc(r.range[1])}%`,oninput:ev=>{o.value=vnd(+ev.target.value).replace(" đồng","")},onchange:ev=>setAmount(i,+ev.target.value)});
+    k.value=b.amount||r.v;
+    const ngoai=b.amount&&(b.amount<r.range[0]-1||b.amount>r.range[1]+1);
+    out.append(h("div",{class:"tien"},h("div",{class:"t1"},o,h("span",{},"đồng"),b.auto?h("i",{class:"dx"},"Theo tình tiết"):h("button",{type:"button",class:"dxb",onclick:()=>{b.auto=true;composeBeh();behRefresh();save_draft()}},"Về mức đề xuất "+vnd(r.v).replace(" đồng",""))),
+      k,h("div",{class:"moc"},[["Thấp",lo],["Giữa",(lo+hi)/2],["Cao",hi]].map(([n,v])=>h("button",{type:"button",class:Math.abs((b.amount||0)-v)<1?"on":"",onclick:()=>setAmount(i,v)},n,h("small",{},vnd(v).replace(" đồng",""))))),
+      h("div",{class:"ttnote"+(ngoai?" warn":"")},(ngoai?"Mức đang chọn lệch với tình tiết: "+r.why:r.why.replace(/^./,c=>c.toUpperCase()))+(r.range[0]!==r.range[1]?" ("+vnd(r.range[0]).replace(" đồng","")+" – "+vnd(r.range[1])+")":"")+".")))}
+  else out.append(h("div",{class:"tien"},b.fine_note||!b.canh_cao?h("div",{class:"t1"},h("input",{type:"text",inputmode:"numeric",class:"ttamt","aria-label":"Mức phạt hành vi "+(i+1),placeholder:"Tự nhập",value:b.amount?vnd(b.amount).replace(" đồng",""):"",onchange:ev=>setAmount(i,toNum(ev.target.value))}),h("span",{},"đồng")):null,
+    h("div",{class:"ttnote"},b.fine_note||(b.canh_cao?"Hành vi này chỉ phạt cảnh cáo.":"Không có khung tiền phạt trong dữ liệu, hãy đối chiếu điều khoản."))));
+  if(b.fine&&b.fine_note)out.append(h("div",{class:"ttnote"},b.fine_note));
+  /* 2. tình tiết: bấm để bật, tắt */
+  const bat=new Set([...T.t,...T.g]),ds=[...T.t.map(x=>["t",x]),...T.g.map(x=>["g",x])];
+  TT_NHANH.forEach(([l,j])=>{const x=(l==="g"?TT_G:TT_T)[j];if(bat.has(x)||(b.lan&&l==="t")||(l==="g"&&j===9&&(!lanDauDuoc(b)||bat.has(TT_T[1]))))return;ds.push([l,x])});
+  out.append(h("div",{class:"tts"},ds.map(([l,x])=>{const on=bat.has(x),mo=x===TT_T[1]&&!on&&(b._pri||b.prior||tp);
+    return h("button",{type:"button",class:"tt1 "+(l==="t"?"up":"down")+(on?" on":"")+(mo?" mo":""),title:x,"aria-pressed":String(on),onclick:()=>{if(x===TT_T[1]&&!on){b._pri=!mo;if(mo){delete b.prior;delete b.same1a;delete b.daPhat}lai();return}ttSet(b,x,!on)}},(l==="t"?"▲ ":"▼ ")+tenNgan(x))}),
+    h("button",{type:"button",class:"tt1 khac",onclick:()=>{b._open=!b._open;const d=document.querySelector("#tt-card-"+i+" details.ttm");if(d)d.open=b._open}},"Khác…")));
+  if(!b.lan&&(b._pri||b.prior||tp))out.append(khoiTruoc(b,tp,lai));
+  if(tp)out.append(h("div",{class:tp.ok?"ttnote":"ttnote warn"},tp.why.replace(/^./,c=>c.toUpperCase())+"."));
   const o1b=khungCao(b);if(o1b)out.append(h("div",{class:"ttnote warn"},"Áp khung cao nhất theo khoản 1b Điều 8 NĐ 118/2021: khung của "+o1b.quy_dinh.replace(/;\s*$/,"")+"."));
   if(tp&&!b.prior){
-    const tinhLai=()=>{b.them=(b.them||[]).filter(x=>x!==TT_T[1]);b.bo=(b.bo||[]).filter(x=>x!==TT_T[1]);if(b.fine)b.auto=true;composeBeh();behRefresh();save_draft()};
-    const hoi=(cau,key,val,chon)=>out.append(h("div",{class:"ttask"},h("span",{},cau),h("div",{class:"bf"},chon.map(([n,v])=>h("button",{class:"chip"+(val===v?" on":""),onclick:()=>{b[key]=v;tinhLai()}},n)))));
-    hoi("Lỗi trước đây có phải chính hành vi này: “"+String(b.hanh_vi).replace(/[.;]+$/,"")+"”?","cung",tp.cung,[["Đúng hành vi này",true],["Hành vi khác",false]]);
+    const hoi=(cau,key,val,chon)=>out.append(h("div",{class:"ttask"},h("span",{},cau),h("div",{class:"bf"},chon.map(([n,v])=>h("button",{class:"chip"+(val===v?" on":""),onclick:()=>{b[key]=v;lai()}},n)))));
+    hoi("Lỗi trước đây có phải chính hành vi này?","cung",tp.cung,[["Đúng hành vi này",true],["Hành vi khác",false]]);
     if(tp.cung)hoi("Lần trước đã bị ra quyết định xử phạt chưa?","daPhat",tp.phat,[["Đã bị xử phạt",true],["Chưa bị xử phạt",false]]);
     if(tp.dem&&nlTheoND(b)===null)hoi("Nghị định của lĩnh vực này xử lý vi phạm nhiều lần thế nào?","nl",!!b.nl,[["Phạt từng lần",false],["Quy định là tăng nặng",true]]);
-    const inp=(k,lb,v)=>h("label",{},lb,h("input",{type:"text",inputmode:"numeric",placeholder:"dd/mm/yyyy",value:b[k]||dmy(v),onchange:ev=>{b[k]=ev.target.value;tinhLai()}}));
+    const inp=(k,lb,v)=>h("label",{},lb,h("input",{type:"text",inputmode:"numeric",placeholder:"dd/mm/yyyy",value:b[k]||dmy(v),onchange:ev=>{b[k]=ev.target.value;lai()}}));
     if(tp.cung&&tp.nl&&(tp.hoi||b.prevVp))out.append(h("div",{class:"ttdates"},inp("prevVp","Ngày vi phạm lần trước",tp.dVp)));
     if(tp.cung&&tp.phat&&(tp.hoi||b.prevNgay||b.prevXong))out.append(h("div",{class:"ttdates"},inp("prevNgay","Ngày quyết định phạt trước",tp.dQd),inp("prevXong","Ngày chấp hành xong (hoặc hết thời hiệu thi hành)",tp.dXong)))}
-  const mt=String(b.xm||"").toLowerCase(),da=ttDetect(b);(b.them||[]).forEach(x=>da.add(x));
+  const da=ttDetect(b);(b.them||[]).forEach(x=>da.add(x));
   if(da.has(TT_G[9])&&!lanDauDuoc(b))out.append(h("div",{class:"ttnote warn"},"Không tính “vi phạm lần đầu”: khung tiền phạt của hành vi vượt 5 triệu (cá nhân) / 10 triệu (tổ chức) — điểm o khoản 1 Điều 9 Luật 40/2026."));
   if(da.has(TT_G[8])&&orgK()===2)out.append(h("div",{class:"ttnote warn"},"Tình tiết người có công, thân nhân liệt sĩ chỉ áp dụng cho cá nhân."));
-  if(b.fine){const [lo,hi]=behRange(b),r=ttCalc(lo,hi,net);
-    const chon=[["Đề xuất",Math.round(r.v)],["Thấp",lo],["Giữa",(lo+hi)/2],["Cao",hi]];
-    out.append(h("div",{class:"ttrow"},h("span",{},"Phạt tiền"),h("div",{},
-      h("input",{type:"text",inputmode:"numeric",class:"ttamt","aria-label":"Mức phạt hành vi "+(i+1),value:b.amount?vnd(b.amount).replace(" đồng",""):"",onchange:ev=>setAmount(i,toNum(ev.target.value))})," đồng",
-      h("div",{class:"bf"},chon.map(([n,v],j)=>h("button",{class:"chip"+((j===0?b.auto:!b.auto&&b.amount===v)?" on":""),title:vnd(v),onclick:()=>{if(j===0){b.auto=true;composeBeh();behRefresh()}else setAmount(i,v)}},n))),
-      h("div",{class:"ttnote"},r.why+(r.range[0]!==r.range[1]?" ("+vnd(r.range[0]).replace(" đồng","")+" – "+vnd(r.range[1])+")":"")))));
-  }
-  const bs=e?behBoSung(b,e):[],kp=e?pickClauses(e.khac_phuc,e):[];
-  if(e){out.append(h("div",{class:"ttrow"},h("span",{},"Phạt bổ sung"),h("div",{},bs.length?bs.map(x=>h("div",{},x)):"Không có")));
-    out.append(h("div",{class:"ttrow"},h("span",{},"Khắc phục hậu quả"),h("div",{},kp.length?kp.map(x=>h("div",{},x)):"Không có")))}
-  const ac=authCheck(b);if(ac&&ac.level!=="ok")out.append(h("div",{class:"ttnote warn"},ac.text));
+  /* 3. bổ sung, khắc phục: đánh dấu là in vào quyết định */
+  if(e){const muc=(ten,L,f)=>out.append(h("div",{class:"mdk"},h("b",{},ten),L.length?L.map(x=>mdRow(b,x,f(x))):h("span",{class:"ko"},"Điều luật không quy định")));
+    muc("Phạt bổ sung",bsCua(b),x=>{const t=termOf(x.text,net);return t?t.line+" (khung "+t.khung+")":x.text});
+    muc("Khắc phục hậu quả",kpCua(b),x=>x.text)}
+  /* 4. căn cứ: mở khi cần */
+  const bo=b.fine?fineBoth(b.fine,b.fine_org):null,cc=h("details",{class:"ttc",open:!!b._cc,ontoggle:ev=>{b._cc=ev.target.open}},h("summary",{},"Căn cứ và thẩm quyền"));
+  if(tq.a)cc.append(h("div",{class:"ttnote"},"Lĩnh vực "+tq.a.lv+": Trưởng phòng phạt đến "+vnd(tq.a.tp)+", Giám đốc Công an cấp tỉnh đến "+vnd(tq.a.gd)+(orgK()===2?" (mức cho tổ chức)":"")+" — "+tq.a.ref+"."));
+  if(bo)cc.append(h("div",{class:"ttnote"},"Khung phạt: cá nhân "+bo.ca+"; tổ chức "+bo.to+(b.fine_org?" (nghị định quy định theo tổ chức)":"")+(b.canh_cao?"; có thể phạt cảnh cáo":"")+"."));
+  cc.append(h("div",{class:"ttnote"},(b.gt==="co"?"Được":"Không được")+" giải trình (Điều 61). Thời hiệu xử phạt 0"+thoiHieu(b)+" năm (Điều 6)."));
+  legalSrc(b).forEach(n=>cc.append(n));out.append(cc);
+  if(b.luu_y_tq)out.append(h("div",{class:"ttnote warn"},"Lưu ý thẩm quyền: "+b.luu_y_tq));
+  if(b.tq==="ngoai")out.append(h("div",{class:"ttnote warn"},TQ_WARN));
   return out}
 function ttCard(b,i){
   if(b.auto===undefined)b.auto=!b.amount;
   const res=h("div",{id:"tt-res-"+i},ttResult(b,i));let timer;
-  const ta=h("textarea",{class:"ttxm",rows:2,"aria-label":"Tình tiết xác minh hành vi "+(i+1),placeholder:"Tình tiết xác minh của hành vi này (để trống nếu không có). VD: Ngày 10/6/2026 đã bị xử phạt về hành vi này, nộp phạt ngày 15/6/2026.",
+  const ta=h("textarea",{class:"ttxm",rows:2,"aria-label":"Tình tiết xác minh hành vi "+(i+1),placeholder:"Mô tả xác minh, phần mềm tự nhận tình tiết. VD: Ngày 10/6/2026 đã bị xử phạt về hành vi này, nộp phạt ngày 15/6/2026.",
     oninput:ev=>{b.xm=ev.target.value;delete b.cung;delete b.daPhat;delete b.nl;clearTimeout(timer);timer=setTimeout(()=>{if(b.fine&&b.xm.trim())b.auto=true;composeBeh();behRefresh();save_draft()},600)}});
   ta.value=b.xm||"";
   const list=(arr,t)=>h("div",{},h("div",{class:"ttnote",style:"font-weight:700"},t),arr.map(x=>h("label",{class:"ttck"},h("input",{type:"checkbox","data-tt":x,onchange:ev=>ttSet(b,x,ev.target.checked)}),h("span",{},x))));
-  const more=h("details",{open:!!b._open,ontoggle:ev=>{b._open=ev.target.open}},h("summary",{},"Tự chọn tình tiết"),list(TT_G,"Giảm nhẹ (Điều 9; 4 mục cuối theo Luật 40/2026, được áp dụng từ ngày công bố — khoản 1 Điều 131)"),list(TT_T,"Tăng nặng (Điều 10)"));
-  const card=h("div",{class:"ttcard",id:"tt-card-"+i},ta,res,more);ttSync(card,b);return card}
+  const more=h("details",{class:"ttm",open:!!b._open,ontoggle:ev=>{b._open=ev.target.open}},h("summary",{},"Mô tả xác minh và mọi tình tiết"),ta,list(TT_T,"Tăng nặng (Điều 10)"),list(TT_G,"Giảm nhẹ (Điều 9; 4 mục cuối theo Luật 40/2026, được áp dụng từ ngày công bố — khoản 1 Điều 131)"));
+  const card=h("div",{class:"ttcard",id:"tt-card-"+i},
+    h("div",{class:"hvh"},h("b",{class:"bn"},i+1),h("div",{class:"hvt",title:b.hanh_vi,onclick:ev=>ev.currentTarget.classList.toggle("mo")},h("span",{class:"hvc"},shortCite({quy_dinh:b.quy_dinh})+(b.lan?" · lần ngày "+b.lan:"")),h("span",{class:"hvn"},b.hanh_vi.replace(/[.;]+$/,""))),
+      h("button",{class:"ldel",title:"Bỏ hành vi này","aria-label":"Bỏ hành vi "+(i+1),onclick:()=>removeBeh(i)},ic("x"))),res,more);ttSync(card,b);return card}
 function ttSync(card,b){const T=ttOf(b),on=new Set([...T.g,...T.t]);card.querySelectorAll("input[data-tt]").forEach(c=>{c.checked=on.has(c.dataset.tt)})}
 /* chỉ vẽ lại phần kết quả, giữ nguyên ô đang gõ */
 function behRefresh(){(S.behs||[]).forEach((b,i)=>{const res=document.getElementById("tt-res-"+i),card=document.getElementById("tt-card-"+i);if(!res||!card)return;res.replaceChildren(ttResult(b,i));ttSync(card,b)});
-  const t=document.getElementById("beh-tot");if(t){t.replaceChildren();const v=totText();if(v)t.append(...v)}}
+  const t=document.getElementById("kl");if(t&&(S.behs||[]).length)t.replaceChildren(ketLuan())}
 /* ---- gợi ý hành vi hay đi cùng: dựa trên các hồ sơ bạn đã xuất ---- */
 function pairsPanel(){
   const B=S.behs||[];if(!B.length)return null;const P=SET.pairs||{},sc={};
@@ -1462,20 +1604,6 @@ function libCard(){
   if(LIBDOCS.length>1){
     const mk=(so,label)=>{const c=h("span",{class:"lchip"+(LIBF===so?" on":""),onclick:()=>{LIBF=so;[...chips.children].forEach(x=>x.classList.toggle("on",x===c));draw()}},label);return c};
     chips.append(mk("","Tất cả lĩnh vực"));LIBDOCS.forEach(d=>chips.append(mk(d.van_ban.so,lvShort(d.van_ban))))}
-  if(LIBSEL){
-    const e=LIBSEL;
-    sel.append(h("div",{class:"lhint"},"Văn bản: "+e.doc.loai+" "+e.doc.so+" – "+e.doc.hieu_luc+". Hãy đối chiếu bản chính thức khi lập hồ sơ."));
-    if(e.luu_y_tq)sel.append(h("div",{class:"bwarn"},"Lưu ý thẩm quyền: "+e.luu_y_tq));
-    sel.append(h("div",{class:"lhint",style:"color:#d02d25"},"Thẩm quyền: hành vi thuộc thẩm quyền xử phạt của Công an nhân dân; mức phạt tiền cụ thể còn phụ thuộc chức danh người ra quyết định (xem Điều về thẩm quyền của Công an nhân dân trong "+e.doc.so+")."));
-    if(e.ghi_chu)sel.append(h("div",{class:"lhint",style:"color:#9a6a00"},"ⓘ "+e.ghi_chu));
-    if(e.canh_cao)sel.append(h("div",{class:"lhint"},"Hành vi này có thể phạt cảnh cáo."));
-    if(e.fine_note)sel.append(h("div",{class:"lhint",style:"color:#9a6a00"},"ⓘ Mức phạt: "+e.fine_note+(e.fine?" (khung hiển thị là mức tính theo quy định này; hãy đối chiếu khi quyết định)":" — văn bản không quy định khung bằng số tiền cụ thể, hãy tự nhập mức phạt.")));
-    if(!e.khac_phuc&&!e.bo_sung)sel.append(h("div",{class:"lhint"},"Hành vi này không có hình thức xử phạt bổ sung hay biện pháp khắc phục hậu quả."));
-    if(applies(e.khac_phuc,e))sel.append(h("div",{class:"lhint"},"Biện pháp khắc phục hậu quả của Điều "+e.dieu+": "+e.khac_phuc),
-      h("button",{class:"btn sm",onclick:()=>{setVal("khac_phuc",e.khac_phuc,true);toast("Đã điền biện pháp khắc phục — hãy kiểm tra có áp dụng cho khoản này không",3500)}},"Dùng làm biện pháp khắc phục"));
-    if(applies(e.bo_sung,e))sel.append(h("div",{class:"lhint"},"Hình thức phạt bổ sung của Điều "+e.dieu+": "+e.bo_sung),
-      h("button",{class:"btn sm",onclick:()=>{setVal("phat_bo_sung",e.bo_sung,true);toast("Đã điền hình thức phạt bổ sung — hãy kiểm tra điều kiện áp dụng",3500)}},"Dùng làm hình thức phạt bổ sung"));
-  }
   box.append(h("div",{class:"f"},inp));if(LIBDOCS.length>1)box.append(chips);const bl=behList();if(bl){box.append(bl);const pp=pairsPanel();if(pp)box.append(pp)}box.append(mid,res,sel);draw();
   const setCol=()=>{const c=!inp.value.trim()&&document.activeElement!==inp;box.classList.toggle("lcol",c)};
   inp.addEventListener("focus",setCol);inp.addEventListener("input",setCol);inp.addEventListener("blur",()=>setTimeout(setCol,200));res.addEventListener("mousedown",()=>{});setCol();
@@ -1641,9 +1769,13 @@ function drawStages(){const el=$("#stages"),sub=$("#stsub");if(sub)sub.innerHTML
     const td=on&&p&&!p.error?(p.todo?String(p.todo):"✓"):"";
     el.append(h("button",{type:"button",class:"btn sm mtab"+(on&&ACTIVE===c?" cur":"")+(on?"":" off"),title:on?"Xem "+f.name:"Thêm "+f.name+" vào hồ sơ",onclick:()=>pickForm(c)},(on?"":"+ ")+shortName(f),td?h("small",{},td):null))});
   el.append(h("button",{type:"button",class:"btn sm mtab",title:"Chọn thêm, bỏ bớt biểu mẫu",onclick:formModal},"+ Mẫu"))}
+let LT="o";      /* thẻ đang mở ở cột trái: o = cần điền, v = vi phạm */
+const todoFs=ORD=>visibleFields().filter(f=>(f.key in ORD||famOf(f.key))&&!behN(f.key)&&!/^(hanh_vi|quy_dinh|muc_phat|muc_phat_chu|muc_phat_so|hinh_thuc_chinh)$/.test(f.key)&&!/^xr_/.test(f.key));
+function ltDem(){const a=$("#lt-o"),b=$("#lt-v");if(!a)return;const ORD=formOrder(),co=Object.keys(ORD).length,n=co?todoFs(ORD).filter(f=>!String(S.values[f.key]||"").trim()).length:0,m=(S.behs||[]).length;
+  a.textContent=co?(n||"đủ"):"";a.className=n?"":"du";a.style.display=co?"":"none";b.textContent=m;b.style.display=m?"":"none"}
 function todoCard(){
   const ORD=formOrder();if(!Object.keys(ORD).length)return null;
-  const fs=visibleFields().filter(f=>(f.key in ORD||famOf(f.key))&&!behN(f.key)&&!/^(hanh_vi|quy_dinh|muc_phat|muc_phat_chu|muc_phat_so|hinh_thuc_chinh)$/.test(f.key)&&!/^xr_/.test(f.key));
+  const fs=todoFs(ORD);
   const ordOf=k=>k in ORD?ORD[k]:1e6;fs.sort((a,b)=>ordOf(a.key)-ordOf(b.key));
   const empty=fs.filter(f=>!String(S.values[f.key]||"").trim()),full=fs.filter(f=>String(S.values[f.key]||"").trim());
   const nm=(META.forms.find(x=>x.code===ACTIVE)||{}).name||"";
@@ -1654,15 +1786,15 @@ function todoCard(){
     if(empty.length>6){const m=h("div",{class:"more"},"Xem thêm "+(empty.length-6)+" ô");m.onclick=()=>{empty.slice(6).forEach(f=>L.append(fieldEl(f)));m.remove()};box.append(m)}}
   if(full.length){const d=h("details",{style:"margin-top:8px"},h("summary",{style:"cursor:pointer;font-size:12.5px;color:#7f7471"},"Đã có ("+full.length+" ô) — bấm để sửa"));full.forEach(f=>d.append(fieldEl(f)));box.append(d)}
   return box}
-function todoRefresh(){const o=$("#todo");if(!o||!slim())return;const a=document.activeElement;if(a&&o.contains(a))return;const c=todoCard();o.innerHTML="";if(c)o.append(c)}
+function todoRefresh(){ltDem();const o=$("#todo");if(!o||!slim())return;const a=document.activeElement;if(a&&o.contains(a))return;const c=todoCard();o.innerHTML="";if(c)o.append(c)}
 function renderLeft(){applySlim();drawStages();
   if(ui2on()){const m=$("main");m.classList.add("ui2");document.body.classList.add("ui2");const L=$("#left"),sc=L.scrollTop;L.innerHTML="";for(const k in els)delete els[k];renderRail(L,sc);return}
   {const m=$("main");if(m)m.classList.remove("ui2");document.body.classList.remove("ui2");const d=document.getElementById("drawer");if(d)d.remove()}
   const L=$("#left"),scroll=L.scrollTop;L.innerHTML="";for(const k in els)delete els[k];
   const bad=META.forms.filter(f=>f.status!=="ok"&&S.forms[f.code]);
   if(bad.length)L.append(h("div",{class:"warnbar"},"Chưa có file .docx cho: ",bad.map(b=>b.name).join(", "),". Mở file .doc bằng Word → Save As → .docx (giữ tên), rồi tải lại trang."));
-  // thanh nhanh: tiến độ + điền lần lượt
-  {const p=PREV[ACTIVE],on=S.forms[ACTIVE]&&p&&!p.error,td=on?p.todo:null;
+  // thanh nhanh: tiến độ + điền lần lượt (cột trái laptop: đã có ở thanh trên văn bản)
+  if(slim())setTimeout(barState,0);else{const p=PREV[ACTIVE],on=S.forms[ACTIVE]&&p&&!p.error,td=on?p.todo:null;
     const stEl=h("div",{class:"st"});stEl.innerHTML=qStatus();
     L.append(h("div",{id:"qbar"},stEl,
       h("div",{class:"qb"},
@@ -1674,11 +1806,13 @@ function renderLeft(){applySlim();drawStages();
     h("div",{class:"seg sm",style:"width:100%"},["Cá nhân","Tổ chức","Hộ kinh doanh"].map(x=>h("button",{class:loai===x?"on":"",style:"flex:1",title:"Đối tượng vi phạm",onclick:()=>setVal("loai_vp",x,true)},x))),
     loai==="Hộ kinh doanh"?h("div",{class:"hint",style:"margin-top:6px"},"Nhập thông tin hộ kinh doanh ở mục “Tổ chức vi phạm” (tên hộ, địa chỉ, GCN đăng ký hộ kinh doanh, chủ hộ = người đại diện). Mức phạt tính như CÁ NHÂN."):null);
   if(!slim()&&innerWidth>1000)L.append(h("button",{class:"btn sm",style:"margin:0 0 8px",title:"Quay về cột hẹp, nhập trực tiếp trên bản xem trước",onclick:()=>setList(false)},"◀ Thu gọn danh sách ô"));
-  if(slim()){L.append(h("div",{class:"card"},h("div",{class:"body"},subj)));
-    L.append(libCard());
-    L.append(h("div",{id:"todo"},todoCard()||""));
-    L.append(h("div",{id:"orph"},orphanCard()||""));
-    L.scrollTop=scroll;return}
+  if(slim()){const nut=(id,ten)=>h("button",{type:"button",role:"tab",class:LT===id?"on":"","aria-selected":String(LT===id),onclick:()=>{if(LT===id)return;LT=id;renderLeft();$("#left").scrollTop=0}},ten,h("i",{id:"lt-"+id}));
+    L.append(h("div",{class:"lt",role:"tablist"},nut("o","Cần điền"),nut("v","Vi phạm")));
+    if(LT==="v")L.append(libCard());
+    else{L.append(h("div",{class:"card"},h("div",{class:"body"},subj)));
+      L.append(h("div",{id:"todo"},todoCard()||""));
+      L.append(h("div",{id:"orph"},orphanCard()||""))}
+    ltDem();L.scrollTop=scroll;return}
   if(innerWidth<=1000){drawStages()}
   L.append(fpCard(subj));
   L.append(libCard());
@@ -1896,8 +2030,8 @@ function qStatus(){const p=PREV[ACTIVE],n=selCodes().length,on=S.forms[ACTIVE]&&
   return a+" · "+(on?(td?"<b>"+td+" chỗ trống</b> ở mẫu đang xem":'<b style="color:#1b8a4b">✓ đủ</b> mẫu đang xem'):"chọn mẫu để xem")+(tot?'<div class="pbar" title="'+ok+'/'+tot+' mẫu đã điền đủ"><i style="width:'+Math.round(100*ok/tot)+'%"></i></div>':"")}
 function barState(){
   if(!META||!S||!S.forms)return;
-  const u=$("#qUndo"),r=$("#qRedo"),c=$("#qChk");
-  if(u)u.classList.toggle("dis",!UN.st.length&&!(UN.pre!==null&&UN.pre!==unSnap()));
+  const r=$("#qRedo"),c=$("#qChk");
+  for(const u of [$("#qUndo"),$("#tUndo")])if(u)u.classList.toggle("dis",!UN.st.length&&!(UN.pre!==null&&UN.pre!==unSnap()));
   if(r)r.classList.toggle("dis",!UN.re.length);
   {const hn=$("#hbN");if(hn){let m=0;try{const cs=codes();m=cs.length?checkIssues(cs).length:0}catch(e){}hn.textContent=m;hn.style.display=m?"inline-block":"none"}}
   if(c){const nb=c.querySelector(".nb");let n=0;try{const cs=codes();n=cs.length?checkIssues(cs).length:0}catch(e){}
@@ -2416,17 +2550,18 @@ async function saveCase(){
   await histBump();
   return saveCaseQuiet(true)}
 async function saveCaseQuiet(loud){
-  try{const name=caseName();const r=await api("/api/save_case",{name,auto:AUTO,file:S.caseFile||null,data:{title:name,state:S}});SET.cases=r.cases;S.caseFile=r.file;hsAdd(S.values,Date.now());$("#caseTitle").value=name;S.title=name;save_draft();if(loud)toast("Đã lưu hồ sơ: "+name+(r.file!==name?"  (tệp: "+r.file+")":""));return true}
+  try{const name=caseName();try{S.cap=(S.behs||[]).length?thamCaVu().cap:0}catch(x){}const r=await api("/api/save_case",{name,auto:AUTO,file:S.caseFile||null,data:{title:name,state:S}});SET.cases=r.cases;S.caseFile=r.file;veChuong();hsAdd(S.values,Date.now());$("#caseTitle").value=name;S.title=name;save_draft();if(loud)toast("Đã lưu hồ sơ: "+name+(r.file!==name?"  (tệp: "+r.file+")":""));return true}
   catch(e){err("Không lưu được: "+e.message);return false}}
 $("#bSave").onclick=saveCase;
 $("#bCheck").onclick=()=>checkAll();
+$("#bNhac").onclick=()=>moNhac();$("#tUndo").onclick=()=>undo();
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="s"){e.preventDefault();saveCase()}});
 $("#bNew").onclick=async()=>{
   if(hasWork()){if(!await saveCaseQuiet(false)){if(!confirm("Không lưu được hồ sơ hiện tại. Vẫn bắt đầu hồ sơ mới?"))return}else toast("Đã tự lưu hồ sơ trước: "+(S.title||caseName())+" — mở lại ở nút Mở hồ sơ",3500)}
   await clearDraft();S.caseFile=null;newCase()};
 async function openCase(c,d){
   if(hasWork()&&S.caseFile!==c.name){await saveCaseQuiet(false)}      /* đang làm dở thì tự lưu trước khi chuyển sang hồ sơ khác */
-  const r=await api("/api/load_case",{name:c.name});undoReset();Object.assign(S,r.state);S.edits=S.edits||{};S.caseFile=c.name;
+  const r=await api("/api/load_case",{name:c.name});undoReset();delete S.status;delete S.giao;delete S.gtYeuCau;Object.assign(S,r.state);S.edits=S.edits||{};S.caseFile=c.name;
   $("#caseTitle").value=r.title||c.title||"";S.title=$("#caseTitle").value;ASK=asSig();d.classList.remove("show");renderLeft();refreshPreview();save_draft();toast("Đã mở: "+c.title)}
 /* ---- chỉ báo trạng thái lưu ---- */
 function syncInd(){const el=$("#sync");if(!el)return;const V=window.VPHC_VAULT;let t,c;
@@ -2529,14 +2664,50 @@ function refreshTimeWarn(){
     f.append(h("div",{class:"twarn","data-w":w.msg},"⚠ "+w.msg,w.fix?h("button",{class:"twfix",onmousedown:e=>e.preventDefault(),onclick:()=>{setVal(w.k,w.fix,true);document.querySelectorAll(`[data-fk="${w.k}"]`).forEach(x=>{x.value=w.fix;if(x.tagName==="TEXTAREA")autoh(x)});refreshTimeWarn()}},w.fixLabel||"Sửa"):null))})}}
 {let tt=null;const old=refreshChips;refreshChips=function(){old();clearTimeout(tt);tt=setTimeout(refreshTimeWarn,60)}}
 
+/* ---- nhắc thời hạn theo Luật XLVPHC: tính từ các hồ sơ đã lưu ---- */
+function viecCua(c){
+  const i=Math.max(0,STT.indexOf(sttOf(c))),bb=pdate(c.vphc_ngay),qd=pdate(c.qd_ngay),gi=pdate(c.giao);
+  if(i<=1){if(!bb||(i===0&&!c.so_bb))return null;const r=hanRaQD(bb,c.cap||1,!!c.gtyc);return {han:r.han,viec:"Ra quyết định xử phạt",can:r.ghi+" (Điều 66)",ke:2}}
+  if(i===2&&qd)return {han:themNLV(qd,3),viec:"Giao, gửi quyết định",can:"03 ngày làm việc từ ngày ra quyết định (Điều 70)",ke:3};
+  if(i===3&&gi)return {han:themNgay(gi,10),viec:"Nộp phạt",can:"10 ngày từ ngày nhận quyết định (Điều 73); quá hạn thì xem xét cưỡng chế, nộp thêm 0,05% mỗi ngày",ke:4};
+  return null}
+function nhacDS(){return (SET.cases||[]).map(c=>{const v=viecCua(c);return v?Object.assign(v,{c,con:conNgay(v.han)}):null}).filter(x=>x&&x.con>=-30&&x.con<=3).sort((a,b)=>a.con-b.con)}
+const conTxt=n=>n<0?"Quá "+(-n)+" ngày":n===0?"Hôm nay":"Còn "+n+" ngày";
+function veChuong(){const b=$("#bNhac");if(!b)return;let n=0;try{n=nhacDS().length}catch(e){}const x=$("#nhacN");x.textContent=n;x.style.display=n?"inline-block":"none";b.classList.toggle("co",!!n)}
+function moNhac(){const L=nhacDS();
+  modal(h("h2",{},"Việc sắp đến hạn"),
+    L.length?h("div",{class:"nhl"},L.map(x=>h("div",{class:"nh "+(x.con<0?"qua":x.con===0?"nay":"")},h("b",{class:"nhc"},conTxt(x.con)),
+      h("div",{class:"nhm"},h("b",{},x.viec),h("span",{},x.c.title),h("small",{},"Hạn "+dmy(x.han)+" · "+x.can)),
+      h("button",{class:"btn sm",onclick:()=>{closeModal();openCase(x.c,$("#caseDrop"))}},"Mở"),
+      h("button",{class:"btn sm pri",title:"Chuyển sang: "+STT[x.ke],onclick:async()=>{try{if(await setStatus(x.c,STT[x.ke])!==false){veChuong();moNhac()}}catch(e){err(e.message)}}},"Đã làm")))):h("p",{class:"s"},"Không có việc nào đến hạn trong 3 ngày tới."),
+    h("p",{class:"s"},"Tính theo ngày làm việc thứ hai đến thứ sáu, chưa trừ ngày lễ, Tết. Chỉ nhắc hồ sơ đã lưu."),
+    h("div",{class:"mf"},h("button",{class:"btn",onclick:()=>openLog()},"Sổ theo dõi"),h("button",{class:"btn pri",onclick:closeModal},"Đóng")))}
+function nhacDauNgay(){veChuong();try{const k="vphc_nhac",t=dmy(new Date());if(localStorage.getItem(k)===t)return;if(nhacDS().some(x=>x.con<=0)&&!$("#mask").classList.contains("show")){localStorage.setItem(k,t);moNhac()}}catch(e){}}
+/* ---- dùng chung trong đội: chỉ gửi khi người dùng bấm; hồ sơ không bao giờ được gửi ---- */
+const DC_LOAI=[["to","Tổ công tác"],["diaban","Kho địa bàn"],["abbr","Gõ tắt"]];
+const dcN=(k,v)=>k==="abbr"?Object.keys(v||{}).length:(v||[]).length;
+const dcGop=(k,goc,them)=>{if(k==="abbr")return Object.assign({},goc||{},them||{});const o=(goc||[]).slice();(them||[]).forEach(x=>{const i=o.findIndex(y=>fold(y.name)===fold(x.name));i>=0?o[i]=x:o.push(x)});return o};
+async function moDungChung(){const V=window.VPHC_VAULT;let D;
+  try{D=await V.chung()}catch(e){return modal(h("h2",{},"Dùng chung trong đội"),h("p",{class:"s"},e.status===404?"Chức năng này chưa được bật trên máy chủ.":e.message),h("div",{class:"mf"},h("button",{class:"btn pri",onclick:closeModal},"Đóng")))}
+  const luu=(k,v)=>{SET[k]=v;return api("/api/settings",{[k]:v})};
+  modal(h("h2",{},"Dùng chung trong đội"),h("p",{class:"s"},"Mọi người đã được duyệt đều xem và sửa được phần này. Hồ sơ vụ việc không được gửi lên đây."),
+    ...DC_LOAI.map(([k,ten])=>{const r=D[k];return h("div",{class:"khoi"},h("div",{style:"flex:1;min-width:0;cursor:default"},h("b",{},ten),h("small",{style:"display:block"},"Của bạn: "+dcN(k,SET[k])+" · Của đội: "+dcN(k,r&&r.data)+(r&&r.updated_at?" (sửa "+dmy(new Date(r.updated_at))+")":""))),
+      h("button",{class:"btn sm",disabled:!dcN(k,r&&r.data),onclick:async()=>{try{await luu(k,dcGop(k,SET[k],r.data));renderLeft();toast("Đã lấy về: "+ten,2500);moDungChung()}catch(e){err(e.message)}}},"Lấy về"),
+      h("button",{class:"btn sm pri",disabled:!dcN(k,SET[k]),onclick:async()=>{try{const m=(await V.chung())[k];await V.guiChung(k,dcGop(k,m&&m.data,SET[k]));toast("Đã gửi cho đội: "+ten,2500);moDungChung()}catch(e){err(e.message)}}},"Gửi cho đội"))}),
+    h("div",{class:"mf"},h("button",{class:"btn pri",onclick:closeModal},"Đóng")))}
+/* người mới chưa có gì thì tự lấy phần của đội */
+async function dcLanDau(){const V=window.VPHC_VAULT;if(!V||!V.chung||DC_LOAI.some(([k])=>dcN(k,SET[k])))return;
+  try{const D=await V.chung(),o={};DC_LOAI.forEach(([k])=>{if(D[k]&&dcN(k,D[k].data))o[k]=SET[k]=D[k].data});if(Object.keys(o).length){await api("/api/settings",o);renderLeft();toast("Đã lấy tổ công tác, địa bàn, gõ tắt của đội",3500)}}catch(e){}}
 /* ---- sổ theo dõi hồ sơ + báo cáo ---- */
 const STT=["Đang soạn","Đã lập biên bản","Đã ra quyết định","Đã giao quyết định","Đã nộp phạt","Hoàn tất"];
 const sttOf=c=>c.status||"Đang soạn";
 const dlText=(text,name,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
 async function setStatus(c,v){
-  const r=await api("/api/load_case",{name:c.name});r.state=r.state||{};r.state.status=v==="Đang soạn"?"":v;
-  await api("/api/save_case",{name:r.title||c.title,file:c.name,data:r});
-  if(S.caseFile===c.name){S.status=r.state.status;save_draft()}c.status=r.state.status}
+  let giao=null;
+  if(v==="Đã giao quyết định"){giao=c.giao||dmy(new Date());for(;;){giao=prompt("Ngày người vi phạm nhận quyết định (dd/mm/yyyy):",giao);if(giao===null)return false;if(pdate(giao.trim())){giao=giao.trim();break}}}
+  const r=await api("/api/load_case",{name:c.name});r.state=r.state||{};r.state.status=v==="Đang soạn"?"":v;if(giao)r.state.giao=giao;
+  const kq=await api("/api/save_case",{name:r.title||c.title,file:c.name,data:r});if(kq.cases)SET.cases=kq.cases;
+  if(S.caseFile===c.name){S.status=r.state.status;if(giao)S.giao=giao;save_draft()}c.status=r.state.status;if(giao)c.giao=giao;veChuong()}
 async function openLog(d){
   if(d)d.classList.remove("show");
   const m=await api("/api/meta"),all=m.cases||[];let f="",q="";
@@ -2545,7 +2716,7 @@ async function openLog(d){
     const list=all.filter(c=>(!f||sttOf(c)===f)&&(!q||fold(c.title+" "+(c.sub||"")+" "+(c.so_qd||"")+" "+(c.so_bb||"")).includes(fold(q))));
     if(!list.length){body.append(h("div",{style:"padding:14px;color:#7f7471"},all.length?"Không có hồ sơ phù hợp.":"Chưa có hồ sơ nào được lưu. Bấm Lưu để hồ sơ vào sổ theo dõi."));return}
     const tb=h("table",{class:"tbl"},h("thead",{},h("tr",{},["Hồ sơ","Ngày","Số","Tiền phạt","Trạng thái"].map(x=>h("th",{},x)))));const tbd=h("tbody",{});
-    list.forEach(c=>{const sel=h("select",{onchange:async e=>{try{await setStatus(c,e.target.value);toast("Đã cập nhật trạng thái: "+c.title,2000);draw()}catch(er){err("Không cập nhật được: "+er.message)}}},STT.map(s=>h("option",{value:s,selected:sttOf(c)===s},s)));
+    list.forEach(c=>{const sel=h("select",{onchange:async e=>{try{if(await setStatus(c,e.target.value)===false)return draw();toast("Đã cập nhật trạng thái: "+c.title,2000);draw()}catch(er){err("Không cập nhật được: "+er.message)}}},STT.map(s=>h("option",{value:s,selected:sttOf(c)===s},s)));
       tbd.append(h("tr",{},h("td",{},h("b",{},c.title),c.sub&&c.sub!==c.title?h("small",{style:"display:block;color:#7f7471"},c.sub):null),h("td",{},c.ngay||c.when.split(" ")[0]),h("td",{},[c.so_bb&&"BB "+c.so_bb,c.so_qd&&"QĐ "+c.so_qd].filter(Boolean).join(" · ")||"—"),h("td",{style:"white-space:nowrap"},c.tien?vnd(c.tien):"—"),h("td",{},sel)))});
     tb.append(tbd);body.append(tb)};
   const chips=h("div",{style:"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"});
@@ -2670,7 +2841,7 @@ async function versOpen(){
   if(!S.caseFile)return toast("Hồ sơ này chưa được lưu — bấm Lưu trước để bắt đầu ghi lịch sử",3500);
   let r;try{r=await api("/api/case_versions",{name:S.caseFile})}catch(e){return err(e.message)}
   const L=r.items||[];
-  const box=h("div",{style:"max-height:50vh;overflow:auto"},...(L.length?L.map((v,i)=>h("div",{class:"vrow"},h("div",{style:"flex:1"},h("b",{},fmtTs(v.ts)),h("small",{style:"display:block;color:#7f7471"},i===0?"Bản ngay trước lần lưu gần nhất":"Bản cũ hơn")),
+  const box=h("div",{style:"max-height:50vh;overflow:auto"},...(L.length?L.map((v,i)=>h("div",{class:"vrow"},h("div",{style:"flex:1"},h("b",{},fmtTs(v.ts)),h("small",{style:"display:block;color:#7f7471"},v.tu?"Bản từ "+v.tu:i===0?"Bản ngay trước lần lưu gần nhất":"Bản cũ hơn")),
     h("button",{class:"btn sm",onclick:async()=>{if(!confirm("Quay về bản lúc "+fmtTs(v.ts)+"? Bản hiện tại vẫn được giữ lại trong lịch sử."))return;
       try{await api("/api/restore_version",{name:S.caseFile,file:v.file});const x=await api("/api/load_case",{name:S.caseFile});undoReset();Object.assign(S,x.state);S.edits=S.edits||{};S.caseFile=S.caseFile;closeModal();renderLeft();refreshPreview();save_draft();toast("Đã khôi phục bản "+fmtTs(v.ts),3000)}catch(e){err(e.message)}}},"Khôi phục"))):[h("div",{style:"padding:16px 0;color:#7f7471"},"Chưa có bản cũ nào (mỗi lần lưu đè, bản trước được giữ lại, tối đa 15 bản).")]));
   modal(h("h2",{},"Lịch sử thay đổi"),h("p",{class:"s"},"Hồ sơ: "+caseName()),box,h("div",{class:"mf"},h("button",{class:"btn",onclick:closeModal},"Đóng")))}
@@ -2710,12 +2881,12 @@ function crossIssues(cs){
   before("kt_ngay","lv_ngay","Thứ tự ngày");before("kt_ngay","vphc_ngay","Thứ tự ngày");before("lv_ngay","vphc_ngay","Thứ tự ngày");before("xm_ngay","vphc_ngay","Thứ tự ngày");
   before("vphc_ngay","qd_ngay","Quyết định phải sau biên bản vi phạm");before("xm_ngay","qd_ngay","Thứ tự ngày");before("qd_ngay","tb1_ngay","Thông báo kết quả xử phạt phải sau quyết định");
   const bb=D("vphc_ngay"),qd=D("qd_ngay");
-  if(bb&&qd&&qd>=bb){const n=days(bb,qd);
-    if(n>60)out.push({k:"qd_ngay",t:"Quyết định ban hành sau biên bản "+n+" ngày — vượt 60 ngày; cần đối chiếu thời hạn ra quyết định (Điều 66 Luật XLVPHC)"});
-    else if(n>30)out.push({k:"qd_ngay",t:"Quyết định ban hành sau biên bản "+n+" ngày — quá 30 ngày, cần có văn bản gia hạn/vụ việc phức tạp (Điều 66 Luật XLVPHC)"});
-    else if(n>7)out.push({k:"qd_ngay",t:"Quyết định ban hành sau biên bản "+n+" ngày — quá 07 ngày, cần có văn bản gia hạn (Điều 66 Luật XLVPHC)"})}
+  if(bb&&qd&&qd>=bb){const r=hanRaQD(bb,(S.behs||[]).length?thamCaVu().cap:1,coXacMinh());
+    if(qd>addM(bb,2))out.push({k:"qd_ngay",t:"Quyết định ngày "+fm(qd)+" quá 02 tháng từ ngày lập biên bản, là thời hạn dài nhất theo Điều 66 Luật XLVPHC"});
+    else if(qd>r.han)out.push({k:"qd_ngay",t:"Quyết định ngày "+fm(qd)+" quá hạn "+fm(r.han)+" ("+r.ghi+", Điều 66 Luật XLVPHC). Chỉ được dài hơn khi có giải trình, phải xác minh (01 tháng) hoặc vụ đặc biệt nghiêm trọng, phức tạp (02 tháng)"})}
   const vd=(String(V.thoi_gian_vp||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/)||[]);const vdd=vd[0]?pdate(vd[0]):null;
-  if(vdd&&qd&&days(vdd,qd)>365)out.push({k:"qd_ngay",t:"Từ ngày vi phạm ("+fm(vdd)+") đến ngày quyết định đã quá 01 năm — cần đối chiếu thời hiệu xử phạt (Điều 6 Luật XLVPHC)"});
+  const nam=Math.min(2,...(S.behs||[]).map(thoiHieu))===1||!(S.behs||[]).length?1:2;
+  if(vdd&&qd&&qd>addM(vdd,12*nam))out.push({k:"qd_ngay",t:"Từ ngày vi phạm ("+fm(vdd)+") đến ngày quyết định đã quá 0"+nam+" năm — cần đối chiếu thời hiệu xử phạt (Điều 6 Luật XLVPHC)"});
   if(vdd&&bb&&bb<vdd)out.push({k:"vphc_ngay",t:"Biên bản VPHC ("+fm(bb)+") sớm hơn ngày xảy ra vi phạm ("+fm(vdd)+")"});
   const tn=new Date();tn.setHours(0,0,0,0);
   [["vphc_ngay","Biên bản VPHC"],["qd_ngay","Quyết định"],["kt_ngay","Kiểm tra"]].forEach(([k,n])=>{const d=D(k);if(d&&d>tn)out.push({k,t:n+": ngày "+fm(d)+" còn ở tương lai"})});
@@ -2774,18 +2945,20 @@ async function installApp(){
     h("p",{class:"s"},"Sau khi cài, công cụ mở như một ứng dụng riêng, vào nhanh và dùng được cả khi không có mạng."),
     h("div",{class:"mf"},h("button",{class:"btn pri",onclick:closeModal},"Đã hiểu")))}
 $("#bMore").onclick=e=>{const web=!!(PHINFO&&PHINFO.web);
-  popMenu(e.currentTarget,[["plus","Hồ sơ mới",()=>$("#bNew").click()],["folder-open","Mở hồ sơ (tìm theo tên, ngày, trạng thái)…",()=>$("#bOpen").click()],
+  popMenu(e.currentTarget,[innerWidth>1000?null:["plus","Hồ sơ mới",()=>$("#bNew").click()],innerWidth>1000?null:["folder-open","Mở hồ sơ (tìm theo tên, ngày, trạng thái)…",()=>$("#bOpen").click()],
+    ["clipboard","Sổ theo dõi, báo cáo",()=>openLog()],innerWidth>1000?null:["bell","Việc sắp đến hạn",()=>moNhac()],
     [null,"Bộ hồ sơ theo ngành nghề…",kitsOpen],["clipboard","Nhập nhiều hồ sơ từ Excel",xlOpen],
     /* hai chế độ thử nghiệm không còn mời bật; chỉ hiện nút quay về nếu máy đang bật sẵn */
     UI2?[null,"Về giao diện hiện tại",()=>setUI2(false)]:null,LISTMODE?[null,"Ẩn danh sách ô nhập bên trái",()=>setList(false)]:null,
     ["book","Công cụ khác ▸",()=>popMenu($("#bMore"),[["book","Thư viện gợi ý",phModal],[null,"Gõ tắt…",abbrMgr],[null,"Kho địa bàn (phường/xã, kho bạc, mã chương)…",dbOpen],
       [null,"Lịch sử thay đổi của hồ sơ này…",versOpen,true],[null,"Thùng rác (khôi phục hồ sơ đã xóa)…",trashOpen]])],
     isStandalone()?null:["download","Cài vào màn hình chính",installApp],
+    window.VPHC_VAULT&&window.VPHC_VAULT.chung?["user","Dùng chung trong đội…",moDungChung]:null,
     window.VPHC_VAULT&&window.VPHC_VAULT.account?[null,"Tài khoản (đổi mật khẩu, cụm khóa)…",()=>window.VPHC_VAULT.account()]:null,
     window.VPHC_VAULT&&window.VPHC_VAULT.logout?["power","Đăng xuất",()=>window.VPHC_VAULT.logout(),true]:null,
     web?null:["folder","Thư mục hồ sơ",()=>$("#bRoot").onclick()],web?null:["power","Tắt công cụ",()=>$("#bQuit").onclick(),true]])};
 /* điện thoại: gộp nút "Hiển thị" và thanh "Ô trống kế tiếp" vào một hàng */
-(function(){const m=matchMedia("(max-width:820px)"),t=$(".tool"),r=$("#ribbon");if(!t||!r)return;const home=r.previousElementSibling;const f=()=>{if(m.matches)t.append(r);else if(r.parentElement===t)home.after(r)};m.addEventListener("change",f);f()})();
+(function(){const m=matchMedia("(max-width:820px)"),t=$(".tool"),r=$("#ribbon");if(!t||!r)return;const home=r.previousElementSibling;const f=()=>{if(m.matches)t.append(r);else $("#tUndo").after(r)};m.addEventListener("change",f);f()})();
 /* chạm vào chỉ báo "Đã lưu…" để mở tài khoản (có nút Đăng xuất) */
 (function(){const s=$("#sync");if(s){s.style.cursor="pointer";s.addEventListener("click",()=>{const V=window.VPHC_VAULT;if(V&&V.account)V.account()})}})();
 $("#bView").onclick=e=>{const w=$("main").classList.contains("wide"),ne=+($("#nEd")&&$("#nEd").textContent)||0;
@@ -2811,8 +2984,10 @@ function legalIssues(){
   B.forEach((b,i)=>{const o=docOf(b),n="Hành vi "+(i+1)+": ";
     if(o&&SUPERSEDED.includes(o.so))out.push({k:null,t:n+"Nghị định "+o.so+" đã hết hiệu lực, không dùng làm căn cứ xử phạt"});
     else if(o&&o.doc&&!/^Còn hiệu lực/i.test(o.doc.hieu_luc||"")&&(o.doc.sua_doi||[]).length)out.push({k:null,t:n+"Nghị định "+o.so+" "+o.doc.hieu_luc.toLowerCase()+" (sửa đổi bởi "+o.doc.sua_doi.map(x=>x.split(" ")[0]).join(", ")+") — đối chiếu điều khoản đã dẫn"});
-    if(b.fine&&b.amount){const kk=b.fine_org?(orgK()===2?1:0.5):orgK(),lo=toNum(b.fine.min)*kk,hi=toNum(b.fine.max)*kk;
+    {const n0=choChon(b).length;if(n0)out.push({k:null,t:n+"còn "+n0+" biện pháp có điều kiện chưa chọn áp dụng hay không"})}
+    if(b.fine&&b.amount){const [lo,hi]=behRange(b),r=ttCalc(lo,hi,behNet(b));if(b.amount>=lo&&b.amount<=hi&&(b.amount<r.range[0]-1||b.amount>r.range[1]+1))out.push({k:null,t:n+"mức phạt "+vnd(b.amount)+" lệch với tình tiết ("+r.why+")"});
       if(b.amount<lo||b.amount>hi)out.push({k:null,t:n+"mức phạt "+vnd(b.amount)+" nằm ngoài khung "+vnd(lo)+" – "+vnd(hi)})}});
+  {const c=thamCaVu(),ky=fold(has("qd_thamquyen")+" "+has("nguoi_ky_chucvu"));if(c.cap>1&&/truong phong/.test(ky)&&!/giam doc/.test(ky))out.push({k:"qd_thamquyen",t:"Người ký đang là Trưởng phòng nhưng vụ này phải do "+CAP_TEN[c.cap]+" ra quyết định"})}
   {const seen={};B.forEach((b,i)=>{const q=fold(b.quy_dinh||"");if(!q)return;if(seen[q]!=null)out.push({k:null,t:"Hành vi "+(i+1)+" trùng điều khoản với hành vi "+(seen[q]+1)+" — gộp lại hoặc kiểm tra"});else seen[q]=i})}
   if(!B.length&&has("hanh_vi")&&!has("quy_dinh"))out.push({k:"quy_dinh",t:"Đã ghi hành vi vi phạm nhưng chưa có điều khoản (điểm, khoản, điều, nghị định)"});
   if(!B.length&&has("quy_dinh")&&!has("hanh_vi"))out.push({k:"hanh_vi",t:"Đã ghi điều khoản nhưng chưa có hành vi vi phạm"});
@@ -2822,7 +2997,7 @@ function legalIssues(){
   if(sum&&has("muc_phat")&&toNum(V.muc_phat)!==sum)out.push({k:"muc_phat",t:"Tổng mức phạt ("+V.muc_phat+") khác tổng các hành vi ("+vnd(sum)+")"});
   if(has("muc_phat")&&has("muc_phat_chu")){const n=toNum(V.muc_phat);if(n&&fold(String(V.muc_phat_chu).replace(/[.\s]+$/,""))!==fold(numWords(n)+" đồng"))out.push({k:"muc_phat_chu",t:"Số tiền bằng chữ không khớp số tiền bằng số ("+V.muc_phat+")"})}
   const d=pdate(V.kt_ngay)||pdate(V.thoi_gian_vp)||pdate(V.vphc_ngay),days=d?Math.round((Date.now()-d)/864e5):null;
-  if(days!=null&&days>365)out.push({k:V.kt_ngay?"kt_ngay":"vphc_ngay",t:"Hành vi cách nay "+days+" ngày: có thể quá thời hiệu xử phạt (thường 01 năm, một số lĩnh vực 02 năm) — đối chiếu "+LAW_TH});
+  if(days!=null&&days>365*(B.length&&B.every(b=>thoiHieu(b)===2)?2:1))out.push({k:V.kt_ngay?"kt_ngay":"vphc_ngay",t:"Hành vi cách nay "+days+" ngày: có thể quá thời hiệu xử phạt (thường 01 năm, một số lĩnh vực 02 năm) — đối chiếu "+LAW_TH});
   return out}
 function checkIssues(cs){
   const V=S.values,out=[],lab=k=>{const f=META.fields.find(x=>x.key===k);if(!f)return({qd_thamquyen:"Chức danh + cơ quan ra quyết định",hinh_thuc_chinh:"Hình thức xử phạt chính"})[k]||k;return f.label.length<22&&!f.label.includes(":")?f.group.replace(/^\d+\.\s*/,"")+": "+f.label:f.label},has=k=>String(V[k]||"").trim();
@@ -3021,7 +3196,7 @@ $("#left").addEventListener("focusin",e=>{const f=e.target.closest&&e.target.clo
   try{localStorage.removeItem(DRAFT_KEY);localStorage.removeItem("vphc_draft_v1")}catch(e){}
   newCase();                       /* mỗi phiên làm việc mới bắt đầu từ trang trắng */
   ACTIVE=(META.forms.find(f=>S.forms[f.code])||{}).code||"vphc";
-  renderLeft();drawTabs();$("#pv").innerHTML='<div class="empty"><span class="ic spin"><svg aria-hidden="true"><use href="#i-refresh"/></svg></span> Đang dựng bản xem trước…</div>';
+  renderLeft();drawTabs();$("#pv").innerHTML='<div class="empty"><span class="ic spin"><svg aria-hidden="true"><use href="#i-refresh"/></svg></span> <span id="pv-cho">Đang mở bộ dựng văn bản… Bạn có thể nhập liệu ngay.</span></div>';
   clearTimeout(pvTimer);refreshPreview();
   window.addEventListener("resize",()=>{pvEl._z=null;drawPreview()});
   const dr=window.__draft;
@@ -3033,6 +3208,7 @@ $("#left").addEventListener("focusin",e=>{const f=e.target.closest&&e.target.clo
         h("button",{class:"btn",onclick:async()=>{await clearDraft();DRAFT_BOOT=true;closeModal();toast("Đã bỏ bản nháp",2500)}},"Bỏ bản nháp"),
         h("button",{class:"btn pri",onclick:()=>{Object.assign(S,dr.state);S.edits=S.edits||{};S.behs=S.behs||[];S.touched=S.touched||[];$("#caseTitle").value=S.title||"";DRAFT_BOOT=true;closeModal();renderLeft();drawTabs();refreshPreview();toast("Đã khôi phục hồ sơ đang làm dở",3500)}},"Khôi phục")))}
   else DRAFT_BOOT=true;
+  setTimeout(nhacDauNgay,600);setTimeout(dcLanDau,2500);
 })();
 </script>
 

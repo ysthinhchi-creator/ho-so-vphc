@@ -279,6 +279,14 @@ def covered(bo_sung, khoan, diem):
     return False
 
 
+_HEAD = re.compile(r"\s+(?:Chương\s+[IVXL]+|Mục\s+\d+)\.?\s+(?=[A-ZÀ-ỸĐ]{2,}\s+[A-ZÀ-ỸĐ]{2,}).*$", re.S)
+
+
+def clean_clause(s):
+    """Bỏ tiêu đề Chương/Mục kế tiếp bị dính vào cuối phần bổ sung, khắc phục của Điều (nếu không sẽ in ra quyết định)."""
+    return re.sub(r"(^|;\s+)Biện pháp khắc phục hậu quả\s+(?=Buộc)", r"\1", _HEAD.sub("", s or "").strip())
+
+
 def load_all():
     res = []
     for p in sorted(DIR.glob("*.json")):
@@ -288,7 +296,11 @@ def load_all():
             if hl.startswith("Chưa") or (hl.startswith("Hết hiệu lực") and "một phần" not in hl):   # 'Hết hiệu lực một phần' = đã được sửa đổi; phần sửa đổi đã áp dụng qua patches.py
                 print(f"[luat] BỎ QUA {p.name}: văn bản không còn hiệu lực ({d['van_ban'].get('hieu_luc')})")
                 continue          # không bao giờ đưa văn bản hết hiệu lực vào thư viện
+            ten = str(d.get("van_ban", {}).get("ten", ""))
+            if ten.isupper():                       # tên văn bản lấy về dạng chữ in hoa: đưa về chữ thường để in vào phần căn cứ
+                d["van_ban"]["ten"] = ten.capitalize()
             for e in d.get("entries", []):
+                e["bo_sung"], e["khac_phuc"] = clean_clause(e.get("bo_sung")), clean_clause(e.get("khac_phuc"))
                 e["gt"] = covered(e.get("bo_sung"), e.get("khoan"), e.get("diem")) or bool(e.get("gt_force"))
             res.append(d)
         except Exception:

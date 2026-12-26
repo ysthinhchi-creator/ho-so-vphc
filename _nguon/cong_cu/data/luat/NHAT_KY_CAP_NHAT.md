@@ -197,3 +197,17 @@ Ghi chú: dữ liệu chỉ hiện trong công cụ sau khi người dùng tắt
 - Tình trạng hiệu lực: không xác minh trong lần chạy này.
 - Thay đổi dữ liệu: không có. Không sao lưu, không dựng lại.
 - Sắp có hiệu lực / Cần người duyệt / Đề xuất nạp thêm: không thêm mục mới (giữ nguyên các mục ngày 24/12; 106/2025 vẫn chưa xác minh từ 14/12).
+
+## 26/12/2026 10:10 - Ngày chẵn, k=0 (NĐ 282/2025), Lawgical hết hạn mức; sửa 4 mục bỏ trống mức phạt
+- Mục đã tra: 1 lượt search_legal_docs "sửa đổi, bổ sung Nghị định số 282/2025" bị từ chối (50/50 lượt/30 ngày, mở lại 09:54 ngày 07/01/2027). Không thử lại. Thay bằng 2 lượt tìm web và bản PDF ký số NĐ 347/2026/NĐ-CP tải từ datafiles.chinhphu.vn.
+- NĐ 282/2025: đối chiếu dữ liệu với bản gốc Chương IV NĐ 347/2026 (Điều 34-38, hiệu lực 15/9/2026): khớp. Đã sửa đúng Điều 8 k2 đ; Điều 10 k2 đ, k3 b, k4 d; Điều 15 k7 c, k8 a; Điều 16 k1 a, b. Đã loại đủ các điểm bị bãi bỏ ở Điều 15 (k2 i, k; k3 m, n, r; k5 d). Tìm web không thấy nghị định sửa đổi nào khác, nhưng kết quả này chưa đủ để khẳng định không có.
+- Tình trạng 7 nghị định còn lại: không xác minh trong lần chạy này. 106/2025 vẫn chưa xác minh sửa đổi mới từ 14/12.
+- THAY ĐỔI DỮ LIỆU (lỗi tách chữ, không phải thay đổi pháp luật): 4 mục có fine trống vì văn bản nguồn đã lưu thiếu chữ "từ"/"đồng", đã điền theo đúng số tiền ghi trong khoản:
+  - 106/2025 Điều 26 khoản 1 điểm a, b, c: 3.000.000 - 5.000.000 đồng.
+  - 282/2025 Điều 50 khoản 2: 4.000.000 - 6.000.000 đồng.
+  - Sửa trực tiếp vào JSON; luat.py (biểu thức MONEY) chưa sửa, nên nếu dựng lại 106/2025 hoặc 282/2025 phải điền lại 4 mục này. Sao lưu: data\luat\_sao_luu\20261226\.
+- Kiểm tra chất lượng sau khi sửa: load_all() không in "BỎ QUA"; không hanh_vi rỗng, không trùng hoàn toàn, không có mức tối thiểu lớn hơn tối đa. Số hành vi: 106/2025: 162; 174/2026: 941; 282/2025: 529; 283/2026: 80; 330/2026: 561; 341/2025: 193; 87/2026: 528; 90/2026: 352 (tổng 3.346). Còn 21 mục không có khung tiền cố định (283/2026: 4; 330/2026: 9; 90/2026: 8) là đúng vì luật quy định theo tỷ lệ hoặc số lần.
+- Sắp có hiệu lực: không thêm mục mới.
+- Cần người duyệt: (1) NĐ 311/2026/NĐ-CP (thẩm quyền CAND), giữ nguyên từ 24/12. (2) Cổng PBGDPL Cần Thơ có bài với đường dẫn ghi thẩm quyền xử phạt PCCC của CAND "kể từ ngày 2042027"; chưa đọc được nội dung, có thể là gõ nhầm của 20/4/2026 (ngày hiệu lực NĐ 69/2026).
+- Đề xuất nạp thêm: không thêm mục mới (giữ nguyên danh sách trước).
+- Ghi chú: cần tắt và mở lại công cụ để thấy 4 mức phạt vừa điền. Lần chạy này không tự đẩy bản web.
